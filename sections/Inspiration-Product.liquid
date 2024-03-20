@@ -1,0 +1,1874 @@
+{% assign custom = product.handle%}
+      {% for block in section.blocks %}
+	{% if block.settings.product-handle == custom %}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.css" />
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.js"></script>
+
+<style>
+  .top-main_title svg{display: none;}
+.main-box-wrap-inner {position: relative; height: 100%; overflow: hidden;}
+.main-uper-box{ overflow: hidden;height: 300px;}
+.learmore.loading {position: relative; pointer-events: none; /* Disable button clicks while loading */}
+.learmore.loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 20px;
+  height: 20px;
+  border: 3px solid #000;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 1s infinite linear;
+}
+
+@keyframes spin {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+</style>
+
+
+
+
+<style>
+  /* .elementToModify{
+    opacity: 0;
+    animation: fadeIn 1s ease-in-out 3s forwards;}
+   @keyframes fadeIn {
+      to {
+        opacity: 1; 
+      }
+    } */
+  .top-main-{{ section.id }}-{{ section.id }}{padding-top: 20px; border-top: 1px solid #d7d7d7; margin-top: {{section.settings.margin-top}}; margin-bottom: {{section.settings.margin-bottom}};}
+  .main-sub-product-{{ section.id }}{max-width: 1320px; margin: 0 auto; padding: 0px 40px; width: 100%;}
+  .main-sub-product-wrap-{{ section.id }}{display: grid; grid-template-columns: repeat(5, 1fr); grid-auto-flow: dense; gap: 7px; margin: 30px 0px;}
+  .main-box-wrap-inner{position: relative; height: 100%;}
+  .main-image-box-{{ section.id }}{width: 100%; height: 100%;display: grid;}
+  .main-image-box-{{ section.id }} img{width: 100%; height: 100%; object-fit: cover; object-position: center; position: relative; pointer-events: none; overflow: hidden;  margin: 0px !important;}
+  .main-box-wrap-2{grid-column-end: span 2; grid-row-end: span 2;height: 608px;}
+  .main-box-wrap-10{grid-column-end: span 2; grid-row-end: span 2;height: 608px;}
+    .main-box-wrap-15{grid-column-end: span 2; grid-row-end: span 2;height: 608px;}
+  .fancybox-bg {background-color: #0f0f0f4f !important;}
+  .fancybox-content{padding: 0px; width: 80%;background: transparent !important;}
+  .fancybox-slide{background: #0f0f0f91;}
+.hero-banner-video__video{position: absolute; top: 0; height: 100%; object-fit: cover; width: 100%;}
+
+.main-sub-variant{margin-top: 15px;}
+
+  
+  @media only screen and (max-width: 1330px){
+    .main-sub-product-{{ section.id }}{padding: 0px 60px;}
+   .main-sub-product-wrap-{{ section.id }}{ grid-template-columns: repeat(3, 1fr); margin: 15px 0px;}
+   .main-box-wrap-7{display: none;}
+   .main-box-wrap-8{grid-column-end: span 2; grid-row-end: span 2;height: auto!important;}
+    .main-uper-box{height: auto!important;}
+      .main-box-wrap-2{height: auto!important;}
+  .main-box-wrap-10{height: auto!important;}
+    .main-box-wrap-15{height: auto!important;}
+  }
+    @media only screen and (max-width: 1130px){
+       .main-sub-product-{{ section.id }}{padding: 0px 40px;}
+    }
+  @media only screen and (max-width: 991px){
+   .main-box-wrap-5{grid-column-end: inherit; grid-row-end: inherit;}
+      .main-sub-product-{{ section.id }}{padding: 0px 20px;}
+  }
+</style>
+<div class="top-main-{{ section.id }}-{{ section.id }}">
+                <div class="main-sub-product-{{ section.id }} elementToModify" id="elementToModify">
+                   <h2>{{ block.settings.main-heading }}</h2>
+                   <p>{{ block.settings.sub-heading }}</p>           
+                    <div class="main-sub-product-wrap-{{ section.id }}">
+                              {% render 'main-data-box' %}
+                    </div>
+                    {% if block.settings.featured_image-1 != blank and block.settings.featured_image-2 != blank and block.settings.featured_image-3 != blank and block.settings.featured_image-4 != blank and block.settings.featured_image-5 != blank and block.settings.featured_image-6 != blank and block.settings.featured_image-7 != blank %}
+                        <div class="main-button-wrap" style="display: flex; justify-content: center; margin-bottom: 30px;">
+                            <span class="learmore" style="text-align: center; background: #f6bc68; border-radius: 5px; padding: 10px 30px; cursor: pointer;">{{ section.settings.load-more }}</span>
+                        </div>
+                      <div class="main-button-wrap" style="display: flex; justify-content: center; margin-bottom: 30px;">
+                            <span class="learless learmore" style="text-align: center; background: #f6bc68; border-radius: 5px; padding: 10px 30px; cursor: pointer;">{{ section.settings.load-less }}</span>
+                        </div>
+                      {% else %}
+                    
+                    {% endif %}
+                 </div>
+
+</div>
+                   
+
+                       
+        <style>
+          .fancybox-infobar{display: none;}
+          .custom-{{ section.id }}{display: none;position: initial;}
+          .fancy-content-{{ section.id }}-wrap{overflow: hidden; display: flex;  height: 600px; background: rgb(255, 255, 255); width: 76%;  margin: 0 auto;}
+          .fancy-content-{{ section.id }}{max-height: 700px; background: transparent;}
+          .fancy-content-{{ section.id }}-right-text{max-width: 375px;padding: 20px; min-width: 375px; display: grid; grid-template-rows: auto 1fr;  max-height: calc(-161px + 100vh); overflow: auto;}
+          .fancy-content-{{ section.id }}-left-image img{width: 100%; object-fit: cover;object-position: center; height: 100%;}
+          .fancybox-slide--html .fancybox-close-small{ color: #000; padding: 7px; right: 15px; top: 15px; background: #fff;border-radius: 50%;}
+          .fancybox-navigation .fancybox-button--arrow_right{right: 15px;}
+          .fancybox-navigation .fancybox-button--arrow_left{left: 15px; padding: 31px 26px 31px 6px;}
+          .top-main_title{font-size: 20px; margin: 0px;}
+          .fancybox-navigation .fancybox-button{width: 80px; height: 110px;background: transparent;}
+          .fancybox-navigation .fancybox-button div{ background: #fff;  border-radius: 50%;}
+          .fancybox-button svg {color: #000;}
+          .custom-variant-item{margin-bottom: 15px;}
+          .custom-variant-item-wrap{box-shadow: rgba(0, 0, 0, 0.12) 0px 2px 35px -2px;text-decoration: none; border: 1px solid rgb(241, 241, 241);  border-radius: 6px;  display: grid;  grid-template-columns: 115px 1fr;  padding: 10px 0px 10px 10px;  color: rgb(0, 0, 0);  background: rgb(255, 255, 255);  width: 100%;  height: 100%;  position: relative;align-items: center;  cursor: pointer;}
+          .custom-variant-item-wrap:hover{border: 1px solid #000;}
+          .custom-variant-item-image{position: relative; width: 115px; height: 100px;  border-radius: 4px;  border: 1px solid rgb(241, 241, 241);  background: rgb(255, 255, 255);  overflow: hidden;  min-height: 115px;  display: flex;align-items: center;  -moz-box-align: center;  align-items: center;  -moz-box-pack: center;  justify-content: center;}
+          .custom-variant-item-image img{width: 100%;}
+          .custom-variant-item-data p{font-size: 14px;margin-top: 0px;margin-bottom: 15px;}
+           .fancy-content-{{ section.id }}-left-image{width: 100%;position: relative;}
+           .custom-variant-item-data{padding: 10px 15px;}
+           .var-bottom-data{display: flex;align-items: center;}
+           .var-bottom-data span{font-size: 14px;}
+           .var-bottom-data svg{width: 18px;}
+           .bottom-check-pro-image{width: 100%;}
+           .bottom-check-pro-image img{width: 100%;}
+           .main-botto-wrap{display: none;} 
+           .top-main_title{font-size: 16px; gap: 6px; display: flex; align-content: center;}
+           .top-main_title span{display: flex; align-items: center;}
+           .main-sub-title p{font-size: 13px;}
+
+
+
+.fancy-content-{{ section.id }}-left-image{position: relative;}
+  .custom-dotted{position: absolute; top: 0; width: 100%; height: 100%; display: none;}
+  .first-product{position: absolute;left: 25%; top: 12%;  z-index: 2;  cursor: default;}
+  .second-product{position: absolute;left: 30%; top: 62%;  z-index: 2;  cursor: default;}
+  .third-product{position: absolute;left: 60%; top: 30%;  z-index: 2;  cursor: default;}
+  .fourth-product{position: absolute;left: 70%; top: 85%;  z-index: 2;  cursor: default;}
+  .fifth-product{position: absolute;left: 80%; top: 55%;  z-index: 2;  cursor: default;}
+.dotted-wrapper{width: 32px;  height: 32px;  border-radius: 50%;  background: rgba(0, 0, 0, 0.2);  transition: all 0.25s ease-in-out 0s;  border: 2px solid rgba(255, 255, 255, 0) !important;  z-index: 2;  position: relative;  display: block;}
+.dotted-innter{content: "";  background-color: rgb(255, 255, 255);  width: 12px;  height: 12px; position: absolute;  left: 50%;  top: 50%;border-radius: 50%; transform: translate3d(-50%, -50%, 0px); box-shadow: rgba(0, 0, 0, 0.55) 0px 1px 4px;  transition: all 0.25s ease-in-out 0s;}
+.first-product:hover .dotted-wrapper {border: 2px solid #fff !important;background: rgba(19, 19, 19, 0.2);transition: .2s;transform: scale(1.1);cursor: pointer;}
+.first-product:hover .dotted-innter{  width: 10px;transition: .2s; height: 10px;}
+
+.second-product:hover .dotted-wrapper {border: 2px solid #fff !important;background: rgba(19, 19, 19, 0.2);transition: .2s;transform: scale(1.1);cursor: pointer;}
+.second-product:hover .dotted-innter{  width: 10px;transition: .2s; height: 10px;}
+
+.third-product:hover .dotted-wrapper {border: 2px solid #fff !important;background: rgba(19, 19, 19, 0.2);transition: .2s;transform: scale(1.1);cursor: pointer;}
+.third-product:hover .dotted-innter{  width: 10px;transition: .2s; height: 10px;}
+
+
+.fourth-product:hover .dotted-wrapper {border: 2px solid #fff !important;background: rgba(19, 19, 19, 0.2);transition: .2s;transform: scale(1.1);cursor: pointer;}
+.fourth-product:hover .dotted-innter{  width: 10px;transition: .2s; height: 10px;}
+
+
+.fifth-product:hover .dotted-wrapper {border: 2px solid #fff !important;background: rgba(19, 19, 19, 0.2);transition: .2s;transform: scale(1.1);cursor: pointer;}
+.fifth-product:hover .dotted-innter{  width: 10px;transition: .2s; height: 10px;}
+
+          
+ .related-boxs-left{position: absolute; top: 0px; right: 35px; background: #fff;  padding: 2px 15px; border-radius: 5px; min-height: 80px; font-size: 14px; opacity: 0;width: 150px; visibility: hidden;}
+.related-boxs{position: absolute; top: 0px; left: 35px; background: #fff;  padding: 2px 15px; border-radius: 5px; min-height: 80px; font-size: 14px; opacity: 0;width: 150px;visibility: hidden;}
+.first-product:hover .related-boxs{opacity: 1;transition: .2s;cursor: pointer;}
+.second-product:hover .related-boxs{opacity: 1;transition: .2s;cursor: pointer;}
+.third-product:hover .related-boxs-left{opacity: 1;transition: .2s;cursor: pointer;}
+.fourth-product:hover .related-boxs-left{opacity: 1;transition: .2s;cursor: pointer;}
+.fifth-product:hover .related-boxs-left{opacity: 1;transition: .2s;cursor: pointer;}
+
+          
+.new-class-1{border: 1px solid #000;border-radius: 6px;}
+.new-class-2{border: 1px solid #000;border-radius: 6px;}
+.new-class-3{border: 1px solid #000;border-radius: 6px;}
+.new-class-4{border: 1px solid #000;border-radius: 6px;}
+.new-class-5{border: 1px solid #000;border-radius: 6px;}
+          @media only screen and (max-width: 1600px){
+            .fancybox-content{width: 90%;}
+            .fancy-content-{{ section.id }}-wrap{ width: 80%;}
+          }
+            @media only screen and (max-width: 1300px){
+            .fancybox-content{width: 95%;}
+            .fancy-content-{{ section.id }}-wrap{ width: 90%;}
+              .hero-banner-video__video{object-fit:inherit; position: inherit;}
+          }
+              @media only screen and (max-width: 1170px){
+            .fancybox-content{width: 95%;}
+            .fancy-content-{{ section.id }}-wrap{ width: 90%; display: inherit;height: inherit;overflow: scroll;max-width: 830px; margin: 0 auto;overflow-x: hidden;}
+            .fancy-content-{{ section.id }}{max-height: inherit;}
+            .fancy-content-{{ section.id }}-right-text{overflow: scroll;position: relative; width: 100%; max-width: 100%;}
+            .main-botto-wrap{display: block;} 
+            .bottom-check-pro{display: grid!important; grid-template-columns: repeat(3, 1fr); gap: 8px;}
+          }
+           @media only screen and (max-width: 767px){
+            .fancybox-navigation .fancybox-button {display: none;}
+            .main-sub-product-{{ section.id }}{padding: 0px 15px; }
+             .fancybox-content{width: 100%; 
+                              position: absolute; left: 0px; top: 0px; 
+                              }
+            .fancy-content-{{ section.id }}-wrap{ width: 100%;}
+            .fancybox-slide--html{padding: 0px;}
+            .bottom-check-pro{display: grid!important; grid-template-columns: repeat(2, 1fr); gap: 8px;}
+               .main-box-wrap-7{ grid-column-end: span 2; grid-row-end: span 2;}
+           }
+          
+</style>
+
+{% render 'pop-up-1' %}
+{% render 'pop-up-2' %}
+{% render 'pop-up-3' %}
+{% render 'pop-up-4' %}
+{% render 'pop-up-5' %}
+{% render 'pop-up-6' %}
+{% render 'pop-up-7' %}
+{% render 'pop-up-8' %}
+{% render 'pop-up-9' %}
+{% render 'pop-up-10' %}
+{% render 'pop-up-11' %}
+{% render 'pop-up-12' %}
+{% render 'pop-up-13' %}
+{% render 'pop-up-14' %}
+{% render 'pop-up-15' %}
+{% render 'pop-up-16' %}
+{% render 'pop-up-17' %}
+{% render 'pop-up-18' %}
+{% render 'pop-up-19' %}
+{% render 'pop-up-20' %}
+      
+
+
+    
+
+{% render 'inspiration-2-js' %}
+{% render 'inspiration-js' %}
+
+<script>
+    $(document).ready(function() {
+      $(".main-box-wrap-8").slideUp();
+      $(".main-box-wrap-9").slideUp();
+      $(".main-box-wrap-10").slideUp();
+      $(".main-box-wrap-11").slideUp();
+      $(".main-box-wrap-12").slideUp();
+      $(".main-box-wrap-13").slideUp();
+      $(".main-box-wrap-14").slideUp();
+      $(".main-box-wrap-15").slideUp();
+      $(".main-box-wrap-16").slideUp();
+      $(".main-box-wrap-17").slideUp();
+      $(".main-box-wrap-18").slideUp();
+      $(".main-box-wrap-19").slideUp();
+      $(".main-box-wrap-20").slideUp();
+      
+      $(".learless").css({
+            'display': 'none'
+          });
+  });
+</script>    
+<script>
+    $(document).ready(function() {
+      $(".learmore").click(function(){
+          setTimeout(function() {
+        $(".main-uper-box").slideDown();
+            $(".learmore").css({
+            'display': 'none'
+          });
+             $(".learless").css({
+            'display': 'block'
+          });
+            }, 3000);
+              });
+        }); 
+</script>  
+<script>
+$(document).ready(function() {
+  $('.learmore').click(function() {
+    var $btn = $(this);
+    $btn.addClass('loading'); // Apply the loading class
+    setTimeout(function() {
+      $btn.removeClass('loading'); 
+    }, 3000); 
+  });
+});
+</script>
+      <script>
+$(document).ready(function() {
+  $('.learless').click(function() {
+    var $btn = $(this);
+    setTimeout(function() {
+        $(".main-box-wrap-8").slideUp();
+      $(".main-box-wrap-9").slideUp();
+      $(".main-box-wrap-10").slideUp();
+      $(".main-box-wrap-11").slideUp();
+      $(".main-box-wrap-12").slideUp();
+      $(".main-box-wrap-13").slideUp();
+      $(".main-box-wrap-14").slideUp();
+      $(".main-box-wrap-15").slideUp();
+      $(".main-box-wrap-16").slideUp();
+      $(".main-box-wrap-17").slideUp();
+      $(".main-box-wrap-18").slideUp();
+      $(".main-box-wrap-19").slideUp();
+      $(".main-box-wrap-20").slideUp();
+      $(".learmore").css({
+            'display': 'block'
+          });
+        $(".learless").css({
+            'display': 'none'
+          });
+    }, 3000); 
+  });
+});
+</script>
+   <script>
+     document.addEventListener('DOMContentLoaded', function() {
+      var element = document.getElementById('elementToModify');
+      setTimeout(function() {
+           element.classList.remove('elementToModify');
+       }, 3000);
+        });
+    </script>  
+      <script>
+    $('.first-product').hover(
+      function() {
+        $('.custom-product-list-1').addClass('new-class-1');
+      },
+      function() {
+        $('.custom-product-list-1').removeClass('new-class-1');
+      }
+    );
+  </script>
+  <script>
+    $('.second-product').hover(
+      function() {
+        $('.custom-product-list-2').addClass('new-class-2');
+      },
+      function() {
+        $('.custom-product-list-2').removeClass('new-class-2');
+      }
+    );
+  </script>
+<script>
+    $('.third-product').hover(
+      function() {
+        $('.custom-product-list-3').addClass('new-class-3');
+      },
+      function() {
+        $('.custom-product-list-3').removeClass('new-class-3');
+      }
+    );
+  </script>
+  <script>
+    $('.fourth-product').hover(
+      function() {
+        $('.custom-product-list-4').addClass('new-class-4');
+      },
+      function() {
+        $('.custom-product-list-4').removeClass('new-class-4');
+      }
+    );
+  </script>
+    <script>
+    $('.fifth-product').hover(
+      function() {
+        $('.custom-product-list-5').addClass('new-class-5');
+      },
+      function() {
+        $('.custom-product-list-5').removeClass('new-class-5');
+      }
+    );
+  </script>
+{% endif %}
+{% endfor %}
+{% schema %}
+  {
+    "name": "Inspiration Product",
+    "settings": [
+      {
+  "type": "range",
+  "id": "margin-top",
+  "min": 0,
+  "max": 100,
+  "step": 1,
+  "unit": "px",
+  "label": "Spacing Top",
+  "default": 0
+},
+            {
+  "type": "range",
+  "id": "margin-bottom",
+  "min": 0,
+  "max": 100,
+  "step": 1,
+  "unit": "px",
+  "label": "Spacing Bottom",
+  "default": 0
+},
+                       {
+                    "type": "text",
+                    "id": "button",
+                    "label": "Button Title Box"
+                  },
+               {
+                    "type": "text",
+                    "id": "load-more",
+                    "label": "Load More Button Title",
+                    "default": "Load More"
+                  },
+  {
+                    "type": "text",
+                    "id": "load-less",
+                    "label": "Load Less Button Title",
+                    "default": "Load Less"
+                  }
+    ]
+    ,
+	"blocks": [
+    	{
+			"name": "Inspiration Product",
+        	"type": "reviews",
+			"settings":[
+               {
+                    "type": "product",
+                    "id": "product-handle",
+                    "label": "Show Data Product"
+                  },
+                {
+                    "type": "text",
+                    "id": "main-heading",
+                    "label": "Main Heading"
+                  },
+                 {
+                    "type": "text",
+                    "id": "sub-heading",
+                    "label": "Main Sub Heading"
+                  },
+               {
+              "type": "header",
+              "content": "Box 1st"
+              },
+              {
+                "type": "select",
+                "id": "box-1",
+                "label": "Box 1st Video/Image",  
+                "options": [
+                  {
+                    "value": "image",
+                    "label": "Image"
+                  },
+                  {
+                    "value": "video",
+                    "label": "Video"
+                  }
+                ],
+                "default": "image"
+              },
+             {
+                "type": "image_picker",
+                "id": "featured_image-1",
+                "label": "image 1st Box"
+              },
+                 {
+                    "type": "text",
+                    "id": "video-link-1",
+                    "label": "Video 1st URL Box"
+                  },
+              {
+                    "type": "text",
+                    "id": "title-1",
+                    "label": "Title 1st Box"
+                  },
+               {
+                    "type": "html",
+                    "id": "description-1",
+                    "label": "Description 1st Box"
+                  },
+
+               {
+                    "type": "url",
+                    "id": "url-1",
+                    "label": "Button URL 1st Box"
+                  },
+              {
+                    "type": "product",
+                    "id": "product-handl-1-1",
+                    "label": "1st Box Dotted Product 1st"
+                  },
+               {
+                    "type": "product",
+                    "id": "product-handl-1-2",
+                    "label": "1st Box Dotted Product 2nd"
+                  },
+                 {
+                    "type": "product",
+                    "id": "product-handl-1-3",
+                    "label": "1st Box Dotted Product 3rd"
+                  },
+                 {
+                    "type": "product",
+                    "id": "product-handl-1-4",
+                    "label": "1st Box Dotted Product 4th"
+                 },
+               {
+                    "type": "product",
+                    "id": "product-handl-1-5",
+                    "label": "1st Box Dotted Product 5th"
+},
+              {
+              "type": "header",
+              "content": "Box 2nd"
+              },
+
+               {
+                "type": "select",
+                "id": "box-2",
+                "label": "Box 2nd Video/Image",  
+                "options": [
+                  {
+                    "value": "image",
+                    "label": "Image"
+                  },
+                  {
+                    "value": "video",
+                    "label": "Video"
+                  }
+                ],
+                "default": "image"
+              },
+             {
+                "type": "image_picker",
+                "id": "featured_image-2",
+                "label": "image 2nd Box"
+              },
+                 {
+                    "type": "text",
+                    "id": "video-link-2",
+                    "label": "Video 2nd URL Box"
+                  },
+              {
+                    "type": "text",
+                    "id": "title-2",
+                    "label": "Title 2nd Box"
+                  },
+               {
+                    "type": "html",
+                    "id": "description-2",
+                    "label": "Description 2nd Box"
+                  },
+
+               {
+                    "type": "url",
+                    "id": "url-2",
+                    "label": "Button URL 2nd Box"
+                  },
+              {
+                    "type": "product",
+                    "id": "product-handl-2-1",
+                    "label": "2nd Box Dotted Product 2nd"
+                  },
+               {
+                    "type": "product",
+                    "id": "product-handl-2-2",
+                    "label": "2nd Box Dotted Product 2nd"
+                  },
+                 {
+                    "type": "product",
+                    "id": "product-handl-2-3",
+                    "label": "2nd Box Dotted Product 3rd"
+                  },
+            {
+                    "type": "product",
+                    "id": "product-handl-2-4",
+                    "label": "2nd Box Dotted Product 4th"
+                 },
+               {
+                    "type": "product",
+                    "id": "product-handl-2-5",
+                    "label": "2nd Box Dotted Product 5th"
+},
+              {
+              "type": "header",
+              "content": "Box 3rd"
+              },
+
+               {
+                "type": "select",
+                "id": "box-3",
+                "label": "Box 3rd Video/Image",  
+                "options": [
+                  {
+                    "value": "image",
+                    "label": "Image"
+                  },
+                  {
+                    "value": "video",
+                    "label": "Video"
+                  }
+                ],
+                "default": "image"
+              },
+             {
+                "type": "image_picker",
+                "id": "featured_image-3",
+                "label": "image 3rd Box"
+              },
+                 {
+                    "type": "text",
+                    "id": "video-link-3",
+                    "label": "Video 3rd URL Box"
+                  },
+              {
+                    "type": "text",
+                    "id": "title-3",
+                    "label": "Title 3rd Box"
+                  },
+               {
+                    "type": "html",
+                    "id": "description-3",
+                    "label": "Description 3rd Box"
+                  },
+
+               {
+                    "type": "url",
+                    "id": "url-3",
+                    "label": "Button URL 3rd Box"
+                  },
+              {
+                    "type": "product",
+                    "id": "product-handl-3-1",
+                    "label": "3rd Box Dotted Product 1st"
+                  },
+               {
+                    "type": "product",
+                    "id": "product-handl-3-2",
+                    "label": "3rd Box Dotted Product 2nd"
+                  },
+                 {
+                    "type": "product",
+                    "id": "product-handl-3-3",
+                    "label": "3rd Box Dotted Product 3rd"
+                  },
+                {
+                    "type": "product",
+                    "id": "product-handl-3-4",
+                    "label": "3rd Box Dotted Product 4th"
+                 },
+               {
+                    "type": "product",
+                    "id": "product-handl-3-5",
+                    "label": "3rd Box Dotted Product 5th"
+},
+              {
+              "type": "header",
+              "content": "Box 4th"
+              },
+               {
+                "type": "select",
+                "id": "box-4",
+                "label": "Box 4th Video/Image",  
+                "options": [
+                  {
+                    "value": "image",
+                    "label": "Image"
+                  },
+                  {
+                    "value": "video",
+                    "label": "Video"
+                  }
+                ],
+                "default": "image"
+              },
+             {
+                "type": "image_picker",
+                "id": "featured_image-4",
+                "label": "image 4th Box"
+              },
+                 {
+                    "type": "text",
+                    "id": "video-link-4",
+                    "label": "Video 4th URL Box"
+                  },
+              {
+                    "type": "text",
+                    "id": "title-4",
+                    "label": "Title 4th Box"
+                  },
+               {
+                    "type": "html",
+                    "id": "description-4",
+                    "label": "Description 4th Box"
+                  },
+
+               {
+                    "type": "url",
+                    "id": "url-4",
+                    "label": "Button URL 4th Box"
+                  },
+              {
+                    "type": "product",
+                    "id": "product-handl-4-1",
+                    "label": "4th Box Dotted Product 1st"
+                  },
+               {
+                    "type": "product",
+                    "id": "product-handl-4-2",
+                    "label": "4th Box Dotted Product 2nd"
+                  },
+                 {
+                    "type": "product",
+                    "id": "product-handl-4-3",
+                    "label": "4th Box Dotted Product 3rd"
+                  },
+                  {
+                    "type": "product",
+                    "id": "product-handl-4-4",
+                    "label": "4th Box Dotted Product 4th"
+                 },
+               {
+                    "type": "product",
+                    "id": "product-handl-4-5",
+                    "label": "4th Box Dotted Product 5th"
+},
+              {
+              "type": "header",
+              "content": "Box 5th"
+              },
+               {
+                "type": "select",
+                "id": "box-5",
+                "label": "Box 5th Video/Image",  
+                "options": [
+                  {
+                    "value": "image",
+                    "label": "Image"
+                  },
+                  {
+                    "value": "video",
+                    "label": "Video"
+                  }
+                ],
+                "default": "image"
+              },
+             {
+                "type": "image_picker",
+                "id": "featured_image-5",
+                "label": "image 5th Box"
+              },
+                 {
+                    "type": "text",
+                    "id": "video-link-5",
+                    "label": "Video 5th URL Box"
+                  },
+              {
+                    "type": "text",
+                    "id": "title-5",
+                    "label": "Title 5th Box"
+                  },
+               {
+                    "type": "html",
+                    "id": "description-5",
+                    "label": "Description 5th Box"
+                  },
+
+               {
+                    "type": "url",
+                    "id": "url-5",
+                    "label": "Button URL 5th Box"
+                  },
+              {
+                    "type": "product",
+                    "id": "product-handl-5-1",
+                    "label": "5th Box Dotted Product 1st"
+                  },
+               {
+                    "type": "product",
+                    "id": "product-handl-5-2",
+                    "label": "5th Box Dotted Product 2nd"
+                  },
+                 {
+                    "type": "product",
+                    "id": "product-handl-5-3",
+                    "label": "5th Box Dotted Product 3rd"
+                  },
+                       {
+                    "type": "product",
+                    "id": "product-handl-5-4",
+                    "label": "5th Box Dotted Product 4th"
+                 },
+               {
+                    "type": "product",
+                    "id": "product-handl-5-5",
+                    "label": "5th Box Dotted Product 5th"
+},
+              {
+              "type": "header",
+              "content": "Box 6th"
+              },
+               {
+                "type": "select",
+                "id": "box-6",
+                "label": "Box 6th Video/Image",  
+                "options": [
+                  {
+                    "value": "image",
+                    "label": "Image"
+                  },
+                  {
+                    "value": "video",
+                    "label": "Video"
+                  }
+                ],
+                "default": "image"
+              },
+             {
+                "type": "image_picker",
+                "id": "featured_image-6",
+                "label": "image 6th Box"
+              },
+                 {
+                    "type": "text",
+                    "id": "video-link-6",
+                    "label": "Video 6th URL Box"
+                  },
+              {
+                    "type": "text",
+                    "id": "title-6",
+                    "label": "Title 6th Box"
+                  },
+                 {
+                    "type": "html",
+                    "id": "description-6",
+                    "label": "Description 5th Box"
+                  },
+
+               {
+                    "type": "url",
+                    "id": "url-6",
+                    "label": "Button URL 6th Box"
+                  },
+              {
+                    "type": "product",
+                    "id": "product-handl-6-1",
+                    "label": "6th Box Dotted Product 1st"
+                  },
+               {
+                    "type": "product",
+                    "id": "product-handl-6-2",
+                    "label": "6th Box Dotted Product 2nd"
+                  },
+                 {
+                    "type": "product",
+                    "id": "product-handl-6-3",
+                    "label": "6th Box Dotted Product 3rd"
+                  },
+                   {
+                    "type": "product",
+                    "id": "product-handl-6-4",
+                    "label": "6th Box Dotted Product 4th"
+                 },
+               {
+                    "type": "product",
+                    "id": "product-handl-6-5",
+                    "label": "6th Box Dotted Product 5th"
+},
+              {
+              "type": "header",
+              "content": "Box 7th"
+              },
+               {
+                "type": "select",
+                "id": "box-7",
+                "label": "Box 7th Video/Image",  
+                "options": [
+                  {
+                    "value": "image",
+                    "label": "Image"
+                  },
+                  {
+                    "value": "video",
+                    "label": "Video"
+                  }
+                ],
+                "default": "image"
+              },
+             {
+                "type": "image_picker",
+                "id": "featured_image-7",
+                "label": "image 7th Box"
+              },
+                 {
+                    "type": "text",
+                    "id": "video-link-7",
+                    "label": "Video 7th URL Box"
+                  },
+              {
+                    "type": "text",
+                    "id": "title-7",
+                    "label": "Title 7th Box"
+                  },
+               {
+                    "type": "html",
+                    "id": "description-7",
+                    "label": "Description 7th Box"
+                  },
+
+               {
+                    "type": "url",
+                    "id": "url-7",
+                    "label": "Button URL 7th Box"
+                  },
+              {
+                    "type": "product",
+                    "id": "product-handl-7-1",
+                    "label": "7th Box Dotted Product 1st"
+                  },
+               {
+                    "type": "product",
+                    "id": "product-handl-7-2",
+                    "label": "7th Box Dotted Product 2nd"
+                  },
+                 {
+                    "type": "product",
+                    "id": "product-handl-7-3",
+                    "label": "7th Box Dotted Product 3rd"
+                  },
+                      {
+                    "type": "product",
+                    "id": "product-handl-7-4",
+                    "label": "7th Box Dotted Product 4th"
+                 },
+               {
+                    "type": "product",
+                    "id": "product-handl-7-5",
+                    "label": "7th Box Dotted Product 5th"
+},
+              {
+              "type": "header",
+              "content": "Box 8th"
+              },
+               {
+                "type": "select",
+                "id": "box-8",
+                "label": "Box 8th Video/Image",  
+                "options": [
+                  {
+                    "value": "image",
+                    "label": "Image"
+                  },
+                  {
+                    "value": "video",
+                    "label": "Video"
+                  }
+                ],
+                "default": "image"
+              },
+             {
+                "type": "image_picker",
+                "id": "featured_image-8",
+                "label": "image 8th Box"
+              },
+                 {
+                    "type": "text",
+                    "id": "video-link-8",
+                    "label": "Video 8th URL Box"
+                  },
+              {
+                    "type": "text",
+                    "id": "title-8",
+                    "label": "Title 8th Box"
+                  },
+               {
+                    "type": "html",
+                    "id": "description-8",
+                    "label": "Description 8th Box"
+                  },
+
+               {
+                    "type": "url",
+                    "id": "url-8",
+                    "label": "Button URL 8th Box"
+                  },
+              {
+                    "type": "product",
+                    "id": "product-handl-8-1",
+                    "label": "8th Box Dotted Product 1st"
+                  },
+               {
+                    "type": "product",
+                    "id": "product-handl-8-2",
+                    "label": "8th Box Dotted Product 2nd"
+                  },
+                 {
+                    "type": "product",
+                    "id": "product-handl-8-3",
+                    "label": "8th Box Dotted Product 3rd"
+                  },
+                        {
+                    "type": "product",
+                    "id": "product-handl-8-4",
+                    "label": "8th Box Dotted Product 4th"
+                 },
+               {
+                    "type": "product",
+                    "id": "product-handl-8-5",
+                    "label": "8th Box Dotted Product 5th"
+},
+              {
+              "type": "header",
+              "content": "Box 9th"
+              },
+               {
+                "type": "select",
+                "id": "box-9",
+                "label": "Box 9th Video/Image",  
+                "options": [
+                  {
+                    "value": "image",
+                    "label": "Image"
+                  },
+                  {
+                    "value": "video",
+                    "label": "Video"
+                  }
+                ],
+                "default": "image"
+              },
+             {
+                "type": "image_picker",
+                "id": "featured_image-9",
+                "label": "image 9th Box"
+              },
+                 {
+                    "type": "text",
+                    "id": "video-link-9",
+                    "label": "Video 9th URL Box"
+                  },
+              {
+                    "type": "text",
+                    "id": "title-9",
+                    "label": "Title 9th Box"
+                  },
+               {
+                    "type": "html",
+                    "id": "description-9",
+                    "label": "Description 9th Box"
+                  },
+
+               {
+                    "type": "url",
+                    "id": "url-9",
+                    "label": "Button URL 9th Box"
+                  },
+              {
+                    "type": "product",
+                    "id": "product-handl-9-1",
+                    "label": "9th Box Dotted Product 1st"
+                  },
+               {
+                    "type": "product",
+                    "id": "product-handl-9-2",
+                    "label": "9th Box Dotted Product 2nd"
+                  },
+                 {
+                    "type": "product",
+                    "id": "product-handl-9-3",
+                    "label": "9th Box Dotted Product 3rd"
+                  },
+                    {
+                    "type": "product",
+                    "id": "product-handl-9-4",
+                    "label": "9th Box Dotted Product 4th"
+                 },
+               {
+                    "type": "product",
+                    "id": "product-handl-9-5",
+                    "label": "9th Box Dotted Product 5th"
+},
+              {
+              "type": "header",
+              "content": "Box 10th"
+              },
+               {
+                "type": "select",
+                "id": "box-10",
+                "label": "Box 10th Video/Image",  
+                "options": [
+                  {
+                    "value": "image",
+                    "label": "Image"
+                  },
+                  {
+                    "value": "video",
+                    "label": "Video"
+                  }
+                ],
+                "default": "image"
+              },
+             {
+                "type": "image_picker",
+                "id": "featured_image-10",
+                "label": "image 10th Box"
+              },
+                 {
+                    "type": "text",
+                    "id": "video-link-10",
+                    "label": "Video 10th URL Box"
+                  },
+              {
+                    "type": "text",
+                    "id": "title-10",
+                    "label": "Title 10th Box"
+                  },
+               {
+                    "type": "html",
+                    "id": "description-10",
+                    "label": "Description 10th Box"
+                  },
+
+               {
+                    "type": "url",
+                    "id": "url-10",
+                    "label": "Button URL 10th Box"
+                  },
+              {
+                    "type": "product",
+                    "id": "product-handl-10-1",
+                    "label": "10th Box Dotted Product 1st"
+                  },
+               {
+                    "type": "product",
+                    "id": "product-handl-10-2",
+                    "label": "10th Box Dotted Product 2nd"
+                  },
+                 {
+                    "type": "product",
+                    "id": "product-handl-10-3",
+                    "label": "10th Box Dotted Product 3rd"
+                  },
+                      {
+                    "type": "product",
+                    "id": "product-handl-10-4",
+                    "label": "10th Box Dotted Product 4th"
+                 },
+               {
+                    "type": "product",
+                    "id": "product-handl-10-5",
+                    "label": "10th Box Dotted Product 5th"
+},
+              {
+              "type": "header",
+              "content": "Box 11th"
+              },
+               {
+                "type": "select",
+                "id": "box-11",
+                "label": "Box 11th Video/Image",  
+                "options": [
+                  {
+                    "value": "image",
+                    "label": "Image"
+                  },
+                  {
+                    "value": "video",
+                    "label": "Video"
+                  }
+                ],
+                "default": "image"
+              },
+             {
+                "type": "image_picker",
+                "id": "featured_image-11",
+                "label": "image 11th Box"
+              },
+                 {
+                    "type": "text",
+                    "id": "video-link-11",
+                    "label": "Video 11th URL Box"
+                  },
+              {
+                    "type": "text",
+                    "id": "title-11",
+                    "label": "Title 11th Box"
+                  },
+               {
+                    "type": "html",
+                    "id": "description-11",
+                    "label": "Description 11th Box"
+                  },
+
+               {
+                    "type": "url",
+                    "id": "url-11",
+                    "label": "Button URL 11th Box"
+                  },
+              {
+                    "type": "product",
+                    "id": "product-handl-11-1",
+                    "label": "11th Box Dotted Product 1st"
+                  },
+               {
+                    "type": "product",
+                    "id": "product-handl-11-2",
+                    "label": "11th Box Dotted Product 2nd"
+                  },
+                 {
+                    "type": "product",
+                    "id": "product-handl-11-3",
+                    "label": "11th Box Dotted Product 3rd"
+                  },
+                   {
+                    "type": "product",
+                    "id": "product-handl-11-4",
+                    "label": "11th Box Dotted Product 4th"
+                 },
+               {
+                    "type": "product",
+                    "id": "product-handl-11-5",
+                    "label": "11th Box Dotted Product 5th"
+},
+              {
+              "type": "header",
+              "content": "Box 12th"
+              },
+               {
+                "type": "select",
+                "id": "box-12",
+                "label": "Box 12th Video/Image",  
+                "options": [
+                  {
+                    "value": "image",
+                    "label": "Image"
+                  },
+                  {
+                    "value": "video",
+                    "label": "Video"
+                  }
+                ],
+                "default": "image"
+              },
+             {
+                "type": "image_picker",
+                "id": "featured_image-12",
+                "label": "image 12th Box"
+              },
+                 {
+                    "type": "text",
+                    "id": "video-link-12",
+                    "label": "Video 12th URL Box"
+                  },
+              {
+                    "type": "text",
+                    "id": "title-12",
+                    "label": "Title 12th Box"
+                  },
+               {
+                    "type": "html",
+                    "id": "description-12",
+                    "label": "Description 12th Box"
+                  },
+
+               {
+                    "type": "url",
+                    "id": "url-12",
+                    "label": "Button URL 12th Box"
+                  },
+              {
+                    "type": "product",
+                    "id": "product-handl-12-1",
+                    "label": "12th Box Dotted Product 1st"
+                  },
+               {
+                    "type": "product",
+                    "id": "product-handl-12-2",
+                    "label": "12th Box Dotted Product 2nd"
+                  },
+                 {
+                    "type": "product",
+                    "id": "product-handl-12-3",
+                    "label": "12th Box Dotted Product 3rd"
+                  },
+                      {
+                    "type": "product",
+                    "id": "product-handl-12-4",
+                    "label": "12th Box Dotted Product 4th"
+                 },
+               {
+                    "type": "product",
+                    "id": "product-handl-12-5",
+                    "label": "12th Box Dotted Product 5th"
+},
+              {
+              "type": "header",
+              "content": "Box 13th"
+              },
+               {
+                "type": "select",
+                "id": "box-13",
+                "label": "Box 13th Video/Image",  
+                "options": [
+                  {
+                    "value": "image",
+                    "label": "Image"
+                  },
+                  {
+                    "value": "video",
+                    "label": "Video"
+                  }
+                ],
+                "default": "image"
+              },
+             {
+                "type": "image_picker",
+                "id": "featured_image-13",
+                "label": "image 13th Box"
+              },
+                 {
+                    "type": "text",
+                    "id": "video-link-13",
+                    "label": "Video 13th URL Box"
+                  },
+              {
+                    "type": "text",
+                    "id": "title-13",
+                    "label": "Title 13th Box"
+                  },
+               {
+                    "type": "html",
+                    "id": "description-13",
+                    "label": "Description 13th Box"
+                  },
+
+               {
+                    "type": "url",
+                    "id": "url-13",
+                    "label": "Button URL 13th Box"
+                  },
+              {
+                    "type": "product",
+                    "id": "product-handl-13-1",
+                    "label": "13th Box Dotted Product 1st"
+                  },
+               {
+                    "type": "product",
+                    "id": "product-handl-13-2",
+                    "label": "13th Box Dotted Product 2nd"
+                  },
+                 {
+                    "type": "product",
+                    "id": "product-handl-13-3",
+                    "label": "13th Box Dotted Product 3rd"
+                  },
+                       {
+                    "type": "product",
+                    "id": "product-handl-13-4",
+                    "label": "13th Box Dotted Product 4th"
+                 },
+               {
+                    "type": "product",
+                    "id": "product-handl-13-5",
+                    "label": "13th Box Dotted Product 5th"
+},
+              {
+              "type": "header",
+              "content": "Box 14th"
+              },
+               {
+                "type": "select",
+                "id": "box-14",
+                "label": "Box 14th Video/Image",  
+                "options": [
+                  {
+                    "value": "image",
+                    "label": "Image"
+                  },
+                  {
+                    "value": "video",
+                    "label": "Video"
+                  }
+                ],
+                "default": "image"
+              },
+             {
+                "type": "image_picker",
+                "id": "featured_image-14",
+                "label": "image 14th Box"
+              },
+                 {
+                    "type": "text",
+                    "id": "video-link-14",
+                    "label": "Video 14th URL Box"
+                  },
+              {
+                    "type": "text",
+                    "id": "title-14",
+                    "label": "Title 14th Box"
+                  },
+               {
+                    "type": "html",
+                    "id": "description-14",
+                    "label": "Description 14th Box"
+                  },
+
+               {
+                    "type": "url",
+                    "id": "url-14",
+                    "label": "Button URL 14th Box"
+                  },
+              {
+                    "type": "product",
+                    "id": "product-handl-14-1",
+                    "label": "14th Box Dotted Product 1st"
+                  },
+               {
+                    "type": "product",
+                    "id": "product-handl-14-2",
+                    "label": "14th Box Dotted Product 2nd"
+                  },
+                 {
+                    "type": "product",
+                    "id": "product-handl-14-3",
+                    "label": "14th Box Dotted Product 3rd"
+                  },
+                      {
+                    "type": "product",
+                    "id": "product-handl-14-4",
+                    "label": "14th Box Dotted Product 4th"
+                 },
+               {
+                    "type": "product",
+                    "id": "product-handl-14-5",
+                    "label": "14th Box Dotted Product 5th"
+},
+              {
+              "type": "header",
+              "content": "Box 15th"
+              },
+               {
+                "type": "select",
+                "id": "box-15",
+                "label": "Box 15th Video/Image",  
+                "options": [
+                  {
+                    "value": "image",
+                    "label": "Image"
+                  },
+                  {
+                    "value": "video",
+                    "label": "Video"
+                  }
+                ],
+                "default": "image"
+              },
+             {
+                "type": "image_picker",
+                "id": "featured_image-15",
+                "label": "image 15th Box"
+              },
+                 {
+                    "type": "text",
+                    "id": "video-link-15",
+                    "label": "Video 15th URL Box"
+                  },
+              {
+                    "type": "text",
+                    "id": "title-15",
+                    "label": "Title 15th Box"
+                  },
+               {
+                    "type": "html",
+                    "id": "description-15",
+                    "label": "Description 15th Box"
+                  },
+
+               {
+                    "type": "url",
+                    "id": "url-15",
+                    "label": "Button URL 15th Box"
+                  },
+              {
+                    "type": "product",
+                    "id": "product-handl-15-1",
+                    "label": "15th Box Dotted Product 1st"
+                  },
+               {
+                    "type": "product",
+                    "id": "product-handl-15-2",
+                    "label": "15th Box Dotted Product 2nd"
+                  },
+                 {
+                    "type": "product",
+                    "id": "product-handl-15-3",
+                    "label": "15th Box Dotted Product 3rd"
+                  },
+                       {
+                    "type": "product",
+                    "id": "product-handl-15-4",
+                    "label": "15th Box Dotted Product 4th"
+                 },
+               {
+                    "type": "product",
+                    "id": "product-handl-15-5",
+                    "label": "15th Box Dotted Product 5th"
+},
+              {
+              "type": "header",
+              "content": "Box 16th"
+              },
+               {
+                "type": "select",
+                "id": "box-16",
+                "label": "Box 16th Video/Image",  
+                "options": [
+                  {
+                    "value": "image",
+                    "label": "Image"
+                  },
+                  {
+                    "value": "video",
+                    "label": "Video"
+                  }
+                ],
+                "default": "image"
+              },
+             {
+                "type": "image_picker",
+                "id": "featured_image-16",
+                "label": "image 16th Box"
+              },
+                 {
+                    "type": "text",
+                    "id": "video-link-16",
+                    "label": "Video 16th URL Box"
+                  },
+              {
+                    "type": "text",
+                    "id": "title-16",
+                    "label": "Title 16th Box"
+                  },
+               {
+                    "type": "html",
+                    "id": "description-16",
+                    "label": "Description 16th Box"
+                  },
+
+               {
+                    "type": "url",
+                    "id": "url-16",
+                    "label": "Button URL 16th Box"
+                  },
+              {
+                    "type": "product",
+                    "id": "product-handl-16-1",
+                    "label": "16th Box Dotted Product 1st"
+                  },
+               {
+                    "type": "product",
+                    "id": "product-handl-16-2",
+                    "label": "16th Box Dotted Product 2nd"
+                  },
+                 {
+                    "type": "product",
+                    "id": "product-handl-16-3",
+                    "label": "16th Box Dotted Product 3rd"
+                  },
+                    {
+                    "type": "product",
+                    "id": "product-handl-16-4",
+                    "label": "16th Box Dotted Product 4th"
+                 },
+               {
+                    "type": "product",
+                    "id": "product-handl-16-5",
+                    "label": "16th Box Dotted Product 5th"
+},
+              {
+              "type": "header",
+              "content": "Box 17th"
+              },
+               {
+                "type": "select",
+                "id": "box-17",
+                "label": "Box 17th Video/Image",  
+                "options": [
+                  {
+                    "value": "image",
+                    "label": "Image"
+                  },
+                  {
+                    "value": "video",
+                    "label": "Video"
+                  }
+                ],
+                "default": "image"
+              },
+             {
+                "type": "image_picker",
+                "id": "featured_image-17",
+                "label": "image 17th Box"
+              },
+                 {
+                    "type": "text",
+                    "id": "video-link-17",
+                    "label": "Video 17th URL Box"
+                  },
+              {
+                    "type": "text",
+                    "id": "title-17",
+                    "label": "Title 17th Box"
+                  },
+               {
+                    "type": "html",
+                    "id": "description-17",
+                    "label": "Description 17th Box"
+                  },
+
+               {
+                    "type": "url",
+                    "id": "url-17",
+                    "label": "Button URL 17th Box"
+                  },
+              {
+                    "type": "product",
+                    "id": "product-handl-17-1",
+                    "label": "17th Box Dotted Product 1st"
+                  },
+               {
+                    "type": "product",
+                    "id": "product-handl-17-2",
+                    "label": "17th Box Dotted Product 2nd"
+                  },
+                 {
+                    "type": "product",
+                    "id": "product-handl-17-3",
+                    "label": "17th Box Dotted Product 3rd"
+                  },
+                    {
+                    "type": "product",
+                    "id": "product-handl-17-4",
+                    "label": "17th Box Dotted Product 4th"
+                 },
+               {
+                    "type": "product",
+                    "id": "product-handl-17-5",
+                    "label": "17th Box Dotted Product 5th"
+},
+              {
+              "type": "header",
+              "content": "Box 18th"
+              },
+{
+                "type": "select",
+                "id": "box-18",
+                "label": "Box 18th Video/Image",  
+                "options": [
+                  {
+                    "value": "image",
+                    "label": "Image"
+                  },
+                  {
+                    "value": "video",
+                    "label": "Video"
+                  }
+                ],
+                "default": "image"
+              },
+             {
+                "type": "image_picker",
+                "id": "featured_image-18",
+                "label": "image 18th Box"
+              },
+                 {
+                    "type": "text",
+                    "id": "video-link-18",
+                    "label": "Video 18th URL Box"
+                  },
+              {
+                    "type": "text",
+                    "id": "title-18",
+                    "label": "Title 18th Box"
+                  },
+               {
+                    "type": "html",
+                    "id": "description-18",
+                    "label": "Description 18th Box"
+                  },
+    
+               {
+                    "type": "url",
+                    "id": "url-18",
+                    "label": "Button URL 18th Box"
+                  },
+              {
+                    "type": "product",
+                    "id": "product-handl-18-1",
+                    "label": "18th Box Dotted Product 1st"
+                  },
+               {
+                    "type": "product",
+                    "id": "product-handl-18-2",
+                    "label": "18th Box Dotted Product 2nd"
+                  },
+                 {
+                    "type": "product",
+                    "id": "product-handl-18-3",
+                    "label": "18th Box Dotted Product 3rd"
+                  },
+                         {
+                    "type": "product",
+                    "id": "product-handl-18-4",
+                    "label": "18th Box Dotted Product 4th"
+                 },
+               {
+                    "type": "product",
+                    "id": "product-handl-18-5",
+                    "label": "18th Box Dotted Product 5th"
+},
+              {
+              "type": "header",
+              "content": "Box 19th"
+              },
+              {
+                "type": "select",
+                "id": "box-19",
+                "label": "Box 19th Video/Image",  
+                "options": [
+                  {
+                    "value": "image",
+                    "label": "Image"
+                  },
+                  {
+                    "value": "video",
+                    "label": "Video"
+                  }
+                ],
+                "default": "image"
+              },
+             {
+                "type": "image_picker",
+                "id": "featured_image-19",
+                "label": "image 19th Box"
+              },
+                 {
+                    "type": "text",
+                    "id": "video-link-19",
+                    "label": "Video 19th URL Box"
+                  },
+              {
+                    "type": "text",
+                    "id": "title-19",
+                    "label": "Title 19th Box"
+                  },
+               {
+                    "type": "html",
+                    "id": "description-19",
+                    "label": "Description 19th Box"
+                  },
+                {
+                    "type": "text",
+                    "id": "button-19",
+                    "label": "Button Title 19th Box"
+                  },
+  
+              {
+                    "type": "product",
+                    "id": "product-handl-19-1",
+                    "label": "19th Box Dotted Product 1st"
+                  },
+               {
+                    "type": "product",
+                    "id": "product-handl-19-2",
+                    "label": "19th Box Dotted Product 2nd"
+                  },
+                 {
+                    "type": "product",
+                    "id": "product-handl-19-3",
+                    "label": "19th Box Dotted Product 3rd"
+                  },
+                        {
+                    "type": "product",
+                    "id": "product-handl-19-4",
+                    "label": "19th Box Dotted Product 4th"
+                 },
+               {
+                    "type": "product",
+                    "id": "product-handl-19-5",
+                    "label": "19th Box Dotted Product 5th"
+},
+              {
+              "type": "header",
+              "content": "Box 20th"
+              },
+               {
+                "type": "select",
+                "id": "box-20",
+                "label": "Box 20th Video/Image",  
+                "options": [
+                  {
+                    "value": "image",
+                    "label": "Image"
+                  },
+                  {
+                    "value": "video",
+                    "label": "Video"
+                  }
+                ],
+                "default": "image"
+              },
+             {
+                "type": "image_picker",
+                "id": "featured_image-20",
+                "label": "image 20th Box"
+              },
+                 {
+                    "type": "text",
+                    "id": "video-link-20",
+                    "label": "Video 20th URL Box"
+                  },
+              {
+                    "type": "text",
+                    "id": "title-20",
+                    "label": "Title 20th Box"
+                  },
+               {
+                    "type": "html",
+                    "id": "description-20",
+                    "label": "Description 20th Box"
+                  },
+ 
+               {
+                    "type": "url",
+                    "id": "url-20",
+                    "label": "Button URL 20th Box"
+                  },
+              {
+                    "type": "product",
+                    "id": "product-handl-20-1",
+                    "label": "20th Box Dotted Product 1st"
+                  },
+               {
+                    "type": "product",
+                    "id": "product-handl-20-2",
+                    "label": "20th Box Dotted Product 2nd"
+                  },
+                 {
+                    "type": "product",
+                    "id": "product-handl-20-3",
+                    "label": "20th Box Dotted Product 3rd"
+                  },
+                           {
+                    "type": "product",
+                    "id": "product-handl-20-4",
+                    "label": "20th Box Dotted Product 4th"
+                 },
+               {
+                    "type": "product",
+                    "id": "product-handl-20-5",
+                    "label": "20th Box Dotted Product 5th"
+}
+      
+            ]
+        }
+    ],
+	"presets":[
+	  {
+		"name": "Inspiration Product",
+		"category": "Product"
+	  }
+	]
+  }
+{% endschema %}

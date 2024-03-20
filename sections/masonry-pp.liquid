@@ -1,0 +1,155 @@
+{%- assign color_scheme_hash = section.settings.color_scheme.settings.background_gradient
+  | default: section.settings.color_scheme.settings.background
+  | md5
+-%}
+
+<style>
+
+  #shopify-section-{{ section.id }} .color-scheme{
+    color: {{ section.settings.text_color }}!important;
+  }
+
+  #shopify-section-{{ section.id }} .mansory-grid{
+    display: grid;
+    grid-auto-flow: dense;
+    grid-gap: 10px;
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  #shopify-section-{{ section.id }} .mansory-grid-item{
+    position: relative;
+  }
+
+  #shopify-section-{{ section.id }} .mansory-grid-item img{
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+  }
+
+  #shopify-section-{{ section.id }} .mansory-grid-item:nth-child(3){
+    grid-row-end: span 2;
+    grid-column-end: span 2;
+  }
+
+  #shopify-section-{{ section.id }} .mansory-grid-item-content{
+  position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    padding: calc(var(--container-gutter) / 2);
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: end;
+  }
+
+  #shopify-section-{{ section.id }} .button {
+  background-color: rgb(var(--button-background));
+  color: rgb(var(--button-text-color));
+}
+</style>
+
+<div class="color-scheme color-scheme--{{ section.settings.color_scheme.id }} color-scheme--bg-{{ color_scheme_hash }} {% unless section.settings.remove_vertical_spacing %}section-spacing{% endunless %} {% if section.settings.separate_section_with_border %}bordered-section{% endif %}">
+  <div
+    {% unless section.settings.remove_horizontal_spacing %}
+      class="container"
+    {% endunless %}
+  >
+    {% assign metaobject_handle = section.settings.metaobject_id %}
+    {% assign metaobject = shop.metaobjects.slider_content[metaobject_handle] %}
+
+    {% if metaobject != blank %}
+      <masonry-grid class="mansory-grid">
+        {% for slide in metaobject.slides.value %}
+          {% if slide.image != blank %}
+            {% for i in (1..3) %}
+              <div class="mansory-grid-item" aria-controls="Modal--{{ section.id }}--{{ forloop.index }}">
+                {{ slide.image | image_url: width: slide.image.width | image_tag }}
+
+                {% if slide.button_text != blank or slide.description != blank %}
+                  <div class="mansory-grid-item-content gap-2">
+
+                    {% if slide.description != blank %}
+                        {{ slide.description | metafield_tag }}
+                    {% endif %}
+                    
+                    {% if slide.button_text != blank %}
+                      {% render 'button', content: slide.button_text, href: slide.url, background: section.settings.background, text_color: section.settings.text_color, size: "sm" %}
+                    {% endif %}
+                  </div>
+                {% endif %}
+              </div>
+
+                        
+          <x-modal id="Modal--{{ section.id }}--{{ forloop.index }}">
+            {{ slide.image }}
+          </x-modal>
+              
+            {% endfor %}
+          {% endif %}
+        {% endfor %}
+      </masonry-grid>
+    {% endif %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Masonry",
+  "class": "shopify-section--mansonry",
+  "tag": "section",
+  "disabled_on": {
+    "groups": ["custom.overlay"]
+  },
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:global.colors.scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "checkbox",
+      "id": "separate_section_with_border",
+      "label": "t:global.section.separate_section_with_border",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "remove_vertical_spacing",
+      "label": "t:global.spacing.remove_vertical_spacing",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "remove_horizontal_spacing",
+      "label": "t:global.spacing.remove_horizontal_spacing",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "metaobject_id",
+      "label": "Metaobject ID",
+      "default": "slide-1-devtest"
+    },
+            {
+          "type": "color",
+          "id": "background",
+          "label": "t:global.colors.background"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "t:global.colors.text"
+        }
+  ],
+  "presets": [
+    {
+      "name": "Masonry - PurplePanda Ecom"
+    }
+  ]
+}
+{% endschema %}

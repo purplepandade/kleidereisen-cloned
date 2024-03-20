@@ -1,0 +1,534 @@
+{% assign custom = product.handle%}
+      {% for block in section.blocks %}
+      	{% if block.settings.product-handle == custom %}
+            {% if block.settings.featured_image-1 or block.settings.video-link-1 != blank %}
+              <div class="main-box-wrap-1 main-uper-box">
+                  <div class="main-box-wrap-inner" id="main-box-wrap-inner">
+                         <a 
+                          {% if block.settings.box-1 == 'image' %} 
+                              {% if block.settings.featured_image-1 != blank %}
+                                   href="#custom-1" class="main-image-box-{{ section.id }}" data-fancybox="gallery"
+                              {% endif %}
+                          {% elsif block.settings.box-1 == 'video' %}
+                              {% if block.settings.video-link-1 != blank %}
+                                   href="#custom-1" class="main-image-box-{{ section.id }}" data-fancybox="gallery"
+                              {% endif %}
+                          {% endif %}>
+                            {% if block.settings.box-1 == 'image' %}
+                                  {% if block.settings.featured_image-1 != blank %}
+                                     <img src="{{ block.settings.featured_image-1 | img_url: 'master' }}" />
+                                   {% endif %}
+                           {% elsif block.settings.box-1 == 'video' %}
+                                      <video class="hero-banner-video__video" id="myVideo" autoplay="" loop="" muted="" playsinline="" poster="" preload="" js-video="video" >
+                                              <source src="{{ block.settings.video-link-1 }}" type="video/mp4">
+                                      </video>
+                           {% endif %}
+                       </a>
+                  </div>
+              </div>
+{% endif %}
+            {% if block.settings.featured_image-2 or block.settings.video-link-2 != blank %}
+               <div class="main-box-wrap-2 main-uper-box">
+                  <div class="main-box-wrap-inner" id="main-box-wrap-inner">
+                         <a 
+                          {% if block.settings.box-2 == 'image' %} 
+                              {% if block.settings.featured_image-2 != blank %}
+                                   href="#custom-2" class="main-image-box-{{ section.id }}" data-fancybox="gallery"
+                              {% endif %}
+                          {% elsif block.settings.box-2 == 'video' %}
+                              {% if block.settings.video-link-2 != blank %}
+                                   href="#custom-2" class="main-image-box-{{ section.id }}" data-fancybox="gallery"
+                              {% endif %}
+                          {% endif %}>
+                            {% if block.settings.box-2 == 'image' %}
+                                  {% if block.settings.featured_image-2 != blank %}
+                                     <img src="{{ block.settings.featured_image-2 | img_url: 'master' }}" />
+                                   {% endif %}
+                           {% elsif block.settings.box-2 == 'video' %}
+                                      <video class="hero-banner-video__video" id="myVideo" autoplay="" loop="" muted="" playsinline="" poster="" preload="" js-video="video" >
+                                              <source src="{{ block.settings.video-link-2 }}" type="video/mp4">
+                                      </video>
+                           {% endif %}
+                       </a>
+                  </div>
+              </div>
+{% endif %}
+            {% if block.settings.featured_image-3 or block.settings.video-link-3 != blank %}
+
+               <div class="main-box-wrap-3 main-uper-box">
+                  <div class="main-box-wrap-inner" id="main-box-wrap-inner">
+                          <a 
+                          {% if block.settings.box-3 == 'image' %} 
+                              {% if block.settings.featured_image-3 != blank %}
+                                   href="#custom-3" class="main-image-box-{{ section.id }}" data-fancybox="gallery"
+                              {% endif %}
+                          {% elsif block.settings.box-3 == 'video' %}
+                              {% if block.settings.video-link-3 != blank %}
+                                   href="#custom-3" class="main-image-box-{{ section.id }}" data-fancybox="gallery"
+                              {% endif %}
+                          {% endif %}>
+                            {% if block.settings.box-3 == 'image' %}
+                                  {% if block.settings.featured_image-3 != blank %}
+                                     <img src="{{ block.settings.featured_image-3 | img_url: 'master' }}" />
+                                   {% endif %}
+                           {% elsif block.settings.box-3 == 'video' %}
+                                      <video class="hero-banner-video__video" id="myVideo" autoplay="" loop="" muted="" playsinline="" poster="" preload="" js-video="video" >
+                                              <source src="{{ block.settings.video-link-3 }}" type="video/mp4">
+                                      </video>
+                           {% endif %}
+                       </a>
+                  </div>
+              </div>
+
+{% endif %}
+            {% if block.settings.featured_image-4 or block.settings.video-link-4 != blank %}
+               <div class="main-box-wrap-4 main-uper-box">
+                  <div class="main-box-wrap-inner" id="main-box-wrap-inner">
+                        <a 
+                          {% if block.settings.box-4 == 'image' %} 
+                              {% if block.settings.featured_image-4 != blank %}
+                                   href="#custom-4" class="main-image-box-{{ section.id }}" data-fancybox="gallery"
+                              {% endif %}
+                          {% elsif block.settings.box-4 == 'video' %}
+                              {% if block.settings.video-link-4 != blank %}
+                                   href="#custom-4" class="main-image-box-{{ section.id }}" data-fancybox="gallery"
+                              {% endif %}
+                          {% endif %}>
+                            {% if block.settings.box-4 == 'image' %}
+                                  {% if block.settings.featured_image-4 != blank %}
+                                     <img src="{{ block.settings.featured_image-4 | img_url: 'master' }}" />
+                                   {% endif %}
+                           {% elsif block.settings.box-4 == 'video' %}
+                                      <video class="hero-banner-video__video" id="myVideo" autoplay="" loop="" muted="" playsinline="" poster="" preload="" js-video="video">
+                                              <source src="{{ block.settings.video-link-4 }}" type="video/mp4">
+                                      </video>
+                           {% endif %}
+                       </a>
+                  </div>
+              </div>
+
+{% endif %}
+            {% if block.settings.featured_image-5 or block.settings.video-link-5 != blank %}
+               <div class="main-box-wrap-5 main-uper-box">
+                  <div class="main-box-wrap-inner" id="main-box-wrap-inner">
+                        <a 
+                          {% if block.settings.box-5 == 'image' %} 
+                              {% if block.settings.featured_image-5 != blank %}
+                                   href="#custom-5" class="main-image-box-{{ section.id }}" data-fancybox="gallery"
+                              {% endif %}
+                          {% elsif block.settings.box-5 == 'video' %}
+                              {% if block.settings.video-link-5 != blank %}
+                                   href="#custom-5" class="main-image-box-{{ section.id }}" data-fancybox="gallery"
+                              {% endif %}
+                          {% endif %}>
+                            {% if block.settings.box-5 == 'image' %}
+                                  {% if block.settings.featured_image-5 != blank %}
+                                     <img src="{{ block.settings.featured_image-5 | img_url: 'master' }}" />
+                                   {% endif %}
+                           {% elsif block.settings.box-5 == 'video' %}
+                                      <video class="hero-banner-video__video" id="myVideo" autoplay="" loop="" muted="" playsinline="" poster="" preload="" js-video="video" >
+                                              <source src="{{ block.settings.video-link-15}}" type="video/mp4">
+                                      </video>
+                           {% endif %}
+                       </a>
+                  </div>
+              </div>
+{% endif %}
+            {% if block.settings.featured_image-6 or block.settings.video-link-6 != blank %}
+
+               <div class="main-box-wrap-6 main-uper-box">
+                  <div class="main-box-wrap-inner" id="main-box-wrap-inner">
+                         <a 
+                          {% if block.settings.box-6 == 'image' %} 
+                              {% if block.settings.featured_image-6 != blank %}
+                                   href="#custom-6" class="main-image-box-{{ section.id }}" data-fancybox="gallery"
+                              {% endif %}
+                          {% elsif block.settings.box-6 == 'video' %}
+                              {% if block.settings.video-link-6 != blank %}
+                                   href="#custom-6" class="main-image-box-{{ section.id }}" data-fancybox="gallery"
+                              {% endif %}
+                          {% endif %}>
+                            {% if block.settings.box-6 == 'image' %}
+                                  {% if block.settings.featured_image-6 != blank %}
+                                     <img src="{{ block.settings.featured_image-6 | img_url: 'master' }}" />
+                                   {% endif %}
+                           {% elsif block.settings.box-6 == 'video' %}
+                                      <video class="hero-banner-video__video" id="myVideo" autoplay="" loop="" muted="" playsinline="" poster="" preload="" js-video="video">
+                                              <source src="{{ block.settings.video-link-6 }}" type="video/mp4">
+                                      </video>
+                           {% endif %}
+                       </a>
+                  </div>
+              </div>
+
+{% endif %}
+            {% if block.settings.featured_image-7 or block.settings.video-link-7 != blank %}
+               <div class="main-box-wrap-7 main-uper-box">
+                  <div class="main-box-wrap-inner" id="main-box-wrap-inner">
+                        <a 
+                          {% if block.settings.box-7 == 'image' %} 
+                              {% if block.settings.featured_image-7 != blank %}
+                                   href="#custom-7" class="main-image-box-{{ section.id }}" data-fancybox="gallery"
+                              {% endif %}
+                          {% elsif block.settings.box-7 == 'video' %}
+                              {% if block.settings.video-link-7 != blank %}
+                                   href="#custom-7" class="main-image-box-{{ section.id }}" data-fancybox="gallery"
+                              {% endif %}
+                          {% endif %}>
+                            {% if block.settings.box-7 == 'image' %}
+                                  {% if block.settings.featured_image-7 != blank %}
+                                     <img src="{{ block.settings.featured_image-7 | img_url: 'master' }}" />
+                                   {% endif %}
+                           {% elsif block.settings.box-7 == 'video' %}
+                                      <video class="hero-banner-video__video" id="myVideo" autoplay="" loop="" muted="" playsinline="" poster="" preload="" js-video="video">
+                                              <source src="{{ block.settings.video-link-7 }}" type="video/mp4">
+                                      </video>
+                           {% endif %}
+                       </a>
+                  </div>
+              </div>
+{% endif %}
+            {% if block.settings.featured_image-8 or block.settings.video-link-8 != blank %}
+
+               <div class="main-box-wrap-8 main-uper-box">
+                  <div class="main-box-wrap-inner" id="main-box-wrap-inner">
+                       <a 
+                          {% if block.settings.box-8 == 'image' %} 
+                              {% if block.settings.featured_image-8 != blank %}
+                                   href="#custom-8" class="main-image-box-{{ section.id }}" data-fancybox="gallery"
+                              {% endif %}
+                          {% elsif block.settings.box-8 == 'video' %}
+                              {% if block.settings.video-link-8 != blank %}
+                                   href="#custom-8" class="main-image-box-{{ section.id }}" data-fancybox="gallery"
+                              {% endif %}
+                          {% endif %}>
+                            {% if block.settings.box-8 == 'image' %}
+                                  {% if block.settings.featured_image-8 != blank %}
+                                     <img src="{{ block.settings.featured_image-8 | img_url: 'master' }}" />
+                                   {% endif %}
+                           {% elsif block.settings.box-8 == 'video' %}
+                                      <video class="hero-banner-video__video" id="myVideo" autoplay="" loop="" muted="" playsinline="" poster="" preload="" js-video="video">
+                                              <source src="{{ block.settings.video-link-8 }}" type="video/mp4">
+                                      </video>
+                           {% endif %}
+                       </a>
+                  </div>
+              </div>
+{% endif %}
+            {% if block.settings.featured_image-9 or block.settings.video-link-9 != blank %}
+
+               <div class="main-box-wrap-9 main-uper-box">
+                  <div class="main-box-wrap-inner" id="main-box-wrap-inner">
+                        <a 
+                          {% if block.settings.box-9 == 'image' %} 
+                              {% if block.settings.featured_image-9 != blank %}
+                                   href="#custom-9" class="main-image-box-{{ section.id }}" data-fancybox="gallery"
+                              {% endif %}
+                          {% elsif block.settings.box-9 == 'video' %}
+                              {% if block.settings.video-link-9 != blank %}
+                                   href="#custom-9" class="main-image-box-{{ section.id }}" data-fancybox="gallery"
+                              {% endif %}
+                          {% endif %}>
+                            {% if block.settings.box-9 == 'image' %}
+                                  {% if block.settings.featured_image-9 != blank %}
+                                     <img src="{{ block.settings.featured_image-9 | img_url: 'master' }}" />
+                                   {% endif %}
+                           {% elsif block.settings.box-9 == 'video' %}
+                                      <video class="hero-banner-video__video" id="myVideo" autoplay="" loop="" muted="" playsinline="" poster="" preload="" js-video="video">
+                                              <source src="{{ block.settings.video-link-9 }}" type="video/mp4">
+                                      </video>
+                           {% endif %}
+                       </a>
+                  </div>
+              </div>
+{% endif %}
+        {% if block.settings.featured_image-10 or block.settings.video-link-10 != blank %}
+               <div class="main-box-wrap-10 main-uper-box">
+                  <div class="main-box-wrap-inner" id="main-box-wrap-inner">
+                         <a 
+                          {% if block.settings.box-10 == 'image' %} 
+                              {% if block.settings.featured_image-10 != blank %}
+                                   href="#custom-10" class="main-image-box-{{ section.id }}" data-fancybox="gallery"
+                              {% endif %}
+                          {% elsif block.settings.box-10 == 'video' %}
+                              {% if block.settings.video-link-10 != blank %}
+                                   href="#custom-10" class="main-image-box-{{ section.id }}" data-fancybox="gallery"
+                              {% endif %}
+                          {% endif %}>
+                            {% if block.settings.box-10 == 'image' %}
+                                  {% if block.settings.featured_image-10 != blank %}
+                                     <img src="{{ block.settings.featured_image-10 | img_url: 'master' }}" />
+                                   {% endif %}
+                           {% elsif block.settings.box-10 == 'video' %}
+                                      <video class="hero-banner-video__video" id="myVideo" autoplay="" loop="" muted="" playsinline="" poster="" preload="" js-video="video">
+                                              <source src="{{ block.settings.video-link-10 }}" type="video/mp4">
+                                      </video>
+                           {% endif %}
+                       </a>
+                  </div>
+              </div>
+{% endif %}
+            {% if block.settings.featured_image-11 or block.settings.video-link-11 != blank %}
+               <div class="main-box-wrap-11 main-uper-box">
+                  <div class="main-box-wrap-inner" id="main-box-wrap-inner">
+                         <a 
+                          {% if block.settings.box-11 == 'image' %} 
+                              {% if block.settings.featured_image-11 != blank %}
+                                   href="#custom-11" class="main-image-box-{{ section.id }}" data-fancybox="gallery"
+                              {% endif %}
+                          {% elsif block.settings.box-11 == 'video' %}
+                              {% if block.settings.video-link-11 != blank %}
+                                   href="#custom-11" class="main-image-box-{{ section.id }}" data-fancybox="gallery"
+                              {% endif %}
+                          {% endif %}>
+                            {% if block.settings.box-11 == 'image' %}
+                                  {% if block.settings.featured_image-11 != blank %}
+                                     <img src="{{ block.settings.featured_image-11 | img_url: 'master' }}" />
+                                   {% endif %}
+                           {% elsif block.settings.box-11 == 'video' %}
+                                      <video class="hero-banner-video__video" id="myVideo" autoplay="" loop="" muted="" playsinline="" poster="" preload="" js-video="video">
+                                              <source src="{{ block.settings.video-link-11 }}" type="video/mp4">
+                                      </video>
+                           {% endif %}
+                       </a>
+                  </div>
+              </div>
+{% endif %}
+            {% if block.settings.featured_image-12 or block.settings.video-link-12 != blank %}
+               <div class="main-box-wrap-12 main-uper-box">
+                  <div class="main-box-wrap-inner" id="main-box-wrap-inner">
+                         <a 
+                          {% if block.settings.box-12 == 'image' %} 
+                              {% if block.settings.featured_image-12 != blank %}
+                                   href="#custom-12" class="main-image-box-{{ section.id }}" data-fancybox="gallery"
+                              {% endif %}
+                          {% elsif block.settings.box-12 == 'video' %}
+                              {% if block.settings.video-link-12 != blank %}
+                                   href="#custom-12" class="main-image-box-{{ section.id }}" data-fancybox="gallery"
+                              {% endif %}
+                          {% endif %}>
+                            {% if block.settings.box-12 == 'image' %}
+                                  {% if block.settings.featured_image-12 != blank %}
+                                     <img src="{{ block.settings.featured_image-12 | img_url: 'master' }}" />
+                                   {% endif %}
+                           {% elsif block.settings.box-12 == 'video' %}
+                                      <video class="hero-banner-video__video" id="myVideo" autoplay="" loop="" muted="" playsinline="" poster="" preload="" js-video="video">
+                                              <source src="{{ block.settings.video-link-12 }}" type="video/mp4">
+                                      </video>
+                           {% endif %}
+                       </a>
+                  </div>
+              </div>
+{% endif %}
+            {% if block.settings.featured_image-13 or block.settings.video-link-13 != blank %}
+               <div class="main-box-wrap-13 main-uper-box">
+                  <div class="main-box-wrap-inner" id="main-box-wrap-inner">
+                          <a 
+                          {% if block.settings.box-13 == 'image' %} 
+                              {% if block.settings.featured_image-13 != blank %}
+                                   href="#custom-13" class="main-image-box-{{ section.id }}" data-fancybox="gallery"
+                              {% endif %}
+                          {% elsif block.settings.box-13 == 'video' %}
+                              {% if block.settings.video-link-13 != blank %}
+                                   href="#custom-13" class="main-image-box-{{ section.id }}" data-fancybox="gallery"
+                              {% endif %}
+                          {% endif %}>
+                            {% if block.settings.box-13 == 'image' %}
+                                  {% if block.settings.featured_image-13 != blank %}
+                                     <img src="{{ block.settings.featured_image-13 | img_url: 'master' }}" />
+                                   {% endif %}
+                           {% elsif block.settings.box-13 == 'video' %}
+                                      <video class="hero-banner-video__video" id="myVideo" autoplay="" loop="" muted="" playsinline="" poster="" preload="" js-video="video">
+                                              <source src="{{ block.settings.video-link-13 }}" type="video/mp4">
+                                      </video>
+                           {% endif %}
+                       </a>
+                  </div>
+              </div>
+{% endif %}
+            {% if block.settings.featured_image-14 or block.settings.video-link-14 != blank %}
+               <div class="main-box-wrap-14 main-uper-box">
+                  <div class="main-box-wrap-inner" id="main-box-wrap-inner">
+                         <a 
+                          {% if block.settings.box-14 == 'image' %} 
+                              {% if block.settings.featured_image-14 != blank %}
+                                   href="#custom-14" class="main-image-box-{{ section.id }}" data-fancybox="gallery"
+                              {% endif %}
+                          {% elsif block.settings.box-14 == 'video' %}
+                              {% if block.settings.video-link-14 != blank %}
+                                   href="#custom-14" class="main-image-box-{{ section.id }}" data-fancybox="gallery"
+                              {% endif %}
+                          {% endif %}>
+                            {% if block.settings.box-14 == 'image' %}
+                                  {% if block.settings.featured_image-14 != blank %}
+                                     <img src="{{ block.settings.featured_image-14 | img_url: 'master' }}" />
+                                   {% endif %}
+                           {% elsif block.settings.box-14 == 'video' %}
+                                      <video class="hero-banner-video__video" id="myVideo" autoplay="" loop="" muted="" playsinline="" poster="" preload="" js-video="video">
+                                              <source src="{{ block.settings.video-link-14 }}" type="video/mp4">
+                                      </video>
+                           {% endif %}
+                       </a>
+                  </div>
+              </div>
+{% endif %}
+            {% if block.settings.featured_image-15 or block.settings.video-link-15 != blank %}
+               <div class="main-box-wrap-15 main-uper-box">
+                  <div class="main-box-wrap-inner" id="main-box-wrap-inner">
+                     <a 
+                          {% if block.settings.box-15 == 'image' %} 
+                              {% if block.settings.featured_image-15 != blank %}
+                                   href="#custom-15" class="main-image-box-{{ section.id }}" data-fancybox="gallery"
+                              {% endif %}
+                          {% elsif block.settings.box-15 == 'video' %}
+                              {% if block.settings.video-link-15 != blank %}
+                                   href="#custom-15" class="main-image-box-{{ section.id }}" data-fancybox="gallery"
+                              {% endif %}
+                          {% endif %}>
+                            {% if block.settings.box-15 == 'image' %}
+                                  {% if block.settings.featured_image-15 != blank %}
+                                     <img src="{{ block.settings.featured_image-15 | img_url: 'master' }}" />
+                                   {% endif %}
+                           {% elsif block.settings.box-15 == 'video' %}
+                                      <video class="hero-banner-video__video" id="myVideo" autoplay="" loop="" muted="" playsinline="" poster="" preload="" js-video="video">
+                                              <source src="{{ block.settings.video-link-15 }}" type="video/mp4">
+                                      </video>
+                           {% endif %}
+                       </a>
+                  </div>
+              </div>
+{% endif %}
+            {% if block.settings.featured_image-16 or block.settings.video-link-16 != blank %}
+               <div class="main-box-wrap-16 main-uper-box">
+                  <div class="main-box-wrap-inner" id="main-box-wrap-inner">
+                      <a 
+                          {% if block.settings.box-16 == 'image' %} 
+                              {% if block.settings.featured_image-16 != blank %}
+                                   href="#custom-16" class="main-image-box-{{ section.id }}" data-fancybox="gallery"
+                              {% endif %}
+                          {% elsif block.settings.box-16 == 'video' %}
+                              {% if block.settings.video-link-16 != blank %}
+                                   href="#custom-16" class="main-image-box-{{ section.id }}" data-fancybox="gallery"
+                              {% endif %}
+                          {% endif %}>
+                            {% if block.settings.box-16 == 'image' %}
+                                  {% if block.settings.featured_image-16 != blank %}
+                                     <img src="{{ block.settings.featured_image-16 | img_url: 'master' }}" />
+                                   {% endif %}
+                           {% elsif block.settings.box-61 == 'video' %}
+                                      <video class="hero-banner-video__video" id="myVideo" autoplay="" loop="" muted="" playsinline="" poster="" preload="" js-video="video">
+                                              <source src="{{ block.settings.video-link-16 }}" type="video/mp4">
+                                      </video>
+                           {% endif %}
+                       </a>
+                  </div>
+              </div>
+{% endif %}
+            {% if block.settings.featured_image-17 or block.settings.video-link-17 != blank %}
+               <div class="main-box-wrap-17 main-uper-box">
+                  <div class="main-box-wrap-inner" id="main-box-wrap-inner">
+                      <a 
+                          {% if block.settings.box-17 == 'image' %} 
+                              {% if block.settings.featured_image-17 != blank %}
+                                   href="#custom-17" class="main-image-box-{{ section.id }}" data-fancybox="gallery"
+                              {% endif %}
+                          {% elsif block.settings.box-17 == 'video' %}
+                              {% if block.settings.video-link-17 != blank %}
+                                   href="#custom-17" class="main-image-box-{{ section.id }}" data-fancybox="gallery"
+                              {% endif %}
+                          {% endif %}>
+                            {% if block.settings.box-17 == 'image' %}
+                                  {% if block.settings.featured_image-17 != blank %}
+                                     <img src="{{ block.settings.featured_image-17 | img_url: 'master' }}" />
+                                   {% endif %}
+                           {% elsif block.settings.box-17 == 'video' %}
+                                      <video class="hero-banner-video__video" id="myVideo" autoplay="" loop="" muted="" playsinline="" poster="" preload="" js-video="video">
+                                              <source src="{{ block.settings.video-link-17 }}" type="video/mp4">
+                                      </video>
+                           {% endif %}
+                       </a>
+                  </div>
+              </div>
+{% endif %}
+
+            {% if block.settings.featured_image-18 or block.settings.video-link-18 != blank %}
+               <div class="main-box-wrap-18 main-uper-box">
+                  <div class="main-box-wrap-inner" id="main-box-wrap-inner">
+                       <a 
+                          {% if block.settings.box-18 == 'image' %} 
+                              {% if block.settings.featured_image-18 != blank %}
+                                   href="#custom-18" class="main-image-box-{{ section.id }}" data-fancybox="gallery"
+                              {% endif %}
+                          {% elsif block.settings.box-18 == 'video' %}
+                              {% if block.settings.video-link-18 != blank %}
+                                   href="#custom-18" class="main-image-box-{{ section.id }}" data-fancybox="gallery"
+                              {% endif %}
+                          {% endif %}>
+                            {% if block.settings.box-18 == 'image' %}
+                                  {% if block.settings.featured_image-18 != blank %}
+                                     <img src="{{ block.settings.featured_image-18 | img_url: 'master' }}" />
+                                   {% endif %}
+                           {% elsif block.settings.box-18 == 'video' %}
+                                      <video class="hero-banner-video__video" id="myVideo" autoplay="" loop="" muted="" playsinline="" poster="" preload="" js-video="video">
+                                              <source src="{{ block.settings.video-link-18 }}" type="video/mp4">
+                                      </video>
+                           {% endif %}
+                       </a>
+                  </div>
+              </div>
+{% endif %}
+            {% if block.settings.featured_image-19 or block.settings.video-link-19 != blank %}
+               <div class="main-box-wrap-19 main-uper-box">
+                  <div class="main-box-wrap-inner" id="main-box-wrap-inner">
+                       <a 
+                          {% if block.settings.box-19 == 'image' %} 
+                              {% if block.settings.featured_image-19 != blank %}
+                                   href="#custom-19" class="main-image-box-{{ section.id }}" data-fancybox="gallery"
+                              {% endif %}
+                          {% elsif block.settings.box-19 == 'video' %}
+                              {% if block.settings.video-link-19 != blank %}
+                                   href="#custom-19" class="main-image-box-{{ section.id }}" data-fancybox="gallery"
+                              {% endif %}
+                          {% endif %}>
+                            {% if block.settings.box-19 == 'image' %}
+                                  {% if block.settings.featured_image-19 != blank %}
+                                     <img src="{{ block.settings.featured_image-19 | img_url: 'master' }}" />
+                                   {% endif %}
+                           {% elsif block.settings.box-19 == 'video' %}
+                                      <video class="hero-banner-video__video" id="myVideo" autoplay="" loop="" muted="" playsinline="" poster="" preload="" js-video="video">
+                                              <source src="{{ block.settings.video-link-19 }}" type="video/mp4">
+                                      </video>
+                           {% endif %}
+                       </a>
+                  </div>
+              </div>
+          {% endif %}
+{% if block.settings.featured_image-20 or block.settings.video-link-20 != blank %}
+               <div class="main-box-wrap-20 main-uper-box" >
+                  <div class="main-box-wrap-inner" id="main-box-wrap-inner">
+                       <a
+                         {% if block.settings.box-20 == 'image' %} 
+                              {% if block.settings.featured_image-20 != blank %}
+                                   href="#custom-20" class="main-image-box-{{ section.id }}" data-fancybox="gallery"
+                              {% endif %}
+                          {% elsif block.settings.box-20 == 'video' %}
+                              {% if block.settings.video-link-20 != blank %}
+                                   href="#custom-20" class="main-image-box-{{ section.id }}" data-fancybox="gallery"
+                              {% endif %}
+                          {% endif %}
+                         >
+                            {% if block.settings.box-20 == 'image' %}
+                                  {% if block.settings.featured_image-20 != blank %}
+                                     <img src="{{ block.settings.featured_image-20 | img_url: 'master' }}" />
+                                   {% endif %}
+                           {% elsif block.settings.box-20 == 'video' %}
+                                      <video class="hero-banner-video__video" id="myVideo" autoplay="" loop="" muted="" playsinline="" poster="" preload="" js-video="video">
+                                              <source src="{{ block.settings.video-link-20 }}" type="video/mp4">
+                                      </video>
+                           {% endif %}
+                       </a>
+                  </div>
+              </div>
+{% endif %}
+          {% endif %}
+    {% endfor %}

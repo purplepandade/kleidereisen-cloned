@@ -1,0 +1,25 @@
+import {Modal} from '{{ "theme.js" | asset_url}}';
+
+  
+  class MasonryGrid extends HTMLElement {
+    constructor() {
+      super();
+    }
+
+    connectedCallback(){
+      console.log('Masonry Grid by PurplePanda Ecom')
+      this.addEventListener('click', this.handleClicked.bind(this));
+    }
+
+    disconnectedCallback(){
+      this.removeEventListener('click', this.handleClicked.bind(this));
+    }
+
+    handleClicked(event){
+      console.log(event);
+    }
+    
+  }
+
+  // Define the custom element tag
+  customElements.define('masonry-grid', MasonryGrid);

@@ -1,0 +1,158 @@
+{% capture custom-top-title %}
+  <h1 style="text-align: center;">{{ section.settings.title }}</h1>
+  {% endcapture %}
+<style>
+    .custom-category-main--{{ section.id }}{
+      width: 100%;
+      margin: 0 auto;
+      left: 0;
+      padding-top: 10px;
+    }
+   .custom-category-main--{{ section.id }} h1{
+    font-size: 32px;
+    margin-bottom: 10px;
+    }
+    .custom-category-wrapper-{{ section.id }} {
+      display: flex;
+      flex-direction: row;
+      padding: 15px 0;
+      overflow-x: scroll;
+      padding: 0px 10px;
+    }
+    .custom-category-item-{{ section.id }}{
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 0 20px;
+      flex: 1;
+      margin-bottom: 15px;
+      margin-top: 7px;
+    }
+    .custom-category-item-{{ section.id }} a{
+      text-decoration: none;
+    }
+    .custom-category-item-{{ section.id }} .category-image-wrap--{{ section.id }}{
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: auto;
+      margin-right: auto;
+      border-radius: 50%;
+      margin-bottom: 3px;
+      border: 2px groove #808080;
+    }
+    .custom-category-item-{{ section.id }} .category-image-wrap--{{ section.id }} img{
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+    }
+    .category-label-wrapper-{{ section.id }}{
+      text-align: center;
+      color: #5C5C5C !important;
+      font-family: Century Gothic,sans-serif !important;
+      font-size: 14px !important;
+      padding-top: 8px !important;
+      text-transform: none !important;
+      font-weight: 400 !important;
+    }
+    .custom-category-item-{{ section.id }} .category-image-wrap--{{ section.id }}{
+      height: 85px;
+      width: 85px;
+    }
+    .custom-category-item-{{ section.id }}:hover{
+      cursor: pointer;
+    }
+  @media only screen and (max-width: 900px){
+    .custom-category-item-{{ section.id }}{
+      margin-bottom: 8px;
+    }
+  }
+  @media only screen and (max-width: 640px){
+    .custom-category-item-{{ section.id }} .category-image-wrap--{{ section.id }}{
+      height: 71px;
+      width: 75px;
+    }
+    .custom-category-main--{{ section.id }} h1{
+    font-size: 26px;
+    }
+    .custom-category-item-{{ section.id }}{
+      padding: 0 5px;
+    }
+    .category-label-wrapper-{{ section.id }}{
+      font-size: 10px;
+      line-height: 10px;
+      margin-bottom: 5px;}
+  }
+</style>
+
+<div class="custom-category-main--{{ section.id }}">
+    {% if section.settings.title != blank %}
+          {{ custom-top-title }}
+    {% endif %}
+    <div class="custom-category-wrapper-{{ section.id }}">
+              {% for block in section.blocks %}
+                {% if block.settings.image != blank %}
+                    <div class="custom-category-item-{{ section.id }}">
+                          <a href="{{ block.settings.url }}" class="{{ section.id }}---{{ block.id }}">
+                                <div class="category-image-wrap--{{ section.id }}">
+                                    <img class="custom-{{ block.id }}--scroll--{{ section.id }}--img" src="{{ block.settings.image | img_url: 'master' }}">
+                                 </div>
+                                 <div class="category-label-wrapper-{{ section.id }}">
+                                      <font class="custom-footer-{{ forloop.index }}--{{ section.id }}" style="vertical-align: inherit;">
+                                          {{ block.settings.title }}
+                                      </font>
+                                 </div>
+                           </a>
+                    </div>
+                  {% endif %}
+              {% endfor %}
+     </div>
+</div>
+
+{% schema %}
+  {
+    "name": "Category Icons",
+    "settings": [
+      {
+        "type":"text",
+        "id":"title",
+        "label":"Section Main Title"
+      }
+    ],
+	"blocks": [
+      	{
+			"name": "Create Category Box",
+        	"type": "icon",
+			"settings":[
+              {
+                "type":"image_picker",
+                "id":"image",
+                "label":"Upload Category Box Image"
+              },
+              {
+                "type":"text",
+                "id":"title",
+                "label":"Category Box Title"
+              },
+              {
+                "type":"url",
+                "id":"url",
+                "label":"Category Box Image URL"
+              }
+            ]
+        }
+    ],
+	"presets":[
+	  {
+		"name": "Category Icons",
+		"category": "image"
+	  }
+	]
+  }
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}
