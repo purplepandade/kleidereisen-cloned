@@ -70,6 +70,7 @@
   "header": {
     "general": {
       "account": "账户",
+      "login": "登录",
       "search": "搜索",
       "cart": "购物车",
       "primary_navigation": "主导航",
@@ -438,7 +439,8 @@
   "sections": {
     "before_after": {
       "not_enough_blocks": "若要显示之前/之后的比较，请在该版块中添加更多内容。",
-      "percentage_shown": "显示的之后照片的百分比"
+      "percentage_shown": "显示的之后照片的百分比",
+      "cursor_accessibility_text": "使用左右箭头键在 before 和 after 图片之间导航。"
     },
     "countdown_timer": {
       "expires_accessibility_text": "此优惠将于 {{expiration_date}} 过期",

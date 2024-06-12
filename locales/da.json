@@ -70,6 +70,7 @@
   "header": {
     "general": {
       "account": "Konto",
+      "login": "Log på",
       "search": "Søg",
       "cart": "Indkøbskurv",
       "primary_navigation": "Primær navigation",
@@ -448,7 +449,8 @@
   "sections": {
     "before_after": {
       "not_enough_blocks": "Tilføj flere blokke i området for at vise en før/efter-sammenligning.",
-      "percentage_shown": "Procentdel efter viste foto"
+      "percentage_shown": "Procentdel efter viste foto",
+      "cursor_accessibility_text": "Brug venstre- og højrepilene til at navigere mellem før og efter billeder."
     },
     "countdown_timer": {
       "expires_accessibility_text": "Dette tilbud udløber den {{expiration_date}}",

@@ -19,7 +19,7 @@
       "rss_feed": "RSS-feed"
     },
     "label": {
-      "color": "Kleur,Kleur",
+      "color": "Kleur",
       "white": "Wit",
       "size": "Maat"
     },
@@ -70,6 +70,7 @@
   "header": {
     "general": {
       "account": "Account",
+      "login": "Inloggen",
       "search": "Zoeken",
       "cart": "Winkelwagen",
       "primary_navigation": "Primaire navigatie",
@@ -448,7 +449,8 @@
   "sections": {
     "before_after": {
       "not_enough_blocks": "Om de voor/na-vergelijking weer te geven, moet je meer blokken toevoegen in het onderdeel.",
-      "percentage_shown": "Percentage van achteraf getoonde foto"
+      "percentage_shown": "Percentage van achteraf getoonde foto",
+      "cursor_accessibility_text": "Gebruik de linker- en rechterpijltjestoetsen om te navigeren tussen voor- en na-foto's."
     },
     "countdown_timer": {
       "expires_accessibility_text": "Deze aanbieding verloopt op {{expiration_date}}",

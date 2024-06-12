@@ -70,6 +70,7 @@
   "header": {
     "general": {
       "account": "Compte",
+      "login": "Connexion",
       "search": "Recherche",
       "cart": "Panier",
       "primary_navigation": "Navigation principale",
@@ -448,7 +449,8 @@
   "sections": {
     "before_after": {
       "not_enough_blocks": "Pour afficher la comparaison avant/après, veuillez ajouter des blocs dans la section.",
-      "percentage_shown": "Pourcentage affiché de la photo après"
+      "percentage_shown": "Pourcentage affiché de la photo après",
+      "cursor_accessibility_text": "Utilisez les flèches droite et gauche pour naviguer dans les images avant et après."
     },
     "countdown_timer": {
       "expires_accessibility_text": "Cette offre expire le {{expiration_date}}",

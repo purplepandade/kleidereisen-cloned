@@ -70,6 +70,7 @@
   "header": {
     "general": {
       "account": "Paskyra",
+      "login": "Prisijungti",
       "search": "Paieška",
       "cart": "Krepšelis",
       "primary_navigation": "Pirminė navigacija",
@@ -455,7 +456,8 @@
   "sections": {
     "before_after": {
       "not_enough_blocks": "Norėdami rodyti prieš palyginimą arba po jo, į dalį įtraukite daugiau blokų.",
-      "percentage_shown": "Po nuotraukos rodoma procentinė dalis"
+      "percentage_shown": "Po nuotraukos rodoma procentinė dalis",
+      "cursor_accessibility_text": "Naudokite kairės ir dešinės rodyklės klavišus, kad pereitumėte tarp prieš ir po nuotraukų."
     },
     "countdown_timer": {
       "expires_accessibility_text": "Šie pasiūlymai baigia galioti {{expiration_date}}",

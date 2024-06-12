@@ -70,6 +70,7 @@
   "header": {
     "general": {
       "account": "Konto",
+      "login": "Zaloguj się",
       "search": "Szukaj",
       "cart": "Koszyk",
       "primary_navigation": "Podstawowa nawigacja",
@@ -459,7 +460,8 @@
   "sections": {
     "before_after": {
       "not_enough_blocks": "Aby wyświetlić porównanie przed/po, dodaj więcej bloków w sekcji.",
-      "percentage_shown": "Procent wyświetlanego zdjęcia „po”"
+      "percentage_shown": "Procent wyświetlanego zdjęcia „po”",
+      "cursor_accessibility_text": "Użyj klawiszy strzałek w lewo i w prawo, aby nawigować między zdjęciami przed i po."
     },
     "countdown_timer": {
       "expires_accessibility_text": "Ta oferta wygasa {{expiration_date}}.",

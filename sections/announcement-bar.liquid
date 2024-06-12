@@ -2,6 +2,10 @@
   <style>
     :root {
       --announcement-bar-is-sticky: {% if section.settings.enable_sticky %}1{% else %}0{% endif %};
+
+      {%- if section.index == 1 and section.settings.enable_sticky == false -%}
+        --header-scroll-tracker-offset: var(--announcement-bar-height);
+      {%- endif -%}
     }
 
     {%- if section.settings.enable_sticky -%}
@@ -13,6 +17,7 @@
 
       .shopify-section--header ~ #shopify-section-{{ section.id }} {
         top: calc(var(--header-is-sticky, 0) * var(--header-height, 0px));
+        z-index: 4; /* We have to lower the z-index in case the announcement bar is displayed after the header */
       }
     {%- endif -%}
 
@@ -54,7 +59,7 @@
   </height-observer>
 
   <script>
-    document.documentElement.style.setProperty('--announcement-bar-height', `${Math.round(document.getElementById('shopify-section-{{ section.id }}').clientHeight)}px`);
+    document.documentElement.style.setProperty('--announcement-bar-height', `${document.getElementById('shopify-section-{{ section.id }}').clientHeight.toFixed(2)}px`);
   </script>
 {%- endif -%}
 

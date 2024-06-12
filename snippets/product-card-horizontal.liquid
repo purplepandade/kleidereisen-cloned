@@ -41,7 +41,7 @@ Supported variables
         {%- comment -%}Otherwise, we need to open a modal{%- endcomment -%}
         {%- assign modal_id = 'modal-' | append: block.id | append: '-' | append: product.id -%}
 
-        <quick-buy-modal id="{{ modal_id }}" handle="{{ product.handle }}" class="quick-buy-modal modal modal--lg color-scheme color-scheme--dialog">
+        <quick-buy-modal id="{{ modal_id }}" handle="{{ product.handle }}?variant={{ product.selected_or_first_available_variant.id }}" class="quick-buy-modal modal modal--lg color-scheme color-scheme--dialog">
           {%- comment -%}Content is filled dynamically in Ajax for performance reasons{%- endcomment -%}
           LOADING
         </quick-buy-modal>

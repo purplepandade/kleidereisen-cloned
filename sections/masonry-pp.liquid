@@ -2,55 +2,253 @@
   | default: section.settings.color_scheme.settings.background
   | md5
 -%}
+      {% if product.metafields.custom.customer_images_slider != blank %}
+
 
 <style>
+      #shopify-section-{{ section.id }} .color-scheme{
+        color: {{ section.settings.text_color }}!important;
+      }
 
-  #shopify-section-{{ section.id }} .color-scheme{
-    color: {{ section.settings.text_color }}!important;
+      #shopify-section-{{ section.id }} .mansory-grid{
+        display: grid;
+        grid-auto-flow: dense;
+        grid-gap: 10px;
+        grid-template-columns: repeat(5, 1fr);
+      }
+
+      #shopify-section-{{ section.id }} .mansory-grid-mini{
+        display: grid;
+        grid-auto-flow: dense;
+        grid-gap: 10px;
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      #shopify-section-{{ section.id }} .mansory-grid-mini .modal-image-container:nth-child(2){
+        grid-row-end: span 2;
+        grid-column-end: span 2;
+      }
+
+      #shopify-section-{{ section.id }} .mansory-grid-item{
+        position: relative;
+      }
+
+      #shopify-section-{{ section.id }} .mansory-grid-item img{
+        height: 100%;
+        width: 100%;
+        object-fit: cover;
+      }
+
+      #shopify-section-{{ section.id }} .mansory-grid-item:nth-child(3){
+        grid-row-end: span 2;
+        grid-column-end: span 2;
+      }
+
+      #shopify-section-{{ section.id }} .mansory-grid-item-content{
+      position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        height: 100%;
+        padding: calc(var(--container-gutter) / 2);
+        display: flex;
+        flex-direction: column;
+        align-items: start;
+        justify-content: end;
+      }
+
+      #shopify-section-{{ section.id }} .button {
+      background-color: rgb(var(--button-background));
+      color: rgb(var(--button-text-color));
+    }
+
+    #Carousel-{{ section.id }} .product-list{
+      --product-list-max-items-per-row-allowed:1;
+    }
+
+  x-modal-pp{
+    display: none;
+    background: transparent;
+    transition: all 0.2s ease-in;
+    opacity: 0;
   }
 
-  #shopify-section-{{ section.id }} .mansory-grid{
+  x-modal-pp.open{
+    position: fixed;
     display: grid;
-    grid-auto-flow: dense;
-    grid-gap: 10px;
-    grid-template-columns: repeat(5, 1fr);
-  }
-
-  #shopify-section-{{ section.id }} .mansory-grid-item{
-    position: relative;
-  }
-
-  #shopify-section-{{ section.id }} .mansory-grid-item img{
-    height: 100%;
-    width: 100%;
-    object-fit: cover;
-  }
-
-  #shopify-section-{{ section.id }} .mansory-grid-item:nth-child(3){
-    grid-row-end: span 2;
-    grid-column-end: span 2;
-  }
-
-  #shopify-section-{{ section.id }} .mansory-grid-item-content{
-  position: absolute;
+    width: 100vw;
+    height: 100vh;
+    z-index: 99999;
     top: 0;
+    right: 0;
     left: 0;
     right: 0;
-    bottom: 0;
-    width: 100%;
-    height: 100%;
-    padding: calc(var(--container-gutter) / 2);
-    display: flex;
-    flex-direction: column;
-    align-items: start;
-    justify-content: end;
   }
 
-  #shopify-section-{{ section.id }} .button {
-  background-color: rgb(var(--button-background));
-  color: rgb(var(--button-text-color));
-}
+
+  x-modal-pp[open]{
+    opacity: 1;
+    background: rgba(0,0,0,0.3);
+  }
+
+  x-modal-pp .modal-popup-container{
+    max-width: 300px;
+    min-width: 300px;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    max-height: calc(-161px + 100vh);
+    min-height: 75%;
+    overflow: auto;
+    padding: 1rem;
+  }
+
+  x-modal-pp .modal-popup-image-container img{
+    height: 100%;
+    width: auto;
+  }
+
+
+  x-modal-pp .modal-slide-product-item{
+    padding: 0.75rem;
+    border-radius: 8px;
+    box-shadow: rgba(0, 0, 0, 0.2) 0px 2px 35px -2px;
+
+  }
+
+  x-modal-pp .modal-item-product-image{
+    max-width: 5rem;
+  }
+
+   x-modal-pp .modal-container{
+    border-radius: 5px;
+    overflow: hidden;
+    display: flex;
+    background: rgb(255, 255, 255);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    max-width: calc(-212px + 100vw);
+    max-height: calc(-161px + 100vh);
+  
+    transform: translate3d(-50%, -50%, 0px);
+    box-shadow: rgba(0, 0, 0, 0.15) 0px 4px 30px -2px;
+    color: black;
+  }
+
+  x-modal-pp .pp-modal-prevnext {
+    top: 50%;
+    background: white;
+    color: black;
+    padding: 10px;
+    z-index: 10;
+    border-radius: 100%;
+    position: absolute;
+    transition: transform 0.2s ease-in;
+  }
+
+  x-modal-pp .pp-close {
+    background: white;
+    color: black;
+    padding: 10px;
+    border-radius: 100%;
+    position: absolute;
+    z-index: 10;
+    top: 1rem;
+    right: 1rem;
+    transition: transform 0.2s ease-in;
+
+  }
+
+
+  x-modal-pp .pp-modal-prevnext:hover, x-modal-pp .pp-close:hover {
+      transform: scale(1.1);
+    cursor: pointer;
+  }
+
+  x-modal-pp .pp-modal-prev{
+    left: 1rem;
+  }
+
+  x-modal-pp .pp-modal-next{
+    right: 1rem;
+  }
+
+  [data-inspiration]{
+        padding-top: 2rem;
+      {% if section.settings.hide_inspiration %}
+        display: none!important;
+      {% endif %}
+      }
+
+  @media screen and (min-width: 700px){
+      [data-inspiration]{
+        display: none!important;
+      }
+
+    x-modal-pp [data-products]{
+      overflow: auto;
+      padding: 0.5rem;
+    }
+
+  }
+
+
+  @media screen and (max-width: 700px){
+    x-modal-pp .modal-popup-container{
+      max-width: unset;
+      width: 100%;
+      max-height: unset;
+    }
+
+    x-modal-pp .modal-container{
+      max-width: unset;
+      width: 100%;
+      display: grid;
+      max-height: unset;
+      grid-template-columns: 1fr;
+      top: 0;
+      transform: unset;
+      left: 0;
+    }
+
+    #shopify-section-{{ section.id }} .mansory-grid{
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+  x-modal-pp .pp-modal-prevnext {
+    display: none;
+  }
+
+
+  x-modal-pp[open]{
+    overflow: scroll;
+  }
+
+  x-modal-pp .modal-container{
+    overflow: scroll;
+  }
+
+  }
+
+
+  #shopify-section-{{ section.id }} .divider{
+    height: 1px;
+    width: 100%;
+    background: black;
+    opacity: 0.45;
+  }
 </style>
+
+<!--
+  max-width: 375px;
+  min-width: 375px;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  max-height: calc(-161px + 100vh);
+  overflow: auto;
+-->
 
 <div class="color-scheme color-scheme--{{ section.settings.color_scheme.id }} color-scheme--bg-{{ color_scheme_hash }} {% unless section.settings.remove_vertical_spacing %}section-spacing{% endunless %} {% if section.settings.separate_section_with_border %}bordered-section{% endif %}">
   <div
@@ -58,43 +256,203 @@
       class="container"
     {% endunless %}
   >
-    {% assign metaobject_handle = section.settings.metaobject_id %}
-    {% assign metaobject = shop.metaobjects.slider_content[metaobject_handle] %}
+    <div class="section-stack">
 
-    {% if metaobject != blank %}
-      <masonry-grid class="mansory-grid">
-        {% for slide in metaobject.slides.value %}
-          {% if slide.image != blank %}
-            {% for i in (1..3) %}
-              <div class="mansory-grid-item" aria-controls="Modal--{{ section.id }}--{{ forloop.index }}">
+      {% assign subheading = section.settings.subheading %}
+      {% assign heading = section.settings.title %}
+      {% assign content = section.settings.content %}
+      {% assign text_alignment = section.settings.content_alignment %}
+
+      
+{% if subheading != blank or heading != blank or content != blank %}
+  <div class="section-header justify-self-{{ text_alignment | default: 'center' }} text-{{ text_alignment | default: 'center' }}">
+    {%- if subheading != blank or heading != blank or content != blank -%}
+      <div class="prose">
+        
+        {%- if heading != blank -%}
+          <h2 class="h2">{{- heading -}}</h2>
+        {%- endif -%}
+        
+        {%- if subheading != blank -%}
+          <p class="h6">{{- subheading -}}</p>
+        {%- endif -%}
+
+
+        {{- content -}}
+      </div>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+
+
+      {% assign metaobject = product.metafields.custom.customer_images_slider.value %}
+
+      {% if metaobject != blank %}
+        <masonry-grid class="mansory-grid">
+          {% for slide in metaobject.slides.value %}
+            {% assign slide_index = forloop.index0 %}
+
+            {% if slide.image != blank %}
+              <div
+                class="mansory-grid-item"
+                data-slide-index="{{ slide_index }}"
+                aria-controls="Modal--{{ section.id }}"
+              >
+                  
+
+                {% if slide.image.value.media_type == "image" %}
                 {{ slide.image | image_url: width: slide.image.width | image_tag }}
+                  {% elsif slide.image.value.media_type == "video"  %}
+                {{ slide.image.value | video_tag: autoplay: true }}
+                {% endif %}
 
                 {% if slide.button_text != blank or slide.description != blank %}
-                  <div class="mansory-grid-item-content gap-2">
-
-                    {% if slide.description != blank %}
-                        {{ slide.description | metafield_tag }}
-                    {% endif %}
-                    
-                    {% if slide.button_text != blank %}
-                      {% render 'button', content: slide.button_text, href: slide.url, background: section.settings.background, text_color: section.settings.text_color, size: "sm" %}
-                    {% endif %}
-                  </div>
+                  <div class="mansory-grid-item-content gap-2"></div>
                 {% endif %}
               </div>
+            {% endif %}
+          {% endfor %}
+        </masonry-grid>
+      {% endif %}
 
-                        
-          <x-modal id="Modal--{{ section.id }}--{{ forloop.index }}">
-            {{ slide.image }}
-          </x-modal>
-              
-            {% endfor %}
-          {% endif %}
-        {% endfor %}
-      </masonry-grid>
-    {% endif %}
+      <x-modal-pp class="pp-modal" id="Modal--{{ section.id }}">
+        {% assign carousel_id = 'Carousel-' | append: section.id %}
+
+        <div data-close class="pp-close">
+          <div class="cevoid-close-button-inner">
+            <svg
+              width="24"
+              height="24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              class="feather feather-x"
+              viewBox="0 0 24 24"
+            >
+              <path d="M18 6L6 18"></path><path d="M6 6L18 18"></path>
+            </svg>
+          </div>
+        </div>
+        <div data-prev class="pp-modal-prevnext pp-modal-prev">
+          <svg
+            class="feather feather-arrow-left"
+            height="24"
+            width="24"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <path d="M19 12L5 12"></path><path d="M12 19L5 12 12 5"></path>
+          </svg>
+        </div>
+        <div data-next class="pp-modal-prevnext pp-modal-next">
+          <svg
+            width="24"
+            height="24"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            class="feather feather-arrow-right"
+            viewBox="0 0 24 24"
+          >
+            <path d="M5 12L19 12"></path><path d="M12 5L19 12 12 19"></path>
+          </svg>
+        </div>
+        <div class="modal-container">
+          <div class="modal-popup-image-container"></div>
+
+          <div class="modal-popup-container"></div>
+        </div>
+
+        {% capture icon %}
+          <svg width="12" height="12"  fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="feather feather-arrow-right" viewBox="0 0 24 24"><path d="M5 12L19 12"></path><path d="M12 5L19 12 12 19"></path></svg>
+      {% endcapture %}
+
+        <div
+          class="modal-content"
+          id="{{ carousel_id }}"
+          hidden
+        >
+          {% for slide in metaobject.slides.value %}
+            {% assign slide_index = forloop.index0 %}
+            {% if slide.image != blank %}
+              <div
+                class="modal-slide h-stack gap-4 align-start"
+                data-slide-index="{{ slide_index }}"
+              >
+                <div data-slide-index="{{ slide_index }}" class="modal-image-container">
+                {% if slide.image.value.media_type == "image" %}
+                {{ slide.image | image_url: width: slide.image.width | image_tag }}
+                  {% elsif slide.image.value.media_type == "video"  %}
+                {{ slide.image.value | video_tag: autoplay: true, preload: true }}
+                {% endif %}
+                </div>
+
+                <div class="modal-info-container v-stack gap-6">
+                  <div class="v-stack gap-2">
+                    {% if slide.customer_name != blank %}
+                      <div class="text-lg bold">{{ slide.customer_name }}</div>
+                    {% endif %}
+                    {% if slide.description != blank %}
+                      <div class="text-md">{{ slide.description | metafield_tag }}</div>
+                    {% endif %}
+
+                  </div>
+
+                  <div data-products class="v-stack gap-4">
+                    {% if slide.referenced_products.value != blank %}
+                      {% for product in slide.referenced_products.value %}
+                        <div class="h-stack gap-2 modal-slide-product-item">
+                          <div class="modal-item-product-image aspect-square">
+                            {{ product.featured_media | image_url: width: 200 | image_tag }}
+                          </div>
+
+                          <div class="v-stack">
+                            <div class="text-xs bold">{{ product.title }}</div>
+                            <div class="loox-rating" data-id="{{ product.id }}" data-rating="{{ product.metafields.loox.avg_rating }}" data-raters="{{ product.metafields.loox.num_reviews }}"></div>
+                            <a class="text-xs h-stack gap-1" href="{{ product.url }}">Produkt ansehen {{ icon }}</a>
+                          </div>
+                        </div>
+                      {% endfor %}
+                    {% endif %}
+                  </div>
+
+                  {% if slide.button_text != blank %}
+                    <div class="w-full v-stack gap-2">
+
+                      <div class="divider"></div>
+                      
+                      {% render 'button',
+                        content: slide.button_text,
+                        href: slide.button_url,
+                        stretch: true,
+                        background: section.settings.background,
+                        text_color: section.settings.text_color,
+                        size: 'sm'
+                      %}
+                    </div>
+                  {% endif %}
+                  <div data-inspiration class="v-stack gap-2">
+                    <div class="text-lg bold mx-auto">Mehr Inspiration</div>
+                    <div class="mansory-grid-mini"></div>
+                  </div>
+                </div>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </x-modal-pp>
+    </div>
   </div>
 </div>
+      {% endif %}
 
 {% schema %}
 {
@@ -117,6 +475,12 @@
       "label": "t:global.section.separate_section_with_border",
       "default": true
     },
+        {
+      "type": "checkbox",
+      "id": "hide_inspiration",
+      "label": "Hide Inspiration",
+      "default": true
+    },
     {
       "type": "checkbox",
       "id": "remove_vertical_spacing",
@@ -135,16 +499,37 @@
       "label": "Metaobject ID",
       "default": "slide-1-devtest"
     },
-            {
-          "type": "color",
-          "id": "background",
-          "label": "t:global.colors.background"
-        },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "t:global.colors.background"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "t:global.colors.text"
+    },
+    {
+      "type": "header",
+      "content": "Section Header"
+    },
         {
-          "type": "color",
-          "id": "text_color",
-          "label": "t:global.colors.text"
-        }
+      "type": "inline_richtext",
+      "id": "title",
+      "label": "t:global.text.heading",
+      "default": "Multi-column"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "subheading",
+      "label": "t:global.text.subheading",
+      "default": "About"
+    },
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "t:global.text.content"
+    }
   ],
   "presets": [
     {

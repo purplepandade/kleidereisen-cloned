@@ -70,6 +70,7 @@
   "header": {
     "general": {
       "account": "الحساب",
+      "login": "تسجيل الدخول",
       "search": "البحث",
       "cart": "سلة المشتريات",
       "primary_navigation": "التنقل الأساسي",
@@ -448,7 +449,8 @@
   "sections": {
     "before_after": {
       "not_enough_blocks": "لعرض المقارنة بين النص قبل التعديل وبعده، يُرجى إضافة المزيد من المحتوى في القسم.",
-      "percentage_shown": "النسبة الظاهرة من صورة النص بعد التعديل"
+      "percentage_shown": "النسبة الظاهرة من صورة النص بعد التعديل",
+      "cursor_accessibility_text": "استخدم مفاتيح السهم الأيسر والأيمن للتنقل بين صور قبل وبعد"
     },
     "countdown_timer": {
       "expires_accessibility_text": "تنتهي صلاحية هذا العرض في {{expiration_date}}",

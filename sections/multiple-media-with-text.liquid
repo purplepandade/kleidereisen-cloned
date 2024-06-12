@@ -21,12 +21,10 @@
       --multiple-media-with-text-media-gap: {% if use_overlap_layout %}0{% else %}0.5rem{% endif %};
 
       {%- capture grid_auto_rows -%}
-        {%- if section.blocks.size > 1 -%}
-          {%- if section.settings.media_alignment == 'start' -%}
-            [offset-start] minmax(0, var(--multiple-media-with-text-media-alignment-offset)) [offset-end main-start] minmax(0, 1fr) [main-end]
-          {%- elsif section.settings.media_alignment == 'end' -%}
-            [main-start] minmax(0, 1fr) [main-end offset-start] minmax(0, var(--multiple-media-with-text-media-alignment-offset)) [offset-end]
-          {%- endif -%}
+        {%- if section.settings.media_alignment == 'start' -%}
+          [offset-start] minmax(0, var(--multiple-media-with-text-media-alignment-offset)) [offset-end main-start] minmax(0, 1fr) [main-end]
+        {%- elsif section.settings.media_alignment == 'end' -%}
+          [main-start] minmax(0, 1fr) [main-end offset-start] minmax(0, var(--multiple-media-with-text-media-alignment-offset)) [offset-end]
         {%- endif -%}
       {%- endcapture -%}
 

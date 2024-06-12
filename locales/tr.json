@@ -70,6 +70,7 @@
   "header": {
     "general": {
       "account": "Hesap",
+      "login": "Giriş Yap",
       "search": "Ara",
       "cart": "Sepet",
       "primary_navigation": "Birincil gezinti",
@@ -448,7 +449,8 @@
   "sections": {
     "before_after": {
       "not_enough_blocks": "Önce/sonra karşılaştırmasını göstermek için lütfen bölüme daha fazla blok ekleyin.",
-      "percentage_shown": "Gösterilen sonra fotoğrafının yüzdesi"
+      "percentage_shown": "Gösterilen sonra fotoğrafının yüzdesi",
+      "cursor_accessibility_text": "Önce ve sonra fotoğrafları arasında gezinmek için sol ve sağ ok tuşlarını kullanın."
     },
     "countdown_timer": {
       "expires_accessibility_text": "Bu teklifin süresi {{expiration_date}} tarihinde doluyor",

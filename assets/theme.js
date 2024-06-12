@@ -88,16 +88,22 @@ if (!window.customElements.get("share-button")) {
 
 // js/common/animation/marquee-text.js
 import { inView, animate } from "vendor";
-var _direction, direction_get, _scroller, scroller_get, _initialize, initialize_fn;
+var _currentAnimation, _direction, direction_get, _scroller, scroller_get, _initialize, initialize_fn;
 var MarqueeText = class extends HTMLElement {
   constructor() {
     super();
     __privateAdd(this, _direction);
     __privateAdd(this, _scroller);
     __privateAdd(this, _initialize);
+    __privateAdd(this, _currentAnimation, void 0);
     inView(this, __privateMethod(this, _initialize, initialize_fn).bind(this), { margin: "400px" });
+    if (this.hasAttribute("pause-on-hover")) {
+      this.addEventListener("pointerenter", () => __privateGet(this, _currentAnimation)?.pause());
+      this.addEventListener("pointerleave", () => __privateGet(this, _currentAnimation)?.play());
+    }
   }
 };
+_currentAnimation = new WeakMap();
 _direction = new WeakSet();
 direction_get = function() {
   return this.getAttribute("direction") === "right" ? 1 : -1;
@@ -119,11 +125,11 @@ initialize_fn = function() {
     fragment.appendChild(node);
   }
   this.append(fragment);
-  animate(__privateGet(this, _scroller, scroller_get), { transform: ["translateX(0)", `translateX(calc(var(--transform-logical-flip) * ${__privateGet(this, _direction, direction_get) * 100}%))`] }, {
+  __privateSet(this, _currentAnimation, animate(__privateGet(this, _scroller, scroller_get), { transform: ["translateX(0)", `translateX(calc(var(--transform-logical-flip) * ${__privateGet(this, _direction, direction_get) * 100}%))`] }, {
     duration: 1 / parseFloat(this.getAttribute("speed")) * (__privateGet(this, _scroller, scroller_get).clientWidth / 300),
     easing: "linear",
     repeat: Infinity
-  });
+  }));
 };
 if (!window.customElements.get("marquee-text")) {
   window.customElements.define("marquee-text", MarqueeText);
@@ -551,7 +557,7 @@ var HeightObserver = class extends HTMLElement {
   }
   connectedCallback() {
     if (!window.ResizeObserver) {
-      document.documentElement.style.setProperty(`--${this.getAttribute("variable")}-height`, `${Math.round(this.clientHeight)}px`);
+      document.documentElement.style.setProperty(`--${this.getAttribute("variable")}-height`, `${this.clientHeight.toFixed(2)}px`);
     }
   }
 };
@@ -560,7 +566,7 @@ updateCustomProperties_fn = function(entries) {
   entries.forEach((entry) => {
     if (entry.target === this) {
       const height = entry.borderBoxSize ? entry.borderBoxSize.length > 0 ? entry.borderBoxSize[0].blockSize : entry.borderBoxSize.blockSize : entry.target.clientHeight;
-      document.documentElement.style.setProperty(`--${this.getAttribute("variable")}-height`, `${Math.round(height)}px`);
+      document.documentElement.style.setProperty(`--${this.getAttribute("variable")}-height`, `${height.toFixed(2)}px`);
     }
   });
 };
@@ -1675,7 +1681,11 @@ _onFormChanged = new WeakSet();
 onFormChanged_fn = function() {
   __privateSet(this, _isDirty, true);
   if (this.hasAttribute("update-on-change")) {
-    this.dispatchEvent(new Event("submit", { cancelable: true }));
+    if (HTMLFormElement.prototype.requestSubmit) {
+      this.requestSubmit();
+    } else {
+      this.dispatchEvent(new Event("submit", { cancelable: true }));
+    }
   } else {
     cachedFetch(__privateMethod(this, _buildUrl, buildUrl_fn).call(this).toString());
   }
@@ -2188,7 +2198,12 @@ var FacetsDrawer = class extends Drawer {
 };
 _updateFacets = new WeakSet();
 updateFacets_fn = function() {
-  this.querySelector('[is="facets-form"]')?.dispatchEvent(new Event("submit", { bubbles: true }));
+  const form = this.querySelector('[is="facets-form"]');
+  if (HTMLFormElement.prototype.requestSubmit) {
+    form?.requestSubmit();
+  } else {
+    form?.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+  }
 };
 if (!window.customElements.get("facets-drawer")) {
   window.customElements.define("facets-drawer", FacetsDrawer);
@@ -2575,11 +2590,12 @@ if (!window.customElements.get("x-listbox")) {
 
 // js/common/media/image-parallax.js
 import { scroll, animate as animate8 } from "vendor";
-var _setupParallax, setupParallax_fn;
+var _setupParallax, setupParallax_fn, _getFirstParent, getFirstParent_fn;
 var ImageParallax = class extends HTMLImageElement {
   constructor() {
     super(...arguments);
     __privateAdd(this, _setupParallax);
+    __privateAdd(this, _getFirstParent);
   }
   connectedCallback() {
     if (window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
@@ -2590,13 +2606,36 @@ var ImageParallax = class extends HTMLImageElement {
 _setupParallax = new WeakSet();
 setupParallax_fn = function() {
   const [scale, translate] = [1.3, 0.15 * 100 / 1.3], isFirstSection = this.closest(".shopify-section").matches(":first-child");
-  scroll(
-    animate8(this, { transform: [`scale(${scale}) translateY(-${translate}%)`, `scale(${scale}) translateY(${translate}%)`] }, { easing: "linear" }),
-    {
-      target: this,
-      offset: [isFirstSection ? "start start" : "start end", "end start"]
-    }
-  );
+  if (window.ScrollTimeline) {
+    this.animate({
+      transform: [`scale(${scale}) translateY(-${translate}%)`, `scale(${scale}) translateY(${translate}%)`]
+    }, {
+      fill: "forwards",
+      timeline: new ViewTimeline({
+        subject: __privateMethod(this, _getFirstParent, getFirstParent_fn).call(this, this),
+        axis: "block"
+      }),
+      rangeStart: isFirstSection ? "exit-crossing 0%" : "cover 0%",
+      rangeEnd: "cover 100%"
+    });
+  } else {
+    scroll(
+      animate8(this, { transform: [`scale(${scale}) translateY(-${translate}%)`, `scale(${scale}) translateY(${translate}%)`] }, { easing: "linear" }),
+      {
+        target: this,
+        offset: [isFirstSection ? "start start" : "start end", "end start"]
+      }
+    );
+  }
+};
+_getFirstParent = new WeakSet();
+getFirstParent_fn = function(element) {
+  const parent = element.parentElement;
+  if (parent.clientHeight > 0) {
+    return parent;
+  } else {
+    return __privateMethod(this, _getFirstParent, getFirstParent_fn).call(this, parent);
+  }
 };
 if (!window.customElements.get("image-parallax")) {
   window.customElements.define("image-parallax", ImageParallax, { extends: "img" });
@@ -2793,6 +2832,7 @@ onSubmit_fn = async function(event) {
         error: responseJson["description"]
       }
     }));
+    document.dispatchEvent(new CustomEvent("cart:refresh"));
   }
 };
 if (!window.customElements.get("product-form")) {
@@ -3602,7 +3642,7 @@ if (!window.customElements.get("quick-buy-modal")) {
 }
 
 // js/common/product/variant-picker.js
-var _abortController7, _onOptionChanged, onOptionChanged_fn, _onMasterSelectorChanged, onMasterSelectorChanged_fn, _getVariantById, getVariantById_fn, _getVariantFromOptions, getVariantFromOptions_fn, _isVariantSelectable, isVariantSelectable_fn, _getFirstMatchingAvailableOrSelectableVariant, getFirstMatchingAvailableOrSelectableVariant_fn, _getSelectedOptionValues, getSelectedOptionValues_fn, _updateDisableSelectors, updateDisableSelectors_fn;
+var _abortController7, _onOptionChanged, onOptionChanged_fn, _onMasterSelectorChanged, onMasterSelectorChanged_fn, _getVariantById, getVariantById_fn, _getVariantFromOptions, getVariantFromOptions_fn, _isVariantSelectable, isVariantSelectable_fn, _getFirstMatchingAvailableOrSelectableVariant, getFirstMatchingAvailableOrSelectableVariant_fn, _getSelectedOptionValues, getSelectedOptionValues_fn, _updateDisableSelectors, updateDisableSelectors_fn, _updateDisableSelectorsForOptionLevel, updateDisableSelectorsForOptionLevel_fn;
 var VariantPicker = class extends HTMLElement {
   constructor() {
     super(...arguments);
@@ -3638,6 +3678,7 @@ var VariantPicker = class extends HTMLElement {
      * We add specific class to sold out variants based on the selectors
      */
     __privateAdd(this, _updateDisableSelectors);
+    __privateAdd(this, _updateDisableSelectorsForOptionLevel);
     __privateAdd(this, _abortController7, void 0);
   }
   async connectedCallback() {
@@ -3776,6 +3817,13 @@ updateDisableSelectors_fn = function() {
   if (!selectedVariant) {
     return;
   }
+  __privateMethod(this, _updateDisableSelectorsForOptionLevel, updateDisableSelectorsForOptionLevel_fn).call(this, 0, selectedVariant);
+};
+_updateDisableSelectorsForOptionLevel = new WeakSet();
+updateDisableSelectorsForOptionLevel_fn = function(level, selectedVariant) {
+  if (!this.optionSelectors[level]) {
+    return;
+  }
   const applyClassToSelector = (selector, valueIndex, available, hasAtLeastOneCombination) => {
     const optionValue = Array.from(selector.querySelectorAll("[data-option-value]"))[valueIndex];
     optionValue.toggleAttribute("hidden", !hasAtLeastOneCombination);
@@ -3785,24 +3833,25 @@ updateDisableSelectors_fn = function() {
       optionValue.classList.toggle("is-disabled", !available);
     }
   };
-  if (this.optionSelectors && this.optionSelectors[0]) {
-    this.product["options"][0]["values"].forEach((value, valueIndex) => {
-      const hasAtLeastOneCombination = this.product["variants"].some((variant) => variant["option1"] === value && variant), hasAvailableVariant = this.product["variants"].some((variant) => variant["option1"] === value && variant["available"]);
-      applyClassToSelector(this.optionSelectors[0], valueIndex, hasAvailableVariant, hasAtLeastOneCombination);
-      if (this.optionSelectors[1]) {
-        this.product["options"][1]["values"].forEach((value2, valueIndex2) => {
-          const hasAtLeastOneCombination2 = this.product["variants"].some((variant) => variant["option2"] === value2 && variant["option1"] === selectedVariant["option1"] && variant), hasAvailableVariant2 = this.product["variants"].some((variant) => variant["option2"] === value2 && variant["option1"] === selectedVariant["option1"] && variant["available"]);
-          applyClassToSelector(this.optionSelectors[1], valueIndex2, hasAvailableVariant2, hasAtLeastOneCombination2);
-          if (this.optionSelectors[2]) {
-            this.product["options"][2]["values"].forEach((value3, valueIndex3) => {
-              const hasAtLeastOneCombination3 = this.product["variants"].some((variant) => variant["option3"] === value3 && variant["option1"] === selectedVariant["option1"] && variant["option2"] === selectedVariant["option2"] && variant), hasAvailableVariant3 = this.product["variants"].some((variant) => variant["option3"] === value3 && variant["option1"] === selectedVariant["option1"] && variant["option2"] === selectedVariant["option2"] && variant["available"]);
-              applyClassToSelector(this.optionSelectors[2], valueIndex3, hasAvailableVariant3, hasAtLeastOneCombination3);
-            });
-          }
-        });
+  const hasCombination = (variant, level2, value, selectedVariant2) => {
+    return Array.from({ length: level2 + 1 }, (_, i) => {
+      if (i === level2) {
+        return variant[`option${level2 + 1}`] === value;
+      } else {
+        return variant[`option${i + 1}`] === selectedVariant2[`option${i + 1}`];
       }
-    });
-  }
+    }).every((condition) => condition);
+  };
+  this.product["options"][level]["values"].forEach((value, valueIndex) => {
+    const hasAtLeastOneCombination = this.product["variants"].some(
+      (variant) => hasCombination(variant, level, value, selectedVariant) && variant
+    );
+    const hasAvailableVariant = this.product["variants"].some(
+      (variant) => hasCombination(variant, level, value, selectedVariant) && variant["available"]
+    );
+    applyClassToSelector(this.optionSelectors[level], valueIndex, hasAvailableVariant, hasAtLeastOneCombination);
+    __privateMethod(this, _updateDisableSelectorsForOptionLevel, updateDisableSelectorsForOptionLevel_fn).call(this, level + 1, selectedVariant);
+  });
 };
 var _onVariantChangedListener13, _onVariantChanged12, onVariantChanged_fn12;
 var VariantOptionValue = class extends HTMLElement {
@@ -4529,7 +4578,7 @@ if (!window.customElements.get("announcement-bar-carousel")) {
 
 // js/sections/before-after-image.js
 import { animate as animate12, inView as inView9 } from "vendor";
-var _onPointerMoveListener, _onTouchMoveListener, _touchStartTimestamp, _onPointerDown, onPointerDown_fn, _onPointerMove, onPointerMove_fn, _onTouchMove, onTouchMove_fn, _onPointerUp, onPointerUp_fn, _calculatePosition, calculatePosition_fn, _animateInitialPosition, animateInitialPosition_fn;
+var _onPointerMoveListener, _onTouchMoveListener, _touchStartTimestamp, _onPointerDown, onPointerDown_fn, _onPointerMove, onPointerMove_fn, _onTouchMove, onTouchMove_fn, _onPointerUp, onPointerUp_fn, _onKeyboardNavigation2, onKeyboardNavigation_fn2, _calculatePosition, calculatePosition_fn, _animateInitialPosition, animateInitialPosition_fn;
 var BeforeAfter = class extends HTMLElement {
   constructor() {
     super();
@@ -4537,12 +4586,14 @@ var BeforeAfter = class extends HTMLElement {
     __privateAdd(this, _onPointerMove);
     __privateAdd(this, _onTouchMove);
     __privateAdd(this, _onPointerUp);
+    __privateAdd(this, _onKeyboardNavigation2);
     __privateAdd(this, _calculatePosition);
     __privateAdd(this, _animateInitialPosition);
     __privateAdd(this, _onPointerMoveListener, __privateMethod(this, _onPointerMove, onPointerMove_fn).bind(this));
     __privateAdd(this, _onTouchMoveListener, __privateMethod(this, _onTouchMove, onTouchMove_fn).bind(this));
     __privateAdd(this, _touchStartTimestamp, 0);
     this.addEventListener("pointerdown", __privateMethod(this, _onPointerDown, onPointerDown_fn));
+    this.addEventListener("keydown", __privateMethod(this, _onKeyboardNavigation2, onKeyboardNavigation_fn2));
   }
   connectedCallback() {
     inView9(this, __privateMethod(this, _animateInitialPosition, animateInitialPosition_fn).bind(this));
@@ -4587,6 +4638,24 @@ onPointerUp_fn = function(event) {
       __privateMethod(this, _calculatePosition, calculatePosition_fn).call(this, event);
     }
   }
+};
+_onKeyboardNavigation2 = new WeakSet();
+onKeyboardNavigation_fn2 = function(event) {
+  if (!event.target.classList.contains("before-after__cursor") || !this.hasAttribute("vertical") && event.code !== "ArrowLeft" && event.code !== "ArrowRight" || this.hasAttribute("vertical") && event.code !== "ArrowUp" && event.code !== "ArrowDown") {
+    return;
+  }
+  event.preventDefault();
+  let currentPosition = parseInt(this.style.getPropertyValue("--before-after-cursor-position"));
+  if (Number.isNaN(currentPosition)) {
+    currentPosition = parseInt(getComputedStyle(this).getPropertyValue("--before-after-initial-cursor-position"));
+  }
+  let newPosition;
+  if (this.hasAttribute("vertical")) {
+    newPosition = event.code === "ArrowUp" ? currentPosition - 1 : currentPosition + 1;
+  } else {
+    newPosition = event.code === "ArrowLeft" ? currentPosition - 1 : currentPosition + 1;
+  }
+  this.style.setProperty("--before-after-cursor-position", `${Math.min(Math.max(newPosition, 0), 100)}%`);
 };
 _calculatePosition = new WeakSet();
 calculatePosition_fn = function(event) {
@@ -4760,7 +4829,8 @@ _reveal2 = new WeakSet();
 reveal_fn2 = async function() {
   const image = this.querySelector(".content-over-media > picture img"), content = this.querySelector(".content-over-media > .prose");
   await imageLoaded(image);
-  const imageTransform = image.getAttribute("is") === "image-parallax" ? ["scale(1.5)", "scale(1.3)"] : ["scale(1.2)", "scale(1)"];
+  const transformEffect = 0.15 * 100 / 1.3;
+  const imageTransform = image.getAttribute("is") === "image-parallax" ? [`scale(1.5) translateY(-${transformEffect}%)`, `scale(1.3) translateY(-${transformEffect}%)`] : ["scale(1.2)", "scale(1)"];
   return timeline8([
     [this, { opacity: 1 }, { duration: 0, easing: [0.25, 0.46, 0.45, 0.94] }],
     [image, { opacity: [0, 1], transform: imageTransform }, { duration: 0.8, delay: 0.25, at: "<", easing: [0.25, 0.46, 0.45, 0.94] }],
@@ -5015,47 +5085,80 @@ if (!window.customElements.get("featured-collections-carousel")) {
 
 // js/sections/header.js
 import { animate as animate18, timeline as timeline9, stagger as stagger3, Delegate as Delegate7 } from "vendor";
-var _onScrollListener, _offset, _onScroll2, onScroll_fn2, _recalculateOffset, recalculateOffset_fn;
+var _headerTrackerIntersectionObserver, _abortController8, _scrollYTrackingPosition, _isVisible2, _onHeaderTrackerIntersection, onHeaderTrackerIntersection_fn, _detectMousePosition, detectMousePosition_fn, _detectScrollDirection, detectScrollDirection_fn, _setVisibility, setVisibility_fn;
 var Header = class extends HTMLElement {
   constructor() {
     super(...arguments);
-    __privateAdd(this, _onScroll2);
-    __privateAdd(this, _recalculateOffset);
-    __privateAdd(this, _onScrollListener, throttle(__privateMethod(this, _onScroll2, onScroll_fn2).bind(this)));
-    __privateAdd(this, _offset, 10);
+    __privateAdd(this, _onHeaderTrackerIntersection);
+    __privateAdd(this, _detectMousePosition);
+    __privateAdd(this, _detectScrollDirection);
+    __privateAdd(this, _setVisibility);
+    __privateAdd(this, _headerTrackerIntersectionObserver, new IntersectionObserver(__privateMethod(this, _onHeaderTrackerIntersection, onHeaderTrackerIntersection_fn).bind(this)));
+    __privateAdd(this, _abortController8, void 0);
+    __privateAdd(this, _scrollYTrackingPosition, 0);
+    __privateAdd(this, _isVisible2, true);
   }
   connectedCallback() {
-    if (window.CSS.supports("selector(:has(.foo))") && document.querySelector(":has(.shopify-section:first-child [allow-transparent-header]):not(:has(.shopify-section--header + .shopify-section-group-header-group))")) {
-      window.addEventListener("scroll", __privateGet(this, _onScrollListener));
-      new ResizeObserver(__privateMethod(this, _recalculateOffset, recalculateOffset_fn).bind(this)).observe(this);
+    __privateSet(this, _abortController8, new AbortController());
+    __privateGet(this, _headerTrackerIntersectionObserver).observe(document.getElementById("header-scroll-tracker"));
+    if (this.hasAttribute("hide-on-scroll")) {
+      window.addEventListener("scroll", __privateMethod(this, _detectScrollDirection, detectScrollDirection_fn).bind(this), { signal: __privateGet(this, _abortController8).signal });
+      window.addEventListener("pointermove", __privateMethod(this, _detectMousePosition, detectMousePosition_fn).bind(this), { signal: __privateGet(this, _abortController8).signal });
     }
   }
+  disconnectedCallback() {
+    __privateGet(this, _abortController8).abort();
+  }
 };
-_onScrollListener = new WeakMap();
-_offset = new WeakMap();
-_onScroll2 = new WeakSet();
-onScroll_fn2 = function() {
-  this.classList.toggle("is-solid", window.scrollY > __privateGet(this, _offset));
+_headerTrackerIntersectionObserver = new WeakMap();
+_abortController8 = new WeakMap();
+_scrollYTrackingPosition = new WeakMap();
+_isVisible2 = new WeakMap();
+_onHeaderTrackerIntersection = new WeakSet();
+onHeaderTrackerIntersection_fn = function(entries) {
+  this.classList.toggle("is-solid", !entries[0].isIntersecting);
 };
-_recalculateOffset = new WeakSet();
-recalculateOffset_fn = function() {
-  const previousSibling = this.closest(".shopify-section").previousElementSibling;
-  if (previousSibling.classList.contains("shopify-section--announcement-bar")) {
-    const computedStyles = getComputedStyle(document.documentElement), isAnnouncementBarSticky = parseInt(computedStyles.getPropertyValue("--announcement-bar-is-sticky") || 0);
-    if (isAnnouncementBarSticky === 1) {
-      __privateSet(this, _offset, 10);
-    } else {
-      __privateSet(this, _offset, previousSibling.clientHeight);
+_detectMousePosition = new WeakSet();
+detectMousePosition_fn = function(event) {
+  if (event.clientY < 100 && window.matchMedia("screen and (pointer: fine)").matches) {
+    __privateMethod(this, _setVisibility, setVisibility_fn).call(this, true);
+    __privateSet(this, _scrollYTrackingPosition, 0);
+  }
+};
+_detectScrollDirection = new WeakSet();
+detectScrollDirection_fn = function() {
+  let isVisible;
+  if (window.scrollY > __privateGet(this, _scrollYTrackingPosition) && window.scrollY - __privateGet(this, _scrollYTrackingPosition) > 100) {
+    isVisible = false;
+    __privateSet(this, _scrollYTrackingPosition, window.scrollY);
+  } else if (window.scrollY < __privateGet(this, _scrollYTrackingPosition)) {
+    __privateSet(this, _scrollYTrackingPosition, window.scrollY);
+    isVisible = true;
+  }
+  if (isVisible !== void 0) {
+    __privateMethod(this, _setVisibility, setVisibility_fn).call(this, isVisible);
+  }
+};
+_setVisibility = new WeakSet();
+setVisibility_fn = function(isVisible) {
+  if (isVisible !== __privateGet(this, _isVisible2)) {
+    if (!isVisible && this.querySelectorAll("[open]").length > 0) {
+      return;
     }
-  } else {
-    __privateSet(this, _offset, 10);
+    __privateSet(this, _isVisible2, isVisible);
+    document.documentElement.style.setProperty("--header-is-visible", isVisible ? "1" : "0");
+    this.classList.toggle("is-hidden", !isVisible);
   }
 };
 var DropdownMenuDisclosure = class extends MenuDisclosure {
   createShowAnimationControls() {
+    let menuItemsSequence = [];
+    if (window.themeVariables.settings.staggerMenuApparition) {
+      menuItemsSequence = [this.contentElement.querySelectorAll(":scope > li"), { opacity: [0, 1], transform: ["translateY(8px)", "translateY(0)"] }, { duration: 0.15, at: "-0.15", delay: stagger3(0.1) }];
+    }
     return timeline9([
       [this.contentElement, { opacity: [0, 1] }, { duration: 0.25 }],
-      [this.contentElement.querySelectorAll(":scope > li"), { opacity: [0, 1], transform: ["translateY(8px)", "translateY(0)"] }, { duration: 0.15, at: "-0.15", delay: stagger3(0.1) }]
+      menuItemsSequence
     ]);
   }
   createHideAnimationControls() {
@@ -5067,11 +5170,17 @@ var DropdownMenuDisclosure = class extends MenuDisclosure {
 var MegaMenuDisclosure = class extends MenuDisclosure {
   createShowAnimationControls() {
     const linklists = Array.from(this.contentElement.querySelectorAll(".mega-menu__linklist > li"));
+    let menuItemsSequence = [];
+    if (window.themeVariables.settings.staggerMenuApparition) {
+      menuItemsSequence = [
+        { name: "content", at: "-0.5" },
+        [linklists, { opacity: [0, 1], transform: ["translateY(8px)", "translateY(0)"] }, { duration: 0.3, at: "content", delay: stagger3(0.1) }],
+        [this.contentElement.querySelector(".mega-menu__promo"), { opacity: [0, 1] }, { duration: 0.3, at: "-0.15" }]
+      ];
+    }
     return timeline9([
       [this.contentElement, { opacity: [0, 1] }, { duration: 0.25 }],
-      { name: "content", at: "-0.5" },
-      [linklists, { opacity: [0, 1], transform: ["translateY(8px)", "translateY(0)"] }, { duration: 0.3, at: "content", delay: stagger3(0.1) }],
-      [this.contentElement.querySelector(".mega-menu__promo"), { opacity: [0, 1] }, { duration: 0.3, at: "-0.15" }]
+      ...menuItemsSequence
     ]);
   }
   createHideAnimationControls() {
@@ -5136,7 +5245,7 @@ var HeaderSidebar = class extends Drawer {
   revealItems(withDelay = false) {
     return timeline9([
       [this.querySelector(".header-sidebar__main-panel"), { opacity: 1, transform: "translateX(0)" }, { duration: 0, delay: withDelay ? 0.5 : 0 }],
-      [this.querySelectorAll(".header-sidebar__main-panel .header-sidebar__linklist li"), { opacity: [0, 1], transform: ["translateY(8px)", "translateY(0)"] }, { duration: 0.15, at: "-0.15", delay: stagger3(0.1) }],
+      [this.querySelectorAll(".header-sidebar__main-panel .header-sidebar__linklist li"), { opacity: [0, 1], transform: ["translateY(8px)", "translateY(0)"] }, { duration: 0.15, at: "-0.15", delay: window.themeVariables.settings.staggerMenuApparition ? stagger3(0.1) : 0 }],
       [this.querySelector(".header-sidebar__footer"), { opacity: [0, 1], transform: ["translateY(10px)", "translateY(0)"] }, { duration: 0.3 }]
     ]);
   }
@@ -5252,7 +5361,7 @@ switchPanel_fn = async function(fromPanel, toPanel) {
   const listSelector = matchesMediaQuery("md-max") ? ".header-sidebar__back-button, .header-sidebar__linklist li" : ".header-sidebar__linklist li";
   timeline9([
     [toPanel, { opacity: 1 }, { duration: 0 }],
-    [toPanel.querySelectorAll(listSelector), { opacity: [0, 1], transform: ["translateY(8px)", "translateY(0)"] }, { duration: 0.15, at: "-0.15", delay: stagger3(0.1) }],
+    [toPanel.querySelectorAll(listSelector), { opacity: [0, 1], transform: ["translateY(8px)", "translateY(0)"] }, { duration: 0.15, at: "-0.15", delay: window.themeVariables.settings.staggerMenuApparition ? stagger3(0.1) : 0 }],
     [toPanel.querySelector(".header-sidebar__promo"), { opacity: [0, 1] }, { duration: 0.45 }]
   ]);
 };
@@ -5913,9 +6022,12 @@ var SlideshowCarousel = class extends EffectCarousel {
     } else {
       await videoLoaded(toSlide.querySelectorAll("video"));
     }
-    return timeline14([
-      ...__privateMethod(this, _getSlideEnteringSequence, getSlideEnteringSequence_fn).call(this, toSlide)
-    ]);
+    if (toSlide.hasAttribute("reveal-on-scroll")) {
+      return timeline14([
+        ...__privateMethod(this, _getSlideEnteringSequence, getSlideEnteringSequence_fn).call(this, toSlide)
+      ]);
+    }
+    return { finished: Promise.resolve() };
   }
   /**
    * Create the animation when it changes from one slide to another, by making sure to properly handling the videos

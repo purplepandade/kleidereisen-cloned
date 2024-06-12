@@ -94,7 +94,7 @@ Supported variables
             {%- render 'icon' with 'plus' -%}
           </button>
 
-          <quick-buy-modal handle="{{ product.handle }}" class="quick-buy-modal modal" id="{{ quick_buy_id }}">
+          <quick-buy-modal handle="{{ product.handle }}?variant={{ product.selected_or_first_available_variant.id }}" class="quick-buy-modal modal" id="{{ quick_buy_id }}">
           </quick-buy-modal>
         {%- endif -%}
       {%- endif -%}
@@ -129,6 +129,8 @@ Supported variables
               </a>
             {%- endif -%}
 
+            <div class="loox-rating" data-id="{{ product.id }}" data-rating="{{ product.metafields.loox.avg_rating }}" data-raters="{{ product.metafields.loox.num_reviews }}"></div>
+            
             {%- if show_prices -%}
               {%- render 'price-list', product: product, context: 'card' -%}
             {%- endif -%}
@@ -151,15 +153,21 @@ Supported variables
 
             {%- when 'swatch' -%}
               <fieldset class="h-stack wrap justify-center gap-1" data-option-position="{{ product_option.position }}">
-                {%- for option_value in product_option.values -%}
-                  {%- if forloop.first or product.selected_or_first_available_variant.matched and option_value == product_option.selected_value -%}
-                    {%- assign selected = true -%}
-                  {%- else -%}
-                    {% assign selected = false %}
-                  {%- endif -%}
+                {%- liquid
+                  for option_value in product_option.values
+                    if forloop.first or product.selected_or_first_available_variant.matched and option_value == product_option.selected_value
+                      assign selected = true
+                    else
+                      assign selected = false
+                    endif
 
-                  {%- render 'swatch', type: 'colors', value: option_value, name: name, selected: selected, size: 'sm' -%}
-                {%- endfor -%}
+                    if option_value.swatch != nil
+                      render 'option-value', type: 'swatch', swatch: option_value.swatch, value: option_value, name: name, selected: selected, size: 'sm'
+                    else
+                      render 'option-value', type: 'swatch', value: option_value, name: name, selected: selected, size: 'sm'
+                    endif
+                  endfor
+                -%}
               </fieldset>
           {%- endcase -%}
 
@@ -168,6 +176,8 @@ Supported variables
       {%- endfor -%}
     {%- endif -%}
 
-   <div class="loox-rating" data-id="{{ product.id }}" data-rating="{{ product.metafields.loox.avg_rating }}" data-raters="{{ product.metafields.loox.num_reviews }}"></div>
+    {%- if show_rating -%}
+      {%- render 'product-rating', product: product, show_empty: settings.show_product_rating_if_empty, display_mode: settings.product_rating_mode -%}
+    {%- endif -%}
   </div>
 </product-card>

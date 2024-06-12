@@ -1,6 +1,7 @@
 {%- if section.settings.image != blank or section.blocks.size > 0 -%}
   <style>
     #shopify-section-{{ section.id }} {
+      --image-with-text-block-aspect-ratio: {% if section.settings.image != blank and section.settings.image_size == 'auto' and section.blocks.size == 0 %}{{ section.settings.image.aspect_ratio }}{% else %}auto{% endif %};
       --content-over-media-content-max-width: {% if section.settings.content_width == 'sm' %}190px{% elsif section.settings.content_width == 'md' %}250px{% else %}320px{% endif %};
     }
 

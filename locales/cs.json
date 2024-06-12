@@ -70,6 +70,7 @@
   "header": {
     "general": {
       "account": "Účet",
+      "login": "Přihlásit se",
       "search": "Hledat",
       "cart": "Košík",
       "primary_navigation": "Primární navigace",
@@ -462,7 +463,8 @@
   "sections": {
     "before_after": {
       "not_enough_blocks": "Pokud chcete zobrazit srovnání před/po, přidejte do sekce další bloky.",
-      "percentage_shown": "Procento zobrazené fotografie po"
+      "percentage_shown": "Procento zobrazené fotografie po",
+      "cursor_accessibility_text": "Použijte klávesy šipka vlevo a vpravo k navigaci mezi před a po fotografiemi."
     },
     "countdown_timer": {
       "expires_accessibility_text": "Tato nabídka vyprší {{expiration_date}}",

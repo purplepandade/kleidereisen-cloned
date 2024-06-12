@@ -70,6 +70,7 @@
   "header": {
     "general": {
       "account": "Tili",
+      "login": "Kirjaudu sisään",
       "search": "Haku",
       "cart": "Ostoskori",
       "primary_navigation": "Päänavigointi",
@@ -448,7 +449,8 @@
   "sections": {
     "before_after": {
       "not_enough_blocks": "Lisää enemmän lohkoja osioon ennen/jälkeen-vertailun näyttämiseksi.",
-      "percentage_shown": "Näytetyn jälkeen-kuvan prosenttiosuus"
+      "percentage_shown": "Näytetyn jälkeen-kuvan prosenttiosuus",
+      "cursor_accessibility_text": "Käytä vasenta ja oikeaa nuolinäppäintä siirtyäksesi ennen ja jälkeen -valokuvien välillä."
     },
     "countdown_timer": {
       "expires_accessibility_text": "Tämä tarjous on voimassa {{expiration_date}} asti",

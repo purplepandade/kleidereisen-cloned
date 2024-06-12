@@ -28,17 +28,8 @@ being eligible for free shipping.
 -%}
 
 {%- if cart.requires_shipping -%}
-  <free-shipping-bar class="free-shipping-bar 
-  {% 
-  assign calculated_total_priceAmount = calculated_total_price | money_without_currency %}
-{%    if settings.cart_free_shipping_threshold > calculated_total_priceAmount %}
-BarrierNotReached
-{% else %} BarrierReached    {% endif %}
-    
-    
-    "style="padding-top: 0;" threshold="{{ settings.cart_free_shipping_threshold }}" total-price="{{ calculated_total_price }}" reached-message="{{ 'cart.free_shipping_bar.limit_reached_html' | t | escape }}" unreached-message="{{ 'cart.free_shipping_bar.limit_unreached_html' | t | escape }}">
+  <free-shipping-bar class="free-shipping-bar" threshold="{{ settings.cart_free_shipping_threshold }}" total-price="{{ calculated_total_price }}" reached-message="{{ 'cart.free_shipping_bar.limit_reached_html' | t | escape }}" unreached-message="{{ 'cart.free_shipping_bar.limit_unreached_html' | t | escape }}">
     {%- comment -%}The span below is the placeholder where the content will be inserted in JS{%- endcomment -%}
     <span class="text-subdued">&nbsp;</span>
   </free-shipping-bar>
 {%- endif -%}
-

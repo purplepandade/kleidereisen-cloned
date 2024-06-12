@@ -152,9 +152,7 @@
       "show_results_count": "Afficher le nombre de résultats",
       "show_group_name": "Afficher le nom du groupe",
       "show_group_name_info": "Le nom du groupe s'affichera à l'intérieur des filtres sélectionnés.",
-      "show_empty_filter_values": "Afficher les filtres sans résultats",
       "show_filter_values_count": "Afficher le nombre de résultats d'un filtre",
-      "show_filter_color_swatch": "Afficher les pastilles de couleur",
       "open_filters_by_default": "Ouvrir les filtres par défaut"
     },
     "code": {
@@ -350,13 +348,14 @@
       "show_image_zoom_on_hover": "Activer le zoom des images au survol",
       "show_image_zoom_on_hover_info": "S'applique sur différentes sections comme la liste de collections, les mega-menu...",
       "stagger_products_apparition": "Révéler les produits un à un",
-      "stagger_blog_posts_apparition": "Révéler les articles de blog un à un"
+      "stagger_blog_posts_apparition": "Révéler les articles de blog un à un",
+      "stagger_menu_apparition": "Révéler les liens de menu un à un"
     },
     "color_swatch": {
       "name": "Pastille de couleur",
       "round_color_swatches": "Arrondir les pastilles de couleur",
-      "configuration": "Configuration",
-      "configuration_info": "Chaque règle doit être sur sa propre ligne. [En savoir plus](https://prestige-theme.helpscoutdocs.com/article/417-configuring-color-swatches)."
+      "configuration": "Configuration (déprécié)",
+      "configuration_info": "Nous recommandons l'usage des pastilles de couleur natives. [En savoir plus](https://help.shopify.com/en/manual/online-store/themes/theme-structure/theme-settings#options-with-swatches). Le système basé sur la configuration du thème est déprécié et sera supprimé dans une version ultérieure du thème. Si vous devez absolument utilisé le système basé sur la configuration, vous pouvez [en savoir plus](https://prestige-theme.helpscoutdocs.com/article/417-configuring-color-swatches) sur la nomenclature à utiliser."
     },
     "product_card": {
       "name": "Card produit",
@@ -554,6 +553,7 @@
       "show_text_outside": "Afficher le texte en dehors des images",
       "space_items": "Espacer les blocs",
       "stack_collections": "Empiler les collections",
+      "collections_per_row_mobile": "Collections par ligne (mobile)",
       "collections_per_row_desktop": "Collections par ligne (desktop)",
       "blocks": {
         "collection": {
@@ -708,6 +708,7 @@
     "header": {
       "name": "Header",
       "enable_sticky_header": "Activer le header fixe",
+      "hide_on_scroll": "Cacher au scroll",
       "show_separation_border": "Afficher la bordure de séparation",
       "reduce_padding": "Réduire la hauteur sur desktop",
       "logo_category": "Logo",
@@ -1103,20 +1104,21 @@
         "variant_picker": {
           "name": "Sélecteur de variante",
           "hide_sold_out_variants": "Cacher les variantes en rupture",
-          "selector_type": "Type de sélecteur",
-          "selector_type_options": {
+          "selector_style": "Style des sélecteurs",
+          "selector_style_options": {
             "block": "Bloc",
-            "dropdown": "Menu déroulant"
-          },
-          "color_selector_type": "Type de sélecteur de couleur",
-          "color_selector_type_info": "Si vos pastilles ne sont pas visible, vous devez uploader vos propres images. [En savoir plus](https://prestige-theme.helpscoutdocs.com/article/417-configuring-color-swatches)",
-          "color_selector_type_options": {
-            "block": "Bloc",
-            "block_swatch": "Bloc avec pastille de couleur",
             "dropdown": "Menu déroulant",
-            "color_swatch": "Pastille",
             "variant_image": "Image de variante"
           },
+          "swatch_selector_style": "Style des swatchs",
+          "swatch_selector_style_info": "Activez les [swatches](https://help.shopify.com/en/manual/online-store/themes/theme-structure/theme-settings#options-with-swatches) dans les options de produit.",
+          "swatch_selector_style_options": {
+            "swatch": "Pastille",
+            "block_swatch": "Bloc avec pastille de couleur",
+            "none": "Aucun"
+          },
+          "variant_image_options": "Afficher les images de variante pour les options",
+          "variant_image_options_info": "Une liste de noms d'options séparés par une virgule pour lesquelles les valeurs affichent l'image de variante. [En savoir plus](https://prestige-theme.helpscoutdocs.com/article/476-variant-images-for-color-option)",
           "size_chart_page": "Guide des tailles",
           "size_chart_page_info": "Afficher le contenu d'une page pour l'option de taille"
         },
@@ -1434,6 +1436,7 @@
         "to_left": "Droite vers la gauche",
         "to_right": "Gauche vers la droite"
       },
+      "pause_on_hover": "Pause au survol",
       "typography_category": "Typographie",
       "typography_category_info": "Les tailles de police augmentent progressivement sur les tailles d'écran intermédiaires.",
       "text_font": "Police du texte",
@@ -1491,6 +1494,8 @@
     "slideshow": {
       "name": "Diaporama",
       "show_next_section_button": "Afficher le bouton pour aller à la section suivante",
+      "show_initial_transition": "Afficher la transition initiale",
+      "show_initial_transition_info": "Supprimer la transition initiale peut aider à améliorer les performances.",
       "auto_rotate_between_slides": "Rotation automatique",
       "autoplay_pause_on_video": "Mettre en pause la rotation automatique jusqu'à la fin de la vidéo",
       "cycle_speed": "Changer de slide toutes les",

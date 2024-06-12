@@ -74,12 +74,13 @@ Supported variables
         </gift-card-recipient>
       {%- endif -%}
 
-      <buy-buttons class="customdelete buy-buttons {% if show_payment_button %}buy-buttons--has-dynamic{% endif %}" template="{{ product.template_suffix | escape }}" form="{{ form_id }}">
+      <buy-buttons class="buy-buttons {% if show_payment_button %}buy-buttons--has-dynamic{% endif %}" template="{{ product.template_suffix | escape }}" form="{{ form_id }}">
         {%- if show_payment_button and atc_button_background == blank and atc_button_text_color == blank -%}
           {%- assign atc_button_style = 'outline' -%}
         {%- else -%}
           {%- assign atc_button_style = 'solid' -%}
         {%- endif -%}
+
         {%- render 'button', content: button_content, type: 'submit', disabled: button_disabled, style: atc_button_style, background: atc_button_background, text_color: atc_button_text_color, stretch: true -%}
 
         {%- if show_payment_button -%}

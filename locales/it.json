@@ -70,6 +70,7 @@
   "header": {
     "general": {
       "account": "Account",
+      "login": "Login",
       "search": "Cerca",
       "cart": "Carrello",
       "primary_navigation": "Navigazione primaria",
@@ -443,7 +444,8 @@
   "sections": {
     "before_after": {
       "not_enough_blocks": "Per mostrare il confronto prima/dopo, aggiungi più blocchi alla sezione.",
-      "percentage_shown": "Percentuale visualizzata della foto \"dopo\""
+      "percentage_shown": "Percentuale visualizzata della foto \"dopo\"",
+      "cursor_accessibility_text": "Utilizza i tasti freccia sinistra e destra per navigare tra le foto prima e dopo."
     },
     "countdown_timer": {
       "expires_accessibility_text": "L'offerta scade in data {{expiration_date}}",

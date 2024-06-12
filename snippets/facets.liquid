@@ -80,21 +80,11 @@ Supported variables
               </div>
             {%- endif -%}
           {%- else -%}
-            {% liquid
-              assign downcase_label = filter.label | downcase
-
-              if section.settings.show_empty_filter_values == false
-                assign empty_filter_values = filter.values | where: 'count', 0 | where: 'active', false
-
-                if empty_filter_values.size == filter.values.size
-                  continue
-                endif
-              endif
-            %}
+            {%- assign downcase_label = filter.label | downcase -%}
 
             {%- case filter.type -%}
               {%- when 'list' -%}
-                {%- if filter.presentation == 'swatch' or section.settings.show_color_swatch and color_label_list contains downcase_label -%}
+                {%- if filter.presentation == 'swatch' or color_label_list contains downcase_label -%}
                   {%- assign wrapper_class_list = 'h-stack wrap gap-2' -%}
                 {%- else -%}
                   {%- assign wrapper_class_list = 'v-stack gap-2.5' -%}
@@ -103,21 +93,12 @@ Supported variables
                 <div class="{{ wrapper_class_list }}">
                   {% liquid
                     for filter_value in filter.values
-                      if filter_value.count == 0 and filter_value.active == false and section.settings.show_empty_filter_values == false
-                        continue
-                      endif
-
                       assign value_id_prefix = id_prefix | append: '-' | append: forloop.index
 
                       if filter.presentation == 'swatch'
-                        case filter_value.display.type
-                          when 'colors'
-                            render 'swatch', type: 'colors', allow_multiple: true, colors: filter_value.display.value, selected: filter_value.active, value: filter_value.value, label: filter_value.label, name: filter_value.param_name, show_tooltip: true, id_prefix: value_id_prefix
-                          when 'image'
-                            render 'swatch', type: 'colors', allow_multiple: true, image: filter_value.display.value, selected: filter_value.active, value: filter_value.value, label: filter_value.label, name: filter_value.param_name, show_tooltip: true, id_prefix: value_id_prefix
-                        endcase
-                      elsif section.settings.show_color_swatch and color_label_list contains downcase_label
-                        render 'swatch', type: 'colors', allow_multiple: true, selected: filter_value.active, value: filter_value.value, label: filter_value.label, name: filter_value.param_name, show_tooltip: true, id_prefix: value_id_prefix
+                        render 'option-value', type: 'swatch', allow_multiple: true, swatch: filter_value.swatch, selected: filter_value.active, value: filter_value.value, label: filter_value.label, name: filter_value.param_name, show_tooltip: true, id_prefix: value_id_prefix
+                      elsif color_label_list contains downcase_label
+                        render 'option-value', type: 'swatch', allow_multiple: true, selected: filter_value.active, value: filter_value.value, label: filter_value.label, name: filter_value.param_name, show_tooltip: true, id_prefix: value_id_prefix
                       else
                         if section.settings.show_filter_values_count
                           assign label = filter_value.label | append: ' (' | append: filter_value.count | append: ')'

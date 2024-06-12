@@ -60,7 +60,7 @@ note that this may have impact on different places.
     --checkbox-size: 0.875rem; /* Size (width and height) for checkbox */
 
     /* Other sizes */
-    --sticky-area-height: calc(var(--announcement-bar-is-sticky, 0) * var(--announcement-bar-height, 0px) + var(--header-is-sticky, 0) * var(--header-height, 0px));
+    --sticky-area-height: calc(var(--announcement-bar-is-sticky, 0) * var(--announcement-bar-height, 0px) + var(--header-is-sticky, 0) * var(--header-is-visible, 1) * var(--header-height, 0px));
 
     /* RTL support */
     --transform-logical-flip: 1;

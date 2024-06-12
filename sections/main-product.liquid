@@ -380,57 +380,6 @@ quick buy information in a template, that will be extracted in JS, which ensures
       ]
     },
     {
-      "type": "custom_payment",
-      "name": "Payment icons",
-      "limit": 1,
-      "settings": [
- {
-          "type": "checkbox",
-          "id": "amazon",
-          "label": "Amazon",
-          "default": false
-        },
-        {
-          "type": "checkbox",
-          "id": "apple",
-          "label": "Apple",
-          "default": false
-        },
-        {
-          "type": "checkbox",
-          "id": "paypal",
-          "label": "Paypal",
-          "default": false
-        },
-        {
-          "type": "checkbox",
-          "id": "google",
-          "label": "Google",
-          "default": false
-        },
-        {
-          "type": "checkbox",
-          "id": "mastercard",
-          "label": "Mastercard",
-          "default": false
-        },
-        {
-          "type": "checkbox",
-          "id": "klarna",
-          "label": "Klarna",
-          "default": false
-        },
-        {
-          "type": "checkbox",
-          "id": "visa",
-          "label": "Visa",
-          "default": false
-        }
-
-
-      ]
-    },
-    {
       "type": "price",
       "name": "t:sections.main_product.blocks.price.name",
       "limit": 1,
@@ -474,13 +423,6 @@ quick buy information in a template, that will be extracted in JS, which ensures
           ],
           "default": "rating"
         }
-      ]
-    },
-   {
-      "type": "inventory_stock",
-      "name": "Inventory Stock",
-      "limit": 1,
-      "settings": [
       ]
     },
     {
@@ -530,48 +472,46 @@ quick buy information in a template, that will be extracted in JS, which ensures
         },
         {
           "type": "select",
-          "id": "selector_type",
-          "label": "t:sections.main_product.blocks.variant_picker.selector_type",
+          "id": "selector_style",
+          "label": "t:sections.main_product.blocks.variant_picker.selector_style",
           "options": [
             {
               "value": "block",
-              "label": "t:sections.main_product.blocks.variant_picker.selector_type_options.block"
+              "label": "t:sections.main_product.blocks.variant_picker.selector_style_options.block"
             },
             {
               "value": "dropdown",
-              "label": "t:sections.main_product.blocks.variant_picker.selector_type_options.dropdown"
+              "label": "t:sections.main_product.blocks.variant_picker.selector_style_options.dropdown"
             }
           ],
           "default": "block"
         },
         {
           "type": "select",
-          "id": "color_selector_type",
-          "label": "t:sections.main_product.blocks.variant_picker.color_selector_type",
-          "info": "t:sections.main_product.blocks.variant_picker.color_selector_type_info",
+          "id": "swatch_selector_style",
+          "label": "t:sections.main_product.blocks.variant_picker.swatch_selector_style",
+          "info": "t:sections.main_product.blocks.variant_picker.swatch_selector_style_info",
           "options": [
             {
-              "value": "block",
-              "label": "t:sections.main_product.blocks.variant_picker.color_selector_type_options.block"
+              "value": "swatch",
+              "label": "t:sections.main_product.blocks.variant_picker.swatch_selector_style_options.swatch"
             },
             {
               "value": "block_swatch",
-              "label": "t:sections.main_product.blocks.variant_picker.color_selector_type_options.block_swatch"
+              "label": "t:sections.main_product.blocks.variant_picker.swatch_selector_style_options.block_swatch"
             },
             {
-              "value": "dropdown",
-              "label": "t:sections.main_product.blocks.variant_picker.color_selector_type_options.dropdown"
-            },
-            {
-              "value": "color",
-              "label": "t:sections.main_product.blocks.variant_picker.color_selector_type_options.color_swatch"
-            },
-            {
-              "value": "variant",
-              "label": "t:sections.main_product.blocks.variant_picker.color_selector_type_options.variant_image"
+              "value": "none",
+              "label": "t:sections.main_product.blocks.variant_picker.swatch_selector_style_options.none"
             }
           ],
-          "default": "color"
+          "default": "swatch"
+        },
+        {
+          "type": "text",
+          "id": "variant_image_options",
+          "label": "t:sections.main_product.blocks.variant_picker.variant_image_options",
+          "info": "t:sections.main_product.blocks.variant_picker.variant_image_options_info"
         },
         {
           "type": "page",
@@ -609,28 +549,27 @@ quick buy information in a template, that will be extracted in JS, which ensures
         },
         {
           "type": "select",
-          "id": "color_selector_type",
-          "label": "t:sections.main_product.blocks.variant_picker.color_selector_type",
-          "info": "t:sections.main_product.blocks.variant_picker.color_selector_type_info",
+          "id": "selector_style",
+          "label": "t:sections.main_product.blocks.variant_picker.selector_style",
           "options": [
             {
               "value": "block",
-              "label": "t:sections.main_product.blocks.variant_picker.color_selector_type_options.block"
+              "label": "t:sections.main_product.blocks.variant_picker.selector_style_options.block"
             },
             {
               "value": "block_swatch",
-              "label": "t:sections.main_product.blocks.variant_picker.color_selector_type_options.block_swatch"
+              "label": "t:sections.main_product.blocks.variant_picker.swatch_selector_style_options.block_swatch"
             },
             {
-              "value": "color",
-              "label": "t:sections.main_product.blocks.variant_picker.color_selector_type_options.color_swatch"
+              "value": "swatch",
+              "label": "t:sections.main_product.blocks.variant_picker.swatch_selector_style_options.swatch"
             },
             {
-              "value": "variant",
-              "label": "t:sections.main_product.blocks.variant_picker.color_selector_type_options.variant_image"
+              "value": "variant_image",
+              "label": "t:sections.main_product.blocks.variant_picker.selector_style_options.variant_image"
             }
           ],
-          "default": "color"
+          "default": "swatch"
         }
       ]
     },

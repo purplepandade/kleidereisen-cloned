@@ -2,9 +2,57 @@
 
 <html class="no-js" lang="{{ request.locale.iso_code }}" dir="{% render 'direction' %}">
   <head>
-	{% render 'pandectes-rules' %}
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KJZGCPZ');</script>
+<!-- End Google Tag Manager -->
+
+<!-- Start ProfitMetrics - GA4  - (v1) -->
+
+<script>
+  function _pm_executeGtag() {
+    const scriptExists = document.querySelector('script[src^="https://www.googletagmanager.com/gtag/js?id="]');
+
+    if (scriptExists) {
+      
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+
+  gtag('config', 'G-RXEJG4CF2R');
+  gtag('config', 'G-RV0571Q83L');
+
+    } else {
+      const script = document.createElement('script');
+      script.async = true;
+      script.id = 'profitmetrics-ga4-script-G-RXEJG4CF2R';
+      script.src = 'https://www.googletagmanager.com/gtag/js?id=G-RXEJG4CF2R';
+      document.head.appendChild(script);
+
+      script.addEventListener('load', function() {
+        
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+
+  gtag('config', 'G-RXEJG4CF2R');
+  gtag('config', 'G-RV0571Q83L');
+
+      });
+    }
+  }
+
+
+  _pm_executeGtag();
+</script>
+
+<!-- End ProfitMetrics - GA4  - (v1) -->
+
 
     
+	{% render 'pandectes-rules' %}
 	
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, height=device-height, minimum-scale=1.0, maximum-scale=5.0">
@@ -42,7 +90,6 @@
       <script src="{{ 'vendor/qrcode.js' | shopify_asset_url }}" defer></script>
     {%- endif -%}
 
-
     <script>
       if (!(HTMLScriptElement.supports && HTMLScriptElement.supports('importmap'))) {
         const importMapPolyfill = document.createElement('script');
@@ -64,20 +111,9 @@
       }
     </script>
 
-          <script
-          src="https://www.paypal.com/sdk/js?client-id=AVuJ4ReeyLqLmmNL8HyKGLWXXni4ykum8agm_kaYJeOYPOR8lsE-BDQGHMF88svkihuQsstUyXiYIBnF&currency=EUR&components=messages"
-          data-namespace="PayPalSDK">
-          </script>
-      
-      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.css" />
-      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-      <script src="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.js"></script>
-    
-
     <script type="module" src="{{ 'vendor.min.js' | asset_url }}"></script>
     <script type="module" src="{{ 'theme.js' | asset_url }}"></script>
-    <script type="module" src="{{ 'custom.js' | asset_url }}"></script>
-    
+        <script type="module" src="{{ 'custom.js' | asset_url }}"></script>
 
     {{ content_for_header }}
 
@@ -88,11 +124,9 @@
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
         t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "jvk9qh7kod");
+    })(window, document, "clarity", "script", "m176j8pyoj");
 </script>
-  
-   {% include 'dataLayer-allPages' %}  
-  
+    
   </head>
 
   {% liquid
@@ -114,8 +148,20 @@
   <body class="{{ features_class }} color-scheme color-scheme--{{ settings.default_color_scheme.id }}">
     {%- render 'shadow-dom-templates' -%}
 
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KJZGCPZ"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
     <loading-bar class="loading-bar" aria-hidden="true"></loading-bar>
     <a href="#main" allow-hash-change class="skip-to-content sr-only">{{ 'general.accessibility.skip_to_content' | t }}</a>
+
+    <span id="header-scroll-tracker" style="position: absolute; width: 1px; height: 1px; top: var(--header-scroll-tracker-offset, 10px); left: 0;">
+      {%- comment -%}
+        This allows our theme to track when the user has scrolled a given amount of pixels, without relying on a global scroll listener. This helps
+        to improve performance and reduce reflows.
+      {%- endcomment -%}
+    </span>
 
     {%- if request.page_type != 'password' -%}
       {%- sections 'header-group' -%}
@@ -134,95 +180,5 @@
         {%- sections 'footer-group' -%}
       {%- endif -%}
     </main>
-    {%  if product %}
-      <script>
-window.addEventListener('load', function() {
-var _learnq = window._learnq || [];
-function addedToCart() {
-  fetch(`${window.location.origin}/cart.js`)
-  .then(res => res.clone().json().then(data => {
-    var cart = {
-      total_price: data.total_price/100,
-      $value: data.total_price/100,
-      total_discount: data.total_discount,
-      original_total_price: data.original_total_price/100,
-      items: data.items
-    }
-    if (item !== 'undefined') {
-      cart = Object.assign(cart, item)
-    }
-    if (klAjax) {
-        _learnq.push(['track', 'Added to Cart', cart]);
-        klAjax = false;
-      }
-  }))
-};
-(function (ns, fetch) {
-  ns.fetch = function() {
-    const response = fetch.apply(this, arguments);
-    response.then(res => {
-      if (`${window.location.origin}/cart/add.js`
-      	.includes(res.url)) {
-        	addedToCart()
-      }
-    });
-    return response
-  }
-}(window, window.fetch));
-var klAjax = true;
-var atcButtons = document.querySelectorAll("form[action*='/cart/add'] button[type='submit']");
-for (var i = 0; i < atcButtons.length; i++) {
-    atcButtons[i].addEventListener("click", function() {
-      if (klAjax) {
-        _learnq.push(['track', 'Added to Cart', item]);
-        klAjax = false;
-      }
-    })
-}
-});
-</script>
-    {% endif %}
   </body>
 </html>
-
-<script src="https://a.klaviyo.com/media/js/onsite/onsite.js"></script>
-          
-<script>
-    var klaviyo = klaviyo || [];
-    klaviyo.init({
-      account: "XPEHVD",
-      list: 'ThgSUu',
-      platform: "shopify"
-      
-    });
-    klaviyo.enable("backinstock",{ 
-    trigger: {
-      product_page_text: "Benachrichtige mich",
-      product_page_class: "btn",
-      product_page_text_align: "center",
-      product_page_margin: "120px",
-      replace_anchor: false
-    },
-    modal: {
-     newsletter_subscribe_label: "Ich möchte mich auch für den Newsletter anmelden",
-     subscribe_checked: false,
-     headline: "{product_name}",
-     body_content: "Ich möchte mich für die Verfügbarkeitsbenachrichtigung anmelden.",
-     email_field_label: "Email",
-     button_label: "Benachrichtige mich",
-     subscription_success_label: "Vielen Dank für Deine Anmeldung! Wir benachrichtigen Dich sobald der Artikel wieder verfügbar ist.",
-     footer_content: '',
-     additional_styles: "@import url('https://fonts.googleapis.com/css?family=Helvetica+Neue');",
-     drop_background_color: "#000",
-     background_color: "#fff",
-     text_color: "#222",
-     button_text_color: "#22222",
-     button_background_color: "ffa500",
-     close_button_color: "#ccc",
-     error_background_color: "#fcd6d7",
-     error_text_color: "#C72E2F",
-     success_background_color: "#d3efcd",
-     success_text_color: "#1B9500"
-    }
-  });
-</script>

@@ -70,6 +70,7 @@
   "header": {
     "general": {
       "account": "Аккаунт",
+      "login": "Вход",
       "search": "Поиск",
       "cart": "Корзина",
       "primary_navigation": "Основная навигация",
@@ -462,7 +463,8 @@
   "sections": {
     "before_after": {
       "not_enough_blocks": "Чтобы выполнить сравнение в режиме «до и после», добавьте в раздел больше блоков.",
-      "percentage_shown": "Доля в процентах фото «после»"
+      "percentage_shown": "Доля в процентах фото «после»",
+      "cursor_accessibility_text": "Используйте клавиши со стрелками влево и вправо, чтобы переключаться между фотографиями до и после."
     },
     "countdown_timer": {
       "expires_accessibility_text": "Срок действия данного предложения истекает {{expiration_date}}",

@@ -13,34 +13,39 @@ Supported variables
 * update_url: if set to true, the URL is updated when the variant changes (usually used for product page)
 * hide_sold_out_variants: if set to true, the sold out or unavailable variants are hidden
 * form_id: the ID of the form that is listening
-* selector_type: the selector type to use for the main selectors
-* color_selector_type: the selector mode to use for the dedicated color selectors
+* selector_style: the selector style to use for the main selectors
+* swatch_selector_style: the selector style to use for the dedicated swatch selectors
+* variant_image_options: a list of option names for which to use the variant image selector mode
 * size_chart_page: the page to use for the size chart
 {%- endcomment -%}
 
 {%- assign color_label_list = 'general.label.color' | t | replace: ', ', ',' | downcase | split: ',' -%}
 {%- assign size_label_list = 'general.label.size' | t | replace: ', ', ',' | downcase | split: ',' -%}
+{%- assign variant_image_options = variant_image_options | replace: ', ', ',' | downcase | split: ',' -%}
 
 {%- unless product.has_only_default_variant or hide_sold_out_variants and product.available == false -%}
   <variant-picker class="variant-picker v-stack gap-4" handle="{{ product.handle }}" form="{{ form_id }}" {% if update_url %}update-url{% endif %} {% if hide_sold_out_variants %}hide-sold-out-variants{% endif %}>
     {%- for option in product.options_with_values -%}
       {% liquid
         assign option_downcase = option.name | downcase
-        assign option_selector_type = selector_type
+        assign resolved_option_selector_style = selector_style
 
-        if color_label_list contains option_downcase
-          assign option_selector_type = color_selector_type
+        assign swatch_count = option.values | map: 'swatch' | compact | size
 
-          if option_selector_type == 'variant_image'
-            # To use this mode every variant must have an attached media
+        if swatch_count > 0 and swatch_selector_style != 'none'
+          # Use the swatch selector type only if we have at least one swatch and a supported swatch selector type
+          assign resolved_option_selector_style = swatch_selector_style
+        endif
 
-            for variant in product.variants
-              unless variant.featured_media
-                assign option_selector_type = 'color'
-                break
-              endunless
-            endfor
-          endif
+        # Implementation note: if the option value has no native swatch, BUT that the option name matches a hardcoded list of color names,
+        # we fallback to the legacy config-based system. This allows to keep compatibility with stores that were using the config-based, and
+        # allow those merchants to upgrade to the new system at their own pace.
+        if swatch_count == 0 and color_label_list contains option_downcase and swatch_selector_style != 'none'
+          assign resolved_option_selector_style = swatch_selector_style
+        endif
+
+        if variant_image_options contains option_downcase
+          assign resolved_option_selector_style = 'variant_image'
         endif
       %}
 
@@ -49,7 +54,7 @@ Supported variables
           <div class="h-stack gap-1">
             <legend>{{ option.name }}:</legend>
 
-            {%- if option_selector_type == 'color' or option_selector_type == 'variant' -%}
+            {%- if resolved_option_selector_style == 'swatch' or resolved_option_selector_style == 'variant_image' -%}
               <variant-option-value form="{{ form_id }}" for="option{{ option.position }}">{{ option.selected_value }}</variant-option-value>
             {%- endif -%}
           </div>
@@ -73,7 +78,7 @@ Supported variables
 
         {%- assign name = 'option' | append: option.position -%}
 
-        {%- if option_selector_type == 'dropdown' -%}
+        {%- if resolved_option_selector_style == 'dropdown' -%}
           <div class="relative">
             {%- capture popover_id -%}popover-variant-dropdown-{{ section.id }}-{{ product.id }}-{{ option.position }}{%- endcapture -%}
 
@@ -99,8 +104,8 @@ Supported variables
           </div>
         {%- else -%}
           {%- liquid
-            case option_selector_type
-              when 'color' or 'variant' or 'block' or 'block_swatch'
+            case resolved_option_selector_style
+              when 'swatch' or 'variant_image' or 'block' or 'block_swatch'
                 assign list_classes = 'h-stack gap-2.5 wrap'
 
               else
@@ -109,27 +114,38 @@ Supported variables
           -%}
 
           <div data-option-selector class="variant-picker__option-values {{ list_classes }}">
-            {%- for value in option.values -%}
-              {% liquid
+            {% liquid
+              assign name = 'option' | append: option.position
+
+              for value in option.values
                 assign selected = false
 
                 if value == option.selected_value
                   assign selected = true
                 endif
 
-                case option_selector_type
-                  when 'variant'
-                    assign variant_for_value = product.variants | where: name, value | first
-                    render 'swatch', type: 'thumbnail', value: value, image: variant_for_value.featured_media, selected: selected, name: name, form: form_id, id_prefix: forloop.index
-                  when 'color'
-                    render 'swatch', type: 'colors', value: value, selected: selected, name: name, form: form_id, id_prefix: forloop.index
+                case resolved_option_selector_style
+                  when 'variant_image'
+                    render 'option-value', type: 'thumbnail', value: value, image: value.variant.featured_media, selected: selected, name: name, form: form_id, id_prefix: forloop.index
+                  when 'swatch'
+                    if value.swatch != nil
+                      render 'option-value', type: 'swatch', swatch: value.swatch, value: value, selected: selected, name: name, form: form_id, id_prefix: forloop.index
+                    else
+                      # Use the configuration based approach for compatibility reason
+                      render 'option-value', type: 'swatch', value: value, selected: selected, name: name, form: form_id, id_prefix: forloop.index
+                    endif
                   when 'block'
-                    render 'swatch', type: 'block', value: value, selected: selected, name: name, form: form_id, id_prefix: forloop.index
+                    render 'option-value', type: 'block', value: value, selected: selected, name: name, form: form_id, id_prefix: forloop.index
                   when 'block_swatch'
-                    render 'swatch', type: 'block', value: value, selected: selected, name: name, form: form_id, show_colors: true, id_prefix: forloop.index
+                    if value.swatch != nil
+                      render 'option-value', type: 'block', swatch: value.swatch, value: value, selected: selected, name: name, form: form_id, show_swatch: true, id_prefix: forloop.index
+                    else
+                      # Use the configuration based approach for compatibility reason
+                      render 'option-value', type: 'block', value: value, selected: selected, name: name, form: form_id, show_swatch: true, id_prefix: forloop.index
+                    endif
                 endcase
-              %}
-            {%- endfor -%}
+              endfor
+            %}
           </div>
         {%- endif -%}
       </fieldset>

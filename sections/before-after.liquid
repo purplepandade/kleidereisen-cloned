@@ -77,7 +77,9 @@
           ----------------------------------------------------------------------------------------------------------------
           {%- endcomment -%}
 
-          <div class="before-after__cursor">
+          <div class="before-after__cursor" tabindex="0">
+            <span class="sr-only">{{ 'sections.before_after.cursor_accessibility_text' | t }}</span>
+
             <svg role="presentation" focusable="false" fill="none" width="50" height="50" viewBox="0 0 50 50">
               <g {% if section.settings.cursor_direction == 'vertical' %}transform="rotate(90, 25, 25)"{% endif %}>
                 <rect width="50" height="50" rx="25" fill="{{ section.settings.cursor_background }}"/>

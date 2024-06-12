@@ -6,7 +6,7 @@ CSS
 
 <style>
   #shopify-section-{{ section.id }} {
-    --collection-list-items-per-row: 1;
+    --collection-list-items-per-row: {{ section.settings.collections_per_row_mobile | times: 1 }};
     --collection-list-gap: 1.5rem;
   }
 
@@ -50,7 +50,11 @@ LIQUID
       <div class="section-stack">
         {%- if section.settings.show_title -%}
           <div class="section-header justify-self-center text-center">
-            <h1 class="h2">{{ 'collection.general.all_collections' | t }}</h1>
+            {%- if request.page_type == 'list-collections' -%}
+              <h1 class="h2">{{ 'collection.general.all_collections' | t }}</h1>
+            {%- else -%}
+              <h1 class="h2">{{ page.title }}</h1>
+            {%- endif -%}
           </div>
         {%- endif -%}
 
@@ -117,6 +121,22 @@ LIQUID
       "id": "collections",
       "label": "t:sections.main_list_collections.selected_collections",
       "limit": 48
+    },
+    {
+      "type": "select",
+      "id": "collections_per_row_mobile",
+      "label": "t:sections.collection_list.collections_per_row_mobile",
+      "options": [
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        }
+      ],
+      "default": "1"
     },
     {
       "type": "range",

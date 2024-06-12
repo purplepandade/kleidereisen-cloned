@@ -152,9 +152,7 @@
       "show_results_count": "Show product results count",
       "show_group_name": "Show group name",
       "show_group_name_info": "Group name will be shown inside selected filters.",
-      "show_empty_filter_values": "Show empty filter values",
       "show_filter_values_count": "Show filter values count",
-      "show_filter_color_swatch": "Show filter color swatch",
       "open_filters_by_default": "Open filters by default"
     },
     "code": {
@@ -350,13 +348,14 @@
       "show_image_zoom_on_hover": "Show image zoom on hover",
       "show_image_zoom_on_hover_info": "Applies to different sections such as collection list, mega-menu...",
       "stagger_products_apparition": "Reveal products one by one",
-      "stagger_blog_posts_apparition": "Reveal blog posts one by one"
+      "stagger_blog_posts_apparition": "Reveal blog posts one by one",
+      "stagger_menu_apparition": "Reveal menu items one by one"
     },
     "color_swatch": {
       "name": "Color swatch",
       "round_color_swatches": "Round color swatches",
-      "configuration": "Configuration",
-      "configuration_info": "Each rule must be in its own line. [Learn more](https://prestige-theme.helpscoutdocs.com/article/417-configuring-color-swatches) about the exact naming convention."
+      "configuration": "Configuration (deprecated)",
+      "configuration_info": "Native color swatch should be used instead. [Learn more](https://help.shopify.com/en/manual/online-store/themes/theme-structure/theme-settings#options-with-swatches). Configuration based color swatches is deprecated and will be removed in the future. If you still need to use the configuration based system, you can [learn more](https://prestige-theme.helpscoutdocs.com/article/417-configuring-color-swatches) about the exact naming convention."
     },
     "product_card": {
       "name": "Product card",
@@ -554,6 +553,7 @@
       "show_text_outside": "Show text outside",
       "space_items": "Space items",
       "stack_collections": "Stack collections",
+      "collections_per_row_mobile": "Collections per row (mobile)",
       "collections_per_row_desktop": "Collections per row (desktop)",
       "blocks": {
         "collection": {
@@ -708,6 +708,7 @@
     "header": {
       "name": "Header",
       "enable_sticky_header": "Enable sticky header",
+      "hide_on_scroll": "Hide on scroll",
       "show_separation_border": "Show separation border",
       "reduce_padding": "Reduce height on desktop",
       "logo_category": "Logo",
@@ -1103,20 +1104,21 @@
         "variant_picker": {
           "name": "Variant picker",
           "hide_sold_out_variants": "Hide sold out variants",
-          "selector_type": "Selector type",
-          "selector_type_options": {
+          "selector_style": "Selector style",
+          "selector_style_options": {
             "block": "Block",
-            "dropdown": "Dropdown"
-          },
-          "color_selector_type": "Color selector type",
-          "color_selector_type_info": "If color swatches are not visible, upload your own color swatches. [Learn more](https://prestige-theme.helpscoutdocs.com/article/417-configuring-color-swatches)",
-          "color_selector_type_options": {
-            "block": "Block",
-            "block_swatch": "Block with color swatch",
             "dropdown": "Dropdown",
-            "color_swatch": "Color swatch",
             "variant_image": "Variant image"
           },
+          "swatch_selector_style": "Swatch selector style",
+          "swatch_selector_style_info": "Enable [swatches](https://help.shopify.com/en/manual/online-store/themes/theme-structure/theme-settings#options-with-swatches) on product options.",
+          "swatch_selector_style_options": {
+            "swatch": "Swatch",
+            "block_swatch": "Block with color",
+            "none": "None"
+          },
+          "variant_image_options": "Show variant image for options",
+          "variant_image_options_info": "List of comma separated option names where option values show the attached variant image. [Learn more](https://prestige-theme.helpscoutdocs.com/article/476-variant-images-for-color-option)",
           "size_chart_page": "Size chart page",
           "size_chart_page_info": "Feature a page for size option"
         },
@@ -1434,6 +1436,7 @@
         "to_left": "Right to left",
         "to_right": "Left to right"
       },
+      "pause_on_hover": "Pause on hover",
       "typography_category": "Typography",
       "typography_category_info": "Font size gradually increases on intermediate screen sizes.",
       "text_font": "Text font",
@@ -1491,6 +1494,8 @@
     "slideshow": {
       "name": "Slideshow",
       "show_next_section_button": "Show next section button",
+      "show_initial_transition": "Show initial transition",
+      "show_initial_transition_info": "Removing the initial transition can help improve perceived performance.",
       "auto_rotate_between_slides": "Auto rotate between slides",
       "autoplay_pause_on_video": "Pause auto rotate until video finishes",
       "cycle_speed": "Change slides every",

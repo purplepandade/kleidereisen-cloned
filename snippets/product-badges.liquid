@@ -33,7 +33,7 @@ Supported variables
 
         {%- for custom_badge in custom_badges -%}
           {%- assign is_badge_list_hidden = false -%}
-          <span class="badge badge--custom">{{ custom_badge }}</span>
+          <span class="badge badge--custom badge--{{ custom_badge | handle }}">{{ custom_badge }}</span>
         {%- endfor -%}
 
       {%- when 'sold_out' -%}

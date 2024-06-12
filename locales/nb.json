@@ -70,6 +70,7 @@
   "header": {
     "general": {
       "account": "Konto",
+      "login": "Logg inn",
       "search": "Søk",
       "cart": "Handlekurv",
       "primary_navigation": "Primær navigasjon",
@@ -448,7 +449,8 @@
   "sections": {
     "before_after": {
       "not_enough_blocks": "For å vise før eller etter sammenligning, kan du legge til flere blokker i seksjonen.",
-      "percentage_shown": "Ordreprosent på bildet etter"
+      "percentage_shown": "Ordreprosent på bildet etter",
+      "cursor_accessibility_text": "Bruk venstre- og høyrepilene til å navigere mellom før og etter bilder."
     },
     "countdown_timer": {
       "expires_accessibility_text": "Tilbudet utløper {{expiration_date}}",

@@ -54,7 +54,7 @@ usable in the header group, please look at the "countdown-condensed.liquid" sect
 
         <div class="countdown__timer-item" aria-hidden="true">
           <countdown-timer-flip type="hours" {% if section.settings.animate_number %}animate{% endif %} class="countdown__timer-flip {% if has_flip_background %}countdown__timer-flip--background{% endif %} h1">00</countdown-timer-flip>
-          <span class="countdown__timer-unit h6">Std.</span>
+          <span class="countdown__timer-unit h6">{{ 'sections.countdown_timer.hours_long' | t }}</span>
         </div>
 
         <span class="countdown__timer-item-separator" aria-hidden="true">:</span>

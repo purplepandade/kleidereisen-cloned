@@ -75,7 +75,7 @@
           {%- if testimonials_with_image.size > 0 -%}
             <carousel-navigation aria-controls="{{ carousel_id }}" class="testimonial-list__thumbnail-scroller hidden md:flex">
               {%- for block in section.blocks -%}
-                <button class="testimonial-list__thumbnail" aria-current="{% if forloop.first %}true{% else %}false{% endif %}" aria-label="{{ 'general.accessibility.go_to_item' | t: index: forloop.index | escape }}" {{ block.shopify_attributes }}>
+                <button class="testimonial-list__thumbnail" aria-current="{% if forloop.first %}true{% else %}false{% endif %}" {% if block.settings.author == blank %}aria-label="{{ 'general.accessibility.go_to_item' | t: index: forloop.index | escape }}"{% endif %} {{ block.shopify_attributes }}>
                   <div class="v-stack justify-items-center gap-4">
                     {%- if block.settings.image -%}
                       {%- assign desktop_width = block.settings.image.width | at_most: block.settings.logo_max_width -%}

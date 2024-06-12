@@ -2,7 +2,7 @@
   <style>
     #shopify-section-{{ section.id }} {
       --multi-column-gap: {% if section.settings.spacing == 'xs' %}1.5rem{% elsif section.settings.spacing == 'sm' %}2.5rem{% elsif section.settings.spacing == 'md' %}3.125rem{% else %}4.375rem{% endif %};
-      --multi-column-column-width: {% if section.settings.stack_on_mobile and section.settings.content_alignment != 'center' %}100%{% else %}53vw{% endif %};
+      --multi-column-column-width: {% if section.settings.stack_on_mobile %}100%{% else %}53vw{% endif %};
       --multi-column-grid: {% if section.settings.stack_on_mobile %}auto / repeat(auto-fit, var(--multi-column-column-width)){% else %}auto / auto-flow var(--multi-column-column-width){% endif %};
       --multi-column-content-alignment: safe {{ section.settings.content_alignment }};
     }
@@ -43,7 +43,7 @@
                   if block.type == 'image_with_text' and block.settings.image != blank
                     assign loading_strategy = nil
 
-                    if forloop.index > 2
+                    if forloop.index > 2 or section.location == 'footer'
                       assign loading_strategy = 'lazy'
                     endif
 

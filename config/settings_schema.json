@@ -3,7 +3,7 @@
     "name": "theme_info",
     "theme_name": "Prestige",
     "theme_author": "Maestrooo",
-    "theme_version": "8.1.2",
+    "theme_version": "9.3.0",
     "theme_documentation_url": "https://prestige-theme.helpscoutdocs.com",
     "theme_support_url": "https://prestige-theme.helpscoutdocs.com/article/500-contact-us"
   },
@@ -429,6 +429,12 @@
         "type": "checkbox",
         "id": "stagger_blog_posts_apparition",
         "label": "t:theme_settings.animation.stagger_blog_posts_apparition",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "stagger_menu_apparition",
+        "label": "t:theme_settings.animation.stagger_menu_apparition",
         "default": true
       }
     ]

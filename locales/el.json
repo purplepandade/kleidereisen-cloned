@@ -70,6 +70,7 @@
   "header": {
     "general": {
       "account": "Λογαριασμός",
+      "login": "Είσοδος",
       "search": "Αναζήτηση",
       "cart": "Καλάθι",
       "primary_navigation": "Κύρια πλοήγηση",
@@ -448,7 +449,8 @@
   "sections": {
     "before_after": {
       "not_enough_blocks": "Για να δείτε τη σύγκριση πριν/μετά, προσθέστε περισσότερο περιεχόμενο στην ενότητα.",
-      "percentage_shown": "Ποσοστό εμφάνισης της φωτογραφίας μετά"
+      "percentage_shown": "Ποσοστό εμφάνισης της φωτογραφίας μετά",
+      "cursor_accessibility_text": "Χρησιμοποιήστε τα βέλη αριστερά και δεξιά για να πλοηγηθείτε μεταξύ φωτογραφιών πριν και μετά."
     },
     "countdown_timer": {
       "expires_accessibility_text": "Αυτή η προσφορά λήγει στις {{expiration_date}}",

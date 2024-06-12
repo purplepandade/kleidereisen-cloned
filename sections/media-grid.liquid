@@ -39,8 +39,23 @@
               <div class="content-over-media color-scheme color-scheme--{{ block.settings.color_scheme.id }} group" reveal-on-scroll="true" style="--content-over-media-overlay: {{ block.settings.overlay_color.rgb }} / {{ block.settings.overlay_opacity | divided_by: 100.0 }};">
                 {%- if block.type == 'image' -%}
                   {%- if block.settings.image -%}
-                    {%- capture sizes_attribute -%}(max-width: 699px) 100vw, {{ 100.0 | divided_by: 12.0 | times: block.settings.column_count | round }}vw{%- endcapture -%}
-                    {{- block.settings.image | image_url: width: block.settings.image.width | image_tag: sizes: sizes_attribute, widths: '200,300,400,500,600,800,1000,1200,1400,1600', class: 'zoom-image group-hover:zoom' -}}
+                    {%- if section.settings.section_width == 'full' -%}
+                      {%- capture sizes_attribute -%}(max-width: 699px) 100vw, {{ 100.0 | divided_by: 12.0 | times: block.settings.column_count | round }}vw{%- endcapture -%}
+                    {%- else -%}
+                      {%- capture sizes_attribute -%}(max-width: 699px) 100vw, {{ 1260.0 | divided_by: 12.0 | times: block.settings.column_count | round }}px{%- endcapture -%}
+                    {%- endif -%}
+
+                    {%- liquid
+                      assign loading_strategy = nil
+
+                      # As of today, Shopify reset the automatic loading strategy on each section group. This section is often used in the footer group
+                      # to show some images on every pages. This allows to ensure that all images are always lazy-loaded when this section is used in the footer.
+                      if section.location == 'footer'
+                        assign loading_strategy = 'lazy'
+                      endif
+
+                      echo block.settings.image | image_url: width: block.settings.image.width | image_tag: loading: loading_strategy, sizes: sizes_attribute, widths: '200,300,400,500,600,700,800,1000,1200,1400,1600', class: 'zoom-image group-hover:zoom'
+                    -%}
                   {%- else -%}
                     {%- capture collection_image -%}collection-{% cycle '1', '2', '3', '4' %}{%- endcapture -%}
                     {{- collection_image | placeholder_svg_tag: 'placeholder zoom-image group-hover:zoom' -}}

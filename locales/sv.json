@@ -70,6 +70,7 @@
   "header": {
     "general": {
       "account": "Konto",
+      "login": "Logga in",
       "search": "Sök",
       "cart": "Kundvagn",
       "primary_navigation": "Primär navigering",
@@ -443,7 +444,8 @@
   "sections": {
     "before_after": {
       "not_enough_blocks": "För att visa före/efter jämförelse, lägg till fler block i sektionen.",
-      "percentage_shown": "Procentandel efter det visade fotot"
+      "percentage_shown": "Procentandel efter det visade fotot",
+      "cursor_accessibility_text": "Använd vänster- och högerpiltangenterna för att navigera mellan före och efter foton."
     },
     "countdown_timer": {
       "expires_accessibility_text": "Erbjudandet löper ut den {{expiration_date}}",

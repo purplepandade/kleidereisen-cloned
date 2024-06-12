@@ -1,10 +1,3 @@
-
-    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.css" />
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.js"></script> 
-
-
-
 <style>
   :root {
     --header-is-sticky: {% if section.settings.enable_sticky %}1{% else %}0{% endif %};
@@ -17,7 +10,7 @@
     --header-separation-border-color: {% if section.settings.show_separation_border %}{{ section.settings.color_scheme.settings.text_color.rgb }} / 0.15{% else %}0 0 0 / 0{% endif %};
 
     position: relative;
-    z-index: 5;
+    z-index: 4;
   }
 
   @media screen and (min-width: 700px) {
@@ -66,7 +59,7 @@
 </style>
 
 <height-observer variable="header">
-  <x-header class="header color-scheme color-scheme--{{ section.settings.color_scheme.id }}">
+  <x-header {% if section.settings.hide_on_scroll and section.settings.enable_sticky %}hide-on-scroll{% endif %} class="header color-scheme color-scheme--{{ section.settings.color_scheme.id }}">
     {%- comment -%}
     --------------------------------------------------------------------------------------------------------------------
     LOGO AREA
@@ -216,14 +209,21 @@
       {%- endfor -%}
 
       {%- if shop.customer_accounts_enabled -%}
-        <a href="{{ routes.account_url }}" class="sm-max:hidden">
+        <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" class="sm-max:hidden">
           <span class="sr-only">{{ 'header.general.open_account' | t }}</span>
 
           {%- if section.settings.show_icons -%}
             {%- render 'icon' with 'account', class: 'header__nav-icon' -%}
           {%- else -%}
             <span class="md:hidden">{%- render 'icon' with 'account', class: 'header__nav-icon' -%}</span>
-            <span class="h6 link-faded md-max:hidden">{{ 'header.general.account' | t }}</span>
+
+            <span class="h6 link-faded md-max:hidden">
+              {%- if customer -%}
+                {{- 'header.general.account' | t -}}
+              {%- else -%}
+                {{- 'header.general.login' | t -}}
+              {%- endif -%}
+            </span>
           {%- endif -%}
         </a>
       {%- endif -%}
@@ -268,7 +268,7 @@
 </height-observer>
 
 <script>
-  document.documentElement.style.setProperty('--header-height', `${Math.round(document.getElementById('shopify-section-{{ section.id }}').clientHeight)}px`);
+  document.documentElement.style.setProperty('--header-height', `${document.getElementById('shopify-section-{{ section.id }}').clientHeight.toFixed(2)}px`);
 </script>
 
 {% schema %}
@@ -288,6 +288,12 @@
       "id": "enable_sticky",
       "label": "t:sections.header.enable_sticky_header",
       "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_scroll",
+      "label": "t:sections.header.hide_on_scroll",
+      "default": false
     },
     {
       "type": "checkbox",

@@ -65,7 +65,7 @@
         {%- endif -%}
 
         {%- assign image = section.settings.image | default: collection.image -%}
-        {{- image | image_url: width: image.width | image_tag: is: is_attribute, widths: '300,400,500,600,700,800,900,1000,1200,1400,1600,1800,2000,2200,2400,2600,2800,3000,3200' -}}
+        {{- image | image_url: width: image.width | image_tag: is: is_attribute, fetchpriority: 'high', widths: '300,400,500,600,700,800,900,1000,1200,1400,1600,1800,2000,2200,2400,2600,2800,3000,3200' -}}
       </picture>
 
       <div class="prose text-center">
@@ -74,12 +74,14 @@
     </div>
   </collection-banner>
 {%- elsif collection_content != blank -%}
-  <div class="relative section-spacing section-spacing--tight">
-    <div class="container container--{{ section.settings.content_width }}">
-      {{- collection_breadcrumb -}}
+  <div class="color-scheme color-scheme--{{ section.settings.color_scheme.id }}">
+    <div class="relative section-spacing section-spacing--tight">
+      <div class="container container--{{ section.settings.content_width }}">
+        {{- collection_breadcrumb -}}
 
-      <div class="prose text-center">
-        {{- collection_content -}}
+        <div class="prose text-center">
+          {{- collection_content -}}
+        </div>
       </div>
     </div>
   </div>

@@ -70,6 +70,7 @@
   "header": {
     "general": {
       "account": "Обліковий запис",
+      "login": "Увійти",
       "search": "Пошук",
       "cart": "Кошик",
       "primary_navigation": "Навігація першого рівня",
@@ -448,7 +449,8 @@
   "sections": {
     "before_after": {
       "not_enough_blocks": "Щоб показати фото «до» й «після», додайте блоки в розділ.",
-      "percentage_shown": "Відсоток показаного фото «після»"
+      "percentage_shown": "Відсоток показаного фото «після»",
+      "cursor_accessibility_text": "Використовуйте ліву та праву стрілочки, щоб перемикатися між фотографіями до та після."
     },
     "countdown_timer": {
       "expires_accessibility_text": "Ці пропозиції закінчуються {{expiration_date}}",

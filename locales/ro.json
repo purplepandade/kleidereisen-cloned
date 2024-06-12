@@ -70,6 +70,7 @@
   "header": {
     "general": {
       "account": "Cont",
+      "login": "Conectează-te",
       "search": "Caută",
       "cart": "Coș",
       "primary_navigation": "Navigare principală",
@@ -448,7 +449,8 @@
   "sections": {
     "before_after": {
       "not_enough_blocks": "Pentru a afișa comparația dintre înainte și după, adaugă mai mult conținut în secțiune.",
-      "percentage_shown": "Procent afișat din imaginea „după”"
+      "percentage_shown": "Procent afișat din imaginea „după”",
+      "cursor_accessibility_text": "Utilizați tastele săgeată stânga și dreapta pentru a naviga între fotografiile înainte și după."
     },
     "countdown_timer": {
       "expires_accessibility_text": "Această ofertă expiră pe {{expiration_date}}",
