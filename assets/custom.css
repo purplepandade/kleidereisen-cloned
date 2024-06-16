@@ -1,0 +1,50 @@
+free-shipping-bar{
+    background: #4B4B11;
+}
+.free-shipping-bar .text-subdued{
+    color: #ffffff!important;
+}
+
+.success{
+    color:#196506;
+    font-weight: medium;
+}
+
+.neutral{
+    font-weight: bold;
+    color: #caca94;
+}
+
+.tooltip {
+    position: relative;
+    display: inline-block;
+    border-bottom: 1px dotted white; 
+  }
+  
+  .tooltip .tooltiptext {
+    visibility: hidden;
+    width: 150px;
+    background-color: white;
+    color: black;
+    text-align: center;
+    padding: 5px;
+    border-radius: 5px;
+    right: 0;
+    bottom: 1.2rem;
+    position: absolute;
+    z-index: 1;
+  }
+  
+  .tooltip:hover .tooltiptext {
+    visibility: visible;
+  }
+
+  .tooltip .icon{
+    color: #caca94;
+  }
+
+  @media screen and (min-width: 700px) {
+    cart-drawer .button-group {
+        gap: 0.50rem;
+    }
+}

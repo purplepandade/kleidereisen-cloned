@@ -86,8 +86,6 @@
     }
 
     handleKeys({key}){
-      console.log(key);
-
       if(!this.open){
         return
       }

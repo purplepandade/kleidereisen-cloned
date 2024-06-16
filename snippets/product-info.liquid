@@ -408,6 +408,45 @@ Supported variables
               endif
             -%}
 
+            {%- when 'accordion_contact' -%}
+              {% capture accordion_content %}
+              {% form 'contact' %}
+                {%- if form.posted_successfully? -%}
+                  {%- assign content = 'contact.form.success_message' | t -%}
+                  {%- render 'banner', status: 'success', content: content -%}
+                {%- endif -%}
+        
+                {%- if form.errors -%}
+                  {%- capture content -%}{{ form.errors.translated_fields[form.errors.first] | capitalize }} {{ form.errors.messages[form.errors.first] }}{%- endcapture -%}
+                  {%- render 'banner', status: 'error', content: content -%}
+                {%- endif -%}
+              
+                <div class="v-stack gap-2">
+                  <div class="fieldset-row">
+                  {%- assign label  = 'contact.form.name' | t -%}
+                  {%- render 'input', type: 'text', name: 'contact[name]', label: label, value: customer.name, required: true, autocomplete: 'name' -%}
+                  </div>
+                  {%- assign label  = 'contact.form.email' | t -%}
+                  {%- render 'input', type: 'text', name: 'contact[email]', label: label, value: customer.email, required: true, autocomplete: 'email' -%}
+
+                  {%- assign label  = 'contact.form.message' | t -%}
+                  {%- render 'input', type: 'text', name: 'contact[message]', label: label, required: true, multiline: 4-%}
+
+                  <input type="hidden" name="contact[product]" value="{{ product.url }}">
+
+                </div>
+                <div class="" style="padding-top: 1rem">
+                {% render 'button', type: "submit", content: "Absenden" %}
+                </div>
+              {% endform %}
+              {% endcapture %}
+              {%- liquid
+                assign accordion_title = block.settings.title | default: block.settings.page.title
+                if accordion_title != blank and accordion_content != blank
+                  render 'accordion', title: accordion_title, content: accordion_content, size: 'lg', icon: block.settings.icon, custom_icon: block.settings.custom_icon, block: block
+                endif
+              -%}
+
           {%- when 'feature_with_icon' -%}
             {%- if block.settings.text != blank or block.settings.icon != 'none' or block.settings.custom_icon != blank -%}
               {%- capture feature_content -%}

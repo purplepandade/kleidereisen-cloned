@@ -1,0 +1,167 @@
+{%- assign color_scheme_hash = section.settings.color_scheme.settings.background_gradient
+  | default: section.settings.color_scheme.settings.background
+  | md5
+-%}
+{% assign current_collection_id = collection.id %}
+
+{% if section.blocks.size > 0 %}
+  <div class="{% unless section.settings.remove_vertical_spacing %}section-spacing{% endunless %} color-scheme color-scheme--{{ section.settings.color_scheme.id }} color-scheme--bg-{{ color_scheme_hash }} {% if section.settings.separate_section_with_border %}bordered-section{% endif %}">
+    <div class="{% unless section.settings.remove_horizontal_spacing %}container{% endunless %}">
+      <div class="collection-tiles">
+        {% for block in section.blocks %}
+            {% assign is_active = false %}
+            {% if collections[block.settings.collection].id ==  current_collection_id %}
+                {% assign is_active = true %}
+            {% endif %}
+          <a href="{{ collections[block.settings.collection].url }}" class="collection-tile {% if is_active %}active{% endif %}">
+            {% if block.settings.image != blank %}
+              {{ block.settings.image | image_url: width: 500 | image_tag: class: 'collection-tile-image' }}
+              <div class="collection-tile-overlay"></div>
+            {% endif %}
+            {% if block.settings.title != blank %}
+              <div class="heading h2 bold">
+                {{ block.settings.title }}
+            </div>
+            {% endif %}
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+{% endif %}
+
+<style>
+.collection-tiles{
+    display: flex;
+    align-items: center;
+    height: 7rem;
+    gap: 1rem;
+    overflow-x: scroll;
+    padding-left: 1rem;
+}
+
+.collection-tile{
+    flex-basis: calc(50% - 1rem - 2px);
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+    outline-offset: 0.25rem;
+    border-radius: 0.5rem;
+    height: 5rem;
+}
+
+.collection-tile.active{
+    outline: 2px solid #699;
+}
+
+.collection-tile-image{
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.collection-tile-overlay{
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    background: black;
+    opacity: 0.3;
+}
+
+#shopify-section-{{ section.id }} .heading{
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+@media screen and (min-width: 700px) {
+    .collection-tiles {
+        display: grid;
+        height: auto;
+        gap: 1rem;
+        padding: 1rem;
+        grid-auto-rows: 5rem;
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .collection-tile{
+        height: 100%;
+    }
+}
+
+</style>
+
+{% schema %}
+{
+  "name": "Collection Tiles | PP",
+  "class": "shopify-section--collection-tiles",
+  "tag": "section",
+  "disabled_on": {
+    "groups": ["custom.overlay"]
+  },
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:global.colors.scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "checkbox",
+      "id": "separate_section_with_border",
+      "label": "t:global.section.separate_section_with_border",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "remove_vertical_spacing",
+      "label": "t:global.spacing.remove_vertical_spacing",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "remove_horizontal_spacing",
+      "label": "t:global.spacing.remove_horizontal_spacing",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "name": "Collection Tile",
+      "type": "tyle",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection Tiles | PP"
+    }
+  ]
+}
+{% endschema %}

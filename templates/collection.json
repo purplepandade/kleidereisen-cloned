@@ -1,1 +1,263 @@
-{"sections":{"rich_text_xhpVma":{"type":"rich-text","blocks":{"subheading_DqLGTD":{"type":"subheading","settings":{"text":"Du Brauchst eine <strong>Sonderanfertigung<\/strong> oder <strong>andere Maße<\/strong>? Ganz ohne Zusatzkosten"}},"button_3W8jmJ":{"type":"button","settings":{"style":"solid","text":"Kontakt aufnehmen","url":"shopify:\/\/pages\/kontakt","background":"#4b4b11","text_color":"#ffffff"}}},"block_order":["subheading_DqLGTD","button_3W8jmJ"],"custom_css":[".h6 {font-size: 15px;}"],"settings":{"color_scheme":"scheme-a1676d08-59f3-4c80-ac67-b359dad0e749","separate_section_with_border":true,"content_width":"sm","text_position":"center","remove_vertical_spacing":false}},"custom_liquid_q993qc":{"type":"custom-liquid","disabled":true,"custom_css":[".custom-section {display: flex; justify-content: center; max-height: 1000px;}",".text-and-button-container {display: flex; flex-direction: column; align-items: center;}",".text-container {text-align: center;}",".centered-text {font-size: 18px;}",".button-container {margin-top: 10px;}",".rounded-button {display: inline-block; padding: 10px 20px; border-radius: 5px; background-color: #f6bc68; color: #333; text-decoration: none;}","@media (max-width: 768px) {.text-and-button-container {padding: 10px; } .rounded-button {display: block; margin-top: 10px; }}"],"settings":{"color_scheme":"scheme-14f5bd78-93ad-4f23-b43c-2ed46920dc38","separate_section_with_border":true,"remove_vertical_spacing":false,"remove_horizontal_spacing":false,"liquid":"{% comment %}\n  Section mit zentriertem Text und abgerundetem Button mit Icon\n{% endcomment %}\n\n<div class=\"custom-section\">\n  <div class=\"text-and-button-container\">\n    <div class=\"text-container\">\n      <p class=\"centered-text\">Du Brauchst eine <strong>Sonderanfertigung<\/strong> oder <strong>andere Maße<\/strong>? <\/p>\n    <\/div>\n    <div class=\"button-container\">\n      <a href=\"https:\/\/kleidereisen.de\/pages\/kontakt\" class=\"rounded-button\"><i class=\"fa fa-star\"><\/i> <strong>Jetzt Kontakt aufnehmen<\/strong><\/a>\n    <\/div>\n  <\/div>\n<\/div>","text_alignment":"center"}},"collection-banner":{"type":"collection-banner","custom_css":[".h1 {font-weight: bold; font-size: 50px; text-align: left; padding-right: 100px;}",".collection-description {font-size: 25px;}"],"settings":{"color_scheme":"scheme-14f5bd78-93ad-4f23-b43c-2ed46920dc38","image":"{{ collection.metafields.custom.categorie_banner_main_picture.value }}","mobile_image":"{{ collection.metafields.custom._categorie_banner_main_picture_mobile_1125x140.value }}","image_size":"auto","allow_transparent_header":false,"reveal":true,"enable_parallax":true,"show_image":false,"show_collection_title":false,"show_collection_description":false,"show_breadcrumb":true,"content_width":"xl","overlay_color":"#000000","overlay_opacity":0}},"main":{"type":"main-collection","settings":{"color_scheme":"","hide_product_information":false,"products_per_page":48,"products_per_row_mobile":"2","products_size_desktop":"medium","show_grid_mode_selector":true,"horizontal_spacing_factor":1,"vertical_spacing_factor":1,"filter_layout":"sidebar","quick_links_menu":"","show_sort_by":true,"show_filters":true,"show_results_count":true,"show_filter_group_name":false,"show_filter_values_count":true,"open_filters_by_default":false}},"recently-viewed-products":{"type":"recently-viewed-products","settings":{"separate_section_with_border":true,"color_scheme":"","hide_product_information":false,"stack_products":false,"products_count":9,"products_per_row_mobile":"2","products_per_row_desktop":4,"horizontal_spacing_factor":1,"vertical_spacing_factor":1,"subheading":"","title":"Deine zuletzt angesehenen Produkte:","content":""}},"5ea2483c-a2cb-4b92-987c-620338b57e39":{"type":"rich-text","blocks":{"4b6f23eb-bf79-4128-a866-d7549fa34f0b":{"type":"heading","settings":{"text":"{{ collection.metafields.custom.categorie_seo_heading.value }}","heading_tag":"h1"}},"template--18443774820616__5ea2483c-a2cb-4b92-987c-620338b57e39-richtext-1":{"type":"richtext","settings":{"content":"{{ collection.metafields.custom.categorie_ceiling_seo_text | metafield_tag }}"}}},"block_order":["4b6f23eb-bf79-4128-a866-d7549fa34f0b","template--18443774820616__5ea2483c-a2cb-4b92-987c-620338b57e39-richtext-1"],"settings":{"color_scheme":"scheme-14f5bd78-93ad-4f23-b43c-2ed46920dc38","separate_section_with_border":true,"content_width":"sm","text_position":"start","remove_vertical_spacing":false}},"982046e3-ef82-457e-9495-ed9e0d482b20":{"type":"text-with-icons","blocks":{"template--18443774820616__982046e3-ef82-457e-9495-ed9e0d482b20-item-1":{"type":"item","settings":{"icon":"picto-delivery-truck","custom_icon":"shopify:\/\/shop_images\/FREE_DELIVERY_002_128X128_1d66fb87-0e68-417b-b63f-d8880ceff54d.png","icon_width":40,"mobile_icon_width":36,"title":"<strong>Kostenloser Versand ab 59€<\/strong>","content":"<p>Ab 59€ erhältst Du bei uns nationalen kostenlosen Versand. Wir versenden klimaneutral mit DHL.<\/p>"}},"template--18443774820616__982046e3-ef82-457e-9495-ed9e0d482b20-item-2":{"type":"item","settings":{"icon":"picto-customer-support","custom_icon":"shopify:\/\/shop_images\/CUSTOMER_SATIFACTORY_GUARANTEE_002_128X128_a2244752-1062-4e29-ae61-0c4205e0a3be.png","icon_width":40,"mobile_icon_width":36,"title":"<strong>Kleidereisen Zufriedenheitsgarantie<\/strong>","content":"<p>Deine Zufriedenheit ist das wichtigste für uns. Daher geben wir Dir 100 Tage Zeit die Produkte zu testen. <\/p>"}},"template--18443774820616__982046e3-ef82-457e-9495-ed9e0d482b20-item-3":{"type":"item","settings":{"icon":"picto-shield","custom_icon":"shopify:\/\/shop_images\/FREE_RETURNS_002_128X128_6515a840-6762-4468-b865-96ef03c298a7.png","icon_width":40,"mobile_icon_width":36,"title":"<strong>Kostenlose nationale retoure<\/strong>","content":"<p>Unsere Produkte passen doch nicht in Deine Wohnung? Bei uns kannst Du diese kostenlos 100 Tage lang zurückschicken.<\/p>"}},"05d26054-e96e-4826-b697-e488e66559a4":{"type":"item","settings":{"icon":"picto-award-gift","custom_icon":"shopify:\/\/shop_images\/PERSONAL_CUSTOMER_SERVICE_002_128X128_405dd908-5d01-4edc-9db2-28b3c3338b0a.png","icon_width":40,"mobile_icon_width":36,"title":"<strong>Persönlicher Kundenservice<\/strong>","content":"<p>Deine Kleiderstange braucht eine Erweiterung oder Du hast ein eigenes DIY Projekt? Wir helfen Dir gerne jederzeit bei Fragen und Anliegen weiter!<\/p>"}}},"block_order":["template--18443774820616__982046e3-ef82-457e-9495-ed9e0d482b20-item-1","template--18443774820616__982046e3-ef82-457e-9495-ed9e0d482b20-item-2","template--18443774820616__982046e3-ef82-457e-9495-ed9e0d482b20-item-3","05d26054-e96e-4826-b697-e488e66559a4"],"settings":{"color_scheme":"scheme-7d3480f1-61df-472e-840b-88de0ecacdbd","separate_section_with_border":true,"stack_on_mobile":false,"icon_color":"","text_color":"","text_alignment":"center"}}},"order":["rich_text_xhpVma","custom_liquid_q993qc","collection-banner","main","recently-viewed-products","5ea2483c-a2cb-4b92-987c-620338b57e39","982046e3-ef82-457e-9495-ed9e0d482b20"]}
+{
+  "sections": {
+    "collection_tiles_BEJVzV": {
+      "type": "collection-tiles",
+      "blocks": {
+        "tyle_rCLbFE": {
+          "type": "tyle",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Rohrmoebel_f7667fd9-d289-4307-af0a-8f78c0790223.png",
+            "title": "Test",
+            "collection": "alle-kleiderstangen-schwarz"
+          }
+        },
+        "tyle_kDHxNi": {
+          "type": "tyle",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Kleiderstange_Eingang.jpg",
+            "title": "BAD",
+            "collection": "badezimmer"
+          }
+        },
+        "tyle_eLDpaj": {
+          "type": "tyle",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/FlanschSilber-Filzpad_868c56a2-3110-491e-9f28-6b1879712356.jpg",
+            "title": "DIY",
+            "collection": "diy"
+          }
+        }
+      },
+      "block_order": [
+        "tyle_rCLbFE",
+        "tyle_kDHxNi",
+        "tyle_eLDpaj"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": true,
+        "remove_vertical_spacing": false,
+        "remove_horizontal_spacing": false
+      }
+    },
+    "rich_text_xhpVma": {
+      "type": "rich-text",
+      "blocks": {
+        "subheading_DqLGTD": {
+          "type": "subheading",
+          "settings": {
+            "text": "Du Brauchst eine <strong>Sonderanfertigung<\/strong> oder <strong>andere Maße<\/strong>? Ganz ohne Zusatzkosten"
+          }
+        },
+        "button_3W8jmJ": {
+          "type": "button",
+          "settings": {
+            "style": "solid",
+            "text": "Kontakt aufnehmen",
+            "url": "shopify:\/\/pages\/kontakt",
+            "background": "#4b4b11",
+            "text_color": "#ffffff"
+          }
+        }
+      },
+      "block_order": [
+        "subheading_DqLGTD",
+        "button_3W8jmJ"
+      ],
+      "custom_css": [
+        ".h6 {font-size: 15px;}"
+      ],
+      "settings": {
+        "color_scheme": "scheme-a1676d08-59f3-4c80-ac67-b359dad0e749",
+        "separate_section_with_border": true,
+        "content_width": "sm",
+        "text_position": "center",
+        "remove_vertical_spacing": false
+      }
+    },
+    "custom_liquid_q993qc": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "custom_css": [
+        ".custom-section {display: flex; justify-content: center; max-height: 1000px;}",
+        ".text-and-button-container {display: flex; flex-direction: column; align-items: center;}",
+        ".text-container {text-align: center;}",
+        ".centered-text {font-size: 18px;}",
+        ".button-container {margin-top: 10px;}",
+        ".rounded-button {display: inline-block; padding: 10px 20px; border-radius: 5px; background-color: #f6bc68; color: #333; text-decoration: none;}",
+        "@media (max-width: 768px) {.text-and-button-container {padding: 10px; } .rounded-button {display: block; margin-top: 10px; }}"
+      ],
+      "settings": {
+        "color_scheme": "scheme-14f5bd78-93ad-4f23-b43c-2ed46920dc38",
+        "separate_section_with_border": true,
+        "remove_vertical_spacing": false,
+        "remove_horizontal_spacing": false,
+        "liquid": "{% comment %}\n  Section mit zentriertem Text und abgerundetem Button mit Icon\n{% endcomment %}\n\n<div class=\"custom-section\">\n  <div class=\"text-and-button-container\">\n    <div class=\"text-container\">\n      <p class=\"centered-text\">Du Brauchst eine <strong>Sonderanfertigung<\/strong> oder <strong>andere Maße<\/strong>? <\/p>\n    <\/div>\n    <div class=\"button-container\">\n      <a href=\"https:\/\/kleidereisen.de\/pages\/kontakt\" class=\"rounded-button\"><i class=\"fa fa-star\"><\/i> <strong>Jetzt Kontakt aufnehmen<\/strong><\/a>\n    <\/div>\n  <\/div>\n<\/div>",
+        "text_alignment": "center"
+      }
+    },
+    "collection-banner": {
+      "type": "collection-banner",
+      "custom_css": [
+        ".h1 {font-weight: bold; font-size: 50px; text-align: left; padding-right: 100px;}",
+        ".collection-description {font-size: 25px;}"
+      ],
+      "settings": {
+        "color_scheme": "scheme-14f5bd78-93ad-4f23-b43c-2ed46920dc38",
+        "image": "{{ collection.metafields.custom.categorie_banner_main_picture.value }}",
+        "mobile_image": "{{ collection.metafields.custom._categorie_banner_main_picture_mobile_1125x140.value }}",
+        "image_size": "auto",
+        "allow_transparent_header": false,
+        "reveal": true,
+        "enable_parallax": true,
+        "show_image": false,
+        "show_collection_title": false,
+        "show_collection_description": false,
+        "show_breadcrumb": true,
+        "content_width": "xl",
+        "overlay_color": "#000000",
+        "overlay_opacity": 0
+      }
+    },
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "color_scheme": "",
+        "hide_product_information": false,
+        "products_per_page": 48,
+        "products_per_row_mobile": "2",
+        "products_size_desktop": "medium",
+        "show_grid_mode_selector": true,
+        "horizontal_spacing_factor": 1,
+        "vertical_spacing_factor": 1,
+        "filter_layout": "sidebar",
+        "quick_links_menu": "",
+        "show_sort_by": true,
+        "show_filters": true,
+        "show_results_count": true,
+        "show_filter_group_name": false,
+        "show_filter_values_count": true,
+        "open_filters_by_default": false
+      }
+    },
+    "recently-viewed-products": {
+      "type": "recently-viewed-products",
+      "settings": {
+        "separate_section_with_border": true,
+        "color_scheme": "",
+        "hide_product_information": false,
+        "stack_products": false,
+        "products_count": 9,
+        "products_per_row_mobile": "2",
+        "products_per_row_desktop": 4,
+        "horizontal_spacing_factor": 1,
+        "vertical_spacing_factor": 1,
+        "subheading": "",
+        "title": "Deine zuletzt angesehenen Produkte:",
+        "content": ""
+      }
+    },
+    "5ea2483c-a2cb-4b92-987c-620338b57e39": {
+      "type": "rich-text",
+      "blocks": {
+        "4b6f23eb-bf79-4128-a866-d7549fa34f0b": {
+          "type": "heading",
+          "settings": {
+            "text": "{{ collection.metafields.custom.categorie_seo_heading.value }}",
+            "heading_tag": "h1"
+          }
+        },
+        "template--18443774820616__5ea2483c-a2cb-4b92-987c-620338b57e39-richtext-1": {
+          "type": "richtext",
+          "settings": {
+            "content": "{{ collection.metafields.custom.categorie_ceiling_seo_text | metafield_tag }}"
+          }
+        }
+      },
+      "block_order": [
+        "4b6f23eb-bf79-4128-a866-d7549fa34f0b",
+        "template--18443774820616__5ea2483c-a2cb-4b92-987c-620338b57e39-richtext-1"
+      ],
+      "settings": {
+        "color_scheme": "scheme-14f5bd78-93ad-4f23-b43c-2ed46920dc38",
+        "separate_section_with_border": true,
+        "content_width": "sm",
+        "text_position": "start",
+        "remove_vertical_spacing": false
+      }
+    },
+    "982046e3-ef82-457e-9495-ed9e0d482b20": {
+      "type": "text-with-icons",
+      "blocks": {
+        "template--18443774820616__982046e3-ef82-457e-9495-ed9e0d482b20-item-1": {
+          "type": "item",
+          "settings": {
+            "icon": "picto-delivery-truck",
+            "custom_icon": "shopify:\/\/shop_images\/FREE_DELIVERY_002_128X128_1d66fb87-0e68-417b-b63f-d8880ceff54d.png",
+            "icon_width": 40,
+            "mobile_icon_width": 36,
+            "title": "<strong>Kostenloser Versand ab 59€<\/strong>",
+            "content": "<p>Ab 59€ erhältst Du bei uns nationalen kostenlosen Versand. Wir versenden klimaneutral mit DHL.<\/p>"
+          }
+        },
+        "template--18443774820616__982046e3-ef82-457e-9495-ed9e0d482b20-item-2": {
+          "type": "item",
+          "settings": {
+            "icon": "picto-customer-support",
+            "custom_icon": "shopify:\/\/shop_images\/CUSTOMER_SATIFACTORY_GUARANTEE_002_128X128_a2244752-1062-4e29-ae61-0c4205e0a3be.png",
+            "icon_width": 40,
+            "mobile_icon_width": 36,
+            "title": "<strong>Kleidereisen Zufriedenheitsgarantie<\/strong>",
+            "content": "<p>Deine Zufriedenheit ist das wichtigste für uns. Daher geben wir Dir 100 Tage Zeit die Produkte zu testen. <\/p>"
+          }
+        },
+        "template--18443774820616__982046e3-ef82-457e-9495-ed9e0d482b20-item-3": {
+          "type": "item",
+          "settings": {
+            "icon": "picto-shield",
+            "custom_icon": "shopify:\/\/shop_images\/FREE_RETURNS_002_128X128_6515a840-6762-4468-b865-96ef03c298a7.png",
+            "icon_width": 40,
+            "mobile_icon_width": 36,
+            "title": "<strong>Kostenlose nationale retoure<\/strong>",
+            "content": "<p>Unsere Produkte passen doch nicht in Deine Wohnung? Bei uns kannst Du diese kostenlos 100 Tage lang zurückschicken.<\/p>"
+          }
+        },
+        "05d26054-e96e-4826-b697-e488e66559a4": {
+          "type": "item",
+          "settings": {
+            "icon": "picto-award-gift",
+            "custom_icon": "shopify:\/\/shop_images\/PERSONAL_CUSTOMER_SERVICE_002_128X128_405dd908-5d01-4edc-9db2-28b3c3338b0a.png",
+            "icon_width": 40,
+            "mobile_icon_width": 36,
+            "title": "<strong>Persönlicher Kundenservice<\/strong>",
+            "content": "<p>Deine Kleiderstange braucht eine Erweiterung oder Du hast ein eigenes DIY Projekt? Wir helfen Dir gerne jederzeit bei Fragen und Anliegen weiter!<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "template--18443774820616__982046e3-ef82-457e-9495-ed9e0d482b20-item-1",
+        "template--18443774820616__982046e3-ef82-457e-9495-ed9e0d482b20-item-2",
+        "template--18443774820616__982046e3-ef82-457e-9495-ed9e0d482b20-item-3",
+        "05d26054-e96e-4826-b697-e488e66559a4"
+      ],
+      "settings": {
+        "color_scheme": "scheme-7d3480f1-61df-472e-840b-88de0ecacdbd",
+        "separate_section_with_border": true,
+        "stack_on_mobile": false,
+        "icon_color": "",
+        "text_color": "",
+        "text_alignment": "center"
+      }
+    }
+  },
+  "order": [
+    "collection_tiles_BEJVzV",
+    "rich_text_xhpVma",
+    "custom_liquid_q993qc",
+    "collection-banner",
+    "main",
+    "recently-viewed-products",
+    "5ea2483c-a2cb-4b92-987c-620338b57e39",
+    "982046e3-ef82-457e-9495-ed9e0d482b20"
+  ]
+}

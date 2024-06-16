@@ -720,7 +720,27 @@
         "placeholder": "t:theme_settings.cart.free_shipping_bar_minimum_amount_placeholder",
         "info": "t:theme_settings.cart.free_shipping_bar_minimum_amount_info",
         "default": "50"
+      },
+      {
+        "type": "text",
+        "id": "shipping_price",
+        "label": "Shipping Price",
+        "info": "Enter Free Shipping Price in Cents",
+        "default": "499"
+      },
+      {
+        "type": "richtext",
+        "id": "tooltip_shipping",
+        "label": "Tooltip Shipping",
+        "info": "Shipping Tooltip Content"
+      },
+      {
+        "type": "richtext",
+        "id": "tooltip_returns",
+        "label": "Tooltip Returns",
+        "info": "Returns Tooltip Content"
       }
+      
     ]
   },
   {
