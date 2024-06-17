@@ -48,3 +48,11 @@ free-shipping-bar{
         gap: 0.50rem;
     }
 }
+
+cart-drawer .button-group {
+  justify-content: center;
+}
+
+.cart-drawer .button-group > *:not(.product-payment){
+  margin-bottom: 12px!important;
+}
