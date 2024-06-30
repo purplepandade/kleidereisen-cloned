@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev": "shopify theme dev --theme-editor-sync --live-reload hot-reload --store kleidereisen --port=8081"
+    "dev": "shopify theme dev --theme-editor-sync --live-reload off --store kleidereisen --port=8081"
   },
   "keywords": [],
   "author": "PurplePanda Ecom",

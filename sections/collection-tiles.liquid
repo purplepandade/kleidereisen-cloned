@@ -3,102 +3,236 @@
   | md5
 -%}
 {% assign current_collection_id = collection.id %}
+{%- assign carousel_id = 'carousel-' | append: section.id -%}
+
 
 {% if section.blocks.size > 0 %}
   <div class="{% unless section.settings.remove_vertical_spacing %}section-spacing{% endunless %} color-scheme color-scheme--{{ section.settings.color_scheme.id }} color-scheme--bg-{{ color_scheme_hash }} {% if section.settings.separate_section_with_border %}bordered-section{% endif %}">
     <div class="{% unless section.settings.remove_horizontal_spacing %}container{% endunless %}">
-      <div class="collection-tiles">
+      {% capture carousel_content %}
         {% for block in section.blocks %}
-            {% assign is_active = false %}
-            {% if collections[block.settings.collection].id ==  current_collection_id %}
-                {% assign is_active = true %}
-            {% endif %}
-          <a href="{{ collections[block.settings.collection].url }}" class="collection-tile {% if is_active %}active{% endif %}">
+          {% assign is_active = false %}
+          {% if collections[block.settings.collection].id == current_collection_id %}
+            {% assign is_active = true %}
+          {% endif %}
+          <a
+            href="{{ collections[block.settings.collection].url }}"
+            class="collection-tile {% if is_active %}active{% endif %}"
+          >
             {% if block.settings.image != blank %}
               {{ block.settings.image | image_url: width: 500 | image_tag: class: 'collection-tile-image' }}
+            {% endif %}
+
+            {% if block.settings.desktop_image != blank %}
+              {{
+                block.settings.desktop_image
+                | image_url: width: 500
+                | image_tag: class: 'collection-tile-image desktop-image'
+              }}
+            {% endif %}
+
+            {% if block.settings.use_overlay %}
               <div class="collection-tile-overlay"></div>
             {% endif %}
+
             {% if block.settings.title != blank %}
               <div class="heading h2 bold">
                 {{ block.settings.title }}
-            </div>
+              </div>
             {% endif %}
-        </a>
+          </a>
         {% endfor %}
-      </div>
+
+        {% for block in section.blocks %}
+          {% assign is_active = false %}
+          {% if collections[block.settings.collection].id == current_collection_id %}
+            {% assign is_active = true %}
+          {% endif %}
+          <a
+            href="{{ collections[block.settings.collection].url }}"
+            class="collection-tile {% if is_active %}active{% endif %}"
+          >
+            {% if block.settings.image != blank %}
+              {{ block.settings.image | image_url: width: 500 | image_tag: class: 'collection-tile-image' }}
+            {% endif %}
+
+            {% if block.settings.desktop_image != blank %}
+              {{
+                block.settings.desktop_image
+                | image_url: width: 500
+                | image_tag: class: 'collection-tile-image desktop-image'
+              }}
+            {% endif %}
+
+            {% if block.settings.use_overlay %}
+              <div class="collection-tile-overlay"></div>
+            {% endif %}
+
+            {% if block.settings.title != blank %}
+              <div class="heading h2 bold">
+                {{ block.settings.title }}
+              </div>
+            {% endif %}
+          </a>
+        {% endfor %}
+
+        {% for block in section.blocks %}
+          {% assign is_active = false %}
+          {% if collections[block.settings.collection].id == current_collection_id %}
+            {% assign is_active = true %}
+          {% endif %}
+          <a
+            href="{{ collections[block.settings.collection].url }}"
+            class="collection-tile {% if is_active %}active{% endif %}"
+          >
+            {% if block.settings.image != blank %}
+              {{ block.settings.image | image_url: width: 500 | image_tag: class: 'collection-tile-image' }}
+            {% endif %}
+
+            {% if block.settings.desktop_image != blank %}
+              {{
+                block.settings.desktop_image
+                | image_url: width: 500
+                | image_tag: class: 'collection-tile-image desktop-image'
+              }}
+            {% endif %}
+
+            {% if block.settings.use_overlay %}
+              <div class="collection-tile-overlay"></div>
+            {% endif %}
+
+            {% if block.settings.title != blank %}
+              <div class="heading h2 bold">
+                {{ block.settings.title }}
+              </div>
+            {% endif %}
+          </a>
+        {% endfor %}
+      {% endcapture %}
+
+      
+        <div class="{% if section.settings.show_controls %}floating-controls-container floating-controls-container--inside floating-controls-container--on-hover{% endif %}">
+          {%- assign carousel_id = 'carousel-' | append: section.id -%}
+          <scroll-carousel id="{{ carousel_id }}" group-cells allow-drag class="scroll-carousel scroll-area bleed snap-x">
+            {{ carousel_content }}
+          </scroll-carousel>
+          {% if section.settings.show_controls %}
+          <button is="carousel-prev-button" type="button" class="prev-next-button prev-next-button--prev circle-button circle-button--lg hover:animate-icon-inline" aria-controls="{{ carousel_id }}" disabled>
+            <span class="sr-only">{{ 'general.accessibility.previous' | t }}</span>
+            {%- render 'icon' with 'arrow-left', direction_aware: true -%}
+          </button>
+
+          <button is="carousel-next-button" type="button" class="prev-next-button prev-next-button--next circle-button circle-button--lg hover:animate-icon-inline" aria-controls="{{ carousel_id }}">
+            <span class="sr-only">{{ 'general.accessibility.next' | t }}</span>
+            {%- render 'icon' with 'arrow-right', direction_aware: true -%}
+          </button>
+        {% endif %}
+        </div>
+
     </div>
   </div>
 {% endif %}
 
 <style>
-.collection-tiles{
-    display: flex;
-    align-items: center;
-    height: 7rem;
-    gap: 1rem;
-    overflow-x: scroll;
-    padding-left: 1rem;
-}
-
-.collection-tile{
-    flex-basis: calc(50% - 1rem - 2px);
-    flex-shrink: 0;
-    position: relative;
-    overflow: hidden;
-    outline-offset: 0.25rem;
-    border-radius: 0.5rem;
-    height: 5rem;
-}
-
-.collection-tile.active{
-    outline: 2px solid #699;
-}
-
-.collection-tile-image{
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 0;
-    bottom: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-.collection-tile-overlay{
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 0;
-    bottom: 0;
-    width: 100%;
-    height: 100%;
-    background: black;
-    opacity: 0.3;
-}
-
-#shopify-section-{{ section.id }} .heading{
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100%;
-}
-
-@media screen and (min-width: 700px) {
-    .collection-tiles {
-        display: grid;
+    .collection-tiles{
+        display: flex;
+        align-items: center;
         height: auto;
         gap: 1rem;
-        padding: 1rem;
-        grid-auto-rows: 5rem;
-        grid-template-columns: repeat(3, 1fr);
+        overflow-x: scroll;
+        padding-left: 1rem;
     }
 
+    .collection-tiles::-webkit-scrollbar {
+      display: none;
+    }
     .collection-tile{
+        flex-shrink: 0;
+        position: relative;
+        overflow: hidden;
+        outline-offset: 0.25rem;
+        border-radius: 0.5rem;
+        height: 7rem;
+        scroll-snap-align: start;
+    }
+
+    .collection-tile.active{
+        outline: 2px solid #699;
+    }
+
+    .collection-tile-image{
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .collection-tile-overlay{
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        width: 100%;
+        height: 100%;
+        background: black;
+        opacity: 0.3;
+    }
+
+    #shopify-section-{{ section.id }} .heading{
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
         height: 100%;
     }
-}
 
+    @media screen and (max-width: 700px) {
+      .collection-tile .desktop-image{
+          display: none;
+      }
+  }
+
+
+    #shopify-section-{{ section.id }} .scroll-carousel{
+    gap: 1rem;
+    display: flex;
+    padding-block-start: 10px;
+    padding-block-end: 10px;
+
+    }
+
+    #shopify-section-{{ section.id }} .scroll-carousel .collection-tile{
+      flex-basis: var(--collection-list-item-size, calc(100% / var(--collection-list-items-per-row)  - var(--collection-list-gap, 0px) * (var(--collection-list-items-per-row)  - 1) / var(--collection-list-items-per-row)));
+    }
+
+    #shopify-section-{{ section.id }}{
+      --collection-list-item-size: unset;
+      --collection-list-items-per-row: 3;
+    }
+
+
+    @media screen and (min-width: 700px) {
+      .collection-tiles {
+          display: grid;
+          height: auto;
+          gap: 1rem;
+          padding: 1rem;
+          grid-auto-rows: 5rem;
+          grid-template-columns: repeat(8, 1fr);
+      }
+
+      .collection-tile{
+          height: 7rem;
+      }
+
+      #shopify-section-{{ section.id }}{
+        --collection-list-items-per-row: 8;
+      }
+  }
 </style>
 
 {% schema %}
@@ -133,7 +267,13 @@
       "id": "remove_horizontal_spacing",
       "label": "t:global.spacing.remove_horizontal_spacing",
       "default": false
-    }
+    },
+    {
+      "type": "checkbox",
+      "id": "show_controls",
+      "label": "Show Controls",
+      "default": true
+    },
   ],
   "blocks": [
     {
@@ -144,6 +284,17 @@
           "type": "image_picker",
           "id": "image",
           "label": "Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "desktop_image",
+          "label": "Desktop Image"
+        },
+        {
+          "type": "checkbox",
+          "id": "use_overlay",
+          "label": "Use Overlay",
+          "default": true
         },
         {
           "type": "text",
