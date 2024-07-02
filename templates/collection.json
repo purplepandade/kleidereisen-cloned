@@ -1,45 +1,14 @@
+/*
+* ------------------------------------------------------------
+* IMPORTANT: The contents of this file are auto-generated.
+*
+* This file may be updated by the Shopify admin theme editor
+* or related systems. Please exercise caution as any changes
+* made to this file may be overwritten.
+* ------------------------------------------------------------
+*/
 {
   "sections": {
-    "collection_tiles_BEJVzV": {
-      "type": "collection-tiles",
-      "blocks": {
-        "tyle_rCLbFE": {
-          "type": "tyle",
-          "settings": {
-            "image": "shopify:\/\/shop_images\/Rohrmoebel_f7667fd9-d289-4307-af0a-8f78c0790223.png",
-            "title": "Test",
-            "collection": "alle-kleiderstangen-schwarz"
-          }
-        },
-        "tyle_kDHxNi": {
-          "type": "tyle",
-          "settings": {
-            "image": "shopify:\/\/shop_images\/Kleiderstange_Eingang.jpg",
-            "title": "BAD",
-            "collection": "badezimmer"
-          }
-        },
-        "tyle_eLDpaj": {
-          "type": "tyle",
-          "settings": {
-            "image": "shopify:\/\/shop_images\/FlanschSilber-Filzpad_868c56a2-3110-491e-9f28-6b1879712356.jpg",
-            "title": "DIY",
-            "collection": "diy"
-          }
-        }
-      },
-      "block_order": [
-        "tyle_rCLbFE",
-        "tyle_kDHxNi",
-        "tyle_eLDpaj"
-      ],
-      "settings": {
-        "color_scheme": "",
-        "separate_section_with_border": true,
-        "remove_vertical_spacing": false,
-        "remove_horizontal_spacing": false
-      }
-    },
     "rich_text_xhpVma": {
       "type": "rich-text",
       "blocks": {
@@ -94,6 +63,51 @@
         "remove_horizontal_spacing": false,
         "liquid": "{% comment %}\n  Section mit zentriertem Text und abgerundetem Button mit Icon\n{% endcomment %}\n\n<div class=\"custom-section\">\n  <div class=\"text-and-button-container\">\n    <div class=\"text-container\">\n      <p class=\"centered-text\">Du Brauchst eine <strong>Sonderanfertigung<\/strong> oder <strong>andere Maße<\/strong>? <\/p>\n    <\/div>\n    <div class=\"button-container\">\n      <a href=\"https:\/\/kleidereisen.de\/pages\/kontakt\" class=\"rounded-button\"><i class=\"fa fa-star\"><\/i> <strong>Jetzt Kontakt aufnehmen<\/strong><\/a>\n    <\/div>\n  <\/div>\n<\/div>",
         "text_alignment": "center"
+      }
+    },
+    "collection_tiles_BEJVzV": {
+      "type": "collection-tiles",
+      "blocks": {
+        "tyle_rCLbFE": {
+          "type": "tyle",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Rohrmoebel_f7667fd9-d289-4307-af0a-8f78c0790223.png",
+            "desktop_image": "shopify:\/\/shop_images\/Karl.jpg",
+            "use_overlay": true,
+            "title": "W",
+            "collection": "alle-kleiderstangen-schwarz"
+          }
+        },
+        "tyle_kDHxNi": {
+          "type": "tyle",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Kleiderstange_Eingang.jpg",
+            "use_overlay": true,
+            "title": "BAD",
+            "collection": "badezimmer"
+          }
+        },
+        "tyle_eLDpaj": {
+          "type": "tyle",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/FlanschSilber-Filzpad_868c56a2-3110-491e-9f28-6b1879712356.jpg",
+            "use_overlay": true,
+            "title": "DIY",
+            "collection": "diy"
+          }
+        }
+      },
+      "block_order": [
+        "tyle_rCLbFE",
+        "tyle_kDHxNi",
+        "tyle_eLDpaj"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": true,
+        "remove_vertical_spacing": false,
+        "remove_horizontal_spacing": false,
+        "show_controls": true
       }
     },
     "collection-banner": {
@@ -251,9 +265,9 @@
     }
   },
   "order": [
-    "collection_tiles_BEJVzV",
     "rich_text_xhpVma",
     "custom_liquid_q993qc",
+    "collection_tiles_BEJVzV",
     "collection-banner",
     "main",
     "recently-viewed-products",
