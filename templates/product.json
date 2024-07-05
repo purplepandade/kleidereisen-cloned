@@ -1,3 +1,12 @@
+/*
+* ------------------------------------------------------------
+* IMPORTANT: The contents of this file are auto-generated.
+*
+* This file may be updated by the Shopify admin theme editor
+* or related systems. Please exercise caution as any changes
+* made to this file may be overwritten.
+* ------------------------------------------------------------
+*/
 {
   "sections": {
     "main": {
@@ -7,26 +16,6 @@
           "type": "title",
           "settings": {
             "heading_tag": "h3"
-          }
-        },
-        "new_inventory_UNTYtk": {
-          "type": "new-inventory",
-          "settings": {
-            "inventory_available_text": "Auf Lager | in 1-3 Werktagen bei dir!",
-            "inventory_low_stock_text": "Nur noch wenige vorhanden",
-            "inventory_not_available_text": "Aktuell nicht auf Lager",
-            "show_date": true,
-            "show_date_wenig": true,
-            "time_offset": "1",
-            "liefertage": 3,
-            "inventory_font_size": 14,
-            "inventory_justify_content": "flex-start",
-            "inventory_low_stock_threshold": 35,
-            "new_inventory_margin_top": 1,
-            "new_inventory_margin_bottom": 1,
-            "new_inventory_auf_lager_color": "#74D2B4",
-            "new_inventory_wenig_auf_lager_color": "#FFA500",
-            "new_inventory_nicht_auf_lager_color": "#FF4500"
           }
         },
         "text_QVjwwz": {
@@ -155,11 +144,32 @@
         },
         "inventory_99jnGr": {
           "type": "inventory",
+          "disabled": true,
           "settings": {
             "show_in_stock_quantity": false,
             "low_inventory_threshold": 0,
             "show_progress_bar": false,
             "progress_bar_max_value": 50
+          }
+        },
+        "new_inventory_UNTYtk": {
+          "type": "new-inventory",
+          "settings": {
+            "inventory_available_text": "Auf Lager | Lieferung bis",
+            "inventory_low_stock_text": "Nur noch wenige vorhanden",
+            "inventory_not_available_text": "Aktuell nicht auf Lager",
+            "show_date": true,
+            "show_date_wenig": true,
+            "time_offset": "1",
+            "liefertage": 3,
+            "inventory_font_size": 14,
+            "inventory_justify_content": "flex-start",
+            "inventory_low_stock_threshold": 35,
+            "new_inventory_margin_top": 1,
+            "new_inventory_margin_bottom": 1,
+            "new_inventory_auf_lager_color": "#74d2b4",
+            "new_inventory_wenig_auf_lager_color": "#ffa500",
+            "new_inventory_nicht_auf_lager_color": "#ff4500"
           }
         },
         "buy_buttons": {
@@ -326,7 +336,6 @@
       },
       "block_order": [
         "1fd16d19-321d-4bfa-99ba-49dff434d5bc",
-        "new_inventory_UNTYtk",
         "text_QVjwwz",
         "d1cb42eb-90b1-4e73-a657-194f1cc9deaa",
         "b3eac17a-677b-4eb5-b227-1775c37b27d8",
@@ -341,6 +350,7 @@
         "7edb2177-a560-4aaf-9501-893605b9fdab",
         "quantity_selector",
         "inventory_99jnGr",
+        "new_inventory_UNTYtk",
         "buy_buttons",
         "liquid_9eTBpk",
         "description",
