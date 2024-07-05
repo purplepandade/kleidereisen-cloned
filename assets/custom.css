@@ -30,7 +30,7 @@ free-shipping-bar {
   padding: 5px;
   border-radius: 5px;
   right: auto;
-  left: 0;
+  left: -150px;
   bottom: 1.2rem;
   position: absolute;
   z-index: 1;
