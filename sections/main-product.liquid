@@ -37,23 +37,32 @@
   }
 </style>
 
-{%- assign color_scheme_hash = section.settings.color_scheme.settings.background_gradient | default: section.settings.color_scheme.settings.background | md5 -%}
+{%- assign color_scheme_hash = section.settings.color_scheme.settings.background_gradient
+  | default: section.settings.color_scheme.settings.background
+  | md5
+-%}
 
 <div class="section-spacing section-spacing--tight color-scheme color-scheme--{{ section.settings.color_scheme.id }} color-scheme--bg-{{ color_scheme_hash }}">
   <div class="container {% unless section.settings.container_size == 'full' %}container--{{ section.settings.container_size }}{% endunless %}">
     <div class="product">
       {%- if product.media.size > 0 -%}
         {%- render 'product-gallery',
-            product: product,
-            desktop_layout: section.settings.desktop_media_layout,
-            mobile_controls: section.settings.mobile_controls,
-            enable_media_autoplay: section.settings.enable_media_autoplay,
-            enable_video_looping: section.settings.enable_video_looping,
-            enable_image_zoom: section.settings.enable_image_zoom,
-            max_image_zoom_level: section.settings.max_image_zoom_level -%}
+          product: product,
+          desktop_layout: section.settings.desktop_media_layout,
+          mobile_controls: section.settings.mobile_controls,
+          enable_media_autoplay: section.settings.enable_media_autoplay,
+          enable_video_looping: section.settings.enable_video_looping,
+          enable_image_zoom: section.settings.enable_image_zoom,
+          max_image_zoom_level: section.settings.max_image_zoom_level
+        -%}
       {%- endif -%}
 
-      {%- render 'product-info', product: product, center_basic_info: section.settings.center_basic_info, has_content_below_gallery: has_content_below_gallery, update_url: true -%}
+      {%- render 'product-info',
+        product: product,
+        center_basic_info: section.settings.center_basic_info,
+        has_content_below_gallery: has_content_below_gallery,
+        update_url: true
+      -%}
 
       {%- comment -%}On Prestige, some content may be on the left part below the product gallery{%- endcomment -%}
       {%- if has_content_below_gallery -%}
@@ -68,7 +77,13 @@
                 {%- if product.description != blank -%}
                   {%- if block.settings.collapse_content -%}
                     {%- assign accordion_title = 'product.general.description' | t -%}
-                    {%- render 'accordion', title: accordion_title, content: product.description, prose_content: true, size: 'lg', block: block -%}
+                    {%- render 'accordion',
+                      title: accordion_title,
+                      content: product.description,
+                      prose_content: true,
+                      size: 'lg',
+                      block: block
+                    -%}
                   {%- else -%}
                     <div class="product-content-below-gallery__description prose">
                       {{- product.description -}}
@@ -86,8 +101,8 @@
                   endif
                 -%}
 
-                {%- when 'accordion_contact' -%}
-                  {% capture accordion_content %}
+              {%- when 'accordion_contact' -%}
+                {% capture accordion_content %}
                   {% form 'contact' %}
                     {%- if form.posted_successfully? -%}
                       {%- assign content = 'contact.form.success_message' | t -%}
@@ -100,6 +115,13 @@
                     {%- endif -%}
                   
                     <div class="v-stack gap-2">
+
+                      {% if block.settings.text != blank %}
+                          <div>
+                            {{ block.settings.text }}
+                          </div>
+                      {% endif %}
+
                       <div class="fieldset-row">
                       {%- assign label  = 'contact.form.name' | t -%}
                       {%- render 'input', type: 'text', name: 'contact[name]', label: label, value: customer.name, required: true, autocomplete: 'name' -%}
@@ -118,12 +140,12 @@
                     </div>
                   {% endform %}
                   {% endcapture %}
-                  {%- liquid
-                    assign accordion_title = block.settings.title | default: block.settings.page.title
-                    if accordion_title != blank and accordion_content != blank
-                      render 'accordion', title: accordion_title, content: accordion_content, size: 'lg', icon: block.settings.icon, custom_icon: block.settings.custom_icon, block: block
-                    endif
-                  -%}
+                {%- liquid
+                  assign accordion_title = block.settings.title | default: block.settings.page.title
+                  if accordion_title != blank and accordion_content != blank
+                    render 'accordion', title: accordion_title, content: accordion_content, size: 'lg', icon: block.settings.icon, custom_icon: block.settings.custom_icon, block: block
+                  endif
+                -%}
 
               {%- when 'complementary_products' -%}
                 {%- render 'complementary-products', product: product, block: block -%}
@@ -143,14 +165,25 @@
       <div class="h-stack gap-6">
         {%- if product.media.size > 0 -%}
           <variant-media widths="60,120,180" form="{{ form_id }}">
-            {%- assign default_media = product.selected_or_first_available_variant.media | default: product.featured_media -%}
-            {{- default_media | image_url: width: default_media.width | image_tag: loading: 'lazy', sizes: '60px', widths: '60,120,180' -}}
+            {%- assign default_media = product.selected_or_first_available_variant.media
+              | default: product.featured_media
+            -%}
+            {{-
+              default_media
+              | image_url: width: default_media.width
+              | image_tag: loading: 'lazy', sizes: '60px', widths: '60,120,180'
+            -}}
           </variant-media>
         {%- endif -%}
 
         <div class="v-stack">
           <span class="h6">{{ product.title }}</span>
-          {%- render 'price-list', variant: product.selected_or_first_available_variant, form_id: form_id, hide_unit_price: true, context: 'card' -%}
+          {%- render 'price-list',
+            variant: product.selected_or_first_available_variant,
+            form_id: form_id,
+            hide_unit_price: true,
+            context: 'card'
+          -%}
         </div>
       </div>
     </div>
@@ -177,10 +210,10 @@
 {%- endif -%}
 
 {%- comment -%}
-IMPLEMENTATION NOTE: Shopify does not currently allows to render a given section within the context of a given product. However,
-when rendering the quick buy drawers/popovers, we want to be able to re-use the merchant's choices (such as the selector type). This
-is however only possible by rendering the whole product page, and extracting the relevant part. Here, we therefore render the
-quick buy information in a template, that will be extracted in JS, which ensures it is not visible in the main product page
+  IMPLEMENTATION NOTE: Shopify does not currently allows to render a given section within the context of a given product. However,
+  when rendering the quick buy drawers/popovers, we want to be able to re-use the merchant's choices (such as the selector type). This
+  is however only possible by rendering the whole product page, and extracting the relevant part. Here, we therefore render the
+  quick buy information in a template, that will be extracted in JS, which ensures it is not visible in the main product page
 {%- endcomment -%}
 {%- render 'product-quick-buy', product: product -%}
 
@@ -204,7 +237,7 @@ quick buy information in a template, that will be extracted in JS, which ensures
   "class": "shopify-section--main-product",
   "tag": "section",
   "settings": [
-   {
+    {
       "type": "color_scheme",
       "id": "color_scheme",
       "label": "t:global.colors.scheme",
@@ -357,6 +390,164 @@ quick buy information in a template, that will be extracted in JS, which ensures
   "blocks": [
     {
       "type": "@app"
+    },
+    {
+      "type": "new-inventory",
+      "name": "Inventar",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "header",
+          "content": "Texte"
+        },
+        {
+          "type": "text",
+          "id": "inventory_available_text",
+          "label": "Auf Lager",
+          "default": "Auf Lager | in 1-3 Werktagen bei dir!"
+        },
+        {
+          "type": "text",
+          "id": "inventory_low_stock_text",
+          "label": "Wenig auf Lager",
+          "default": "Nur noch wenige vorhanden"
+        },
+        {
+          "type": "text",
+          "id": "inventory_not_available_text",
+          "label": "Nicht auf Lager",
+          "default": "Aktuell nicht auf Lager"
+        },
+        {
+          "type": "header",
+          "content": "Lieferdatum"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_date",
+          "label": "Lieferdatum anzeigen",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_date_wenig",
+          "label": "Lieferdatum anzeigen",
+          "default": true,
+          "info": "Für wenig auf Lager"
+        },
+        {
+          "type": "select",
+          "id": "time_offset",
+          "label": "Zeitzone",
+          "options": [
+            {
+              "value": "1",
+              "label": "Winterzeit"
+            },
+            {
+              "value": "2",
+              "label": "Sommerzeit"
+            }
+          ],
+          "default": "1"
+        },
+        {
+          "type": "range",
+          "id": "liefertage",
+          "label": "Liefertage",
+          "min": 1,
+          "max": 20,
+          "step": 1,
+          "unit": "day",
+          "default": 3
+        },
+        {
+          "type": "header",
+          "content": "Generelle Settings"
+        },
+        {
+            "type": "range",
+            "id": "inventory_font_size",
+            "label": "Schriftgröße",
+            "min": 10,
+            "max": 20,
+            "step": 0.5,
+            "default": 14,
+            "unit": "px"
+          },
+          {
+            "type": "select",
+            "id": "inventory_justify_content",
+            "label": "Positionierung",
+            "options": [
+              {
+                "value": "flex-start",
+                "label": "Links"
+              },
+              {
+                "value": "center",
+                "label": "Mitte"
+              },
+              {
+                "value": "flex-end",
+                "label": "Rechts"
+              }
+            ],
+            "default": "flex-start"
+          },
+        {
+          "type": "range",
+          "id": "inventory_low_stock_threshold",
+          "label": "Wenig auf Lager",
+          "info": "Diese Zahl bestimmt, ab wann der Low Stock angezeigt wird",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 35
+        },
+        {
+          "type": "range",
+          "id": "new_inventory_margin_top",
+          "label": "Abstand oben",
+          "min": -5,
+          "max": 10,
+          "unit": "rem",
+          "step": 0.5,
+          "default": 1
+        },
+        {
+          "type": "range",
+          "id": "new_inventory_margin_bottom",
+          "label": "Abstand unten",
+          "min": -5,
+          "max": 10,
+          "unit": "rem",
+          "step": 0.5,
+          "default": 1
+        },
+        {
+          "type": "header",
+          "content": "Farb Einstellungen"
+        },
+        {
+          "type": "color",
+          "id": "new_inventory_auf_lager_color",
+          "label": "Auf Lager",
+          "default": "#74D2B4"
+        },
+        {
+          "type": "color",
+          "id": "new_inventory_wenig_auf_lager_color",
+          "label": "Wenig auf Lager",
+          "default": "#FFA500"
+        },
+        {
+          "type": "color",
+          "id": "new_inventory_nicht_auf_lager_color",
+          "label": "Nicht auf Lager",
+          "default": "#FF4500"
+        }
+      ]
     },
     {
       "type": "vendor",
@@ -1913,6 +2104,13 @@ quick buy information in a template, that will be extracted in JS, which ensures
           "id": "title",
           "label": "t:global.text.title",
           "default": "Title"
+        },
+
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text above Field",
+          "default": "<p>Du hast Fragen zum Produkt?</p>"
         }
       ]
     },

@@ -9,6 +9,26 @@
             "heading_tag": "h3"
           }
         },
+        "new_inventory_UNTYtk": {
+          "type": "new-inventory",
+          "settings": {
+            "inventory_available_text": "Auf Lager | in 1-3 Werktagen bei dir!",
+            "inventory_low_stock_text": "Nur noch wenige vorhanden",
+            "inventory_not_available_text": "Aktuell nicht auf Lager",
+            "show_date": true,
+            "show_date_wenig": true,
+            "time_offset": "1",
+            "liefertage": 3,
+            "inventory_font_size": 14,
+            "inventory_justify_content": "flex-start",
+            "inventory_low_stock_threshold": 35,
+            "new_inventory_margin_top": 1,
+            "new_inventory_margin_bottom": 1,
+            "new_inventory_auf_lager_color": "#74D2B4",
+            "new_inventory_wenig_auf_lager_color": "#FFA500",
+            "new_inventory_nicht_auf_lager_color": "#FF4500"
+          }
+        },
         "text_QVjwwz": {
           "type": "text",
           "disabled": true,
@@ -299,12 +319,14 @@
           "settings": {
             "show_below_gallery": false,
             "icon": "picto-mailbox",
-            "title": "Kontaktiere uns"
+            "title": "Kontaktiere uns",
+            "text": "<p>Du hast Fragen zum Produkt?<\/p>"
           }
         }
       },
       "block_order": [
         "1fd16d19-321d-4bfa-99ba-49dff434d5bc",
+        "new_inventory_UNTYtk",
         "text_QVjwwz",
         "d1cb42eb-90b1-4e73-a657-194f1cc9deaa",
         "b3eac17a-677b-4eb5-b227-1775c37b27d8",

@@ -215,23 +215,26 @@
         </div>
 
         <div class="h-stack justify-between">
-          <div class="">Versandkosten DE</div>
-          <div class="h-stack gap-1">{% if free_shipping %} {{ checkmark_icon }} <span class="neutral">Kostenlos</span>{% else %}<span class="neutral">{{ shipping_price | money }}</span>{% endif %}
-        
-          {% if tooltip_shipping != blank %}
+          <div class="h-stack gap-1">
+            {% if tooltip_shipping != blank %}
               {{ tooltip_shipping }}
           {% endif %}
+            Versandkosten DE</div>
+          <div class="h-stack gap-1">{% if free_shipping %}<span class="neutral">Kostenlos</span> {{ checkmark_icon }}{% else %}<span class="neutral">{{ shipping_price | money }}</span>{% endif %}
+        
+
 
         </div>
         </div>
 
         <div class="h-stack justify-between">
-          <div class="">Retouren</div>
-          <div class="h-stack gap-1">{{ checkmark_icon }} <span class="neutral">Kostenlos</span>
+          <div class="h-stack gap-1">
+            {% if tooltip_returns != blank %}
+              {{ tooltip_returns }}
+            {% endif %}  
+            Retouren</div>
+          <div class="h-stack gap-1"><span class="neutral">Kostenlos</span> {{ checkmark_icon }} 
         
-          {% if tooltip_returns != blank %}
-            {{ tooltip_returns }}
-        {% endif %}
 
         </div>
         </div>

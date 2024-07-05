@@ -408,6 +408,9 @@ Supported variables
               endif
             -%}
 
+            {% when 'new-inventory' %}
+              {%render 'new-inventory', product: product, block: block %}
+
             {%- when 'accordion_contact' -%}
               {% capture accordion_content %}
               {% form 'contact' %}
@@ -422,6 +425,13 @@ Supported variables
                 {%- endif -%}
               
                 <div class="v-stack gap-2">
+
+                  {% if block.settings.text != blank %}
+                    <div>
+                      {{ block.settings.text }}
+                    </div>
+                {% endif %}
+
                   <div class="fieldset-row">
                   {%- assign label  = 'contact.form.name' | t -%}
                   {%- render 'input', type: 'text', name: 'contact[name]', label: label, value: customer.name, required: true, autocomplete: 'name' -%}
