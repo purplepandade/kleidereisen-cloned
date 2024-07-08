@@ -13,14 +13,13 @@
   "sections": {
     "bcbfde39-9047-448b-8335-3d0b80661cce": {
       "type": "countdown-condensed",
-      "disabled": true,
       "settings": {
         "color_scheme": "scheme-7d3480f1-61df-472e-840b-88de0ecacdbd",
-        "content": "<strong>Neue FARBE: SILBER<\/strong>",
+        "content": "<strong>Launch-Rabatt: 12% Auf Alle Produke<\/strong>",
         "link_text": "",
         "link_url": "",
-        "expiration_date": "2024-04-20 16:00",
-        "expiration_behavior": "hide",
+        "expiration_date": "2024-07-14 23:59",
+        "expiration_behavior": "leave",
         "desktop_justification": "center"
       }
     },
