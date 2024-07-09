@@ -10,7 +10,7 @@
         class="container"
       {% endunless %}
     >
-      <div class="h-stack justify-center">
+      <div class="h-stack justify-center gap-6">
         {%- for block in section.blocks -%}
             {% if block.settings.code != blank %}
                 <div>{{ block.settings.code }}</div>
