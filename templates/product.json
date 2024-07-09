@@ -398,7 +398,7 @@
         "link_icon_WHJdiC": {
           "type": "link_icon",
           "settings": {
-            "code": "<div\n    data-pp-message\n    data-pp-style-layout=\"text\"\n    data-pp-style-logo-type=\"alternative\"\n    data-pp-style-text-color=\"black\"\n    data-pp-amount=\"{{product.selected_variant.price | divided_by: 100}}\">\n<\/div>",
+            "code": "",
             "link_klarna": false,
             "link_paypal": true,
             "icon": "picto-award-gift",

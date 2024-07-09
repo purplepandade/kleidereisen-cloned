@@ -19,7 +19,7 @@
               <a href="{{ block.settings.url | default: '#' }}" class="h-stack gap-2">
             {% else %}
               <div
-                class="h-stack gap-2"
+                class="h-stack gap-2 relative"
                 {% if block.settings.link_klarna %}
                   data-link-klarna
                 {% endif %}
@@ -40,7 +40,7 @@
             {% endif %}
 
             {% if block.settings.link_paypal %}
-                <div class="hidden" paypal-container>
+                <div paypal-container>
                     <div
                         data-pp-message
                         data-pp-amount="{{ product.price }}">
@@ -109,6 +109,17 @@
 })
 
 </script>
+
+<style>
+#shopify-section-{{ section.id }} [paypal-container]{
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    opacity: 0;
+}
+</style>
   
 {% schema %}
 {
@@ -157,6 +168,12 @@
           "type": "checkbox",
           "id": "link_klarna",
           "label": "Link to Klarna Box",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "link_paypal",
+          "label": "Link to Paypal Box",
           "default": false
         },
         {
