@@ -15,7 +15,7 @@
             {% if block.settings.code != blank %}
                 <div>{{ block.settings.code }}</div>
                 {% else %}
-                <div class="h-stack gap-2">
+                <a href="{{ block.settings.url | default: '#' }}" class="h-stack gap-2">
                     {%- if block.settings.custom_icon != blank -%}
                       {%- capture sizes -%}{{ block.settings.icon_width }}px{%- endcapture -%}
                       {%- capture widths -%}{{ block.settings.icon_width }}, {{ block.settings.icon_width | times: 2 | at_most: block.settings.custom_icon.width }}{%- endcapture -%}
@@ -40,7 +40,7 @@
                     {% if block.settings.text != blank %}
                       <div class="text-lg">{{ block.settings.text }}</div>
                     {% endif %}
-                  </div>
+                  </a>
             {% endif %}
         {%- endfor -%}
       </div>
