@@ -413,11 +413,23 @@
             "text": "Paypal Ratenzahlung m",
             "url": ""
           }
+        },
+        "link_icon_YetibP": {
+          "type": "link_icon",
+          "settings": {
+            "code": "<klarna-placement\n  data-key=\"top-strip-promotion-badge\"\n  data-locale=\"de-DE\"\n><\/klarna-placement>",
+            "icon": "picto-award-gift",
+            "icon_width": 24,
+            "mobile_icon_width": 24,
+            "text": "",
+            "url": ""
+          }
         }
       },
       "block_order": [
         "link_icon_qhWrd4",
-        "link_icon_WHJdiC"
+        "link_icon_WHJdiC",
+        "link_icon_YetibP"
       ],
       "settings": {
         "color_scheme": "",
