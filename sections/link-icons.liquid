@@ -12,42 +12,104 @@
     >
       <div class="h-stack justify-center gap-6">
         {%- for block in section.blocks -%}
-            {% if block.settings.code != blank %}
-                <div>{{ block.settings.code }}</div>
-                {% else %}
-                <a href="{{ block.settings.url | default: '#' }}" class="h-stack gap-2">
-                    {%- if block.settings.custom_icon != blank -%}
-                      {%- capture sizes -%}{{ block.settings.icon_width }}px{%- endcapture -%}
-                      {%- capture widths -%}{{ block.settings.icon_width }}, {{ block.settings.icon_width | times: 2 | at_most: block.settings.custom_icon.width }}{%- endcapture -%}
-                      {%- capture style -%}--image-mobile-max-width: {{ block.settings.mobile_icon_width }}px; --image-max-width: {{ block.settings.icon_width }}px{%- endcapture -%}
-                      {{-
-                        block.settings.custom_icon
-                        | image_url: width: block.settings.custom_icon.width
-                        | image_tag: loading: 'lazy', sizes: sizes, widths: widths, class: 'constrained-image', style: style
-                      -}}
-                    {%- else -%}
-                      <div style="{% render 'surface', text_color: section.settings.icon_color %}">
-                        {%- render 'icon' with block.settings.icon,
-                          width: block.settings.mobile_icon_width,
-                          class: 'sm:hidden'
-                        -%}
-                        {%- render 'icon' with block.settings.icon,
-                          width: block.settings.icon_width,
-                          class: 'hidden sm:block'
-                        -%}
-                      </div>
-                    {%- endif -%}
-                    {% if block.settings.text != blank %}
-                      <div class="text-sm">{{ block.settings.text }}</div>
-                    {% endif %}
-                  </a>
+          {% if block.settings.code != blank %}
+            <div>{{ block.settings.code }}</div>
+          {% else %}
+            {% if block.settings.url != blank %}
+              <a href="{{ block.settings.url | default: '#' }}" class="h-stack gap-2">
+            {% else %}
+              <div
+                class="h-stack gap-2"
+                {% if block.settings.link_klarna %}
+                  data-link-klarna
+                {% endif %}
+
+                {% if block.settings.link_paypal %}
+                    data-link-paypal
+                  {% endif %}
+              >
             {% endif %}
+
+            {% if block.settings.link_klarna %}
+              <div class="hidden">
+                <klarna-placement
+                  data-key="top-strip-promotion-badge"
+                  data-locale="de-DE"
+                ></klarna-placement>
+              </div>
+            {% endif %}
+
+            {% if block.settings.link_paypal %}
+                <div class="hidden" paypal-container>
+                    <div
+                        data-pp-message
+                        data-pp-amount="{{ product.price }}">
+                      </div>
+                </div>
+              {% endif %}
+
+
+
+            {%- if block.settings.custom_icon != blank -%}
+              {%- capture sizes -%}{{ block.settings.icon_width }}px{%- endcapture -%}
+              {%- capture widths -%}{{ block.settings.icon_width }}, {{ block.settings.icon_width | times: 2 | at_most: block.settings.custom_icon.width }}{%- endcapture -%}
+              {%- capture style -%}--image-mobile-max-width: {{ block.settings.mobile_icon_width }}px; --image-max-width: {{ block.settings.icon_width }}px{%- endcapture -%}
+              {{-
+                block.settings.custom_icon
+                | image_url: width: block.settings.custom_icon.width
+                | image_tag: loading: 'lazy', sizes: sizes, widths: widths, class: 'constrained-image', style: style
+              -}}
+            {%- else -%}
+              <div style="{% render 'surface', text_color: section.settings.icon_color %}">
+                {%- render 'icon' with block.settings.icon,
+                  width: block.settings.mobile_icon_width,
+                  class: 'sm:hidden'
+                -%}
+                {%- render 'icon' with block.settings.icon,
+                  width: block.settings.icon_width,
+                  class: 'hidden sm:block'
+                -%}
+              </div>
+            {%- endif -%}
+            {% if block.settings.text != blank %}
+              <div class="text-sm">{{ block.settings.text }}</div>
+            {% endif %}
+            {% if block.settings.url != blank %}
+              </a>
+            {% else %}
+              </div>
+            {% endif %}
+          {% endif %}
         {%- endfor -%}
       </div>
     </div>
   </div>
 {%- endif -%}
 
+<script>
+  document.addEventListener('DOMContentLoaded', (event) => {
+    let klarnaLinks = document.querySelectorAll('[data-link-klarna]');
+    klarnaLinks.forEach((link) => {
+        link.addEventListener('click', (e) => {
+            let klarnaPlacement =  document.querySelector('klarna-placement');
+            const shadowRoot = klarnaPlacement.shadowRoot;
+            const button = shadowRoot.querySelector('button'); // Adjust the selector as necessary to target the button
+            button.click();
+        })
+    });
+  });
+
+  let paypalLinks = document.querySelectorAll('[data-link-paypal]');
+  paypalLinks.forEach((link) => {
+    link.addEventListener('click', (e) => {
+        let ppContainer = document.querySelector('[paypal-container]');
+        let iframe = ppContainer.querySelector('[data-pp-message] iframe');
+        console.log(iframe.contentWindow.querySelector('.message__logo-container'));
+    })
+})
+
+</script>
+  
 {% schema %}
 {
   "name": "Link Icons | PP",
@@ -90,6 +152,12 @@
           "type": "liquid",
           "id": "code",
           "label": "HTML / JS Code"
+        },
+        {
+          "type": "checkbox",
+          "id": "link_klarna",
+          "label": "Link to Klarna Box",
+          "default": false
         },
         {
           "type": "select",

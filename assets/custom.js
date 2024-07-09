@@ -35,7 +35,6 @@
       this.slides = this.querySelectorAll('.modal-content .modal-slide[data-slide-index]');
       this.slideContent = this.querySelector('.modal-popup-image-container');
       this.content = this.querySelector('.modal-popup-container');
-      console.log(this.slides);
     }
 
     connectedCallback(){
@@ -114,8 +113,6 @@ prevItem() {
     
     selectSlide(index = 0){
       this.currentSlide = index;
-      console.log(index);
-      console.log(this.slides[index]);
       let image
       let videoObj
       if (this.slides[index].querySelector('.modal-image-container video')){
@@ -124,7 +121,6 @@ prevItem() {
        image = this.slides[index].querySelector('.modal-image-container img').cloneNode(true);
         
       }
-      console.log(image);
 
       this.slideContent.innerHTML = "";
       this.slideContent.appendChild(image);
@@ -158,9 +154,6 @@ prevItem() {
 
     //Remove Duplicates
     let removedDuplicates = [...new Set(adjacentIndices)];
-      console.log(removedDuplicates);
-
-
     let mobileGridContainer = this.querySelector('.modal-container [data-inspiration] .mansory-grid-mini');
       adjacentIndices.forEach(index => {
           let imageContainer = this.slides[index].querySelector('.modal-image-container').cloneNode(true);
