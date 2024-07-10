@@ -297,8 +297,18 @@
             "border_color": ""
           }
         },
+        "accordion_contact_byYEY4": {
+          "type": "accordion_contact",
+          "settings": {
+            "show_below_gallery": false,
+            "icon": "picto-mailbox",
+            "title": "Andere Größe benötigt?",
+            "text": "<p>Schicke uns gerne eine Anfrage und wir melden uns bei Dir - Ganz ohne extra Kosten:<\/p>"
+          }
+        },
         "4f0b685a-a4d4-4df4-acd5-1d9e4d0ee74a": {
           "type": "text",
+          "disabled": true,
           "settings": {
             "text": "<h6>Andere Maße benötigt? <a href=\"\/pages\/kontakt\" target=\"_blank\" title=\"KONTAKT\">Hier Kontakt aufnehmen.<\/a><\/h6>"
           }
@@ -322,15 +332,6 @@
             "stretch": true,
             "background": "#caca94",
             "text_color": "#1c1c1c"
-          }
-        },
-        "accordion_contact_byYEY4": {
-          "type": "accordion_contact",
-          "settings": {
-            "show_below_gallery": false,
-            "icon": "picto-mailbox",
-            "title": "Kontaktiere uns",
-            "text": "<p>Du hast Fragen zum Produkt?<\/p>"
           }
         }
       },
@@ -363,10 +364,10 @@
         "72747786-ebe8-43c1-8d65-a07258847fe5",
         "22f47b78-4128-4953-ac89-85d43c3b5e91",
         "f51f1b5d-8dcb-4ecb-8381-ddba0abfb582",
+        "accordion_contact_byYEY4",
         "4f0b685a-a4d4-4df4-acd5-1d9e4d0ee74a",
         "button_gWyQqF",
-        "button_ytYqN7",
-        "accordion_contact_byYEY4"
+        "button_ytYqN7"
       ],
       "custom_css": [
         ".button {background-color: #efefef; border-radius: 15px;}",

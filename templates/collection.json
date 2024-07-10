@@ -63,7 +63,7 @@
           "type": "tyle",
           "settings": {
             "desktop_image": "shopify:\/\/shop_images\/Karl.jpg",
-            "use_overlay": true,
+            "use_overlay": false,
             "title": "W",
             "collection": "alle-kleiderstangen-schwarz"
           }
@@ -92,6 +92,7 @@
         "tyle_kDHxNi",
         "tyle_eLDpaj"
       ],
+      "disabled": true,
       "settings": {
         "color_scheme": "",
         "separate_section_with_border": true,

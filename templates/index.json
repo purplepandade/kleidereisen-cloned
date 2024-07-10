@@ -6,15 +6,15 @@
         "image_YzdJMA": {
           "type": "image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/BannerDesktop5.11.png",
-            "mobile_image": "shopify:\/\/shop_images\/BannerMobile5.11.png",
+            "image": "shopify:\/\/shop_images\/Ab_sofort_verfuegbar_Kleiderstangen_mit_Holzregal.png",
+            "mobile_image": "shopify:\/\/shop_images\/Untitled_design.jpg",
             "subheading": "",
             "title": "",
             "mobile_text_position": "place-self-end-center text-center",
             "desktop_text_position": "sm:place-self-end-center sm:text-center",
             "content_max_width": 780,
             "button_1_text": "JETZT ENTDECKEN",
-            "button_1_link": "shopify:\/\/collections\/kleiderstangen-silber",
+            "button_1_link": "shopify:\/\/collections\/holz",
             "button_1_style": "solid",
             "button_1_background": "#4b4b11",
             "button_1_text_color": "#ffffff",
@@ -243,6 +243,35 @@
         "separate_section_with_border": true,
         "remove_vertical_spacing": false,
         "remove_horizontal_spacing": false
+      }
+    },
+    "featured_collections_477WfA": {
+      "type": "featured-collections",
+      "blocks": {
+        "collection_hRRTTW": {
+          "type": "collection",
+          "settings": {
+            "collection": "holz",
+            "products_count": 8,
+            "title": "Kleiderstangen mit Holz",
+            "link_url": "",
+            "link_text": "Jetzt entdecken"
+          }
+        }
+      },
+      "block_order": [
+        "collection_hRRTTW"
+      ],
+      "settings": {
+        "color_scheme": "scheme-a1676d08-59f3-4c80-ac67-b359dad0e749",
+        "separate_section_with_border": true,
+        "hide_product_information": false,
+        "stack_products": false,
+        "products_per_row_mobile": "2",
+        "products_per_row_desktop": 4,
+        "horizontal_spacing_factor": 1,
+        "vertical_spacing_factor": 1,
+        "subheading": "Jetzt neu im Shop"
       }
     },
     "28d3caa6-f5f4-4613-a280-0068334fcc90": {
@@ -810,6 +839,7 @@
     "slideshow",
     "countdown_UBcJtt",
     "1703940859de621e10",
+    "featured_collections_477WfA",
     "28d3caa6-f5f4-4613-a280-0068334fcc90",
     "512c2286-797c-461a-b4a6-e5fd3eeeb2f0",
     "eafb40fb-4865-4f08-a35b-8f14a806f02a",
