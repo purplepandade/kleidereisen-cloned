@@ -389,6 +389,49 @@
         "max_image_zoom_level": 3
       }
     },
+    "link_icons_VDC6gL": {
+      "type": "link-icons",
+      "blocks": {
+        "link_icon_WHJdiC": {
+          "type": "link_icon",
+          "settings": {
+            "code": "",
+            "link_klarna": false,
+            "link_paypal": true,
+            "icon": "picto-award-gift",
+            "custom_icon": "shopify:\/\/shop_images\/paypal.png",
+            "icon_width": 24,
+            "mobile_icon_width": 24,
+            "text": "In 30 Tagen bezahlen",
+            "url": ""
+          }
+        },
+        "link_icon_YetibP": {
+          "type": "link_icon",
+          "settings": {
+            "code": "",
+            "link_klarna": true,
+            "link_paypal": false,
+            "icon": "picto-award-gift",
+            "custom_icon": "shopify:\/\/shop_images\/Untitled_design_4.png",
+            "icon_width": 52,
+            "mobile_icon_width": 48,
+            "text": "In 30 Tagen bezahlen",
+            "url": ""
+          }
+        }
+      },
+      "block_order": [
+        "link_icon_WHJdiC",
+        "link_icon_YetibP"
+      ],
+      "settings": {
+        "color_scheme": "scheme-7d3480f1-61df-472e-840b-88de0ecacdbd",
+        "separate_section_with_border": true,
+        "remove_vertical_spacing": false,
+        "remove_horizontal_spacing": false
+      }
+    },
     "masonry_pp_bTzTzD": {
       "type": "masonry-pp",
       "settings": {
@@ -1312,6 +1355,7 @@
   },
   "order": [
     "main",
+    "link_icons_VDC6gL",
     "masonry_pp_bTzTzD",
     "ss_payment_icons_X9jGjq",
     "9f314136-efbb-4f8f-af06-df2ac48f1315",

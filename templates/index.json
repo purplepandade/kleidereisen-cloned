@@ -1,12 +1,3 @@
-/*
-* ------------------------------------------------------------
-* IMPORTANT: The contents of this file are auto-generated.
-*
-* This file may be updated by the Shopify admin theme editor
-* or related systems. Please exercise caution as any changes
-* made to this file may be overwritten.
-* ------------------------------------------------------------
-*/
 {
   "sections": {
     "slideshow": {
@@ -573,7 +564,7 @@
         "products_per_row_desktop": 4,
         "horizontal_spacing_factor": 1,
         "vertical_spacing_factor": 1,
-        "subheading": ""
+        "subheading": "NEUE KOLLEKTION"
       }
     },
     "171025852068b756c7": {
@@ -819,6 +810,29 @@
         "button_link": "shopify:\/\/blogs\/news\/rohrmoebel-selber-bauen",
         "button_text": "Zu allen artikeln"
       }
+    },
+    "link_icons_j4NWE7": {
+      "type": "link-icons",
+      "blocks": {
+        "link_icon_7w9Feq": {
+          "type": "link_icon",
+          "settings": {
+            "icon": "picto-award-gift",
+            "icon_width": 24,
+            "mobile_icon_width": 24,
+            "text": "Gratis geschenk"
+          }
+        }
+      },
+      "block_order": [
+        "link_icon_7w9Feq"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": true,
+        "remove_vertical_spacing": false,
+        "remove_horizontal_spacing": false
+      }
     }
   },
   "order": [
@@ -836,6 +850,7 @@
     "92a15bd3-3027-41fa-bf2d-6a114e60ac76",
     "bb577d58-4660-4418-a4e4-5610d15d0c66",
     "165039316790653dfc",
-    "9b6fc4c3-5271-4f4e-b734-93a3e405d33a"
+    "9b6fc4c3-5271-4f4e-b734-93a3e405d33a",
+    "link_icons_j4NWE7"
   ]
 }

@@ -2,63 +2,74 @@
 
 <html class="no-js" lang="{{ request.locale.iso_code }}" dir="{% render 'direction' %}">
   <head>
-	{% render 'pandectes-rules' %}
+    <!-- Google Tag Manager -->
+    <script>
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s),
+          dl = l != 'dataLayer' ? '&l=' + l : '';
+        j.async = true;
+        j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, 'script', 'dataLayer', 'GTM-KJZGCPZ');
+    </script>
+    <!-- End Google Tag Manager -->
 
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-KJZGCPZ');</script>
-<!-- End Google Tag Manager -->
+    <!-- Start ProfitMetrics - GA4  - (v1) -->
 
-<!-- Start ProfitMetrics - GA4  - (v1) -->
+    <script>
+      function _pm_executeGtag() {
+        const scriptExists = document.querySelector('script[src^="https://www.googletagmanager.com/gtag/js?id="]');
 
-<script>
-  function _pm_executeGtag() {
-    const scriptExists = document.querySelector('script[src^="https://www.googletagmanager.com/gtag/js?id="]');
+        if (scriptExists) {
+          window.dataLayer = window.dataLayer || [];
+          function gtag() {
+            dataLayer.push(arguments);
+          }
 
-    if (scriptExists) {
-      
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){ dataLayer.push(arguments); }
+          gtag('config', 'G-RXEJG4CF2R');
+          gtag('config', 'G-RV0571Q83L');
+        } else {
+          const script = document.createElement('script');
+          script.async = true;
+          script.id = 'profitmetrics-ga4-script-G-RXEJG4CF2R';
+          script.src = 'https://www.googletagmanager.com/gtag/js?id=G-RXEJG4CF2R';
+          document.head.appendChild(script);
 
-  gtag('config', 'G-RXEJG4CF2R');
-  gtag('config', 'G-RV0571Q83L');
+          script.addEventListener('load', function () {
+            window.dataLayer = window.dataLayer || [];
+            function gtag() {
+              dataLayer.push(arguments);
+            }
 
-    } else {
-      const script = document.createElement('script');
-      script.async = true;
-      script.id = 'profitmetrics-ga4-script-G-RXEJG4CF2R';
-      script.src = 'https://www.googletagmanager.com/gtag/js?id=G-RXEJG4CF2R';
-      document.head.appendChild(script);
+            gtag('config', 'G-RXEJG4CF2R');
+            gtag('config', 'G-RV0571Q83L');
+          });
+        }
+      }
 
-      script.addEventListener('load', function() {
-        
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){ dataLayer.push(arguments); }
+      _pm_executeGtag();
+    </script>
 
-  gtag('config', 'G-RXEJG4CF2R');
-  gtag('config', 'G-RV0571Q83L');
+    <!-- End ProfitMetrics - GA4  - (v1) -->
 
-      });
-    }
-  }
-
-
-  _pm_executeGtag();
-</script>
-
-<!-- End ProfitMetrics - GA4  - (v1) -->
-
-
-    
-	
-	
+    {% render 'pandectes-rules' %}
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, height=device-height, minimum-scale=1.0, maximum-scale=5.0">
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, height=device-height, minimum-scale=1.0, maximum-scale=5.0"
+    >
 
-    <title>{% if page_title == blank %}{{ shop.name }}{% else %}{{ page_title }}{% if current_page != 1 %} &ndash; {{ 'general.page' | t: page: current_page }}{% endif %}{% endif %}</title>
+    <title>
+      {% if page_title == blank -%}
+        {{- shop.name -}}
+      {%- else -%}
+        {{- page_title -}}
+        {%- if current_page != 1 %} &ndash; {{ 'general.page' | t: page: current_page }}{% endif -%}
+      {%- endif %}
+    </title>
 
     {%- if page_description -%}
       <meta name="description" content="{{ page_description | escape }}">
@@ -114,22 +125,38 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
     <script type="module" src="{{ 'vendor.min.js' | asset_url }}"></script>
     <script type="module" src="{{ 'theme.js' | asset_url }}"></script>
-        <script type="module" src="{{ 'custom.js' | asset_url }}"></script>
+    <script type="module" src="{{ 'custom.js' | asset_url }}"></script>
 
     {{ content_for_header }}
 
     {{- 'theme.css' | asset_url | stylesheet_tag: preload: true -}}
     {{- 'custom.css' | asset_url | stylesheet_tag: preload: true -}}
 
-
     <script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "m176j8pyoj");
-</script>
-    
+      (function (c, l, a, r, i, t, y) {
+        c[a] =
+          c[a] ||
+          function () {
+            (c[a].q = c[a].q || []).push(arguments);
+          };
+        t = l.createElement(r);
+        t.async = 1;
+        t.src = 'https://www.clarity.ms/tag/' + i;
+        y = l.getElementsByTagName(r)[0];
+        y.parentNode.insertBefore(t, y);
+      })(window, document, 'clarity', 'script', 'm176j8pyoj');
+    </script>
+
+    <script
+      async
+      data-environment="production"
+      src="https://js.klarna.com/web-sdk/v1/klarna.js"
+      data-client-id="fe6254cf-8195-5093-ad30-3755b72b2ec0"
+    ></script>
+
+    <script src="https://www.paypal.com/sdk/js?client-id=AbFfPY7SJo6JthxLkjeV-8LQ00JVBJQPFn_qVVw5wg5WF-WFcWS4bd7O447hW2Id9AJ2jspKDdaimCse&currency=EUR&components=messages,buttons&enable-funding=paylater">
+    </script>
+
   </head>
 
   {% liquid
@@ -151,15 +178,26 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <body class="{{ features_class }} color-scheme color-scheme--{{ settings.default_color_scheme.id }}">
     {%- render 'shadow-dom-templates' -%}
 
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KJZGCPZ"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
+    <!-- Google Tag Manager (noscript) -->
+    <noscript
+      ><iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-KJZGCPZ"
+        height="0"
+        width="0"
+        style="display:none;visibility:hidden"
+      ></iframe
+    ></noscript>
+    <!-- End Google Tag Manager (noscript) -->
 
     <loading-bar class="loading-bar" aria-hidden="true"></loading-bar>
-    <a href="#main" allow-hash-change class="skip-to-content sr-only">{{ 'general.accessibility.skip_to_content' | t }}</a>
+    <a href="#main" allow-hash-change class="skip-to-content sr-only">
+      {{- 'general.accessibility.skip_to_content' | t -}}
+    </a>
 
-    <span id="header-scroll-tracker" style="position: absolute; width: 1px; height: 1px; top: var(--header-scroll-tracker-offset, 10px); left: 0;">
+    <span
+      id="header-scroll-tracker"
+      style="position: absolute; width: 1px; height: 1px; top: var(--header-scroll-tracker-offset, 10px); left: 0;"
+    >
       {%- comment -%}
         This allows our theme to track when the user has scrolled a given amount of pixels, without relying on a global scroll listener. This helps
         to improve performance and reduce reflows.
@@ -175,9 +213,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       {{ content_for_layout }}
 
       {%- comment -%}
-      IMPLEMENTATION NOTE: For best semantics, having the footer group outside the main would be slightly better, but
-        moving it inside the main allows to have all the sections (including sections inside the footer group) to be
-        consecutive, and hence having a cleaner margin collapsing management.
+        IMPLEMENTATION NOTE: For best semantics, having the footer group outside the main would be slightly better, but
+          moving it inside the main allows to have all the sections (including sections inside the footer group) to be
+          consecutive, and hence having a cleaner margin collapsing management.
       {%- endcomment -%}
       {%- if request.page_type != 'password' -%}
         {%- sections 'footer-group' -%}
