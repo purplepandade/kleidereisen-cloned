@@ -13,6 +13,7 @@
   "sections": {
     "bcbfde39-9047-448b-8335-3d0b80661cce": {
       "type": "countdown-condensed",
+      "disabled": true,
       "settings": {
         "color_scheme": "scheme-7d3480f1-61df-472e-840b-88de0ecacdbd",
         "content": "<strong>Launch-Rabatt: 12% Auf Alle Produke<\/strong>",
