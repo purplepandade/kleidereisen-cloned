@@ -55,6 +55,7 @@
         },
         "message_R8GadT": {
           "type": "message",
+          "disabled": true,
           "settings": {
             "text": "NEU IM SHOP: KLEIDERSTANGEN MIT HOLZ - 12% LAUNCH RABATT AUF ALLES"
           }
@@ -71,7 +72,7 @@
 
       ],
       "settings": {
-        "color_scheme": "scheme-b6937574-a31d-499b-9989-b771fe6163e4",
+        "color_scheme": "scheme-6111d6c1-b24b-49b7-a57d-5595d6aa0767",
         "enable_sticky": false,
         "autoplay": true,
         "cycle_speed": 5,
