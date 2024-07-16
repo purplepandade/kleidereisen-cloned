@@ -35,7 +35,6 @@
       this.slides = this.querySelectorAll('.modal-content .modal-slide[data-slide-index]');
       this.slideContent = this.querySelector('.modal-popup-image-container');
       this.content = this.querySelector('.modal-popup-container');
-      console.log(this.slides);
     }
 
     connectedCallback(){
@@ -114,8 +113,6 @@ prevItem() {
     
     selectSlide(index = 0){
       this.currentSlide = index;
-      console.log(index);
-      console.log(this.slides[index]);
       let image
       let videoObj
       if (this.slides[index].querySelector('.modal-image-container video')){
@@ -124,16 +121,12 @@ prevItem() {
        image = this.slides[index].querySelector('.modal-image-container img').cloneNode(true);
         
       }
-      console.log(image);
 
       this.slideContent.innerHTML = "";
       this.slideContent.appendChild(image);
       
       let content = this.slides[index].querySelector('.modal-info-container');
       this.content.innerHTML = content.innerHTML;
-
-
-      
       this.selectAdjacentItems();
     }
 
@@ -158,9 +151,6 @@ prevItem() {
 
     //Remove Duplicates
     let removedDuplicates = [...new Set(adjacentIndices)];
-      console.log(removedDuplicates);
-
-
     let mobileGridContainer = this.querySelector('.modal-container [data-inspiration] .mansory-grid-mini');
       adjacentIndices.forEach(index => {
           let imageContainer = this.slides[index].querySelector('.modal-image-container').cloneNode(true);
@@ -188,5 +178,40 @@ prevItem() {
     }
 
   }
-
   customElements.define('x-modal-pp', PurplePandaModal);
+
+  class KlaviyoButton extends HTMLButtonElement{
+    constructor(){
+      super();
+      this.masterForm = document.querySelector(`#${this.getAttribute('data-form')}`);
+    }
+
+    connectedCallback(){
+      this.masterForm.addEventListener('variant:change', this.handleVariantChange.bind(this));
+      this.addEventListener('click', this.handleClick.bind(this));
+    }
+
+    disconnectedCallback(){
+      this.masterForm.removeEventListener('variant:change', this.handleVariantChange.bind(this));
+      this.removeEventListener('click', this.handleClick.bind(this));
+
+    }
+
+    handleVariantChange(e){
+      if(e.detail.variant){
+        e.detail.variant.available ?  this.setAttribute('hidden', true) :  this.removeAttribute('hidden');
+      }
+    }
+
+    handleClick(e){
+      e.preventDefault();
+      let formId = this.getAttribute('data-klaviyo');
+      if(formId){
+        window._klOnsite = window._klOnsite || [];
+        window._klOnsite.push('openForm', formId);
+      }
+    }
+  }
+
+  customElements.define('klaviyo-button', KlaviyoButton, { extends: 'button' });
+

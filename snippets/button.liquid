@@ -68,8 +68,9 @@ Supported variables
   endcapture
 
   capture attributes
+
     if class_attribute != blank
-      echo 'class="' | append: class_attribute | append: '"'
+      echo 'class="' | append: class_attribute | append: " " | append: hidden | append: '"'
     endif
 
     if style_attribute != blank
@@ -106,6 +107,19 @@ Supported variables
 
     if external and href != blank
       echo 'target="_blank"'
+    endif
+
+    if data_klaviyo != blank
+    echo 'data-klaviyo="' | append: data_klaviyo | append: '"'
+    endif
+
+    if data_form != blank
+    echo 'data-form="' | append: data_form | append: '"'
+    endif
+
+    if hidden == true
+    echo 'hidden="true"'
+
     endif
   endcapture
 %}
