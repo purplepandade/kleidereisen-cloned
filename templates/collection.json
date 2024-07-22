@@ -77,10 +77,55 @@
             "collection": "alle-kleiderstangen-schwarz"
           }
         },
+        "tyle_xMJ7Tf": {
+          "type": "tyle",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Wandmontiert.jpg",
+            "use_overlay": true,
+            "title": "WAND",
+            "collection": "wandmontiert"
+          }
+        },
+        "tyle_7jXfpG": {
+          "type": "tyle",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Eckenmontiert_bd39b199-f965-47e2-b903-462f4aa3281f.jpg",
+            "use_overlay": true,
+            "title": "ECKE",
+            "collection": "eckenmontage"
+          }
+        },
+        "tyle_HDt4KG": {
+          "type": "tyle",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Freistehend_f3ffa408-147d-423c-9c39-7067b815ca07.jpg",
+            "use_overlay": true,
+            "title": "FREISTEHEND",
+            "collection": "freistehend"
+          }
+        },
+        "tyle_8Qackc": {
+          "type": "tyle",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Flur_4cb88300-87c9-4338-803d-9e434394f819.jpg",
+            "use_overlay": true,
+            "title": "FLUR",
+            "collection": "flur"
+          }
+        },
+        "tyle_jYCLgh": {
+          "type": "tyle",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Decke.jpg",
+            "use_overlay": true,
+            "title": "DECKE",
+            "collection": "deckenmontiert"
+          }
+        },
         "tyle_kDHxNi": {
           "type": "tyle",
           "settings": {
-            "image": "shopify:\/\/shop_images\/Kleiderstange_Eingang.jpg",
+            "image": "shopify:\/\/shop_images\/Badezimmer_d170e3f0-7946-4894-b76f-ba16cef169b7.jpg",
             "use_overlay": true,
             "title": "BAD",
             "collection": "badezimmer"
@@ -89,7 +134,7 @@
         "tyle_eLDpaj": {
           "type": "tyle",
           "settings": {
-            "image": "shopify:\/\/shop_images\/DIY_b6b7d227-46e6-4bb3-88c3-7268e4313501.jpg",
+            "image": "shopify:\/\/shop_images\/DIY_89361c69-14a7-4475-9ef4-3467974636ea.jpg",
             "use_overlay": true,
             "title": "DIY",
             "collection": "diy"
@@ -98,6 +143,11 @@
       },
       "block_order": [
         "tyle_rCLbFE",
+        "tyle_xMJ7Tf",
+        "tyle_7jXfpG",
+        "tyle_HDt4KG",
+        "tyle_8Qackc",
+        "tyle_jYCLgh",
         "tyle_kDHxNi",
         "tyle_eLDpaj"
       ],
