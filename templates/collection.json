@@ -1,3 +1,12 @@
+/*
+* ------------------------------------------------------------
+* IMPORTANT: The contents of this file are auto-generated.
+*
+* This file may be updated by the Shopify admin theme editor
+* or related systems. Please exercise caution as any changes
+* made to this file may be overwritten.
+* ------------------------------------------------------------
+*/
 {
   "sections": {
     "rich_text_xhpVma": {
@@ -64,7 +73,7 @@
           "settings": {
             "desktop_image": "shopify:\/\/shop_images\/Karl.jpg",
             "use_overlay": false,
-            "title": "W",
+            "title": "Alle",
             "collection": "alle-kleiderstangen-schwarz"
           }
         },
@@ -80,7 +89,7 @@
         "tyle_eLDpaj": {
           "type": "tyle",
           "settings": {
-            "image": "shopify:\/\/shop_images\/FlanschSilber-Filzpad_868c56a2-3110-491e-9f28-6b1879712356.jpg",
+            "image": "shopify:\/\/shop_images\/DIY_b6b7d227-46e6-4bb3-88c3-7268e4313501.jpg",
             "use_overlay": true,
             "title": "DIY",
             "collection": "diy"
@@ -92,7 +101,6 @@
         "tyle_kDHxNi",
         "tyle_eLDpaj"
       ],
-      "disabled": true,
       "settings": {
         "color_scheme": "",
         "separate_section_with_border": true,
