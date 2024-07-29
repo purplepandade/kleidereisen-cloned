@@ -840,6 +840,7 @@
       "block_order": [
         "link_icon_7w9Feq"
       ],
+      "disabled": true,
       "settings": {
         "color_scheme": "",
         "separate_section_with_border": true,
