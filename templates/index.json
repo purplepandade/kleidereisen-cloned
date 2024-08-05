@@ -333,7 +333,7 @@
             "custom_icon": "shopify:\/\/shop_images\/CUSTOMER_SATIFACTORY_GUARANTEE_002.png",
             "icon_width": 40,
             "mobile_icon_width": 36,
-            "title": "<strong>Kleidereisen Zufriedenheitsgarantie<\/strong>",
+            "title": "<strong>100 Tage kostenlos testen<\/strong>",
             "content": "<p>Deine Zufriedenheit ist das wichtigste für uns. Daher geben wir Dir 100 Tage Zeit die Produkte zu testen. <\/p>"
           }
         },
@@ -341,11 +341,11 @@
           "type": "item",
           "settings": {
             "icon": "picto-return",
-            "custom_icon": "shopify:\/\/shop_images\/FREE_RETURNS_002_128X128_6515a840-6762-4468-b865-96ef03c298a7.png",
-            "icon_width": 40,
+            "custom_icon": "shopify:\/\/shop_images\/icons8-blatt-48.png",
+            "icon_width": 36,
             "mobile_icon_width": 36,
-            "title": "<strong>Kostenlose nationale retoure<\/strong>",
-            "content": "<p>Unsere Produkte passen doch nicht in Deine Wohnung? Bei uns kannst Du diese kostenlos 100 Tage lang zurückschicken.<\/p>"
+            "title": "<strong>Klimaneutraler versand<\/strong>",
+            "content": "<p>Um die Umwelt zu schonen verschicken wir alle nationalen Pakete mit DHL Go Green und gleichen damit den CO2 Ausstoß aus.<\/p>"
           }
         },
         "f95f5e09-1463-48cc-b8be-fc2a3edf9593": {

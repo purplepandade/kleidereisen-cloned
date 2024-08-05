@@ -559,11 +559,11 @@
           "type": "item",
           "settings": {
             "icon": "picto-shield",
-            "custom_icon": "shopify:\/\/shop_images\/FREE_RETURNS_002_128X128_6515a840-6762-4468-b865-96ef03c298a7.png",
-            "icon_width": 40,
+            "custom_icon": "shopify:\/\/shop_images\/icons8-blatt-48.png",
+            "icon_width": 36,
             "mobile_icon_width": 36,
-            "title": "<strong>Kostenloser Rückversand<\/strong>",
-            "content": "<p>Unsere Produkte passen doch nicht in Deine Wohnung? Bei uns kannst Du diese kostenlos 100 Tage lang zurückschicken.<\/p>"
+            "title": "<strong>Klimaneutraler Versand<\/strong>",
+            "content": "<p>Um die Umwelt zu schonen verschicken wir alle nationalen Pakete mit DHL Go Green und gleichen damit den CO2 Ausstoß aus.<\/p>"
           }
         },
         "bf1b34c5-736e-4a08-a506-72e1c0ecf0c2": {
