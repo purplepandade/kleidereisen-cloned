@@ -754,6 +754,48 @@
         "remove_vertical_spacing": true
       }
     },
+    "image_with_text_Um9pc6": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_DyeFbF": {
+          "type": "heading",
+          "settings": {
+            "text": "Junges startup aus deutschland",
+            "heading_tag": "h1"
+          }
+        },
+        "richtext_qRKdkK": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>Als junges Start Up aus Deutschland sind wir 2022 mit der Idee des modularen Kleiderschrankes im Industrial Design gestartet. Mit KLEIDEREISEN streben wir seitdem danach, zeitlose Möbel aus Gusseisen für jeden erdenklichen Einsatzbereich zu kreieren.<\/p>"
+          }
+        },
+        "button_HBRVkM": {
+          "type": "button",
+          "settings": {
+            "style": "solid",
+            "text": "Unsere Story",
+            "url": "shopify:\/\/pages\/unsere-story",
+            "background": "",
+            "text_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "heading_DyeFbF",
+        "richtext_qRKdkK",
+        "button_HBRVkM"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "scheme-a1676d08-59f3-4c80-ac67-b359dad0e749",
+        "separate_section_with_border": true,
+        "reveal_on_scroll": true,
+        "image_position": "start",
+        "content_width": "lg",
+        "remove_vertical_spacing": true
+      }
+    },
     "bb577d58-4660-4418-a4e4-5610d15d0c66": {
       "type": "featured-collections",
       "blocks": {
@@ -862,6 +904,7 @@
     "16504549851626ea05",
     "featured-product",
     "92a15bd3-3027-41fa-bf2d-6a114e60ac76",
+    "image_with_text_Um9pc6",
     "bb577d58-4660-4418-a4e4-5610d15d0c66",
     "165039316790653dfc",
     "9b6fc4c3-5271-4f4e-b734-93a3e405d33a",
