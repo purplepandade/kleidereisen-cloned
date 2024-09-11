@@ -790,6 +790,7 @@
       "settings": {
         "color_scheme": "scheme-a1676d08-59f3-4c80-ac67-b359dad0e749",
         "separate_section_with_border": true,
+        "image": "shopify:\/\/shop_images\/Ueber_uns_-_homepage_-_desktop.png",
         "reveal_on_scroll": true,
         "image_position": "start",
         "content_width": "lg",
