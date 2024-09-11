@@ -751,6 +751,39 @@
         "remove_vertical_spacing": true
       }
     },
+    "image_with_text_JFtnjw": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_BUYKyT": {
+          "type": "heading",
+          "settings": {
+            "text": "{{ product.metafields.custom.pp_informative_image_with_text_2_header.value }}",
+            "heading_tag": "h1"
+          }
+        },
+        "richtext_wRrELj": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>{{ product.metafields.custom.pp_informative_image_with_text_2_paragraph | metafield_tag }}<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_BUYKyT",
+        "richtext_wRrELj"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "scheme-a1676d08-59f3-4c80-ac67-b359dad0e749",
+        "separate_section_with_border": true,
+        "image": "{{ product.metafields.custom.pp_informative_image_with_text_2_image_desktop_2000x1400.value }}",
+        "mobile_image": "{{ product.metafields.custom.pp_informative_image_with_text_2_image_mobile_1000x1000.value }}",
+        "reveal_on_scroll": true,
+        "image_position": "end",
+        "content_width": "md",
+        "remove_vertical_spacing": true
+      }
+    },
     "image_with_text_qrWKzg": {
       "type": "image-with-text",
       "blocks": {
@@ -777,6 +810,39 @@
         "separate_section_with_border": true,
         "image": "shopify:\/\/shop_images\/kleiderstange-ankleidezimmer.jpg",
         "mobile_image": "shopify:\/\/shop_images\/kleiderbuegel-aluminium.jpg",
+        "reveal_on_scroll": true,
+        "image_position": "start",
+        "content_width": "md",
+        "remove_vertical_spacing": true
+      }
+    },
+    "image_with_text_qrBUMy": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_hR6yUL": {
+          "type": "heading",
+          "settings": {
+            "text": "{{ product.metafields.custom.pp_informative_image_with_text_3_header.value }}",
+            "heading_tag": "h1"
+          }
+        },
+        "richtext_xDgFMc": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>{{ product.metafields.custom.pp_informative_image_with_text_3_paragraph | metafield_tag }}<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_hR6yUL",
+        "richtext_xDgFMc"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "scheme-a1676d08-59f3-4c80-ac67-b359dad0e749",
+        "separate_section_with_border": true,
+        "image": "{{ product.metafields.custom.pp_informative_image_with_text_3_image_desktop_2000x1400.value }}",
+        "mobile_image": "{{ product.metafields.custom.pp_informative_image_with_text_3_image_mobile_1000x1000.value }}",
         "reveal_on_scroll": true,
         "image_position": "start",
         "content_width": "md",
@@ -1396,7 +1462,9 @@
     "2f39b2a3-bf65-4870-bddb-1333fdde47ea",
     "image_with_text_dcdnCU",
     "image_with_text_rMMGEt",
+    "image_with_text_JFtnjw",
     "image_with_text_qrWKzg",
+    "image_with_text_qrBUMy",
     "33e86b03-be46-4675-91de-6754cf7081d2",
     "multi_column_KTNHcK",
     "before_after_zYBfNB",
