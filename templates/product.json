@@ -686,6 +686,39 @@
         "remove_vertical_spacing": true
       }
     },
+    "image_with_text_dcdnCU": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_pcX7QN": {
+          "type": "heading",
+          "settings": {
+            "text": "{{ product.metafields.custom.pp_informative_image_with_text_1_header.value }}",
+            "heading_tag": "h1"
+          }
+        },
+        "richtext_fybPNg": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>{{ product.metafields.custom.pp_informative_image_with_text_1_paragraph | metafield_tag }}<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_pcX7QN",
+        "richtext_fybPNg"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "scheme-a1676d08-59f3-4c80-ac67-b359dad0e749",
+        "separate_section_with_border": true,
+        "image": "{{ product.metafields.custom.pp_informative_image_with_text_1_image_desktop_2000x1400.value }}",
+        "mobile_image": "{{ product.metafields.custom.pp_informative_image_with_text_1_image_mobile_1000x1000.value }}",
+        "reveal_on_scroll": true,
+        "image_position": "start",
+        "content_width": "md",
+        "remove_vertical_spacing": true
+      }
+    },
     "image_with_text_rMMGEt": {
       "type": "image-with-text",
       "blocks": {
@@ -1361,6 +1394,7 @@
     "9f314136-efbb-4f8f-af06-df2ac48f1315",
     "multi_column_L6FJ3E",
     "2f39b2a3-bf65-4870-bddb-1333fdde47ea",
+    "image_with_text_dcdnCU",
     "image_with_text_rMMGEt",
     "image_with_text_qrWKzg",
     "33e86b03-be46-4675-91de-6754cf7081d2",
