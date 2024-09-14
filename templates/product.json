@@ -672,6 +672,7 @@
         "template--18443775082760__2f39b2a3-bf65-4870-bddb-1333fdde47ea-heading-1",
         "template--18443775082760__2f39b2a3-bf65-4870-bddb-1333fdde47ea-richtext-1"
       ],
+      "disabled": true,
       "custom_css": [
 
       ],
@@ -707,7 +708,6 @@
         "heading_pcX7QN",
         "richtext_fybPNg"
       ],
-      "disabled": true,
       "settings": {
         "color_scheme": "scheme-a1676d08-59f3-4c80-ac67-b359dad0e749",
         "separate_section_with_border": true,
@@ -740,6 +740,7 @@
         "heading_pbqEUX",
         "richtext_iRdb3a"
       ],
+      "disabled": true,
       "settings": {
         "color_scheme": "",
         "separate_section_with_border": true,
@@ -772,7 +773,6 @@
         "heading_BUYKyT",
         "richtext_wRrELj"
       ],
-      "disabled": true,
       "settings": {
         "color_scheme": "scheme-a1676d08-59f3-4c80-ac67-b359dad0e749",
         "separate_section_with_border": true,
@@ -805,6 +805,7 @@
         "heading_gdJNqq",
         "richtext_yPUPc9"
       ],
+      "disabled": true,
       "settings": {
         "color_scheme": "",
         "separate_section_with_border": true,
@@ -837,7 +838,6 @@
         "heading_hR6yUL",
         "richtext_xDgFMc"
       ],
-      "disabled": true,
       "settings": {
         "color_scheme": "scheme-a1676d08-59f3-4c80-ac67-b359dad0e749",
         "separate_section_with_border": true,
