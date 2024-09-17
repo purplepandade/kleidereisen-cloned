@@ -161,7 +161,7 @@
             "show_date": true,
             "show_date_wenig": true,
             "time_offset": "1",
-            "liefertage": 3,
+            "liefertage": 6,
             "inventory_font_size": 14,
             "inventory_justify_content": "flex-start",
             "inventory_low_stock_threshold": 35,
