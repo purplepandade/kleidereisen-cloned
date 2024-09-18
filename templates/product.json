@@ -157,7 +157,7 @@
           "settings": {
             "inventory_available_text": "Auf Lager | Lieferung bis",
             "inventory_low_stock_text": "Nur noch wenige vorhanden",
-            "inventory_not_available_text": "Bald wieder verfügbar - Bestellung möglich",
+            "inventory_not_available_text": "Bald wieder verfügbar",
             "show_date": true,
             "show_date_wenig": true,
             "time_offset": "1",
