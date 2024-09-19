@@ -311,6 +311,98 @@
         "remove_horizontal_spacing": false
       }
     },
+    "media_grid_PiHRMy": {
+      "type": "media-grid",
+      "blocks": {
+        "image_iXDKja": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "scheme-4",
+            "image": "shopify:\/\/shop_images\/Pin_Mittel_Schuhregal_Amy4.jpg",
+            "column_count": "3",
+            "row_count": 2,
+            "title": "",
+            "heading_tag": "h4",
+            "content": "",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_position": "place-self-center text-center",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        },
+        "image_r7a9xV": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "scheme-4",
+            "column_count": "3",
+            "row_count": 2,
+            "title": "",
+            "heading_tag": "h4",
+            "content": "",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_position": "place-self-center text-center",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        },
+        "image_Yne6Ty": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "scheme-4",
+            "column_count": "3",
+            "row_count": 2,
+            "title": "",
+            "heading_tag": "h4",
+            "content": "",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_position": "place-self-center text-center",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        },
+        "image_p8Ym9L": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "scheme-4",
+            "column_count": "3",
+            "row_count": 2,
+            "title": "",
+            "heading_tag": "h4",
+            "content": "",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_position": "place-self-center text-center",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        }
+      },
+      "block_order": [
+        "image_iXDKja",
+        "image_r7a9xV",
+        "image_Yne6Ty",
+        "image_p8Ym9L"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "scheme-a1676d08-59f3-4c80-ac67-b359dad0e749",
+        "separate_section_with_border": true,
+        "desktop_row_height": 290,
+        "mobile_row_height": 180,
+        "section_width": "full",
+        "spacing": "lg",
+        "subheading": "",
+        "title": "Beliebte Kategorien",
+        "content": ""
+      }
+    },
     "featured_collections_477WfA": {
       "type": "featured-collections",
       "blocks": {
@@ -925,6 +1017,7 @@
     "countdown_UBcJtt",
     "28d3caa6-f5f4-4613-a280-0068334fcc90",
     "1703940859de621e10",
+    "media_grid_PiHRMy",
     "featured_collections_477WfA",
     "512c2286-797c-461a-b4a6-e5fd3eeeb2f0",
     "eafb40fb-4865-4f08-a35b-8f14a806f02a",
