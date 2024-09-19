@@ -41,6 +41,7 @@
         },
         "image_LgmMHY": {
           "type": "image",
+          "disabled": true,
           "settings": {
             "image": "shopify:\/\/shop_images\/Hero_Banner_Holz_Desktop.jpg",
             "mobile_image": "shopify:\/\/shop_images\/Hero_Banner_Holz_Mobile.jpg",
