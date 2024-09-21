@@ -15,7 +15,7 @@
         "image_YzdJMA": {
           "type": "image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/BannerDesktop5.11.png",
+            "image": "shopify:\/\/shop_images\/Kleidereisen-Banner-21.09.jpg",
             "mobile_image": "shopify:\/\/shop_images\/BannerMobile5.11.png",
             "subheading": "",
             "title": "",
@@ -41,7 +41,6 @@
         },
         "image_LgmMHY": {
           "type": "image",
-          "disabled": true,
           "settings": {
             "image": "shopify:\/\/shop_images\/Hero_Banner_Holz_Desktop.jpg",
             "mobile_image": "shopify:\/\/shop_images\/Hero_Banner_Holz_Mobile.jpg",
