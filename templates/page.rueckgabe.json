@@ -12,7 +12,7 @@
     "main": {
       "type": "main-page",
       "settings": {
-        "color_scheme": "",
+        "color_scheme": "scheme-54cc6b8b-35f6-4173-a722-24c255b64406",
         "show_title": true,
         "page_width": "xs"
       }
@@ -36,10 +36,10 @@
       ],
       "settings": {
         "color_scheme": "scheme-54cc6b8b-35f6-4173-a722-24c255b64406",
-        "separate_section_with_border": true,
+        "separate_section_with_border": false,
         "content_width": "sm",
         "text_position": "center",
-        "remove_vertical_spacing": false
+        "remove_vertical_spacing": true
       }
     },
     "16771472538ece2bd8": {
@@ -70,7 +70,7 @@
         "category_PjDXzq": {
           "type": "category",
           "settings": {
-            "title": "Order",
+            "title": "Rückgabe",
             "icon": "none",
             "icon_width": 16
           }
@@ -78,8 +78,8 @@
         "question_ARnxVn": {
           "type": "question",
           "settings": {
-            "question": "Do you ship overseas?",
-            "answer": "<p>Yes, we ship all over the world. Shipping costs will apply, and will be added at checkout. We run discounts and promotions all year, so stay tuned for exclusive deals.</p>"
+            "question": "<strong>Habe ich für eine Sonderanfertigung ein Rückgaberecht?</strong>",
+            "answer": "<p>Unsere Modelle sind nach einem Baukastensystem zusammengestellt. Somit wird bei einer Sonderanfertigung nichts extra zugeschnitten sondern lediglich anders zusammengestellt, genau passend für dich. Dein Rückgaberecht wird dadurch nicht eingeschränkt und beträgt ganz normal 100 Tage.</p><p><strong>Welches Rückgaberecht habe ich?</strong></p><p></p><p><strong>Wann erhalte ich meine Rückerstattung?</strong></p><p>Produkte</p><p><strong>Wie viel Gewicht halten die Stangen?Ich brauche eine Spezialanfertigung.Ich bin Geschäftskunde</strong></p><p>Kleidereisen Aktionen</p><p><strong>Ich habe eine Idee für eine Kleiderstange die Ihr so nicht anbietet</strong></p><h2>Deine zuletzt angesehenen Produkte:</h2><p><a href=\"https://kleidereisen.de/products/winkelstuck-90-innengewinde-3-4-zoll?_pos=7&_sid=a04c1fc5d&_ss=r\">Winkelstück 90° Innengewinde - 3/4\"</a> (1)Angebot4,99 €<a href=\"https://kleidereisen.de/products/kleiderstange-karl-schwarz?_pos=3&_sid=a04c1fc5d&_ss=r\">Kleiderstange KARL</a> (5)Angebot139,99 €<a href=\"https://kleidereisen.de/products/kleiderstange-oskar-schwarz?_pos=2&_sid=a04c1fc5d&_ss=r\">Kleiderstange OSKAR</a> (7)Angebotab 53,49 €<a href=\"https://kleidereisen.de/products/kleiderbuegel-schwarz?_pos=9&_sid=a04c1fc5d&_ss=r\">Kleiderbügel Aluminium 5er Set</a> (3)Angebotab 14,99 €SchwarzSilberKupferGold<a href=\"https://kleidereisen.de/products/kleiderstange-kaspar-schwarz?_pos=6&_sid=a04c1fc5d&_ss=r\">Kleiderstange KASPAR</a> (60)Angebotab 43,49 €<a href=\"https://kleidereisen.de/products/kleiderstange-lasse-ii-schwarz?_pos=5&_sid=a04c1fc5d&_ss=r\">Kleiderstange LASSE II</a> (3)Angebot159,99 €<a href=\"https://kleidereisen.de/products/kaspar-double-schwarz?_pos=8&_sid=a04c1fc5d&_ss=r\">Kleiderstange KASPAR Double</a> (10)Angebotab 64,99 €<a href=\"https://kleidereisen.de/products/kleiderstaender-paula-silber?_pos=1&_sid=a04c1fc5d&_ss=r\">Kleiderständer PAULA</a> (2)Angebot119,99 €<a href=\"https://kleidereisen.de/products/kleiderstange-lasse-iii-schwarz?_pos=4&_sid=a04c1fc5d&_ss=r\">Kleiderstange LASSE III</a> (3)Angebot199,99 €Vor</p><p><strong>Lust auf 5% Rabatt?</strong></p><p>Erhalte als Erster Informationen über neue Produkte, exklusive Angebote oder Inspiration für Deine Einrichtung.</p><p>Jetzt sparen!</p><p>Mit der Anmeldung zu unserem Newsletter stimmst Du unserer <a href=\"https://kleidereisen.de/policies/privacy-policy\">Datenschutzerklärung</a> für die Datenerhebung, Verarbeitung und Speicherung zu.</p><p>SOCIAL MEDIA</p><p>Folge uns gerne auf den sozialen Medien um mehr Informationen oder Inspiration zu erhalten.</p><p>KLEIDERSTANGEN SCHWARZ</p><ul><li><a href=\"https://kleidereisen.de/collections/alle-kleiderstangen-schwarz\">ALLE KLEIDERSTANGEN</a></li><li><a href=\"https://kleidereisen.de/collections/wandmontiert-schwarz\">WANDMONTIERT</a></li><li><a href=\"https://kleidereisen.de/collections/deckenmontiert-schwarz\">DECKENMONTIERT</a></li><li><a href=\"https://kleidereisen.de/collections/eckenmontiert-schwarz\">ECKENMONTIERT</a></li><li><a href=\"https://kleidereisen.de/collections/freistehend-schwarz\">FREISTEHEND</a></li><li><a href=\"https://kleidereisen.de/collections/flur-schwarz\">FLUR</a></li><li><a href=\"https://kleidereisen.de/collections/badezimmer-schwarz\">BADEZIMMER</a></li><li><a href=\"https://kleidereisen.de/collections/diy-schwarz\">EINZELTEILE</a></li><li><a href=\"https://kleidereisen.de/collections/zubehoer\">ZUBEHÖR</a></li></ul><p>KLEIDERSTANGEN SILBER</p><ul><li><a href=\"https://kleidereisen.de/collections/alle-kleiderstangen-silber\">ALLE KLEIDERSTANGEN</a></li><li><a href=\"https://kleidereisen.de/collections/wandmontiert-silber\">WANDMONTIERT</a></li><li><a href=\"https://kleidereisen.de/collections/deckenmontiert-silber\">DECKENMONTIERT</a></li><li><a href=\"https://kleidereisen.de/collections/eckenmontiert-silber\">ECKENMONTIERT</a></li><li><a href=\"https://kleidereisen.de/collections/freistehend-silber\">FREISTEHEND</a></li><li><a href=\"https://kleidereisen.de/collections/flur-silber\">FLUR</a></li><li><a href=\"https://kleidereisen.de/collections/badezimmer-silber\">BADEZIMMER</a></li><li><a href=\"https://kleidereisen.de/collections/zubehoer\">ZUBEHÖR</a></li></ul><p>RECHTLICHE INFORMATIONEN</p><ul><li><a href=\"https://kleidereisen.de/policies/legal-notice\">IMPRESSUM</a></li><li><a href=\"https://kleidereisen.de/policies/terms-of-service\">AGB</a></li><li><a href=\"https://kleidereisen.de/policies/privacy-policy\">DATENSCHUTZ</a></li><li><a href=\"https://kleidereisen.de/policies/refund-policy\">WIDERRUFSBELEHRUNG</a></li></ul><p>KUNDENSERVICE</p><ul><li><a href=\"https://kleidereisen.de/pages/kontakt\">KONTAKT</a></li><li><a href=\"https://kleidereisen.de/pages/versandbedingungen\">VERSAND</a></li><li><a href=\"https://kleidereisen.de/pages/faq\">FAQ</a></li><li><a href=\"https://kleidereisen.de/apps/returns\">RÜCKGABE</a></li><li><a href=\"https://kleidereisen.de/blogs/anleitungen\">ANLEITUNGSARCHIV</a></li><li></li><li></li><li></li><li></li></ul><p>Deutschland (EUR €)Deutsch</p><p>© 2024 - Kleidereisen Powered by Shopify</p><p></p><h3></h3><h3></h3><p></p><h3></h3><p></p><p></p><p></p><p></p><p></p>"
           }
         },
         "question_M4c3Ar": {
@@ -104,11 +104,11 @@
         "question_wTwjM9"
       ],
       "settings": {
-        "color_scheme": "",
+        "color_scheme": "scheme-54cc6b8b-35f6-4173-a722-24c255b64406",
         "separate_section_with_border": true,
         "show_categories": false,
-        "subheading": "Need help?",
-        "title": "Frequently Asked Questions",
+        "subheading": "",
+        "title": "Häufig gestellte Fragen:",
         "content": ""
       }
     }
