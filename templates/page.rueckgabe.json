@@ -12,6 +12,34 @@
     "main": {
       "type": "main-page",
       "settings": {
+        "color_scheme": "",
+        "show_title": true,
+        "page_width": "xs"
+      }
+    },
+    "rich_text_DdP4UW": {
+      "type": "rich-text",
+      "blocks": {
+        "button_hCae3k": {
+          "type": "button",
+          "settings": {
+            "style": "solid",
+            "text": "Jetzt herunterladen",
+            "url": "https://cdn.shopify.com/s/files/1/0151/9917/4742/files/Retourenschein.pdf?v=1727111732",
+            "background": "",
+            "text_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "button_hCae3k"
+      ],
+      "settings": {
+        "color_scheme": "scheme-54cc6b8b-35f6-4173-a722-24c255b64406",
+        "separate_section_with_border": true,
+        "content_width": "sm",
+        "text_position": "center",
+        "remove_vertical_spacing": false
       }
     },
     "16771472538ece2bd8": {
@@ -28,12 +56,67 @@
       "block_order": [
         "85c6c226-90f4-42c3-97d6-7970e7353a37"
       ],
+      "disabled": true,
       "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": true,
+        "remove_vertical_spacing": false,
+        "remove_horizontal_spacing": false
+      }
+    },
+    "faq_gWaVmt": {
+      "type": "faq",
+      "blocks": {
+        "category_PjDXzq": {
+          "type": "category",
+          "settings": {
+            "title": "Order",
+            "icon": "none",
+            "icon_width": 16
+          }
+        },
+        "question_ARnxVn": {
+          "type": "question",
+          "settings": {
+            "question": "Do you ship overseas?",
+            "answer": "<p>Yes, we ship all over the world. Shipping costs will apply, and will be added at checkout. We run discounts and promotions all year, so stay tuned for exclusive deals.</p>"
+          }
+        },
+        "question_M4c3Ar": {
+          "type": "question",
+          "settings": {
+            "question": "How long will it take to get my orders?",
+            "answer": "<p>It depends on where you are. Orders processed here will take 5-7 business days to arrive. Overseas deliveries can take anywhere from 7-16 days. Delivery details will be provided in your confirmation email.</p>"
+          }
+        },
+        "question_wTwjM9": {
+          "type": "question",
+          "settings": {
+            "question": "Any question?",
+            "answer": "<p>You can contact us through our contact page! We will be happy to assist you.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "category_PjDXzq",
+        "question_ARnxVn",
+        "question_M4c3Ar",
+        "question_wTwjM9"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": true,
+        "show_categories": false,
+        "subheading": "Need help?",
+        "title": "Frequently Asked Questions",
+        "content": ""
       }
     }
   },
   "order": [
     "main",
-    "16771472538ece2bd8"
+    "rich_text_DdP4UW",
+    "16771472538ece2bd8",
+    "faq_gWaVmt"
   ]
 }
