@@ -27,6 +27,12 @@
     "announcement-bar": {
       "type": "announcement-bar",
       "blocks": {
+        "1194fff1-c5a2-4b47-b346-7cea6902584c": {
+          "type": "message",
+          "settings": {
+            "text": "END OF SUMMER SALE - Bis zu 20% auf ausgewählte Produkte"
+          }
+        },
         "message-1": {
           "type": "message",
           "settings": {
@@ -46,13 +52,6 @@
             "text": "Garantierte Lieferung vor Weihnachten bei Bestellungen bis zum 19.12"
           }
         },
-        "1194fff1-c5a2-4b47-b346-7cea6902584c": {
-          "type": "message",
-          "disabled": true,
-          "settings": {
-            "text": "Neujahrs Sale - 10% auf ALLES nur für kurze Zeit"
-          }
-        },
         "message_R8GadT": {
           "type": "message",
           "disabled": true,
@@ -62,10 +61,10 @@
         }
       },
       "block_order": [
+        "1194fff1-c5a2-4b47-b346-7cea6902584c",
         "message-1",
         "02f2a1a6-80fd-4f4c-9bbe-9f76a6344a9b",
         "5b953c92-7f9d-4398-bca8-b8777907d704",
-        "1194fff1-c5a2-4b47-b346-7cea6902584c",
         "message_R8GadT"
       ],
       "custom_css": [
