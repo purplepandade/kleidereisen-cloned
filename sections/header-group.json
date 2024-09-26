@@ -16,10 +16,10 @@
       "disabled": true,
       "settings": {
         "color_scheme": "scheme-7d3480f1-61df-472e-840b-88de0ecacdbd",
-        "content": "<strong>Launch-Rabatt: 12% Auf Alle Produke<\/strong>",
+        "content": "<strong>End of Summer Sale: Bis zu 20% auf ausgewählte Produke</strong>",
         "link_text": "",
         "link_url": "",
-        "expiration_date": "2024-07-14 23:59",
+        "expiration_date": "2024-10-06 23:59",
         "expiration_behavior": "leave",
         "desktop_justification": "center"
       }
@@ -92,7 +92,7 @@
         "hide_on_scroll": false,
         "show_separation_border": true,
         "reduce_padding": false,
-        "logo": "shopify:\/\/shop_images\/kleidereisen-font-logo22.png",
+        "logo": "shopify://shop_images/kleidereisen-font-logo22.png",
         "logo_max_width": 95,
         "logo_mobile_max_width": 100,
         "menu": "website-design-2-0",
@@ -109,7 +109,7 @@
         "show_country_flag": true,
         "show_locale_selector": false,
         "transparent_header_text_color": "#1c1c1c",
-        "transparent_logo": "shopify:\/\/shop_images\/kleidereisen-font-logo2.png"
+        "transparent_logo": "shopify://shop_images/kleidereisen-font-logo2.png"
       }
     },
     "17039407902e9620da": {
