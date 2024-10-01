@@ -420,6 +420,7 @@
       "block_order": [
         "collection_hRRTTW"
       ],
+      "disabled": true,
       "settings": {
         "color_scheme": "scheme-a1676d08-59f3-4c80-ac67-b359dad0e749",
         "separate_section_with_border": true,
@@ -693,7 +694,7 @@
         "products_per_row_desktop": 4,
         "horizontal_spacing_factor": 1,
         "vertical_spacing_factor": 1,
-        "subheading": "NEUE KOLLEKTION"
+        "subheading": "AUCH IN SILBER:"
       }
     },
     "171025852068b756c7": {
@@ -832,6 +833,112 @@
         "max_image_zoom_level": 3,
         "subheading": "UNSERE BESTSELLER",
         "title": "",
+        "content": ""
+      }
+    },
+    "featured_product_Ej4mDD": {
+      "type": "featured-product",
+      "blocks": {
+        "vendor_xDdKJM": {
+          "type": "vendor",
+          "settings": {
+          }
+        },
+        "title_RC3MHa": {
+          "type": "title",
+          "settings": {
+            "heading_tag": "h3"
+          }
+        },
+        "badges_mC7H64": {
+          "type": "badges",
+          "settings": {
+          }
+        },
+        "price_b6Kzx9": {
+          "type": "price",
+          "settings": {
+            "show_taxes_notice": false
+          }
+        },
+        "rating_aRaAxt": {
+          "type": "rating",
+          "settings": {
+            "show_empty": true,
+            "rating_mode": "rating"
+          }
+        },
+        "payment_terms_tdjXYU": {
+          "type": "payment_terms",
+          "settings": {
+          }
+        },
+        "separator_8BYhyt": {
+          "type": "separator",
+          "settings": {
+          }
+        },
+        "variant_picker_nKHdkq": {
+          "type": "variant_picker",
+          "settings": {
+            "hide_sold_out_variants": false,
+            "selector_style": "block",
+            "swatch_selector_style": "swatch",
+            "variant_image_options": "",
+            "size_chart_page": ""
+          }
+        },
+        "quantity_selector_P9XA47": {
+          "type": "quantity_selector",
+          "settings": {
+          }
+        },
+        "buy_buttons_B9CRG8": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_payment_button": false,
+            "show_gift_card_recipient": true,
+            "atc_button_background": "",
+            "atc_button_text_color": "",
+            "payment_button_background": "",
+            "payment_button_text_color": ""
+          }
+        },
+        "pickup_availability_TLczVQ": {
+          "type": "pickup_availability",
+          "settings": {
+          }
+        }
+      },
+      "block_order": [
+        "vendor_xDdKJM",
+        "title_RC3MHa",
+        "badges_mC7H64",
+        "price_b6Kzx9",
+        "rating_aRaAxt",
+        "payment_terms_tdjXYU",
+        "separator_8BYhyt",
+        "variant_picker_nKHdkq",
+        "quantity_selector_P9XA47",
+        "buy_buttons_B9CRG8",
+        "pickup_availability_TLczVQ"
+      ],
+      "settings": {
+        "color_scheme": "scheme-a1676d08-59f3-4c80-ac67-b359dad0e749",
+        "product": "kleiderstange-hendrik-schwarz",
+        "separate_section_with_border": true,
+        "container_size": "lg",
+        "product_info_size": 45,
+        "center_basic_info": false,
+        "desktop_media_layout": "carousel_thumbnails_bottom",
+        "desktop_media_grid_gap": 30,
+        "mobile_controls": "dots",
+        "enable_media_autoplay": false,
+        "enable_video_looping": true,
+        "enable_image_zoom": false,
+        "max_image_zoom_level": 3,
+        "subheading": "",
+        "title": "Neu im Shop",
         "content": ""
       }
     },
@@ -1025,6 +1132,7 @@
     "171025852068b756c7",
     "16504549851626ea05",
     "featured-product",
+    "featured_product_Ej4mDD",
     "92a15bd3-3027-41fa-bf2d-6a114e60ac76",
     "image_with_text_Um9pc6",
     "bb577d58-4660-4418-a4e4-5610d15d0c66",
