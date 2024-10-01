@@ -668,6 +668,79 @@
         "content": ""
       }
     },
+    "media_grid_RYNGFN": {
+      "type": "media-grid",
+      "blocks": {
+        "image_NHNTJV": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "",
+            "column_count": "8",
+            "row_count": 2,
+            "title": "",
+            "heading_tag": "h4",
+            "content": "",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_position": "place-self-center text-center",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        },
+        "image_hkHp7c": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "",
+            "column_count": "4",
+            "row_count": 1,
+            "title": "",
+            "heading_tag": "h4",
+            "content": "",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_position": "place-self-center text-center",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        },
+        "image_zVqWTg": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "",
+            "column_count": "4",
+            "row_count": 1,
+            "title": "",
+            "heading_tag": "h4",
+            "content": "",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_position": "place-self-center text-center",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        }
+      },
+      "block_order": [
+        "image_NHNTJV",
+        "image_hkHp7c",
+        "image_zVqWTg"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": true,
+        "desktop_row_height": 290,
+        "mobile_row_height": 180,
+        "section_width": "lg",
+        "spacing": "md",
+        "subheading": "",
+        "title": "Media grid",
+        "content": ""
+      }
+    },
     "featured_collections_tLaDQP": {
       "type": "featured-collections",
       "blocks": {
@@ -1128,6 +1201,7 @@
     "featured_collections_477WfA",
     "512c2286-797c-461a-b4a6-e5fd3eeeb2f0",
     "eafb40fb-4865-4f08-a35b-8f14a806f02a",
+    "media_grid_RYNGFN",
     "featured_collections_tLaDQP",
     "171025852068b756c7",
     "16504549851626ea05",
