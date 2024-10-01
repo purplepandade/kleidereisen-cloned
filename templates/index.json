@@ -1044,6 +1044,7 @@
         "template--18443774853384__92a15bd3-3027-41fa-bf2d-6a114e60ac76-richtext-1",
         "aa961b73-c2f1-4320-a6fc-f5529bf68d2d"
       ],
+      "disabled": true,
       "settings": {
         "color_scheme": "",
         "separate_section_with_border": true,
@@ -1086,14 +1087,14 @@
         "richtext_qRKdkK",
         "button_HBRVkM"
       ],
-      "disabled": true,
       "settings": {
         "color_scheme": "scheme-a1676d08-59f3-4c80-ac67-b359dad0e749",
         "separate_section_with_border": true,
-        "image": "shopify://shop_images/Ueber_uns_-_homepage_-_desktop.png",
+        "image": "shopify://shop_images/Ueber_uns_-_homepage_-_desktop.jpg",
+        "mobile_image": "shopify://shop_images/ueber_uns_homepage_mobile.jpg",
         "reveal_on_scroll": true,
         "image_position": "start",
-        "content_width": "lg",
+        "content_width": "md",
         "remove_vertical_spacing": true
       }
     },
