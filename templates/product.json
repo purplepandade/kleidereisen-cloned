@@ -144,7 +144,6 @@
         },
         "inventory_99jnGr": {
           "type": "inventory",
-          "disabled": true,
           "settings": {
             "show_in_stock_quantity": false,
             "low_inventory_threshold": 0,
@@ -154,6 +153,7 @@
         },
         "new_inventory_UNTYtk": {
           "type": "new-inventory",
+          "disabled": true,
           "settings": {
             "inventory_available_text": "Auf Lager | Lieferung bis",
             "inventory_low_stock_text": "Nur noch wenige vorhanden",
