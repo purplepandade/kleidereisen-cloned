@@ -201,6 +201,7 @@
     },
     "countdown_UBcJtt": {
       "type": "countdown",
+      "disabled": true,
       "settings": {
         "color_scheme": "scheme-6111d6c1-b24b-49b7-a57d-5595d6aa0767",
         "separate_section_with_border": false,
@@ -210,7 +211,7 @@
         "content": "<p>Noch bis zum 28.04 20% auf Silber sichern</p>",
         "button_link": "shopify://collections/kleiderstangen-silber",
         "button_text": "Zur Silber Kollektion",
-        "expiration_date": "2024-04-28 23:59",
+        "expiration_date": "2024-06-10 23:59",
         "expiration_behavior": "hide",
         "timer_position": "end",
         "animate_number": true,
