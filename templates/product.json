@@ -144,6 +144,7 @@
         },
         "inventory_99jnGr": {
           "type": "inventory",
+          "disabled": true,
           "settings": {
             "show_in_stock_quantity": false,
             "low_inventory_threshold": 0,
@@ -153,7 +154,6 @@
         },
         "new_inventory_UNTYtk": {
           "type": "new-inventory",
-          "disabled": true,
           "settings": {
             "inventory_available_text": "Auf Lager | Lieferung bis",
             "inventory_low_stock_text": "Nur noch wenige vorhanden",
@@ -161,7 +161,7 @@
             "show_date": true,
             "show_date_wenig": true,
             "time_offset": "1",
-            "liefertage": 20,
+            "liefertage": 3,
             "inventory_font_size": 14,
             "inventory_justify_content": "flex-start",
             "inventory_low_stock_threshold": 10,
