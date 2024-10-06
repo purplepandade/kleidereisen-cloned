@@ -29,6 +29,7 @@
       "blocks": {
         "1194fff1-c5a2-4b47-b346-7cea6902584c": {
           "type": "message",
+          "disabled": true,
           "settings": {
             "text": "END OF SUMMER SALE - Bis zu 20% auf ausgewählte Produkte -NUR BIS HEUTE"
           }

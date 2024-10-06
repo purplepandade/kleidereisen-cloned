@@ -14,6 +14,7 @@
       "blocks": {
         "image_YzdJMA": {
           "type": "image",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/welcome_little_one.jpg",
             "mobile_image": "shopify://shop_images/welcome_little_one_1200_x_1600_px.jpg",
