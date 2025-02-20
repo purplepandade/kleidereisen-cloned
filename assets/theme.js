@@ -3397,6 +3397,11 @@ onVariantChange_fn = function(event) {
       this.querySelector(`[data-media-id="${event.detail.variant["featured_media"]["id"]}"]`)?.scrollIntoView({ block: "start", behavior: "smooth" });
     }
   }
+
+  let variant = event.detail.variant
+  document.documentElement.dispatchEvent(new CustomEvent("gallery:custom:change", {
+    detail: variant,
+  }));
 };
 _onMediaChange = new WeakSet();
 onMediaChange_fn = function() {

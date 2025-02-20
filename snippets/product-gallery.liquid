@@ -144,7 +144,24 @@ only way to do it on Shopify right now.
           -%}
 
           {%- for media in product.media -%}
-            <div class="product-gallery__media snap-center {% if media == default_media %}is-initial{% endif %}" data-media-type="{{ media.media_type }}" data-media-id="{{ media.id }}" role="group" aria-label="{{ 'general.accessibility.item_nth_of_count' | t: index: media.position, count: product.media.size }}" {% if filtered_indexes contains media.position %}hidden{% endif %}>
+            {% case media.media_type %}
+            {% when "image" %}
+            {% assign alt_text = media.alt %}
+            {% assign media_variants_json = null | json %}
+            {% assign render = true %}
+            {% if media.alt contains "|||" %}
+              {% assign alt_text = media.alt | split: "|||" | first %}
+              {% assign media_variants = media.alt | split: "|||" | last | replace: " ", "" |  split: "," %}
+              {% assign media_variants_json = media_variants | json %}
+              {% assign current_id = product.selected_or_first_available_variant.id | append: "" %}
+              {% if media_variants contains current_id %}
+                {% assign render = true %}
+              {% else %}
+                {% assign render = false %}
+              {% endif %}
+            {% endif %}
+          {% endcase %}
+            <div data-variants='{{ media_variants_json }}' class="product-gallery__media snap-center {% if media == default_media %}is-initial{% endif %}" data-media-type="{{ media.media_type }}" data-media-id="{{ media.id }}" role="group" aria-label="{{ 'general.accessibility.item_nth_of_count' | t: index: media.position, count: product.media.size }}" {% if filtered_indexes contains media.position or render == false %}hidden{% endif %}>
               {%- if default_media == media -%}
                 {%- assign preload = true -%}
               {%- else -%}
@@ -155,7 +172,7 @@ only way to do it on Shopify right now.
               NOTE: for the product gallery, the autoplay does not work in a similar way. It is always false at the product level,
               and the product-gallery component itself will autoplay (if needed)
               {%- endcomment -%}
-              {%- render 'media', media: media, sizes: sizes, preload: preload, controls: true, playsinline: true, muted: enable_media_autoplay, loop: enable_video_looping, group: 'product' -%}
+              {%- render 'media', media: media, sizes: sizes, preload: preload, controls: true, playsinline: true, muted: enable_media_autoplay, loop: enable_video_looping, group: 'product', alt_text: alt_text -%}
             </div>
           {%- endfor -%}
         {%- else -%}
@@ -222,7 +239,24 @@ only way to do it on Shopify right now.
         <product-gallery-navigation align-selected aria-controls="{{ product_gallery_carousel_id }}" class="product-gallery__thumbnail-scroller bleed md:unbleed">
           {%- if product != blank -%}
             {%- for media in product.media -%}
-              <button type="button" class="product-gallery__thumbnail" {% if filtered_indexes contains media.position %}hidden{% endif %} data-media-type="{{ media.media_type }}" data-media-position="{{ media.position }}" data-media-id="{{ media.id }}" aria-current="{% if media == default_media %}true{% else %}false{% endif %}" aria-label="{{ 'general.accessibility.go_to_item' | t: index: forloop.index | escape }}">
+              {% case media.media_type %}
+              {% when "image" %}
+              {% assign alt_text = media.alt %}
+              {% assign media_variants_json = null | json %}
+              {% assign render = true %}
+              {% if media.alt contains "|||" %}
+                {% assign alt_text = media.alt | split: "|||" | first %}
+                {% assign media_variants = media.alt | split: "|||" | last | split: "," %}
+                {% assign media_variants_json = media_variants | json %}
+                {% assign current_id = product.selected_or_first_available_variant.id | append: "" %}
+                {% if media_variants contains current_id %}
+                  {% assign render = true %}
+                {% else %}
+                  {% assign render = false %}
+                {% endif %}
+              {% endif %}
+            {% endcase %}
+              <button type="button" class="product-gallery__thumbnail" {% if filtered_indexes contains media.position or render == false %}hidden{% endif %} data-media-type="{{ media.media_type }}" data-media-position="{{ media.position }}" data-media-id="{{ media.id }}" aria-current="{% if media == default_media %}true{% else %}false{% endif %}" aria-label="{{ 'general.accessibility.go_to_item' | t: index: forloop.index | escape }}">
                 {{- media | image_url: width: media.preview_image.width | image_tag: loading: 'lazy', sizes: '56px', widths: '56,112,168', class: 'object-contain' -}}
 
                 {%- unless media.media_type == 'image' -%}
@@ -253,7 +287,24 @@ only way to do it on Shopify right now.
       <carousel-navigation class="page-dots align-self-center {% unless mobile_controls == 'dots' %}md-max:hidden{% endunless %} {% unless desktop_layout == 'carousel_dots' %}md:hidden{% endunless %}" aria-controls="{{ product_gallery_carousel_id }}">
         {%- if product != blank -%}
           {%- for media in product.media -%}
-            <button type="button" class="tap-area" {% if filtered_indexes contains media.position %}hidden{% endif %} aria-current="{% if media == default_media %}true{% else %}false{% endif %}">
+            {% case media.media_type %}
+          {% when "image" %}
+          {% assign alt_text = media.alt %}
+          {% assign media_variants_json = null | json %}
+          {% assign render = true %}
+          {% if media.alt contains "|||" %}
+            {% assign alt_text = media.alt | split: "|||" | first %}
+            {% assign media_variants = media.alt | split: "|||" | last | split: "," %}
+            {% assign media_variants_json = media_variants | json %}
+            {% assign current_id = product.selected_or_first_available_variant.id | append: "" %}
+            {% if media_variants contains current_id %}
+              {% assign render = true %}
+            {% else %}
+              {% assign render = false %}
+            {% endif %}
+          {% endif %}
+        {% endcase %}
+            <button type="button" class="tap-area" {% if filtered_indexes contains media.position or render == false %}hidden{% endif %} aria-current="{% if media == default_media %}true{% else %}false{% endif %}">
               <span class="sr-only">{{ 'general.accessibility.go_to_item' | t: index: media.position }}</span>
             </button>
           {%- endfor -%}
