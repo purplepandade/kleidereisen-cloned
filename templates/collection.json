@@ -1,3 +1,12 @@
+/*
+* ------------------------------------------------------------
+* IMPORTANT: The contents of this file are auto-generated.
+*
+* This file may be updated by the Shopify admin theme editor
+* or related systems. Please exercise caution as any changes
+* made to this file may be overwritten.
+* ------------------------------------------------------------
+*/
 {
   "sections": {
     "rich_text_xhpVma": {
@@ -64,14 +73,59 @@
           "settings": {
             "desktop_image": "shopify:\/\/shop_images\/Karl.jpg",
             "use_overlay": false,
-            "title": "W",
+            "title": "Alle",
             "collection": "alle-kleiderstangen-schwarz"
+          }
+        },
+        "tyle_xMJ7Tf": {
+          "type": "tyle",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Wandmontiert.jpg",
+            "use_overlay": true,
+            "title": "WAND",
+            "collection": "wandmontiert"
+          }
+        },
+        "tyle_7jXfpG": {
+          "type": "tyle",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Eckenmontiert_bd39b199-f965-47e2-b903-462f4aa3281f.jpg",
+            "use_overlay": true,
+            "title": "ECKE",
+            "collection": "eckenmontage"
+          }
+        },
+        "tyle_HDt4KG": {
+          "type": "tyle",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Freistehend_f3ffa408-147d-423c-9c39-7067b815ca07.jpg",
+            "use_overlay": true,
+            "title": "FREISTEHEND",
+            "collection": "freistehend"
+          }
+        },
+        "tyle_8Qackc": {
+          "type": "tyle",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Flur_4cb88300-87c9-4338-803d-9e434394f819.jpg",
+            "use_overlay": true,
+            "title": "FLUR",
+            "collection": "flur"
+          }
+        },
+        "tyle_jYCLgh": {
+          "type": "tyle",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Decke.jpg",
+            "use_overlay": true,
+            "title": "DECKE",
+            "collection": "deckenmontiert"
           }
         },
         "tyle_kDHxNi": {
           "type": "tyle",
           "settings": {
-            "image": "shopify:\/\/shop_images\/Kleiderstange_Eingang.jpg",
+            "image": "shopify:\/\/shop_images\/Badezimmer_d170e3f0-7946-4894-b76f-ba16cef169b7.jpg",
             "use_overlay": true,
             "title": "BAD",
             "collection": "badezimmer"
@@ -80,7 +134,7 @@
         "tyle_eLDpaj": {
           "type": "tyle",
           "settings": {
-            "image": "shopify:\/\/shop_images\/FlanschSilber-Filzpad_868c56a2-3110-491e-9f28-6b1879712356.jpg",
+            "image": "shopify:\/\/shop_images\/DIY_89361c69-14a7-4475-9ef4-3467974636ea.jpg",
             "use_overlay": true,
             "title": "DIY",
             "collection": "diy"
@@ -89,6 +143,11 @@
       },
       "block_order": [
         "tyle_rCLbFE",
+        "tyle_xMJ7Tf",
+        "tyle_7jXfpG",
+        "tyle_HDt4KG",
+        "tyle_8Qackc",
+        "tyle_jYCLgh",
         "tyle_kDHxNi",
         "tyle_eLDpaj"
       ],
@@ -220,11 +279,11 @@
           "type": "item",
           "settings": {
             "icon": "picto-shield",
-            "custom_icon": "shopify:\/\/shop_images\/FREE_RETURNS_002_128X128_6515a840-6762-4468-b865-96ef03c298a7.png",
-            "icon_width": 40,
+            "custom_icon": "shopify:\/\/shop_images\/icons8-blatt-48.png",
+            "icon_width": 36,
             "mobile_icon_width": 36,
-            "title": "<strong>Kostenlose nationale retoure<\/strong>",
-            "content": "<p>Unsere Produkte passen doch nicht in Deine Wohnung? Bei uns kannst Du diese kostenlos 100 Tage lang zurückschicken.<\/p>"
+            "title": "<strong>Klimaneutraler versand<\/strong>",
+            "content": "<p>Um die Umwelt zu schonen verschicken wir alle nationalen Pakete mit DHL Go Green und gleichen damit den CO2 Ausstoß aus.<\/p>"
           }
         },
         "05d26054-e96e-4826-b697-e488e66559a4": {
