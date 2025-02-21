@@ -239,7 +239,7 @@ class KlaviyoButton extends HTMLButtonElement {
 
 customElements.define("klaviyo-button", KlaviyoButton, { extends: "button" });
 
-document.addEventListener("variant:change", (e) => {
+document.documentElement.addEventListener("gallery:custom:change", (e) => {
   let variant = e.detail.variant;
   if (!variant) {
     return;
@@ -252,23 +252,32 @@ document.addEventListener("variant:change", (e) => {
     "product-gallery carousel-navigation button"
   );
 
+  let thumbnails = document.querySelectorAll(
+    "product-gallery-navigation button"
+  );
+
+
+
   productGalleryItems.forEach((item, index) => {
     let item_variants = JSON.parse(item.getAttribute("data-variants"));
     //console.log(item_variants, item_variants.includes(variant.id.toString()));
     if (!item_variants) {
       item.removeAttribute("hidden");
       buttonItems[index].removeAttribute("hidden");
+      thumbnails[index].removeAttribute("hidden");
+      console.log("removed", item);
     } else {
       if (item_variants && item_variants.includes(variant.id.toString())) {
         item.removeAttribute("hidden");
         buttonItems[index].removeAttribute("hidden");
+        thumbnails[index].removeAttribute("hidden");
       } else {
         item.setAttribute("hidden", true);
         buttonItems[index].setAttribute("hidden", true);
+        thumbnails[index].setAttribute("hidden", true);
       }
     }
   });
-
 
   let firstButton = document.querySelector(
     "product-gallery carousel-navigation button:not([hidden])"

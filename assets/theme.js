@@ -3388,6 +3388,7 @@ registerLightboxUi_fn = function() {
 _onVariantChange = new WeakSet();
 onVariantChange_fn = function(event) {
   const filteredIndexes = __privateMethod(this, _getFilteredMediaIndexes, getFilteredMediaIndexes_fn).call(this, event.detail.product, event.detail.variant);
+  console.log(filteredIndexes);
   this.carousel.filter(filteredIndexes);
   if (event.detail.variant["featured_media"] && event.detail.previousVariant["featured_media"]?.["id"] !== event.detail.variant["featured_media"]["id"]) {
     const position = event.detail.variant["featured_media"]["position"] - 1, filteredIndexBelowPosition = filteredIndexes.filter((filteredIndex) => filteredIndex < position);
@@ -3400,7 +3401,7 @@ onVariantChange_fn = function(event) {
 
   let variant = event.detail.variant
   document.documentElement.dispatchEvent(new CustomEvent("gallery:custom:change", {
-    detail: variant,
+    detail: {variant, filteredIndexes},
   }));
 };
 _onMediaChange = new WeakSet();
