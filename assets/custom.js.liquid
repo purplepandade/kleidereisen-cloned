@@ -240,6 +240,7 @@ class KlaviyoButton extends HTMLButtonElement {
 customElements.define("klaviyo-button", KlaviyoButton, { extends: "button" });
 
 document.documentElement.addEventListener("gallery:custom:change", (e) => {
+  console.log(e);
   let variant = e.detail.variant;
   if (!variant) {
     return;
@@ -256,25 +257,25 @@ document.documentElement.addEventListener("gallery:custom:change", (e) => {
     "product-gallery-navigation button"
   );
 
-
-
+  console.log(productGalleryItems);
   productGalleryItems.forEach((item, index) => {
+    console.log(item);
     let item_variants = JSON.parse(item.getAttribute("data-variants"));
     //console.log(item_variants, item_variants.includes(variant.id.toString()));
     if (!item_variants) {
       item.removeAttribute("hidden");
-      buttonItems[index].removeAttribute("hidden");
-      thumbnails[index].removeAttribute("hidden");
-      console.log("removed", item);
+      buttonItems[index]?.removeAttribute("hidden");
+      thumbnails[index]?.removeAttribute("hidden");
+      //console.log("removed", item);
     } else {
       if (item_variants && item_variants.includes(variant.id.toString())) {
         item.removeAttribute("hidden");
-        buttonItems[index].removeAttribute("hidden");
-        thumbnails[index].removeAttribute("hidden");
+        buttonItems[index]?.removeAttribute("hidden");
+        thumbnails[index]?.removeAttribute("hidden");
       } else {
         item.setAttribute("hidden", true);
-        buttonItems[index].setAttribute("hidden", true);
-        thumbnails[index].setAttribute("hidden", true);
+        buttonItems[index]?.setAttribute("hidden", true);
+        thumbnails[index]?.setAttribute("hidden", true);
       }
     }
   });
