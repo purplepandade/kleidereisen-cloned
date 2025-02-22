@@ -1,1 +1,741 @@
-{"sections":{"slideshow_gy6nnW":{"type":"slideshow","blocks":{"image_TAXG3E":{"type":"image","settings":{"image":"shopify:\/\/shop_images\/Kleiderstange_schwarz_24c14466-60df-47b6-8879-ea8e6a4a9132.jpg","mobile_image":"shopify:\/\/shop_images\/Kleiderstange_schwarz_ueber_uns_mobile.jpg","subheading":"","title":"Steckbrief kleidereisen:","mobile_text_position":"place-self-center text-center","desktop_text_position":"sm:place-self-center sm:text-center","content_max_width":780,"button_1_text":"","button_1_link":"","button_1_style":"solid","button_1_background":"#ffffff","button_1_text_color":"#000000","button_2_text":"","button_2_link":"","button_2_style":"outline","button_2_background":"#ffffff","button_2_text_color":"#000000","background":"","background_opacity":0,"text_color":"#ffffff","border_color":"","gradient_overlay":"linear-gradient(180deg, rgba(54, 54, 54, 0.2), rgba(4, 4, 4, 0.65) 100%)"}}},"block_order":["image_TAXG3E"],"settings":{"allow_transparent_header":true,"show_next_section_button":false,"media_size":"auto","show_initial_transition":false,"autoplay":true,"autoplay_pause_on_video":true,"cycle_speed":5,"background":"#000000","controls_color":"#ffffff"}},"media_grid_PJxYpH":{"type":"media-grid","blocks":{"image_A6bA4z":{"type":"image","settings":{"color_scheme":"scheme-6111d6c1-b24b-49b7-a57d-5595d6aa0767","image":"shopify:\/\/shop_images\/Ueber_uns_-_Mario_aa144274-d94b-41cb-ab3d-c983986ce55e.jpg","column_count":"6","row_count":2,"title":"<strong>Mario <\/strong>-CRM","heading_tag":"h4","content":"<p>Triffst Du im Kundenservice :)<\/p>","link_text":"","link_url":"","link_style":"link","text_position":"place-self-end-center text-center","overlay_color":"#1c1c1c","overlay_opacity":0}},"image_8AjYEk":{"type":"image","disabled":true,"settings":{"color_scheme":"","column_count":"4","row_count":2,"title":"<strong>Leonie <\/strong>- Supply Chain","heading_tag":"h4","content":"<p>Sorgt für super Produkte :)<\/p>","link_text":"","link_url":"","link_style":"link","text_position":"place-self-end-center text-center","overlay_color":"#000000","overlay_opacity":0}},"image_eBXtXD":{"type":"image","settings":{"color_scheme":"scheme-6111d6c1-b24b-49b7-a57d-5595d6aa0767","image":"shopify:\/\/shop_images\/Ueber_uns_-_Felix_b5a535a0-8c17-4c99-a455-075b3b8d88a0.jpg","column_count":"6","row_count":2,"title":"<strong>Felix<\/strong> - Marketing","heading_tag":"h4","content":"<p>Sorgt dafür, dass Du hier landest :)<\/p>","link_text":"","link_url":"","link_style":"link","text_position":"place-self-end-center text-center","overlay_color":"#000000","overlay_opacity":0}}},"block_order":["image_A6bA4z","image_8AjYEk","image_eBXtXD"],"custom_css":[],"settings":{"color_scheme":"scheme-a1676d08-59f3-4c80-ac67-b359dad0e749","separate_section_with_border":true,"desktop_row_height":290,"mobile_row_height":180,"section_width":"lg","spacing":"md","subheading":"","title":"Unsere Gründer:","content":""}},"main":{"type":"main-page","custom_css":[".section-stack {text-align: left;}","@media only screen and (max-width: 600px) {.section-stack {text-align: center; }}"],"settings":{"color_scheme":"scheme-a1676d08-59f3-4c80-ac67-b359dad0e749","show_title":true,"page_width":"md"}},"timeline_jpLFkC":{"type":"timeline","blocks":{"item_afKVaH":{"type":"item","settings":{"image":"shopify:\/\/shop_images\/Ueber_uns_-_Gruender_-_1200x600_32cb54ac-57fd-447b-8698-d7115888529b.jpg","mobile_image":"shopify:\/\/shop_images\/Ueber_uns_-_Gruender_-_750x1080_07adce6e-5871-4b9e-a26a-db0fd6eb4f78.jpg","label":"2022","subheading":"Gewerbeanmeldung","title":"2022","content":"<p>Am 01.01.2022 wird Kleidereisen gegründet und unsere Vision endlich umgesetzt.<\/p>","link_text":"","link_url":"","link_style":"link","mobile_text_color":"#ffffff"}},"item_qKKz3n":{"type":"item","settings":{"image":"shopify:\/\/shop_images\/Wasserrohr-schwarz.jpg","mobile_image":"shopify:\/\/shop_images\/Wasserrohr-kleiderstange.jpg","label":"2023","subheading":"Produktverbesserung","title":"2023","content":"<p>Wir stecken viel Zeit in die Optimierung unserer Produkte. Ab jetzt erhältst Du pulverbeschichtete Rohre mit unsichtbaren Gewinden welche für Kleiderschränke optimiert sind.<\/p>","link_text":"","link_url":"","link_style":"link","mobile_text_color":"#ffffff"}},"item_MYVU3p":{"type":"item","settings":{"image":"shopify:\/\/shop_images\/Nahaufnahme_Regalbrett_Kleiderstange_schwarz_1200x600_258c089a-2633-4f07-a5ec-95e7f6ac5272.jpg","mobile_image":"shopify:\/\/shop_images\/Nahaufnahme_Regalbrett_Kleiderstange_schwarz.jpg","label":"2024","subheading":"Erweiterung der Produktpalette","title":"2024","content":"<p>Wir ergänzen die Farbe Silber zu unserer Produktpalette. Holzelemente sind geplant und gehen dieses Jahr in den Verkauf<\/p>","link_text":"","link_url":"","link_style":"link","mobile_text_color":"#ffffff"}}},"block_order":["item_afKVaH","item_qKKz3n","item_MYVU3p"],"settings":{"color_scheme":"","item_color_scheme":"","separate_section_with_border":true}},"image_with_text_overlay_4DHWCU":{"type":"image-with-text-overlay","blocks":{"heading_K7WKTg":{"type":"heading","settings":{"text":"<strong>Nachhaltigkeit<\/strong>","heading_tag":"h1"}},"richtext_gzgL4n":{"type":"richtext","settings":{"content":"<p>Wie sorgen wir für einen kleineren CO2 Ausstoß?<\/p>"}}},"block_order":["heading_K7WKTg","richtext_gzgL4n"],"custom_css":[".h1 {font-size: 60px;}","@media only screen and (max-width: 600px) {.h1 {font-size: 28px; }}",".content {font-size: 30px;}","@media only screen and (max-width: 600px) {.content {font-size: 22px; }}"],"settings":{"color_scheme":"scheme-f7c8b7e7-7cf2-4700-a8d7-04248612d836","image_size":"auto","image":"shopify:\/\/shop_images\/Ueber_Uns_Nachhaltigkeitsbanner_37875f0c-584c-480e-8783-2aab79d8a728.jpg","mobile_image":"shopify:\/\/shop_images\/Ueber_Uns_Nachhaltigkeitsbanner_Mobile.jpg","allow_transparent_header":false,"reveal_on_scroll":true,"remove_vertical_spacing":true,"content_width":"md","mobile_text_position":"place-self-center text-center","desktop_text_position":"sm:place-self-center sm:text-center","overlay_color":"#000000","overlay_opacity":30}},"image_with_text_EPR33x":{"type":"image-with-text","blocks":{"heading_49imqh":{"type":"heading","settings":{"text":"<strong>Modulares System<\/strong>","heading_tag":"h1"}},"richtext_qqbpDb":{"type":"richtext","settings":{"content":"<p>Nie wieder Möbel komplett austauschen. Mit unserem System kannst Du deinen Kleiderschrank jederzeit ergänzen, vergrößern oder komplett neu zusammensetzen. <\/p>"}}},"block_order":["heading_49imqh","richtext_qqbpDb"],"custom_css":[".image-with-text {height: 400px;}"],"settings":{"color_scheme":"","separate_section_with_border":true,"image":"shopify:\/\/shop_images\/Modulares_System.gif","mobile_image":"shopify:\/\/shop_images\/Modulares_Kleiderschranksystem.gif","reveal_on_scroll":true,"image_position":"start","content_width":"md","remove_vertical_spacing":true}},"image_with_text_xPLjHG":{"type":"image-with-text","blocks":{"heading_wiFVdj":{"type":"heading","settings":{"text":"<strong>Zweite chance<\/strong>","heading_tag":"h1"}},"richtext_ATRPf9":{"type":"richtext","settings":{"content":"<p>Unsere Artikel halten ein Leben lang. Somit gelangen alle Retouren zurück in den Verkauf, außer sie haben produktionsbedingte Fehler oder sind durch externe Gewalt stark verkratzt.<\/p>"}}},"block_order":["heading_wiFVdj","richtext_ATRPf9"],"custom_css":[".image-with-text {height: 400px;}"],"settings":{"color_scheme":"","separate_section_with_border":true,"image":"shopify:\/\/shop_images\/kleiderstange-nachhaltig.jpg","mobile_image":"shopify:\/\/shop_images\/Kleiderstange-umweltfreundlich.png","reveal_on_scroll":true,"image_position":"end","content_width":"md","remove_vertical_spacing":true}},"image_with_text_gqTrCY":{"type":"image-with-text","blocks":{"heading_YKhkLn":{"type":"heading","settings":{"text":"<strong>Klimaneutraler Versand<\/strong>","heading_tag":"h1"}},"richtext_iGmUEY":{"type":"richtext","settings":{"content":"<p>Wir versenden mit DHL GOGREEN und neutralisieren damit den CO2 Fußabdruck des Paketes.<\/p>"}}},"block_order":["heading_YKhkLn","richtext_iGmUEY"],"custom_css":[".image-with-text {height: 400px;}"],"settings":{"color_scheme":"","separate_section_with_border":true,"image":"shopify:\/\/shop_images\/Klimaneutraler_Versand_Ueber_uns_Seite_Desktop_2000x870_9dccd3c4-98df-4715-ae12-7a0515655f61.jpg","mobile_image":"shopify:\/\/shop_images\/Klimaneutraler_Versand_Ueber_uns_Seite_Mobile_2.jpg","reveal_on_scroll":true,"image_position":"start","content_width":"md","remove_vertical_spacing":true}},"image_with_text_piHfJE":{"type":"image-with-text","blocks":{"heading_PBnwB9":{"type":"heading","settings":{"text":"<strong>Nachhaltige Verpackung<\/strong>","heading_tag":"h1"}},"richtext_Yrmib8":{"type":"richtext","settings":{"content":"<p>Unsere Verpackung ist FSC zertifiziert und aus recycelten Kartonagen gefertigt. <\/p>"}}},"block_order":["heading_PBnwB9","richtext_Yrmib8"],"disabled":true,"custom_css":[".image-with-text {height: 400px;}"],"settings":{"color_scheme":"scheme-14f5bd78-93ad-4f23-b43c-2ed46920dc38","separate_section_with_border":true,"image":"shopify:\/\/shop_images\/Benefits_kartonagen_Desktop.jpg","mobile_image":"shopify:\/\/shop_images\/Benefits_kartonagen_mobile.jpg","reveal_on_scroll":true,"image_position":"end","content_width":"sm","remove_vertical_spacing":true}},"image_with_text_yF9ker":{"type":"image-with-text","blocks":{"heading_4NRP7i":{"type":"heading","settings":{"text":"<strong>Papierlos<\/strong>","heading_tag":"h1"}},"richtext_hw7CcG":{"type":"richtext","settings":{"content":"<p>Wir arbeiten Cloud basiert. Dokumente werden nicht ausgedruckt. Auch Anleitungen werden Euch digital zugesendet.<\/p>"}}},"block_order":["heading_4NRP7i","richtext_hw7CcG"],"custom_css":[".image-with-text {height: 400px;}"],"settings":{"color_scheme":"scheme-14f5bd78-93ad-4f23-b43c-2ed46920dc38","separate_section_with_border":true,"image":"shopify:\/\/shop_images\/Ueber_uns_-_Papierlos_-_Desktop.jpg","mobile_image":"shopify:\/\/shop_images\/Ueber_uns_-_Papierlos_-_mobile.jpg","reveal_on_scroll":true,"image_position":"end","content_width":"md","remove_vertical_spacing":true}},"image_with_text_BDmG9Y":{"type":"image-with-text","blocks":{"heading_tAXVid":{"type":"heading","settings":{"text":"<strong>100% Homeoffice<\/strong>","heading_tag":"h1"}},"richtext_GhKrQU":{"type":"richtext","settings":{"content":"<p>Wir sind starke Verfechter des Home Office. Ohne die feste Büroadresse ist kein tägliches Pendeln notwendig wodurch täglich CO2 eingespart wird.<\/p>"}}},"block_order":["heading_tAXVid","richtext_GhKrQU"],"custom_css":[".image-with-text {height: 400px;}"],"settings":{"color_scheme":"","separate_section_with_border":true,"image":"shopify:\/\/shop_images\/Ueber_Uns_-_Nachhaltigkeit_-_Homeoffice_-_Desktop_3.jpg","mobile_image":"shopify:\/\/shop_images\/Ueber_Uns_-_Nachhaltigkeit_-_Homeoffice_-_mobile_4_bf66f287-bb04-43e0-a272-5624a0c478d9.jpg","reveal_on_scroll":true,"image_position":"start","content_width":"md","remove_vertical_spacing":true}},"ss_comparison_table_4_KtacEp":{"type":"ss-comparison-table-4","blocks":{"item_LFhE8g":{"type":"item","settings":{"row_heading":"Modulares System","first_column":"unendlich erweiterbar","second_column":"Feste Größen","third_column":"","four_column":""}},"item_CBBrnm":{"type":"item","settings":{"row_heading":"Gewinde","first_column":"unsichtbare Gewinde","second_column":"Sichtbare Gewinde","third_column":"","four_column":""}},"item_M83EM6":{"type":"item","settings":{"row_heading":"Rückgabe","first_column":"100 Tage testen","second_column":"14 Tage Rückgaberecht","third_column":"","four_column":""}},"item_yMMqAp":{"type":"item","settings":{"row_heading":"DIY Projekte","first_column":"Alle Teile einzeln kaufbar","second_column":"Nur fertige Modelle","third_column":"","four_column":""}},"item_QePJfi":{"type":"item","settings":{"row_heading":"Montage","first_column":"Leichte Montage","second_column":"Handwerker benötigt","third_column":"","four_column":""}},"item_nPCJtJ":{"type":"item","settings":{"row_heading":"Material","first_column":"pulverbeschichtetes Gusseisen","second_column":"Ölige Stangen","third_column":"","four_column":""}}},"block_order":["item_LFhE8g","item_CBBrnm","item_M83EM6","item_yMMqAp","item_QePJfi","item_nPCJtJ"],"settings":{"heading":"<h1><strong>Warum Kleidereisen?<\/strong><\/h1>","heading_custom":true,"heading_font":"montserrat_n4","heading_size":40,"heading_size_mobile":26,"heading_height":130,"heading_align":"center","heading_align_mobile":"center","table_width":120,"table_columns":2,"table_align":"center","table_mt":44,"table_column_active":"1","table_column_active_radius":16,"table_column_active_border_thickness":2,"table_heading_image_size":100,"table_heading_image_size_mobile":82,"first_heading":"KLEIDEREISEN","first_heading_image":"shopify:\/\/shop_images\/kleidereisen-font-logo-Transparent_280x119_d75fd2e6-6494-40d8-ba30-c8d753aa165e.png","second_heading":"ANDERE ANBIETER","third_heading":"","four_heading":"","table_heading_custom":false,"table_heading_font":"montserrat_n4","table_heading_size":16,"table_heading_size_mobile":12,"table_heading_height":130,"table_heading_align":"center","table_heading_padding_horizontal":12,"table_heading_padding_horizontal_mobile":4,"table_heading_padding_vertical":10,"table_heading_padding_vertical_mobile":10,"table_row_padding_horizontal":52,"table_row_padding_horizontal_mobile":0,"table_row_padding_vertical":16,"table_row_padding_vertical_mobile":16,"table_row_border_thickness":1,"table_row_heading_image_size":38,"table_row_heading_image_size_mobile":40,"table_row_heading_width_mobile":28,"table_row_heading_custom":false,"table_row_heading_font":"montserrat_n4","table_row_heading_size":22,"table_row_heading_size_mobile":12,"table_row_heading_height":130,"table_row_heading_align":"left","table_row_text_custom":false,"table_row_text_font":"montserrat_n4","table_row_text_size":14,"table_row_text_size_mobile":10,"table_row_text_height":130,"table_row_text_align":"center","table_row_image_size":52,"table_row_image_size_mobile":40,"buttons_mt":44,"buttons_gap":16,"button":"","button_url":"","button_custom":false,"button_font":"josefin_sans_n4","button_size":22,"button_size_mobile":18,"button_height":100,"button_padding_vertical":20,"button_padding_horizontal":40,"button_radius":6,"button_border_thickness":2,"second_button":"","second_button_url":"","second_button_custom":false,"second_button_font":"josefin_sans_n4","second_button_size":22,"second_button_size_mobile":18,"second_button_height":100,"second_button_padding_vertical":20,"second_button_padding_horizontal":40,"second_button_radius":6,"second_button_border_thickness":2,"table_heading_color":"#2f1718","table_heading_active_color":"#ffffff","table_heading_bg_active_color":"#efefef","table_column_active_bg_color":"#efefef","table_column_active_border_color":"#333304","table_row_border_color":"#1c1c1c","table_row_heading_color":"#2f1718","table_row_text_color":"#655758","table_row_active_text_color":"#4b4b11","button_color":"#a8252e","button_hover_color":"#ffffff","button_bg_color":"","button_bg_hover_color":"#a8252e","button_border_color":"#a8252e","button_border_hover_color":"#a8252e","second_button_color":"#ffffff","second_button_hover_color":"#ffffff","second_button_bg_color":"#a8252e","second_button_bg_hover_color":"#791119","second_button_border_color":"#a8252e","second_button_border_hover_color":"#791119","heading_color":"#2f1718","background_color":"#dddda3","background_gradient":"","border_color":"#000000","margin_top":0,"margin_bottom":0,"padding_top":72,"padding_bottom":72,"padding_horizontal":5,"padding_horizontal_mobile":1.5,"full_width":false,"content_width":120,"border_thickness":0,"lazy":true}},"16771472538ece2bd8":{"type":"apps","blocks":{"85c6c226-90f4-42c3-97d6-7970e7353a37":{"type":"shopify:\/\/apps\/klaviyo-email-marketing-sms\/blocks\/form-embed-block\/2632fe16-c075-4321-a88b-50b567f42507","disabled":true,"settings":{"formId":"<div class=\"klaviyo-form-RKEtRZ\"><\/div>"}}},"block_order":["85c6c226-90f4-42c3-97d6-7970e7353a37"],"settings":{"color_scheme":"","separate_section_with_border":true,"remove_vertical_spacing":false,"remove_horizontal_spacing":false}}},"order":["slideshow_gy6nnW","media_grid_PJxYpH","main","timeline_jpLFkC","image_with_text_overlay_4DHWCU","image_with_text_EPR33x","image_with_text_xPLjHG","image_with_text_gqTrCY","image_with_text_piHfJE","image_with_text_yF9ker","image_with_text_BDmG9Y","ss_comparison_table_4_KtacEp","16771472538ece2bd8"]}
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "slideshow_gy6nnW": {
+      "type": "slideshow",
+      "blocks": {
+        "image_TAXG3E": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Kleiderstange_schwarz_24c14466-60df-47b6-8879-ea8e6a4a9132.jpg",
+            "mobile_image": "shopify://shop_images/Kleiderstange_schwarz_ueber_uns_mobile.jpg",
+            "subheading": "",
+            "title": "Steckbrief kleidereisen:",
+            "mobile_text_position": "place-self-center text-center",
+            "desktop_text_position": "sm:place-self-center sm:text-center",
+            "content_max_width": 780,
+            "button_1_text": "",
+            "button_1_link": "",
+            "button_1_style": "solid",
+            "button_1_background": "#ffffff",
+            "button_1_text_color": "#000000",
+            "button_2_text": "",
+            "button_2_link": "",
+            "button_2_style": "outline",
+            "button_2_background": "#ffffff",
+            "button_2_text_color": "#000000",
+            "background": "",
+            "background_opacity": 0,
+            "text_color": "#ffffff",
+            "border_color": "",
+            "gradient_overlay": "linear-gradient(180deg, rgba(54, 54, 54, 0.2), rgba(4, 4, 4, 0.65) 100%)"
+          }
+        }
+      },
+      "block_order": [
+        "image_TAXG3E"
+      ],
+      "settings": {
+        "allow_transparent_header": true,
+        "show_next_section_button": false,
+        "media_size": "auto",
+        "show_initial_transition": false,
+        "autoplay": true,
+        "autoplay_pause_on_video": true,
+        "cycle_speed": 5,
+        "background": "#000000",
+        "controls_color": "#ffffff"
+      }
+    },
+    "media_grid_PJxYpH": {
+      "type": "media-grid",
+      "blocks": {
+        "image_A6bA4z": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "scheme-6111d6c1-b24b-49b7-a57d-5595d6aa0767",
+            "image": "shopify://shop_images/Mario_Website.png",
+            "column_count": "6",
+            "row_count": 2,
+            "title": "<strong>Mario </strong>-CEO",
+            "heading_tag": "h4",
+            "content": "<p>Sorgt dafür dass alles läuft</p>",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_position": "place-self-end-center text-center",
+            "overlay_color": "#1c1c1c",
+            "overlay_opacity": 0
+          }
+        },
+        "image_8AjYEk": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "color_scheme": "",
+            "column_count": "4",
+            "row_count": 2,
+            "title": "<strong>Leonie </strong>- Supply Chain",
+            "heading_tag": "h4",
+            "content": "<p>Sorgt für super Produkte :)</p>",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_position": "place-self-end-center text-center",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        },
+        "image_eBXtXD": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "scheme-6111d6c1-b24b-49b7-a57d-5595d6aa0767",
+            "image": "shopify://shop_images/Ueber_uns_-_Felix_b5a535a0-8c17-4c99-a455-075b3b8d88a0.jpg",
+            "column_count": "6",
+            "row_count": 2,
+            "title": "<strong>Felix</strong> - Marketing",
+            "heading_tag": "h4",
+            "content": "<p>Sorgt dafür, dass Du hier landest :)</p>",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_position": "place-self-end-center text-center",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        }
+      },
+      "block_order": [
+        "image_A6bA4z",
+        "image_8AjYEk",
+        "image_eBXtXD"
+      ],
+      "custom_css": [],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "separate_section_with_border": true,
+        "desktop_row_height": 290,
+        "mobile_row_height": 180,
+        "section_width": "lg",
+        "spacing": "md",
+        "subheading": "",
+        "title": "Unsere Gründer:",
+        "content": ""
+      }
+    },
+    "media_grid_KQRmyk": {
+      "type": "media-grid",
+      "blocks": {
+        "image_hy4krz": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "scheme-3",
+            "image": "shopify://shop_images/Lisa_Website_Bild.png",
+            "column_count": "6",
+            "row_count": 2,
+            "title": "<strong>Lisa </strong>- Marketing",
+            "heading_tag": "h4",
+            "content": "<p>Unsere Content und Social Media Maus</p>",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_position": "place-self-end-center text-center",
+            "overlay_color": "#000000",
+            "overlay_opacity": 14
+          }
+        },
+        "image_UM4LD3": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "scheme-3",
+            "image": "shopify://shop_images/Michelle_Team_1.png",
+            "column_count": "6",
+            "row_count": 2,
+            "title": "<strong>Michelle</strong> - Email Marketing",
+            "heading_tag": "h4",
+            "content": "<p>Sorgt dafür dass Du auch per Email nichts verpasst</p>",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_position": "place-self-end-center text-center",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        }
+      },
+      "block_order": [
+        "image_hy4krz",
+        "image_UM4LD3"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": true,
+        "desktop_row_height": 290,
+        "mobile_row_height": 180,
+        "section_width": "lg",
+        "spacing": "md",
+        "subheading": "",
+        "title": "Unser Team:",
+        "content": ""
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "custom_css": [
+        ".section-stack {text-align: left;}",
+        "@media only screen and (max-width: 600px) {.section-stack {text-align: center; }}"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "show_title": true,
+        "page_width": "md"
+      }
+    },
+    "timeline_jpLFkC": {
+      "type": "timeline",
+      "blocks": {
+        "item_afKVaH": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Ueber_uns_-_Gruender_-_1200x600_32cb54ac-57fd-447b-8698-d7115888529b.jpg",
+            "mobile_image": "shopify://shop_images/Ueber_uns_-_Gruender_-_750x1080_07adce6e-5871-4b9e-a26a-db0fd6eb4f78.jpg",
+            "label": "2022",
+            "subheading": "Gewerbeanmeldung",
+            "title": "2022",
+            "content": "<p>Am 01.01.2022 wird Kleidereisen gegründet und unsere Vision endlich umgesetzt.</p>",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "mobile_text_color": "#ffffff"
+          }
+        },
+        "item_qKKz3n": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Wasserrohr-schwarz.jpg",
+            "mobile_image": "shopify://shop_images/Wasserrohr-kleiderstange.jpg",
+            "label": "2023",
+            "subheading": "Produktverbesserung",
+            "title": "2023",
+            "content": "<p>Wir stecken viel Zeit in die Optimierung unserer Produkte. Ab jetzt erhältst Du pulverbeschichtete Rohre mit unsichtbaren Gewinden welche für Kleiderschränke optimiert sind.</p>",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "mobile_text_color": "#ffffff"
+          }
+        },
+        "item_MYVU3p": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Nahaufnahme_Regalbrett_Kleiderstange_schwarz_1200x600_258c089a-2633-4f07-a5ec-95e7f6ac5272.jpg",
+            "mobile_image": "shopify://shop_images/Nahaufnahme_Regalbrett_Kleiderstange_schwarz.jpg",
+            "label": "2024",
+            "subheading": "Erweiterung der Produktpalette",
+            "title": "2024",
+            "content": "<p>Wir ergänzen die Farbe Silber zu unserer Produktpalette. Holzelemente sind geplant und gehen dieses Jahr in den Verkauf</p>",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "mobile_text_color": "#ffffff"
+          }
+        }
+      },
+      "block_order": [
+        "item_afKVaH",
+        "item_qKKz3n",
+        "item_MYVU3p"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "item_color_scheme": "",
+        "separate_section_with_border": true
+      }
+    },
+    "image_with_text_overlay_4DHWCU": {
+      "type": "image-with-text-overlay",
+      "blocks": {
+        "heading_K7WKTg": {
+          "type": "heading",
+          "settings": {
+            "text": "<strong>Nachhaltigkeit</strong>",
+            "heading_tag": "h1"
+          }
+        },
+        "richtext_gzgL4n": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>Wie sorgen wir für einen kleineren CO2 Ausstoß?</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_K7WKTg",
+        "richtext_gzgL4n"
+      ],
+      "custom_css": [
+        ".h1 {font-size: 60px;}",
+        "@media only screen and (max-width: 600px) {.h1 {font-size: 28px; }}",
+        ".content {font-size: 30px;}",
+        "@media only screen and (max-width: 600px) {.content {font-size: 22px; }}"
+      ],
+      "settings": {
+        "color_scheme": "scheme-f7c8b7e7-7cf2-4700-a8d7-04248612d836",
+        "image_size": "auto",
+        "image": "shopify://shop_images/Ueber_Uns_Nachhaltigkeitsbanner_37875f0c-584c-480e-8783-2aab79d8a728.jpg",
+        "mobile_image": "shopify://shop_images/Ueber_Uns_Nachhaltigkeitsbanner_Mobile.jpg",
+        "allow_transparent_header": false,
+        "reveal_on_scroll": true,
+        "remove_vertical_spacing": true,
+        "content_width": "md",
+        "mobile_text_position": "place-self-center text-center",
+        "desktop_text_position": "sm:place-self-center sm:text-center",
+        "overlay_color": "#000000",
+        "overlay_opacity": 30
+      }
+    },
+    "image_with_text_EPR33x": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_49imqh": {
+          "type": "heading",
+          "settings": {
+            "text": "<strong>Modulares System</strong>",
+            "heading_tag": "h1"
+          }
+        },
+        "richtext_qqbpDb": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>Nie wieder Möbel komplett austauschen. Mit unserem System kannst Du deinen Kleiderschrank jederzeit ergänzen, vergrößern oder komplett neu zusammensetzen. </p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_49imqh",
+        "richtext_qqbpDb"
+      ],
+      "custom_css": [
+        ".image-with-text {height: 400px;}"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": true,
+        "image": "shopify://shop_images/Modulares_System.gif",
+        "mobile_image": "shopify://shop_images/Modulares_Kleiderschranksystem.gif",
+        "reveal_on_scroll": true,
+        "image_position": "start",
+        "content_width": "md",
+        "remove_vertical_spacing": true
+      }
+    },
+    "image_with_text_xPLjHG": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_wiFVdj": {
+          "type": "heading",
+          "settings": {
+            "text": "<strong>Zweite chance</strong>",
+            "heading_tag": "h1"
+          }
+        },
+        "richtext_ATRPf9": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>Unsere Artikel halten ein Leben lang. Somit gelangen alle Retouren zurück in den Verkauf, außer sie haben produktionsbedingte Fehler oder sind durch externe Gewalt stark verkratzt.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_wiFVdj",
+        "richtext_ATRPf9"
+      ],
+      "custom_css": [
+        ".image-with-text {height: 400px;}"
+      ],
+      "settings": {
+        "color_scheme": "scheme-2",
+        "separate_section_with_border": true,
+        "image": "shopify://shop_images/kleiderstange-nachhaltig.jpg",
+        "mobile_image": "shopify://shop_images/Kleiderstange-umweltfreundlich.png",
+        "reveal_on_scroll": true,
+        "image_position": "end",
+        "content_width": "md",
+        "remove_vertical_spacing": true
+      }
+    },
+    "image_with_text_gqTrCY": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_YKhkLn": {
+          "type": "heading",
+          "settings": {
+            "text": "<strong>Klimaneutraler Versand</strong>",
+            "heading_tag": "h1"
+          }
+        },
+        "richtext_iGmUEY": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>Wir versenden mit DHL GOGREEN und neutralisieren damit den CO2 Fußabdruck des Paketes.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_YKhkLn",
+        "richtext_iGmUEY"
+      ],
+      "custom_css": [
+        ".image-with-text {height: 400px;}"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": true,
+        "image": "shopify://shop_images/Klimaneutraler_Versand_Ueber_uns_Seite_Desktop_2000x870_9dccd3c4-98df-4715-ae12-7a0515655f61.jpg",
+        "mobile_image": "shopify://shop_images/Klimaneutraler_Versand_Ueber_uns_Seite_Mobile_2.jpg",
+        "reveal_on_scroll": true,
+        "image_position": "start",
+        "content_width": "md",
+        "remove_vertical_spacing": true
+      }
+    },
+    "image_with_text_piHfJE": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_PBnwB9": {
+          "type": "heading",
+          "settings": {
+            "text": "<strong>Nachhaltige Verpackung</strong>",
+            "heading_tag": "h1"
+          }
+        },
+        "richtext_Yrmib8": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>Unsere Verpackung ist FSC zertifiziert und aus recycelten Kartonagen gefertigt. </p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_PBnwB9",
+        "richtext_Yrmib8"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".image-with-text {height: 400px;}"
+      ],
+      "settings": {
+        "color_scheme": "scheme-14f5bd78-93ad-4f23-b43c-2ed46920dc38",
+        "separate_section_with_border": true,
+        "image": "shopify://shop_images/Benefits_kartonagen_Desktop.jpg",
+        "mobile_image": "shopify://shop_images/Benefits_kartonagen_mobile.jpg",
+        "reveal_on_scroll": true,
+        "image_position": "end",
+        "content_width": "sm",
+        "remove_vertical_spacing": true
+      }
+    },
+    "image_with_text_yF9ker": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_4NRP7i": {
+          "type": "heading",
+          "settings": {
+            "text": "<strong>Papierlos</strong>",
+            "heading_tag": "h1"
+          }
+        },
+        "richtext_hw7CcG": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>Wir arbeiten Cloud basiert. Dokumente werden nicht ausgedruckt. Auch Anleitungen werden Euch digital zugesendet.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_4NRP7i",
+        "richtext_hw7CcG"
+      ],
+      "custom_css": [
+        ".image-with-text {height: 400px;}"
+      ],
+      "settings": {
+        "color_scheme": "scheme-2",
+        "separate_section_with_border": true,
+        "image": "shopify://shop_images/Ueber_uns_-_Papierlos_-_Desktop.jpg",
+        "mobile_image": "shopify://shop_images/Ueber_uns_-_Papierlos_-_mobile.jpg",
+        "reveal_on_scroll": true,
+        "image_position": "end",
+        "content_width": "md",
+        "remove_vertical_spacing": true
+      }
+    },
+    "image_with_text_BDmG9Y": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_tAXVid": {
+          "type": "heading",
+          "settings": {
+            "text": "<strong>100% Homeoffice</strong>",
+            "heading_tag": "h1"
+          }
+        },
+        "richtext_GhKrQU": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>Wir sind starke Verfechter des Home Office. Ohne die feste Büroadresse ist kein tägliches Pendeln notwendig wodurch täglich CO2 eingespart wird.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_tAXVid",
+        "richtext_GhKrQU"
+      ],
+      "custom_css": [
+        ".image-with-text {height: 400px;}"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": true,
+        "image": "shopify://shop_images/Ueber_Uns_-_Nachhaltigkeit_-_Homeoffice_-_Desktop_3.jpg",
+        "mobile_image": "shopify://shop_images/Ueber_Uns_-_Nachhaltigkeit_-_Homeoffice_-_mobile_4_bf66f287-bb04-43e0-a272-5624a0c478d9.jpg",
+        "reveal_on_scroll": true,
+        "image_position": "start",
+        "content_width": "md",
+        "remove_vertical_spacing": true
+      }
+    },
+    "ss_comparison_table_4_KtacEp": {
+      "type": "ss-comparison-table-4",
+      "blocks": {
+        "item_LFhE8g": {
+          "type": "item",
+          "settings": {
+            "row_heading": "Modulares System",
+            "first_column": "unendlich erweiterbar",
+            "second_column": "Feste Größen",
+            "third_column": "",
+            "four_column": ""
+          }
+        },
+        "item_CBBrnm": {
+          "type": "item",
+          "settings": {
+            "row_heading": "Gewinde",
+            "first_column": "unsichtbare Gewinde",
+            "second_column": "Sichtbare Gewinde",
+            "third_column": "",
+            "four_column": ""
+          }
+        },
+        "item_M83EM6": {
+          "type": "item",
+          "settings": {
+            "row_heading": "Rückgabe",
+            "first_column": "100 Tage testen",
+            "second_column": "14 Tage Rückgaberecht",
+            "third_column": "",
+            "four_column": ""
+          }
+        },
+        "item_yMMqAp": {
+          "type": "item",
+          "settings": {
+            "row_heading": "DIY Projekte",
+            "first_column": "Alle Teile einzeln kaufbar",
+            "second_column": "Nur fertige Modelle",
+            "third_column": "",
+            "four_column": ""
+          }
+        },
+        "item_QePJfi": {
+          "type": "item",
+          "settings": {
+            "row_heading": "Montage",
+            "first_column": "Leichte Montage",
+            "second_column": "Handwerker benötigt",
+            "third_column": "",
+            "four_column": ""
+          }
+        },
+        "item_nPCJtJ": {
+          "type": "item",
+          "settings": {
+            "row_heading": "Material",
+            "first_column": "pulverbeschichtetes Gusseisen",
+            "second_column": "Ölige Stangen",
+            "third_column": "",
+            "four_column": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_LFhE8g",
+        "item_CBBrnm",
+        "item_M83EM6",
+        "item_yMMqAp",
+        "item_QePJfi",
+        "item_nPCJtJ"
+      ],
+      "settings": {
+        "heading": "<h1><strong>Warum Kleidereisen?</strong></h1>",
+        "heading_custom": true,
+        "heading_font": "nunito_n4",
+        "heading_size": 40,
+        "heading_size_mobile": 26,
+        "heading_height": 130,
+        "heading_align": "center",
+        "heading_align_mobile": "center",
+        "table_width": 120,
+        "table_columns": 2,
+        "table_align": "center",
+        "table_mt": 44,
+        "table_column_active": "1",
+        "table_column_active_radius": 16,
+        "table_column_active_border_thickness": 2,
+        "table_heading_image_size": 100,
+        "table_heading_image_size_mobile": 82,
+        "first_heading": "KLEIDEREISEN",
+        "first_heading_image": "shopify://shop_images/kleidereisen-font-logo-Transparent_280x119_d75fd2e6-6494-40d8-ba30-c8d753aa165e.png",
+        "second_heading": "ANDERE ANBIETER",
+        "third_heading": "",
+        "four_heading": "",
+        "table_heading_custom": true,
+        "table_heading_font": "nunito_n4",
+        "table_heading_size": 16,
+        "table_heading_size_mobile": 12,
+        "table_heading_height": 130,
+        "table_heading_align": "center",
+        "table_heading_padding_horizontal": 12,
+        "table_heading_padding_horizontal_mobile": 4,
+        "table_heading_padding_vertical": 10,
+        "table_heading_padding_vertical_mobile": 10,
+        "table_row_padding_horizontal": 52,
+        "table_row_padding_horizontal_mobile": 0,
+        "table_row_padding_vertical": 16,
+        "table_row_padding_vertical_mobile": 16,
+        "table_row_border_thickness": 1,
+        "table_row_heading_image_size": 38,
+        "table_row_heading_image_size_mobile": 40,
+        "table_row_heading_width_mobile": 28,
+        "table_row_heading_custom": true,
+        "table_row_heading_font": "open_sans_n4",
+        "table_row_heading_size": 22,
+        "table_row_heading_size_mobile": 12,
+        "table_row_heading_height": 130,
+        "table_row_heading_align": "left",
+        "table_row_text_custom": true,
+        "table_row_text_font": "open_sans_n4",
+        "table_row_text_size": 14,
+        "table_row_text_size_mobile": 10,
+        "table_row_text_height": 130,
+        "table_row_text_align": "center",
+        "table_row_image_size": 52,
+        "table_row_image_size_mobile": 40,
+        "buttons_mt": 44,
+        "buttons_gap": 16,
+        "button": "",
+        "button_url": "",
+        "button_custom": false,
+        "button_font": "josefin_sans_n4",
+        "button_size": 22,
+        "button_size_mobile": 18,
+        "button_height": 100,
+        "button_padding_vertical": 20,
+        "button_padding_horizontal": 40,
+        "button_radius": 6,
+        "button_border_thickness": 2,
+        "second_button": "",
+        "second_button_url": "",
+        "second_button_custom": false,
+        "second_button_font": "josefin_sans_n4",
+        "second_button_size": 22,
+        "second_button_size_mobile": 18,
+        "second_button_height": 100,
+        "second_button_padding_vertical": 20,
+        "second_button_padding_horizontal": 40,
+        "second_button_radius": 6,
+        "second_button_border_thickness": 2,
+        "table_heading_color": "#2f1718",
+        "table_heading_active_color": "#ffffff",
+        "table_heading_bg_active_color": "#efefef",
+        "table_column_active_bg_color": "#efefef",
+        "table_column_active_border_color": "#333304",
+        "table_row_border_color": "#1c1c1c",
+        "table_row_heading_color": "#2f1718",
+        "table_row_text_color": "#655758",
+        "table_row_active_text_color": "#1a2e47",
+        "button_color": "#a8252e",
+        "button_hover_color": "#ffffff",
+        "button_bg_color": "",
+        "button_bg_hover_color": "#a8252e",
+        "button_border_color": "#a8252e",
+        "button_border_hover_color": "#a8252e",
+        "second_button_color": "#ffffff",
+        "second_button_hover_color": "#ffffff",
+        "second_button_bg_color": "#a8252e",
+        "second_button_bg_hover_color": "#791119",
+        "second_button_border_color": "#a8252e",
+        "second_button_border_hover_color": "#791119",
+        "heading_color": "#333333",
+        "background_color": "#efefef",
+        "background_gradient": "",
+        "border_color": "#000000",
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "padding_top": 72,
+        "padding_bottom": 72,
+        "padding_horizontal": 5,
+        "padding_horizontal_mobile": 1.5,
+        "full_width": false,
+        "content_width": 120,
+        "border_thickness": 0,
+        "lazy": true
+      }
+    },
+    "16771472538ece2bd8": {
+      "type": "apps",
+      "blocks": {
+        "85c6c226-90f4-42c3-97d6-7970e7353a37": {
+          "type": "shopify://apps/klaviyo-email-marketing-sms/blocks/form-embed-block/2632fe16-c075-4321-a88b-50b567f42507",
+          "disabled": true,
+          "settings": {
+            "formId": "<div class=\"klaviyo-form-RKEtRZ\"></div>"
+          }
+        }
+      },
+      "block_order": [
+        "85c6c226-90f4-42c3-97d6-7970e7353a37"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": true,
+        "remove_vertical_spacing": false,
+        "remove_horizontal_spacing": false
+      }
+    }
+  },
+  "order": [
+    "slideshow_gy6nnW",
+    "media_grid_PJxYpH",
+    "media_grid_KQRmyk",
+    "main",
+    "timeline_jpLFkC",
+    "image_with_text_overlay_4DHWCU",
+    "image_with_text_EPR33x",
+    "image_with_text_xPLjHG",
+    "image_with_text_gqTrCY",
+    "image_with_text_piHfJE",
+    "image_with_text_yF9ker",
+    "image_with_text_BDmG9Y",
+    "ss_comparison_table_4_KtacEp",
+    "16771472538ece2bd8"
+  ]
+}

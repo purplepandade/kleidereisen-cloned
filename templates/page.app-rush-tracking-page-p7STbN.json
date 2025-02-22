@@ -11,6 +11,79 @@
   "sections": {
     "d2a9d979-92d8-4b1a-9d63-3b4bcfbe0329": {
       "type": "app-rush-container-grid",
+      "blocks": {
+        "6156dfe0-e504-4d2a-a571-1982f52e2bd0": {
+          "type": "shopify://apps/rush/blocks/loader/9a153296-7598-4fae-bbe4-34d037cc4e38",
+          "settings": {
+            "primaryColor": "#4b4b11",
+            "secondaryColor": "#f3f3f3",
+            "cssStyle": ""
+          }
+        },
+        "65c1f914-71f9-4c4d-8e26-79772bbc5a51": {
+          "type": "shopify://apps/rush/blocks/search-bar/9a153296-7598-4fae-bbe4-34d037cc4e38",
+          "settings": {
+            "searchTitle": "Den Status deiner Bestellung live verfolgen:",
+            "buttonLabel": "",
+            "searchMode": "orderNumberEmail",
+            "rightToLeft": false,
+            "titleColor": "#000000",
+            "buttonLabelColor": "#ffffff",
+            "buttonBgColor": "#4b4b11",
+            "buttonBgHoverColor": "#000000",
+            "formBGColor": "#f3f3f3",
+            "showFormBGColor": false,
+            "cssStyle": ""
+          }
+        },
+        "60eebea7-1093-416c-a8fe-3824d394af11": {
+          "type": "shopify://apps/rush/blocks/back-to-search/9a153296-7598-4fae-bbe4-34d037cc4e38",
+          "settings": {
+            "header": "",
+            "rightToLeft": false,
+            "linkColor": "#000000",
+            "linkHoverColor": "#000000",
+            "cssStyle": ""
+          }
+        },
+        "rush_search_results_yxxrjw": {
+          "type": "shopify://apps/rush/blocks/search-results/9a153296-7598-4fae-bbe4-34d037cc4e38",
+          "settings": {
+            "header": "",
+            "buttonLabel": "",
+            "rightToLeft": false,
+            "titleColor": "#000000",
+            "messagesColor": "#000000",
+            "linkColor": "#1c1c1c",
+            "linkHoverColor": "#1c1c1c",
+            "buttonLabelColor": "#ffffff",
+            "buttonBgColor": "#000000",
+            "borderColor": "#c6c6c6",
+            "cssStyle": ""
+          }
+        },
+        "1b3df0de-9de9-4384-b51a-fc6fefc7cc33": {
+          "type": "shopify://apps/rush/blocks/wizard-timeline/9a153296-7598-4fae-bbe4-34d037cc4e38",
+          "settings": {
+            "dateFormat": "MMM D",
+            "rightToLeft": false,
+            "titleColor": "#000000",
+            "dateTextColor": "#000000",
+            "textPrimaryClr": "#000000",
+            "textSecondaryClr": "#000000",
+            "timelinePrimaryClr": "#000000",
+            "timelineSecondaryClr": "#f3f3f3",
+            "cssStyle": ""
+          }
+        }
+      },
+      "block_order": [
+        "6156dfe0-e504-4d2a-a571-1982f52e2bd0",
+        "65c1f914-71f9-4c4d-8e26-79772bbc5a51",
+        "60eebea7-1093-416c-a8fe-3824d394af11",
+        "rush_search_results_yxxrjw",
+        "1b3df0de-9de9-4384-b51a-fc6fefc7cc33"
+      ],
       "settings": {
         "visibility": "all_the_time",
         "columns_mobile": 1,
@@ -24,6 +97,47 @@
     },
     "6e05fe39-f43a-4bda-9fa2-cddc10d7f2d3": {
       "type": "app-rush-container-grid",
+      "blocks": {
+        "6866babd-54f0-4e9a-9ab6-5178296db772": {
+          "type": "shopify://apps/rush/blocks/shipment-details/9a153296-7598-4fae-bbe4-34d037cc4e38",
+          "settings": {
+            "title": "",
+            "etaTitle": "",
+            "showMessageLocations": false,
+            "showCarrierInfo": true,
+            "showDeliveryDate": true,
+            "timeStampFormat": "MMM D",
+            "numOfCollaseMessages": 4,
+            "rightToLeft": false,
+            "titleColor": "#000000",
+            "linkColor": "#000000",
+            "linkHoverColor": "#000000",
+            "etatextColor": "#000000",
+            "msgTextColor": "#000000",
+            "borderColor": "#f3f3f3",
+            "cssStyle": ""
+          }
+        },
+        "791da72e-9c7e-4bdd-adb1-2e4e0af8ee7f": {
+          "type": "shopify://apps/rush/blocks/items-in-shipment/9a153296-7598-4fae-bbe4-34d037cc4e38",
+          "settings": {
+            "header": "Deine Artikel:",
+            "showProductImage": true,
+            "addBuyAgainBtn": true,
+            "addWriteReviewBtn": true,
+            "rightToLeft": false,
+            "titleColor": "#000000",
+            "linkColor": "#000000",
+            "linkHoverColor": "#000000",
+            "borderColor": "#f3f3f3",
+            "cssStyle": ""
+          }
+        }
+      },
+      "block_order": [
+        "6866babd-54f0-4e9a-9ab6-5178296db772",
+        "791da72e-9c7e-4bdd-adb1-2e4e0af8ee7f"
+      ],
       "settings": {
         "visibility": "all_the_time",
         "columns_mobile": 1,
@@ -37,6 +151,31 @@
     },
     "3ce73082-4743-431c-bccf-ffcc9b93ce76": {
       "type": "app-rush-container-grid",
+      "blocks": {
+        "b752e1b2-cb84-4a46-ba36-9ea5237090bc": {
+          "type": "shopify://apps/rush/blocks/cross-sell-products/9a153296-7598-4fae-bbe4-34d037cc4e38",
+          "settings": {
+            "header": "Das könnte Dir auch noch gefallen:",
+            "viewAllTitle": "",
+            "viewAllLink": "",
+            "listSource": "rush-upsells",
+            "pickProducts": [],
+            "pickCollection": "",
+            "pickLink": "",
+            "layout": "slider",
+            "numOfItems": 20,
+            "imageAction": "view_item",
+            "rightToLeft": false,
+            "textColor": "#000000",
+            "viewAllColor": "#000000",
+            "viewAllHoverColor": "#000000",
+            "cssStyle": ""
+          }
+        }
+      },
+      "block_order": [
+        "b752e1b2-cb84-4a46-ba36-9ea5237090bc"
+      ],
       "disabled": true,
       "settings": {
         "visibility": "all_the_time",

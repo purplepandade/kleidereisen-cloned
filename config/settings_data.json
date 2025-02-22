@@ -1,14 +1,15 @@
 /*
-* ------------------------------------------------------------
-* IMPORTANT: The contents of this file are auto-generated.
-*
-* This file may be updated by the Shopify admin theme editor
-* or related systems. Please exercise caution as any changes
-* made to this file may be overwritten.
-* ------------------------------------------------------------
-*/
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "current": {
+    "section_vertical_spacing": "sm",
     "button_border_radius": 0,
     "input_border_radius": 0,
     "default_color_scheme": "scheme-a1676d08-59f3-4c80-ac67-b359dad0e749",
@@ -18,32 +19,36 @@
     "product_custom_badge_background": "#1c1c1c",
     "success_color": "#307a07",
     "warning_color": "#307a07",
-    "heading_font": "helvetica_n4",
-    "text_font": "montserrat_n4",
+    "heading_font": "nunito_n4",
+    "text_font": "open_sans_n4",
     "currency_code_enabled": false,
     "show_page_transition": false,
     "show_button_transition": false,
     "show_image_zoom_on_hover": false,
     "stagger_products_apparition": false,
     "stagger_blog_posts_apparition": false,
+    "stagger_menu_apparition": true,
     "round_color_swatches": true,
     "color_swatch_config": "schwarz: #000000\nGold: #FFD700\nKupfer: #763c28\nSilber: #C0C0C0",
+    "show_secondary_image": false,
     "show_vendor": false,
     "product_card_text_font": "heading",
     "show_product_rating": false,
     "show_quick_buy": false,
+    "show_sold_out_badge": false,
+    "show_discount": false,
     "discount_mode": "percentage",
     "cart_type": "drawer",
     "cart_show_free_shipping_bar": true,
     "cart_free_shipping_threshold": "59",
-    "tooltip_shipping": "<p><strong>Deutschland<\/strong>: kostenlos ab einem Warenwert von 59€ (ansonsten 4,99€)<br\/><strong>EU<\/strong>: 19,99€<br\/><strong>Schweiz<\/strong>: 24,99€ (exkl. Zölle und Einfuhrabgaben)<\/p>",
-    "tooltip_returns": "<p>Kostenlose Rücksendung innerhalb Deutschlands<\/p>",
-    "social_facebook": "https:\/\/m.facebook.com\/KleiderEisen-100670204620186\/",
-    "social_pinterest": "https:\/\/www.pinterest.de\/kleidereisen\/",
-    "social_instagram": "https:\/\/www.instagram.com\/kleidereisen\/?hl=de",
-    "social_tiktok": "https:\/\/www.tiktok.com\/@kleidereisen",
-    "favicon": "shopify:\/\/shop_images\/kleidereisen-logo.png",
-    "checkout_logo_image": "shopify:\/\/shop_images\/100_Tage_Rueckgabe_2.png",
+    "tooltip_shipping": "<p><strong>Deutschland</strong>: kostenlos ab einem Warenwert von 59€ (ansonsten 4,99€)<br/><strong>EU</strong>: 19,99€<br/><strong>Schweiz</strong>: 24,99€ (exkl. Zölle und Einfuhrabgaben)</p>",
+    "tooltip_returns": "<p>Kostenlose Rücksendung innerhalb Deutschlands</p>",
+    "social_facebook": "https://m.facebook.com/KleiderEisen-100670204620186/",
+    "social_pinterest": "https://www.pinterest.de/kleidereisen/",
+    "social_instagram": "https://www.instagram.com/kleidereisen/?hl=de",
+    "social_tiktok": "https://www.tiktok.com/@kleidereisen",
+    "favicon": "shopify://shop_images/kleidereisen-logo.png",
+    "checkout_logo_image": "shopify://shop_images/100_Tage_Rueckgabe_2.png",
     "checkout_logo_position": "center",
     "checkout_logo_size": "large",
     "checkout_body_background_color": "#ffffff",
@@ -57,12 +62,12 @@
       "header": {
         "type": "header",
         "settings": {
-          "logo": "shopify:\/\/shop_images\/kleidereisen-font-logo22.png",
+          "logo": "shopify://shop_images/kleidereisen-font-logo22.png",
           "logo_max_width": 95,
           "show_icons": true,
           "show_country_selector": false,
           "show_locale_selector": false,
-          "transparent_logo": "shopify:\/\/shop_images\/kleidereisen-font-logo2.png"
+          "transparent_logo": "shopify://shop_images/kleidereisen-font-logo2.png"
         }
       },
       "footer": {
@@ -73,7 +78,7 @@
             "disabled": true,
             "settings": {
               "title": "NEWSLETTER",
-              "content": "<p>Melde Dich gerne für unseren Newsletter an um keine weiteren Angebote und Nachrichten zu verpassen.<\/p>"
+              "content": "<p>Melde Dich gerne für unseren Newsletter an um keine weiteren Angebote und Nachrichten zu verpassen.</p>"
             }
           },
           "footer-1": {
@@ -92,7 +97,7 @@
             "type": "text",
             "settings": {
               "title": "SOCIAL MEDIA",
-              "content": "<p>Folge uns gerne auf den sozialen Medien um mehr Informationen oder Inspiration zu erhalten.<\/p>"
+              "content": "<p>Folge uns gerne auf den sozialen Medien um mehr Informationen oder Inspiration zu erhalten.</p>"
             }
           }
         },
@@ -110,53 +115,58 @@
       "main-gift-card": {
         "type": "main-gift-card",
         "settings": {
-          "color_scheme": "scheme-a1676d08-59f3-4c80-ac67-b359dad0e749",
-          "image": "shopify:\/\/shop_images\/Digitaler_Geschenkgutschein_001_1000x1000_d260a219-21ec-4966-8fe5-ba6edd741f41.png",
+          "color_scheme": "scheme-1",
+          "image": "shopify://shop_images/Digitaler_Geschenkgutschein_001_1000x1000_d260a219-21ec-4966-8fe5-ba6edd741f41.png",
           "show_qr_code": true
         }
       }
     },
-    "content_for_index": [
-
-    ],
+    "content_for_index": [],
     "blocks": {
       "11532412952436166569": {
-        "type": "shopify:\/\/apps\/loox-product-reviews-photos\/blocks\/loox-inject\/5c3b337f-fd14-4df5-b1d6-80ec13e6e28e",
+        "type": "shopify://apps/loox-product-reviews-photos/blocks/loox-inject/5c3b337f-fd14-4df5-b1d6-80ec13e6e28e",
         "disabled": false,
-        "settings": {
-        }
+        "settings": {}
       },
       "855628211100114053": {
-        "type": "shopify:\/\/apps\/klaviyo-email-marketing-sms\/blocks\/klaviyo-onsite-embed\/2632fe16-c075-4321-a88b-50b567f42507",
+        "type": "shopify://apps/klaviyo-email-marketing-sms/blocks/klaviyo-onsite-embed/2632fe16-c075-4321-a88b-50b567f42507",
         "disabled": false,
-        "settings": {
-        }
+        "settings": {}
       },
       "17676059084223943535": {
-        "type": "shopify:\/\/apps\/triplewhale\/blocks\/triple_pixel_snippet\/483d496b-3f1a-4609-aea7-8eee3b6b7a2a",
+        "type": "shopify://apps/triplewhale/blocks/triple_pixel_snippet/483d496b-3f1a-4609-aea7-8eee3b6b7a2a",
         "disabled": false,
-        "settings": {
-        }
+        "settings": {}
+      },
+      "14826766009936288847": {
+        "type": "shopify://apps/discounty/blocks/sdk/d65eb522-0d94-499f-9831-d4b3301f5340",
+        "disabled": false,
+        "settings": {}
+      },
+      "18112848705471008363": {
+        "type": "shopify://apps/order-status-tracker/blocks/app/66c7eba3-dd2f-4580-9aa0-f17552f0b971",
+        "disabled": false,
+        "settings": {}
       }
     },
     "color_schemes": {
       "scheme-1": {
         "settings": {
-          "background": "#efefef",
+          "background": "#faf9f7",
           "background_gradient": "",
-          "text_color": "#1c1c1c",
-          "primary_button_background": "#1c1c1c",
+          "text_color": "#333333",
+          "primary_button_background": "#1c2b39",
           "primary_button_text_color": "#ffffff",
           "circle_button_background": "#ffffff",
-          "circle_button_icon": "#1c1c1c"
+          "circle_button_icon": "#1c2b39"
         }
       },
       "scheme-2": {
         "settings": {
-          "background": "#ffffff",
+          "background": "#efefef",
           "background_gradient": "",
-          "text_color": "#1c1c1c",
-          "primary_button_background": "#1c1c1c",
+          "text_color": "#333333",
+          "primary_button_background": "#1c2b39",
           "primary_button_text_color": "#ffffff",
           "circle_button_background": "#ffffff",
           "circle_button_icon": "#1c1c1c"
@@ -164,33 +174,33 @@
       },
       "scheme-3": {
         "settings": {
-          "background": "#1c1c1c",
+          "background": "#1c2b39",
           "background_gradient": "",
           "text_color": "#ffffff",
-          "primary_button_background": "#ffffff",
-          "primary_button_text_color": "#1c1c1c",
+          "primary_button_background": "#efefef",
+          "primary_button_text_color": "#333333",
           "circle_button_background": "#ffffff",
           "circle_button_icon": "#1c1c1c"
         }
       },
       "scheme-4": {
         "settings": {
-          "background": "rgba(0,0,0,0)",
+          "background": "#faf9f7",
           "background_gradient": "",
-          "text_color": "#1c1c1c",
-          "primary_button_background": "#f6bc68",
-          "primary_button_text_color": "#1c1c1c",
+          "text_color": "#333333",
+          "primary_button_background": "#1c2b39",
+          "primary_button_text_color": "#ffffff",
           "circle_button_background": "rgba(0,0,0,0)",
-          "circle_button_icon": "#1c1c1c"
+          "circle_button_icon": "#ffffff"
         }
       },
       "scheme-14f5bd78-93ad-4f23-b43c-2ed46920dc38": {
         "settings": {
-          "background": "#efefef",
+          "background": "#6f4e37",
           "background_gradient": "",
-          "text_color": "#1c1b1b",
-          "primary_button_background": "#f6bc68",
-          "primary_button_text_color": "#1c1b1b",
+          "text_color": "#ffffff",
+          "primary_button_background": "#e8d5b3",
+          "primary_button_text_color": "#333333",
           "circle_button_background": "#ffffff",
           "circle_button_icon": "#1c1c1c"
         }
@@ -233,7 +243,7 @@
           "background": "#efefef",
           "background_gradient": "",
           "text_color": "#1c1c1c",
-          "primary_button_background": "#4b4b11",
+          "primary_button_background": "#1a2e47",
           "primary_button_text_color": "#ffffff",
           "circle_button_background": "#4b4b11",
           "circle_button_icon": "#1c1c1c"
@@ -244,7 +254,7 @@
           "background": "#efefef",
           "background_gradient": "",
           "text_color": "#1c1c1c",
-          "primary_button_background": "#75752f",
+          "primary_button_background": "#3d5473",
           "primary_button_text_color": "#ffffff",
           "circle_button_background": "rgba(0,0,0,0)",
           "circle_button_icon": "#1c1c1c"
@@ -252,10 +262,10 @@
       },
       "scheme-7d3480f1-61df-472e-840b-88de0ecacdbd": {
         "settings": {
-          "background": "#caca94",
+          "background": "#bbd3f2",
           "background_gradient": "",
           "text_color": "#1c1c1c",
-          "primary_button_background": "#4b4b11",
+          "primary_button_background": "#1a2e47",
           "primary_button_text_color": "#ffffff",
           "circle_button_background": "rgba(0,0,0,0)",
           "circle_button_icon": "#1c1c1c"
@@ -266,7 +276,7 @@
           "background": "#6e8b3d",
           "background_gradient": "",
           "text_color": "#1c1c1c",
-          "primary_button_background": "#4b4b11",
+          "primary_button_background": "#1a2e47",
           "primary_button_text_color": "#ffffff",
           "circle_button_background": "#ffffff",
           "circle_button_icon": "#1c1c1c"
@@ -274,7 +284,7 @@
       },
       "scheme-9135bcf1-5966-4851-85b0-6687d0171c58": {
         "settings": {
-          "background": "#4b4b11",
+          "background": "#1a2e47",
           "background_gradient": "",
           "text_color": "#ffffff",
           "primary_button_background": "#1c1c1c",
@@ -285,13 +295,24 @@
       },
       "scheme-6111d6c1-b24b-49b7-a57d-5595d6aa0767": {
         "settings": {
-          "background": "#4b4b11",
+          "background": "#1a2e47",
           "background_gradient": "",
           "text_color": "#ffffff",
           "primary_button_background": "#caca94",
           "primary_button_text_color": "#1c1c1c",
           "circle_button_background": "#ffffff",
           "circle_button_icon": "#1c1c1c"
+        }
+      },
+      "scheme-3257776d-feeb-4148-9240-37aebfdabf58": {
+        "settings": {
+          "background": "#000000",
+          "background_gradient": "",
+          "text_color": "#faf9f7",
+          "primary_button_background": "#ff3131",
+          "primary_button_text_color": "#ffffff",
+          "circle_button_background": "#ffffff",
+          "circle_button_icon": "#1c2b39"
         }
       }
     }

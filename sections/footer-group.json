@@ -1,1 +1,103 @@
-{"type":"footer","name":"Footer group","sections":{"17006017382d601527":{"type":"apps","blocks":{"91c001a3-a764-4e2b-b222-33b01f7da318":{"type":"shopify:\/\/apps\/klaviyo-email-marketing-sms\/blocks\/form-embed-block\/2632fe16-c075-4321-a88b-50b567f42507","settings":{"formId":"<div class=\"klaviyo-form-W6aCZz\"><\/div>"}}},"block_order":["91c001a3-a764-4e2b-b222-33b01f7da318"],"custom_css":[],"settings":{"color_scheme":"scheme-9135bcf1-5966-4851-85b0-6687d0171c58","separate_section_with_border":true,"remove_vertical_spacing":false,"remove_horizontal_spacing":false}},"footer":{"type":"footer","blocks":{"footer-0":{"type":"text","settings":{"title":"SOCIAL MEDIA","content":"<p>Folge uns gerne auf den sozialen Medien um mehr Informationen oder Inspiration zu erhalten.<\/p>","enable_follow_on_shop":false}},"links_kYBaBn":{"type":"links","settings":{"menu":"produkte-schwarz","show_menu_title":true,"menu_title":"KLEIDERSTANGEN SCHWARZ"}},"links_zH77fP":{"type":"links","settings":{"menu":"produkte-silber","show_menu_title":true,"menu_title":"KLEIDERSTANGEN SILBER"}},"footer-1":{"type":"links","settings":{"menu":"footer","show_menu_title":true,"menu_title":""}},"5acf9faf-4807-46b0-853c-5046feac614e":{"type":"links","settings":{"menu":"kundenservice","show_menu_title":true,"menu_title":""}}},"block_order":["footer-0","links_kYBaBn","links_zH77fP","footer-1","5acf9faf-4807-46b0-853c-5046feac614e"],"settings":{"color_scheme":"scheme-7d3480f1-61df-472e-840b-88de0ecacdbd","separate_section_with_border":false,"show_social_media":true,"show_payment_icons":true,"show_country_selector":true,"show_country_name":true,"show_country_flag":true,"show_locale_selector":true}}},"order":["17006017382d601527","footer"]}
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "17006017382d601527": {
+      "type": "apps",
+      "blocks": {
+        "91c001a3-a764-4e2b-b222-33b01f7da318": {
+          "type": "shopify://apps/klaviyo-email-marketing-sms/blocks/form-embed-block/2632fe16-c075-4321-a88b-50b567f42507",
+          "disabled": true,
+          "settings": {
+            "formId": "<div class=\"klaviyo-form-TcfxXc\"></div>"
+          }
+        }
+      },
+      "block_order": [
+        "91c001a3-a764-4e2b-b222-33b01f7da318"
+      ],
+      "custom_css": [],
+      "settings": {
+        "color_scheme": "scheme-2",
+        "separate_section_with_border": true,
+        "remove_vertical_spacing": false,
+        "remove_horizontal_spacing": false
+      }
+    },
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "links_kYBaBn": {
+          "type": "links",
+          "settings": {
+            "menu": "produkte-schwarz",
+            "show_menu_title": true,
+            "menu_title": "KLEIDERSTANGEN SCHWARZ"
+          }
+        },
+        "links_zH77fP": {
+          "type": "links",
+          "settings": {
+            "menu": "produkte-silber",
+            "show_menu_title": true,
+            "menu_title": "KLEIDERSTANGEN SILBER"
+          }
+        },
+        "footer-1": {
+          "type": "links",
+          "settings": {
+            "menu": "footer",
+            "show_menu_title": true,
+            "menu_title": ""
+          }
+        },
+        "5acf9faf-4807-46b0-853c-5046feac614e": {
+          "type": "links",
+          "settings": {
+            "menu": "kundenservice",
+            "show_menu_title": true,
+            "menu_title": ""
+          }
+        },
+        "footer-0": {
+          "type": "text",
+          "settings": {
+            "title": "SOCIAL MEDIA",
+            "content": "<p>Folge uns gerne auf den sozialen Medien um mehr Informationen oder Inspiration zu erhalten.</p>",
+            "enable_follow_on_shop": false
+          }
+        }
+      },
+      "block_order": [
+        "links_kYBaBn",
+        "links_zH77fP",
+        "footer-1",
+        "5acf9faf-4807-46b0-853c-5046feac614e",
+        "footer-0"
+      ],
+      "settings": {
+        "color_scheme": "scheme-2",
+        "separate_section_with_border": false,
+        "show_social_media": true,
+        "show_payment_icons": true,
+        "show_country_selector": true,
+        "show_country_name": true,
+        "show_country_flag": true,
+        "show_locale_selector": true
+      }
+    }
+  },
+  "order": [
+    "17006017382d601527",
+    "footer"
+  ]
+}

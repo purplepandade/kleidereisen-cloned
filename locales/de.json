@@ -1,12 +1,12 @@
 /*
-* ------------------------------------------------------------
-* IMPORTANT: The contents of this file are auto-generated.
-*
-* This file may be updated by the Shopify admin language editor
-* or related systems. Please exercise caution as any changes
-* made to this file may be overwritten.
-* ------------------------------------------------------------
-*/
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "general": {
     "page": "Seite {{ page }}",
@@ -27,29 +27,45 @@
       "unmute_video": "Videoton einschalten",
       "rss_feed": "RSS-Feed"
     },
-    "label": { "color": "Farbe", "white": "Weiß", "size": "Größe" },
+    "label": {
+      "color": "Farbe",
+      "white": "Weiß",
+      "size": "Größe"
+    },
     "breadcrumb": {
       "label": "Breadcrumb",
       "home": "Startseite",
       "shop": "Shop"
     },
-    "reviews": { "title": "Rezensionen" },
+    "reviews": {
+      "title": "Rezensionen"
+    },
     "social": {
       "follow_on": "Auf {{ social_media }} folgen",
       "share": "Teilen",
       "share_on": "Auf {{ social_media }} teilen",
       "share_email": "Per E-Mail teilen"
     },
-    "rating": { "info": "{{ rating_value }} von {{ rating_max }} Sternen" },
+    "rating": {
+      "info": "{{ rating_value }} von {{ rating_max }} Sternen"
+    },
     "newsletter": {
       "email": "E-Mail",
       "subscribe": "Abonnieren",
       "notify_me": "Benachrichtige mich",
       "subscribed_successfully": "Du hast den Newsletter abonniert."
     },
-    "localization": { "country": "Land", "language": "Sprache" },
-    "privacy_banner": { "accept": "Akzeptieren", "decline": "Verweigern" },
-    "form": { "max_characters": "Maximal {{ max_chars }} Zeichen" },
+    "localization": {
+      "country": "Land",
+      "language": "Sprache"
+    },
+    "privacy_banner": {
+      "accept": "Akzeptieren",
+      "decline": "Verweigern"
+    },
+    "form": {
+      "max_characters": "Maximal {{ max_chars }} Zeichen"
+    },
     "on_boarding": {
       "blog_post_category": "Kategorie",
       "blog_post_title": "Artikel",
@@ -78,7 +94,7 @@
     "general": {
       "description": "Beschreibung",
       "add_to_cart_button": "In den Warenkorb",
-      "pre_order_button": "Vorbestellen",
+      "pre_order_button": "Jetzt Vorbestellen",
       "sold_out_button": "Ausverkauft",
       "unavailable_button": "Nicht verfügbar",
       "choose_options": "Optionen auswählen",
@@ -92,7 +108,7 @@
       "view_in_space": "In deinem Bereich ansehen",
       "taxes_included": "inkl. MwSt.",
       "taxes_excluded": "zzgl. MwSt.",
-      "shipping_policy_html": "<a href=\"{{ link }}\" class=\"link\">Versandkosten</a> werden an der Kasse berechnet",
+      "shipping_policy_html": "",
       "size_chart": "Größentabelle",
       "available_colors_count": {
         "one": "{{ count }} Farbe verfügbar",
@@ -122,7 +138,7 @@
       "other": "{{ count }} Bewertungen"
     },
     "inventory": {
-      "in_stock": "- In 2-3 Wochen in deiner Wohnung",
+      "in_stock": "- In 5-7 Werktagen in deiner Wohnung",
       "in_stock_with_quantity_count": {
         "one": "{{ count }} auf Lager",
         "other": "{{ count }} auf Lager"
@@ -340,7 +356,7 @@
       "note_placeholder": "Wie können wir Ihnen helfen?",
       "update_cart": "Warenkorb aktualisieren",
       "view_cart": "Warenkorb ansehen",
-      "checkout": "Zur Kasse",
+      "checkout": "Jetzt sicher zur Kasse",
       "we_accept": "Wir akzeptieren"
     },
     "order": {

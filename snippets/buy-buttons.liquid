@@ -74,17 +74,6 @@ Supported variables
         </gift-card-recipient>
       {%- endif -%}
 
-      {% if block.settings.enable_klaviyo_form %}
-        {% capture klaviyo_button_content %}
-          {{ block.settings.klaviyo_button_text }}
-        {% endcapture %}
-        {% assign hidden = false %}
-        {% unless product.selected_or_first_available_variant.available %}
-        {% assign hidden = true %}
-        {% endunless %}
-        {% render "button",hidden: hidden, data_form:form_id, content: klaviyo_button_content, is: 'klaviyo-button', data_klaviyo: block.settings.klaviyo_form_id %}
-      {% endif %}
-
       <buy-buttons class="buy-buttons {% if show_payment_button %}buy-buttons--has-dynamic{% endif %}" template="{{ product.template_suffix | escape }}" form="{{ form_id }}">
         {%- if show_payment_button and atc_button_background == blank and atc_button_text_color == blank -%}
           {%- assign atc_button_style = 'outline' -%}

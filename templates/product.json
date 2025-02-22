@@ -1,8 +1,21 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
       "type": "main-product",
       "blocks": {
+        "vendor_JkBpnR": {
+          "type": "vendor",
+          "settings": {}
+        },
         "1fd16d19-321d-4bfa-99ba-49dff434d5bc": {
           "type": "title",
           "settings": {
@@ -25,28 +38,34 @@
             "alignment": "left",
             "layout": "",
             "textColor": "",
-            "starColor": "",
+            "starColor": "#1c2b39",
             "showAllReviews": false,
             "looxOpenFloatingWidget": true,
             "emptyRatingWidget": true
           }
         },
-        "b3eac17a-677b-4eb5-b227-1775c37b27d8": {
-          "type": "price",
-          "settings": {
-            "show_taxes_notice": false
-          }
-        },
         "7582488c-435a-47aa-854d-eece4ef1a61d": {
           "type": "text",
+          "disabled": true,
           "settings": {
             "text": "{{ product.metafields.custom.versand_metafield | metafield_tag }}"
           }
         },
+        "b3eac17a-677b-4eb5-b227-1775c37b27d8": {
+          "type": "price",
+          "settings": {
+            "show_taxes_notice": true
+          }
+        },
+        "liquid_3mELqf": {
+          "type": "liquid",
+          "settings": {
+            "liquid": "{% if product.metafields.custom.price_compare != blank %}\n<div class=\"lb-other-price-badge\">\n<img src=\"https://cdn.shopify.com/s/files/1/0151/9917/4742/files/mengenrabatt-icon.png?v=1729016605\">\n{{ product.metafields.custom.price_compare }}\n</div>\n{% endif %}\n\n<style>\n.lb-other-price-badge {\nbackground: #d0efcc; /* Hintergrundfarbe */\ncolor: black; /* Schriftfarbe */\nborder-radius: 50px; /* Ecken Abrundung */\npadding: 3px 18px 3px 3px;\nfont-size: 12px;\nfont-weight: bold;\nline-height: 14px;\ndisplay: inline-flex;\nalign-items: center;\n}\n\n.lb-other-price-badge img {\nborder-radius: 50px;\nbackground: white;\npadding: 3px;\nborder-radius: 50px;\nwidth: 30px;\nmargin-right: 5px;\n}\n</style>"
+          }
+        },
         "separator_ig9KzM": {
           "type": "separator",
-          "settings": {
-          }
+          "settings": {}
         },
         "dd61d5ed-84bc-4ec8-845b-a523ba40d342": {
           "type": "feature_with_icon",
@@ -61,62 +80,85 @@
             "border_color": ""
           }
         },
+        "liquid_d6HLk9": {
+          "type": "liquid",
+          "disabled": true,
+          "settings": {
+            "liquid": "<div class=\"lb-pdp-shop-benefits\">\n<div>\n<img src=\"HIER BILD URL EINFÜGEN\">\n<span><b>Kostenlose Lieferung</b> ab 50€</span>\n</div>\n<div>\n<img src=\"HIER BILD URL EINFÜGEN\"><span>\n<b>60 Tage</b> Geld zurück</span>\n</div>\n<div>\n<img src=\"HIER BILD URL EINFÜGEN\"><span>\n<b>2 Jahre</b> Garantie auf alle Produkte</span>\n</div>\n</div>\n<style>\n.lb-pdp-shop-benefits {\nmargin: 0px 0px 0px 0px!important; /* Abstand Oben Rechts Unten Links */\nborder: 1px solid #BEBEBE; /* Randfarbe */\ncolor: #000000; /* Schriftfarbe */\nbackground: #ffffff; /* Hintergrundfarbe */\nborder-radius: 15px;\npadding: 9px 18px; \nfont-size: 14px;\nline-height: 16px;\nmargin: 0px; \n}\n.lb-pdp-shop-benefits div {\ndisplay: flex; \nalign-items: center;\nmargin: 0px 0px 5px 0px;\n}\n.lb-pdp-shop-benefits img {\nwidth: 18px;\nmargin-right: 9px;\n}\n</style>"
+          }
+        },
+        "liquid_mi4iyf": {
+          "type": "liquid",
+          "settings": {
+            "liquid": "{% if product.metafields.custom.usp1 != blank %}\n<div class=\"lb-pdp-benefits\">\n<div>\n<img src=\"https://cdn.shopify.com/s/files/1/0151/9917/4742/files/Aufbaudauer.png?v=1738255957\"/><p><strong>{{ product.metafields.custom.usp1 }}</strong></p>\n</div>\n{% if product.metafields.custom.usp2 != blank %}\n<div><img src=\"https://cdn.shopify.com/s/files/1/0151/9917/4742/files/Erweiterbar.png?v=1738255957\"/><p><strong>{{ product.metafields.custom.usp2 }}</strong></p>\n</div>\n{% endif %}\n{% if product.metafields.custom.usp3 != blank %}\n<div><img src=\"https://cdn.shopify.com/s/files/1/0151/9917/4742/files/Gewicht_b19bd932-bb7f-4f8a-b3c1-daf89568a319.png?v=1738255956\"/><p><strong>{{ product.metafields.custom.usp3 }}</strong></p>\n</div>\n{% endif %}\n{% if product.metafields.custom.usp4 != blank %}\n<div><img src=\"https://cdn.shopify.com/s/files/1/0151/9917/4742/files/USP_4_ed93cf3f-9b4b-40c0-997c-9afcfcfd9b01.png?v=1738256547\"/><p><strong>{{ product.metafields.custom.usp4 }}</strong></p>\n</div>\n{% endif %}\n</div>\n{% endif %} \n<style>\n.lb-pdp-benefits {\nmargin: 0px 0px 0px 0px!important; /* Abstand Oben Rechts Unten Links */\ndisplay: block;\n}\n.lb-pdp-benefits div {\nfont-size: 14px !important; /* Änderung der Schriftgröße */\nline-height: 20px !important; /* Änderung der Schrifthöhe */\ncolor: #333333; /* Schriftfarbe */\nmargin-bottom: 9px !important;\ndisplay: flex !important;\nalign-items:center !important;\noverflow: hidden !important;\n}\n.lb-pdp-benefits img {\nmax-width: 24px !important;\nmargin-right: 9px !important;\n}\n.lb-pdp-benefits p {\nwidth: 100%!important;\ndisplay: block!important;\nmargin: 0px!important;\n}\n</style>"
+          }
+        },
+        "liquid_B7JrBn": {
+          "type": "liquid",
+          "disabled": true,
+          "settings": {
+            "liquid": "<div class=\"lb-pdp-shop-benefits-2\">\n<div>\n<img src=\"https://cdn.shopify.com/s/files/1/0151/9917/4742/files/FREE_DELIVERY_002_128X128_1d66fb87-0e68-417b-b63f-d8880ceff54d.png?v=1700735909\">\n<b>Kostenlose Lieferung</b> ab 59€\n</div>\n<div>\n<img src=\"https://cdn.shopify.com/s/files/1/0151/9917/4742/files/CUSTOMER_SATIFACTORY_GUARANTEE_002_128X128_a2244752-1062-4e29-ae61-0c4205e0a3be.png?v=1700735908\">\n<b>100 Tage</b><br> Risikofrei testen\n</div>\n<div>\n<img src=\"HIER BILD URL EINFÜGEN\">\n<b>2 Jahre</b><br> Garantie \n</div>\n</div> \n<style>\n.lb-pdp-shop-benefits-2 {\nmargin: -17px 0px -10px 0px!important; /* Abstand Oben, Rechts, Unten, Links */\ndisplay: flex;\n}\n.lb-pdp-shop-benefits-2 div {\nborder: 1px solid #BEBEBE; /* Randfarbe */\nbackground: #FAF9F7; /* Hintergrundfarbe */\ncolor: #000000; /* Schriftfarbe */\nborder-radius: 9px;\npadding: 9px 12px;\nwidth: 32.333%;\nmargin: 0.5%;\ntext-align: center;\nfont-size: 12px;\nline-height: 14px;\n}\n.lb-pdp-shop-benefits-2 div img {\nwidth: 24px;\ndisplay: block;\nmargin: 0px auto 4px auto;\n} \n</style>"
+          }
+        },
         "b32896a8-a963-4010-9fd0-f42791bb24d1": {
           "type": "feature_with_icon",
+          "disabled": true,
           "settings": {
             "text": "<strong>unendlich erweiterbares System</strong>",
             "link": "",
             "icon": "none",
-            "custom_icon": "shopify://shop_images/Check_mark_icon_product_page.png",
+            "custom_icon": "shopify://shop_images/Copy_of_Check_mark_icon_product_page.jpg",
             "icon_width": 20,
-            "background": "#caca94",
-            "text_color": "#333303",
+            "background": "#e2c491",
+            "text_color": "#1c2b39",
             "border_color": ""
           }
         },
         "feature_with_icon_PVzXLA": {
           "type": "feature_with_icon",
+          "disabled": true,
           "settings": {
             "text": "<strong>Einfache Montage</strong>",
             "link": "",
             "icon": "none",
-            "custom_icon": "shopify://shop_images/Check_mark_icon_product_page.png",
+            "custom_icon": "shopify://shop_images/Copy_of_Check_mark_icon_product_page.jpg",
             "icon_width": 20,
-            "background": "#caca94",
-            "text_color": "#333303",
+            "background": "#e2c491",
+            "text_color": "#1c2b39",
             "border_color": ""
           }
         },
         "120e2ac1-0122-47c4-9e12-e06c791df1ef": {
           "type": "feature_with_icon",
+          "disabled": true,
           "settings": {
             "text": "<strong>lebenslanger Nutzen</strong>",
             "link": "",
             "icon": "none",
-            "custom_icon": "shopify://shop_images/Check_mark_icon_product_page.png",
+            "custom_icon": "shopify://shop_images/Copy_of_Check_mark_icon_product_page.jpg",
             "icon_width": 20,
-            "background": "#caca94",
-            "text_color": "#333303",
+            "background": "#e2c491",
+            "text_color": "#333333",
             "border_color": ""
           }
         },
         "feature_with_icon_B4M4rT": {
           "type": "feature_with_icon",
+          "disabled": true,
           "settings": {
             "text": "<strong>{{ product.metafields.custom.feature_with_icon_benefit_ohne_bohren.value }}</strong>",
             "link": "",
             "icon": "none",
-            "custom_icon": "shopify://shop_images/Check_mark_icon_product_page.png",
+            "custom_icon": "shopify://shop_images/Copy_of_Check_mark_icon_product_page.jpg",
             "icon_width": 20,
-            "background": "#caca94",
-            "text_color": "#333303",
+            "background": "#e2c491",
+            "text_color": "#333333",
             "border_color": "rgba(0,0,0,0)"
           }
         },
         "17510d79-57c4-434b-b0f9-7d00aca3bc15": {
           "type": "separator",
-          "settings": {
-          }
+          "settings": {}
         },
         "7edb2177-a560-4aaf-9501-893605b9fdab": {
           "type": "variant_picker",
@@ -130,8 +172,7 @@
         },
         "quantity_selector": {
           "type": "quantity_selector",
-          "settings": {
-          }
+          "settings": {}
         },
         "inventory_99jnGr": {
           "type": "inventory",
@@ -147,15 +188,15 @@
           "type": "new-inventory",
           "settings": {
             "inventory_available_text": "Auf Lager | Lieferung bis",
-            "inventory_low_stock_text": "Nur noch wenige vorhanden",
+            "inventory_low_stock_text": "Wenige vorhanden | Lieferung bis",
             "inventory_not_available_text": "Bald wieder verfügbar",
             "show_date": true,
             "show_date_wenig": true,
             "time_offset": "1",
-            "liefertage": 3,
+            "liefertage": 6,
             "inventory_font_size": 14,
             "inventory_justify_content": "flex-start",
-            "inventory_low_stock_threshold": 10,
+            "inventory_low_stock_threshold": 30,
             "new_inventory_margin_top": 1,
             "new_inventory_margin_bottom": 1,
             "new_inventory_auf_lager_color": "#74d2b4",
@@ -167,15 +208,29 @@
           "type": "buy_buttons",
           "settings": {
             "show_payment_button": false,
-            "enable_klaviyo_form": true,
-            "klaviyo_form_id": "oijoijoijoijlelele",
-            "klaviyo_button_text": "Benachrichtige mich",
             "show_gift_card_recipient": true,
-            "atc_button_background": "#4b4b11",
+            "atc_button_background": "#1c2b39",
             "atc_button_text_color": "#ffffff",
             "payment_button_background": "",
             "payment_button_text_color": ""
           }
+        },
+        "liquid_Y6XXbW": {
+          "type": "liquid",
+          "disabled": true,
+          "settings": {
+            "liquid": "<div class=\"lb-atc-benefits\">\n<div style=\"margin-right: 2%;\">\n<img src=\"https://cdn.shopify.com/s/files/1/0151/9917/4742/files/CUSTOMER_SATIFACTORY_GUARANTEE_002_128X128_a2244752-1062-4e29-ae61-0c4205e0a3be.png?v=1700735908\">\n<p><b>100 Tage</b><br>risikofrei testen</p>\n</div>\n<div>\n<img src=\"https://cdn.shopify.com/s/files/1/0151/9917/4742/files/FREE_DELIVERY_002_128X128_1d66fb87-0e68-417b-b63f-d8880ceff54d.png?v=1700735909\">\n<p><b>Kostenloser</b><br>Versand ab 59€</p>\n</div>\n</div>\n<style>\n.lb-atc-benefits {\nmargin: -17px 0px -10px 0px!important; /* Abstand Oben Rechts Unten Links */\noverflow: hidden !important;\n}\n.lb-atc-benefits div {\nbackground: #FAF9F7 !important; /* Hintergrundfarbe */\ncolor: #000000; /* Schriftfarbe */\nborder-radius: 6px !important; /* Abrundung */\nwidth: 49% !important;\nfloat: left !important;\npadding: 9px 9px !important;\nfont-size: 12px !important;\nline-height: 14px !important;\ntext-align: left !important;\ndisplay: flex !important;\nalign-items: center !important;\njustify-content: center !important;\n}\n.lb-atc-benefits div img {\nwidth: 28px !important;\nfloat: left !important;\nmargin-right: 9px !important;\n}\n.lb-atc-benefits div p {\nmargin: 0px !important;\n}\n</style>"
+          }
+        },
+        "liquid_KczW6G": {
+          "type": "liquid",
+          "settings": {
+            "liquid": "<div class=\"lb-atc-benefits\">\n<div style=\"margin-right: 2%;\">\n<img src=\"{{ product.metafields.custom.benefit_box_1_image | img_url: '100x' }}\">\n<b>{{ product.metafields.custom.benefit_box_1 }}</b>\n</div>\n<div>\n<img src=\"{{ product.metafields.custom.benefit_box_2_image | img_url: '100x' }}\">\n<b>{{ product.metafields.custom.benefit_box_2 }}</b>\n</div>\n</div>\n<style>\n.lb-atc-benefits {\nmargin: -17px 0px -10px 0px!important; /* Abstand Oben Rechts Unten Links */\noverflow: hidden !important;\n}\n.lb-atc-benefits div {\nbackground: #FAF9F7 !important; /* Hintergrundfarbe */\ncolor: #000000; /* Schriftfarbe */\nborder-radius: 6px !important; /* Abrundung */\nwidth: 49% !important;\nfloat: left !important;\npadding: 9px 9px !important;\nfont-size: 12px !important;\nline-height: 14px !important;\ntext-align: left !important;\ndisplay: flex !important;\nalign-items: center !important;\njustify-content: center !important;\n}\n.lb-atc-benefits div img {\nwidth: 28px !important;\nfloat: left !important;\nmargin-right: 9px !important;\n}\n.lb-atc-benefits div p {\nmargin: 0px !important;\n}\n</style>"
+          }
+        },
+        "separator_DrgqFM": {
+          "type": "separator",
+          "settings": {}
         },
         "liquid_9eTBpk": {
           "type": "liquid",
@@ -193,6 +248,7 @@
         },
         "10a69c30-8302-495f-9eb3-d39e97d36b71": {
           "type": "liquid",
+          "disabled": true,
           "settings": {
             "liquid": "<!-- Ändern Sie in Ihrem Code\ndata-pp-amount dynamisch mit dem Preis oder Warenkorbbetrag.\nBeispiel: data-pp-amount=“89.99”\nfür Produkt über 89,99 €\n-->\n<div\n    data-pp-message\n    data-pp-style-layout=\"text\"\n    data-pp-style-logo-type=\"primary\"\n    data-pp-style-text-color=\"black\"\n    data-pp-amount=\"\">\n</div>"
           }
@@ -223,20 +279,10 @@
             "border_color": ""
           }
         },
-        "c114a097-e8b0-4f5b-b824-b1973bf14390": {
-          "type": "complementary_products",
-          "settings": {
-            "title": "Passt besonders gut zusammen mit:",
-            "products_count": 3,
-            "show_below_gallery": true,
-            "stack_products": true,
-            "show_quick_buy": true
-          }
-        },
         "eb9e8d48-de06-4641-8903-0483ca600805": {
           "type": "accordion",
           "settings": {
-            "show_below_gallery": false,
+            "show_below_gallery": true,
             "icon": "none",
             "title": "Produktinformation",
             "content": "{{ product.metafields.custom.text_beschreibung_rich | metafield_tag }}",
@@ -247,7 +293,7 @@
         "4c487f50-cbcf-412c-92f6-9cddd2909af1": {
           "type": "accordion",
           "settings": {
-            "show_below_gallery": false,
+            "show_below_gallery": true,
             "icon": "none",
             "title": "Abmessungen & Montage",
             "content": "{{ product.metafields.custom.text_produktma_e_rich | metafield_tag }}",
@@ -259,7 +305,7 @@
           "type": "accordion",
           "source": "{{ product.metafields.custom.versandbedingungen_produktpage.value }}",
           "settings": {
-            "show_below_gallery": false,
+            "show_below_gallery": true,
             "icon": "none",
             "title": "Versand",
             "content": "{{ product.metafields.custom.versandbedingungen_produktpage.value.versandbedingungen | metafield_tag }}",
@@ -270,12 +316,31 @@
         "22f47b78-4128-4953-ac89-85d43c3b5e91": {
           "type": "accordion",
           "settings": {
-            "show_below_gallery": false,
+            "show_below_gallery": true,
             "icon": "none",
             "title": "FAQ",
-            "content": "<p>{{ product.metafields.custom.text_faq_rich | metafield_tag }}</p>",
+            "content": "{{ product.metafields.custom.text_faq_rich | metafield_tag }}",
             "liquid": "",
             "page": ""
+          }
+        },
+        "accordion_contact_byYEY4": {
+          "type": "accordion_contact",
+          "settings": {
+            "show_below_gallery": true,
+            "icon": "picto-mailbox",
+            "title": "Andere Größe benötigt?",
+            "text": "<p>Schicke uns gerne eine Anfrage und wir melden uns bei Dir - Ganz ohne extra Kosten:</p>"
+          }
+        },
+        "c114a097-e8b0-4f5b-b824-b1973bf14390": {
+          "type": "complementary_products",
+          "settings": {
+            "title": "Passt besonders gut zusammen mit:",
+            "products_count": 3,
+            "show_below_gallery": true,
+            "stack_products": true,
+            "show_quick_buy": true
           }
         },
         "f51f1b5d-8dcb-4ecb-8381-ddba0abfb582": {
@@ -289,15 +354,6 @@
             "background": "#efefef",
             "text_color": "#1c1c1c",
             "border_color": ""
-          }
-        },
-        "accordion_contact_byYEY4": {
-          "type": "accordion_contact",
-          "settings": {
-            "show_below_gallery": false,
-            "icon": "picto-mailbox",
-            "title": "Andere Größe benötigt?",
-            "text": "<p>Schicke uns gerne eine Anfrage und wir melden uns bei Dir - Ganz ohne extra Kosten:</p>"
           }
         },
         "4f0b685a-a4d4-4df4-acd5-1d9e4d0ee74a": {
@@ -320,23 +376,29 @@
         },
         "button_ytYqN7": {
           "type": "button",
+          "disabled": true,
           "settings": {
             "link": "{{ product.metafields.custom.produkt_anleitung.value }}",
             "text": "{{ product.metafields.custom.anleitung_berschrift.value }}",
             "stretch": true,
-            "background": "#caca94",
-            "text_color": "#1c1c1c"
+            "background": "#1c2b39",
+            "text_color": "#ffffff"
           }
         }
       },
       "block_order": [
+        "vendor_JkBpnR",
         "1fd16d19-321d-4bfa-99ba-49dff434d5bc",
         "text_QVjwwz",
         "d1cb42eb-90b1-4e73-a657-194f1cc9deaa",
-        "b3eac17a-677b-4eb5-b227-1775c37b27d8",
         "7582488c-435a-47aa-854d-eece4ef1a61d",
+        "b3eac17a-677b-4eb5-b227-1775c37b27d8",
+        "liquid_3mELqf",
         "separator_ig9KzM",
         "dd61d5ed-84bc-4ec8-845b-a523ba40d342",
+        "liquid_d6HLk9",
+        "liquid_mi4iyf",
+        "liquid_B7JrBn",
         "b32896a8-a963-4010-9fd0-f42791bb24d1",
         "feature_with_icon_PVzXLA",
         "120e2ac1-0122-47c4-9e12-e06c791df1ef",
@@ -347,18 +409,21 @@
         "inventory_99jnGr",
         "new_inventory_UNTYtk",
         "buy_buttons",
+        "liquid_Y6XXbW",
+        "liquid_KczW6G",
+        "separator_DrgqFM",
         "liquid_9eTBpk",
         "description",
         "10a69c30-8302-495f-9eb3-d39e97d36b71",
         "5e8827a4-19d6-40ee-9ebf-2fcdfbb15ffd",
         "6452ee76-94fd-44e3-889a-a9d58a42be36",
-        "c114a097-e8b0-4f5b-b824-b1973bf14390",
         "eb9e8d48-de06-4641-8903-0483ca600805",
         "4c487f50-cbcf-412c-92f6-9cddd2909af1",
         "72747786-ebe8-43c1-8d65-a07258847fe5",
         "22f47b78-4128-4953-ac89-85d43c3b5e91",
-        "f51f1b5d-8dcb-4ecb-8381-ddba0abfb582",
         "accordion_contact_byYEY4",
+        "c114a097-e8b0-4f5b-b824-b1973bf14390",
+        "f51f1b5d-8dcb-4ecb-8381-ddba0abfb582",
         "4f0b685a-a4d4-4df4-acd5-1d9e4d0ee74a",
         "button_gWyQqF",
         "button_ytYqN7"
@@ -369,17 +434,17 @@
         ".feature-badge {border-radius: 10px;}"
       ],
       "settings": {
-        "color_scheme": "scheme-a1676d08-59f3-4c80-ac67-b359dad0e749",
+        "color_scheme": "scheme-1",
         "container_size": "lg",
         "product_info_size": 35,
         "show_sticky_add_to_cart": true,
         "center_basic_info": false,
         "desktop_media_layout": "carousel_thumbnails_left",
         "desktop_media_grid_gap": 30,
-        "mobile_controls": "dots",
+        "mobile_controls": "thumbnails",
         "enable_media_autoplay": false,
         "enable_video_looping": false,
-        "enable_image_zoom": true,
+        "enable_image_zoom": false,
         "max_image_zoom_level": 3
       }
     },
@@ -407,7 +472,7 @@
             "link_klarna": true,
             "link_paypal": false,
             "icon": "picto-award-gift",
-            "custom_icon": "shopify://shop_images/Untitled_design_4.png",
+            "custom_icon": "shopify://shop_images/3a2293c1-3e28-4dcb-8ed2-1d8182448d82.png",
             "icon_width": 52,
             "mobile_icon_width": 48,
             "text": "In 30 Tagen bezahlen",
@@ -420,7 +485,7 @@
         "link_icon_YetibP"
       ],
       "settings": {
-        "color_scheme": "scheme-7d3480f1-61df-472e-840b-88de0ecacdbd",
+        "color_scheme": "scheme-3",
         "separate_section_with_border": true,
         "remove_vertical_spacing": false,
         "remove_horizontal_spacing": false
@@ -429,7 +494,7 @@
     "masonry_pp_bTzTzD": {
       "type": "masonry-pp",
       "settings": {
-        "color_scheme": "scheme-a1676d08-59f3-4c80-ac67-b359dad0e749",
+        "color_scheme": "scheme-1",
         "separate_section_with_border": true,
         "hide_inspiration": true,
         "remove_vertical_spacing": false,
@@ -455,12 +520,6 @@
           "type": "item",
           "settings": {
             "icon": "<svg width=\"226\" height=\"167\" viewbox=\"0 0 226 167\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><g filter=\"url(#filter0_d_353_4785)\"><rect x=\"21.3229\" y=\"21.3229\" width=\"182.562\" height=\"124.354\" rx=\"14.5521\" fill=\"#FEB4C7\" stroke=\"#D9D9D9\" stroke-width=\"2.64583\"></rect><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M48.7028 101.384H41.1666V67.625H48.7028V101.384ZM67.5176 67.625H60.1448C60.1448 73.8375 57.3665 79.5396 52.5225 83.2701L49.6016 85.519L60.9193 101.385H70.2247L59.8109 86.7858C64.7472 81.7323 67.5176 74.9335 67.5176 67.625ZM79.5379 101.375H72.4209V67.6315H79.5379V101.375ZM101.041 78.0331V79.5263C99.1207 78.1795 96.8028 77.388 94.3029 77.388C87.6864 77.388 82.3227 82.9022 82.3227 89.7044C82.3227 96.5066 87.6864 102.021 94.3029 102.021C96.8028 102.021 99.1207 101.229 101.041 99.8829V101.375H107.839V78.0331H101.041ZM101.021 89.7046C101.021 93.0213 98.2628 95.7102 94.8609 95.7102C91.4593 95.7102 88.7015 93.0213 88.7015 89.7046C88.7015 86.3878 91.4593 83.6996 94.8609 83.6996C98.2628 83.6996 101.021 86.3878 101.021 89.7046ZM172.755 79.5263V78.0331H179.553V101.375H172.755V99.8829C170.835 101.229 168.517 102.021 166.016 102.021C159.4 102.021 154.036 96.5066 154.036 89.7044C154.036 82.9022 159.4 77.388 166.016 77.388C168.517 77.388 170.835 78.1795 172.755 79.5263ZM166.575 95.7102C169.976 95.7102 172.734 93.0213 172.734 89.7046C172.734 86.3878 169.976 83.6996 166.575 83.6996C163.173 83.6996 160.415 86.3878 160.415 89.7046C160.415 93.0213 163.173 95.7102 166.575 95.7102ZM141.957 77.4054C139.242 77.4054 136.672 78.2721 134.954 80.6632V78.0346H128.185V101.375H135.037V89.1087C135.037 85.5592 137.352 83.821 140.14 83.821C143.127 83.821 144.845 85.6558 144.845 89.0603V101.375H151.634V86.5314C151.634 81.0995 147.433 77.4054 141.957 77.4054ZM118.354 78.0333V81.0733C119.717 79.2498 122.256 78.0346 125.016 78.0346V84.8266C125.004 84.8265 124.991 84.8258 124.979 84.8251L124.955 84.824C124.949 84.8237 124.942 84.8236 124.936 84.8236C122.246 84.8236 118.37 86.7999 118.37 90.4766V101.374H111.395V78.0333H118.354ZM182.503 97.4813C182.503 95.059 184.412 93.0957 186.768 93.0957C189.124 93.0957 191.034 95.059 191.034 97.4813C191.034 99.9029 189.124 101.867 186.768 101.867C184.412 101.867 182.503 99.9029 182.503 97.4813Z\" fill=\"#17120F\"></path></g><defs><filter id=\"filter0_d_353_4785\" x=\"0\" y=\"0\" width=\"225.208\" height=\"167\" filterunits=\"userSpaceOnUse\" color-interpolation-filters=\"sRGB\"><feflood flood-opacity=\"0\" result=\"BackgroundImageFix\"></feflood><fecolormatrix in=\"SourceAlpha\" type=\"matrix\" values=\"0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0\" result=\"hardAlpha\"></fecolormatrix><feoffset></feoffset><fegaussianblur stddeviation=\"10\"></fegaussianblur><fecomposite in2=\"hardAlpha\" operator=\"out\"></fecomposite><fecolormatrix type=\"matrix\" values=\"0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.07 0\"></fecolormatrix><feblend mode=\"normal\" in2=\"BackgroundImageFix\" result=\"effect1_dropShadow_353_4785\"></feblend><feblend mode=\"normal\" in=\"SourceGraphic\" in2=\"effect1_dropShadow_353_4785\" result=\"shape\"></feblend></filter></defs></svg>"
-          }
-        },
-        "item_VaHhxb": {
-          "type": "item",
-          "settings": {
-            "icon": "<svg width=\"226\" height=\"167\" viewbox=\"0 0 226 167\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><g filter=\"url(#filter0_d_353_4628)\"><rect x=\"21.3229\" y=\"21.3229\" width=\"182.562\" height=\"124.354\" rx=\"14.5521\" fill=\"white\" stroke=\"#D9D9D9\" stroke-width=\"2.64583\"></rect><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M107.472 103.386V87.4005H115.723C119.104 87.4005 121.957 86.2676 124.283 84.0334L124.842 83.467C129.091 78.8411 128.812 71.6349 124.283 67.3552C122.019 65.0895 118.917 63.8622 115.723 63.9252H102.478V103.386H107.472ZM107.473 82.5544V68.7713H115.849C117.648 68.7713 119.354 69.4636 120.626 70.7224C123.325 73.3657 123.387 77.7713 120.781 80.509C119.509 81.8621 117.71 82.6174 115.849 82.5544H107.473ZM148.136 78.4949C145.996 76.5124 143.08 75.5054 139.389 75.5054C134.643 75.5054 131.076 77.2676 128.719 80.7606L133.123 83.5613C134.736 81.1697 136.939 79.9739 139.73 79.9739C141.498 79.9739 143.204 80.6347 144.538 81.8305C145.841 82.9634 146.585 84.5997 146.585 86.3305V87.4948C144.662 86.4249 142.243 85.8585 139.265 85.8585C135.791 85.8585 132.999 86.6766 130.921 88.3445C128.843 90.0123 127.788 92.2151 127.788 95.0157C127.726 97.5647 128.812 99.9877 130.735 101.624C132.689 103.386 135.171 104.267 138.086 104.267C141.529 104.267 144.259 102.725 146.337 99.6416H146.554V103.386H151.331V86.7396C151.331 83.2466 150.276 80.4774 148.136 78.4949ZM134.582 98.4145C133.558 97.6592 132.938 96.432 132.938 95.1103C132.938 93.6313 133.62 92.404 134.954 91.4285C136.319 90.453 138.026 89.9495 140.042 89.9495C142.834 89.918 145.006 90.5474 146.557 91.8061C146.557 93.946 145.719 95.8026 144.075 97.376C142.586 98.8865 140.569 99.7361 138.46 99.7361C137.064 99.7676 135.699 99.2956 134.582 98.4145ZM162.063 115.25L178.75 76.3865H173.322L165.599 95.7709H165.506L157.596 76.3865H152.168L163.117 101.656L156.914 115.25H162.063Z\" fill=\"#3C4043\"></path><path d=\"M90.2316 83.9389C90.2316 82.3969 90.1075 80.855 89.8594 79.3445H68.7986V88.0612H80.8644C80.3681 90.8619 78.7552 93.3793 76.3978 94.9527V100.617H83.5939C87.8123 96.6835 90.2316 90.8619 90.2316 83.9389Z\" fill=\"#4285F4\"></path><path d=\"M68.7995 106.093C74.8169 106.093 79.9038 104.079 83.5948 100.617L76.3988 94.9528C74.3827 96.3374 71.8082 97.1242 68.7995 97.1242C62.9683 97.1242 58.0365 93.1277 56.2685 87.7781H48.8553V93.6312C52.6395 101.278 60.3628 106.093 68.7995 106.093Z\" fill=\"#34A853\"></path><path d=\"M56.2692 87.7781C55.3385 84.9774 55.3385 81.925 56.2692 79.0929V73.2712H48.8549C45.6595 79.6593 45.6595 87.2117 48.8549 93.5997L56.2692 87.7781Z\" fill=\"#FBBC04\"></path><path d=\"M68.7995 69.7469C71.9943 69.684 75.0651 70.9113 77.3603 73.1455L83.7499 66.663C79.6866 62.8239 74.3517 60.7155 68.7995 60.7785C60.3628 60.7785 52.6395 65.6246 48.8553 73.2714L56.2685 79.1245C58.0365 73.7434 62.9683 69.7469 68.7995 69.7469Z\" fill=\"#EA4335\"></path></g><defs><filter id=\"filter0_d_353_4628\" x=\"0\" y=\"0\" width=\"225.208\" height=\"167\" filterunits=\"userSpaceOnUse\" color-interpolation-filters=\"sRGB\"><feflood flood-opacity=\"0\" result=\"BackgroundImageFix\"></feflood><fecolormatrix in=\"SourceAlpha\" type=\"matrix\" values=\"0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0\" result=\"hardAlpha\"></fecolormatrix><feoffset></feoffset><fegaussianblur stddeviation=\"10\"></fegaussianblur><fecomposite in2=\"hardAlpha\" operator=\"out\"></fecomposite><fecolormatrix type=\"matrix\" values=\"0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.07 0\"></fecolormatrix><feblend mode=\"normal\" in2=\"BackgroundImageFix\" result=\"effect1_dropShadow_353_4628\"></feblend><feblend mode=\"normal\" in=\"SourceGraphic\" in2=\"effect1_dropShadow_353_4628\" result=\"shape\"></feblend></filter></defs></svg>"
           }
         },
         "item_c6pXhf": {
@@ -504,7 +563,6 @@
       "block_order": [
         "item_Uay6iE",
         "item_kwHwXa",
-        "item_VaHhxb",
         "item_c6pXhf",
         "item_MwmqjF",
         "item_K9G3bV",
@@ -518,8 +576,8 @@
         "bg_color": "",
         "color": "",
         "text_size": 16,
-        "icon_size": 60,
-        "icon_size_mobile": 60,
+        "icon_size": 56,
+        "icon_size_mobile": 54,
         "mt": -1,
         "mb": -1
       }
@@ -578,12 +636,13 @@
         "template--18443775082760__9f314136-efbb-4f8f-af06-df2ac48f1315-item-3",
         "bf1b34c5-736e-4a08-a506-72e1c0ecf0c2"
       ],
+      "disabled": true,
       "custom_css": [
         ".h6 {font-size: 16px;}",
         ".prose {font-size: 14px;}"
       ],
       "settings": {
-        "color_scheme": "scheme-7d3480f1-61df-472e-840b-88de0ecacdbd",
+        "color_scheme": "scheme-2",
         "separate_section_with_border": true,
         "stack_on_mobile": false,
         "icon_color": "",
@@ -667,9 +726,7 @@
         "template--18443775082760__2f39b2a3-bf65-4870-bddb-1333fdde47ea-richtext-1"
       ],
       "disabled": true,
-      "custom_css": [
-
-      ],
+      "custom_css": [],
       "settings": {
         "color_scheme": "scheme-14f5bd78-93ad-4f23-b43c-2ed46920dc38",
         "separate_section_with_border": true,
@@ -679,6 +736,41 @@
         "image_position": "start",
         "content_width": "md",
         "remove_vertical_spacing": true
+      }
+    },
+    "1f0a9771-60b7-4358-bf65-f2614dad1f63": {
+      "type": "recently-viewed-products",
+      "disabled": true,
+      "settings": {
+        "separate_section_with_border": true,
+        "color_scheme": "scheme-2",
+        "hide_product_information": false,
+        "stack_products": false,
+        "products_count": 9,
+        "products_per_row_mobile": "2",
+        "products_per_row_desktop": 4,
+        "horizontal_spacing_factor": 1,
+        "vertical_spacing_factor": 1,
+        "subheading": "",
+        "title": "Zuletzt angesehene Produkte:",
+        "content": ""
+      }
+    },
+    "related_products_Ea69jP": {
+      "type": "related-products",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "separate_section_with_border": true,
+        "hide_product_information": false,
+        "stack_products": false,
+        "recommendations_count": 10,
+        "products_per_row_mobile": "2",
+        "products_per_row_desktop": 4,
+        "horizontal_spacing_factor": 1,
+        "vertical_spacing_factor": 1,
+        "subheading": "",
+        "title": "<strong>Same but different</strong>",
+        "content": "<p>Kleine Änderungen große Wirkung</p>"
       }
     },
     "image_with_text_dcdnCU": {
@@ -703,7 +795,7 @@
         "richtext_fybPNg"
       ],
       "settings": {
-        "color_scheme": "scheme-a1676d08-59f3-4c80-ac67-b359dad0e749",
+        "color_scheme": "scheme-1",
         "separate_section_with_border": true,
         "image": "{{ product.metafields.custom.pp_informative_image_with_text_1_image_desktop_2000x1400.value }}",
         "mobile_image": "{{ product.metafields.custom.pp_informative_image_with_text_1_image_mobile_1000x1000.value }}",
@@ -768,7 +860,7 @@
         "richtext_wRrELj"
       ],
       "settings": {
-        "color_scheme": "scheme-a1676d08-59f3-4c80-ac67-b359dad0e749",
+        "color_scheme": "scheme-1",
         "separate_section_with_border": true,
         "image": "{{ product.metafields.custom.pp_informative_image_with_text_2_image_desktop_2000x1400.value }}",
         "mobile_image": "{{ product.metafields.custom.pp_informative_image_with_text_2_image_mobile_1000x1000.value }}",
@@ -833,7 +925,7 @@
         "richtext_xDgFMc"
       ],
       "settings": {
-        "color_scheme": "scheme-a1676d08-59f3-4c80-ac67-b359dad0e749",
+        "color_scheme": "scheme-1",
         "separate_section_with_border": true,
         "image": "{{ product.metafields.custom.pp_informative_image_with_text_3_image_desktop_2000x1400.value }}",
         "mobile_image": "{{ product.metafields.custom.pp_informative_image_with_text_3_image_mobile_1000x1000.value }}",
@@ -865,9 +957,7 @@
         "template--18443775082760__33e86b03-be46-4675-91de-6754cf7081d2-richtext-1"
       ],
       "disabled": true,
-      "custom_css": [
-
-      ],
+      "custom_css": [],
       "settings": {
         "color_scheme": "",
         "separate_section_with_border": true,
@@ -944,7 +1034,7 @@
         "@media only screen and (max-width: 600px) {.multi-column {padding: 22px; }}"
       ],
       "settings": {
-        "color_scheme": "scheme-9135bcf1-5966-4851-85b0-6687d0171c58",
+        "color_scheme": "scheme-2",
         "separate_section_with_border": true,
         "columns_per_row": 4,
         "stack_on_mobile": true,
@@ -988,7 +1078,7 @@
         "after_LBtnjK"
       ],
       "settings": {
-        "color_scheme": "scheme-a1676d08-59f3-4c80-ac67-b359dad0e749",
+        "color_scheme": "scheme-1",
         "separate_section_with_border": true,
         "subheading": "",
         "title": "Unendlich erweiterbares System",
@@ -1072,9 +1162,9 @@
         "item_c3M4pY"
       ],
       "settings": {
-        "heading": "<h1>Warum Kleidereisen?</h1>",
+        "heading": "<h1><strong>Warum Kleidereisen?</strong></h1>",
         "heading_custom": true,
-        "heading_font": "helvetica_n4",
+        "heading_font": "nunito_n4",
         "heading_size": 40,
         "heading_size_mobile": 26,
         "heading_height": 130,
@@ -1095,7 +1185,7 @@
         "third_heading": "",
         "four_heading": "",
         "table_heading_custom": true,
-        "table_heading_font": "montserrat_n4",
+        "table_heading_font": "nunito_n4",
         "table_heading_size": 16,
         "table_heading_size_mobile": 12,
         "table_heading_height": 130,
@@ -1112,15 +1202,15 @@
         "table_row_heading_image_size": 38,
         "table_row_heading_image_size_mobile": 40,
         "table_row_heading_width_mobile": 28,
-        "table_row_heading_custom": false,
-        "table_row_heading_font": "montserrat_n4",
+        "table_row_heading_custom": true,
+        "table_row_heading_font": "open_sans_n4",
         "table_row_heading_size": 22,
         "table_row_heading_size_mobile": 12,
         "table_row_heading_height": 130,
         "table_row_heading_align": "left",
-        "table_row_text_custom": false,
-        "table_row_text_font": "montserrat_n4",
-        "table_row_text_size": 14,
+        "table_row_text_custom": true,
+        "table_row_text_font": "open_sans_n4",
+        "table_row_text_size": 12,
         "table_row_text_size_mobile": 10,
         "table_row_text_height": 130,
         "table_row_text_align": "center",
@@ -1158,7 +1248,7 @@
         "table_row_border_color": "#1c1c1c",
         "table_row_heading_color": "#2f1718",
         "table_row_text_color": "#655758",
-        "table_row_active_text_color": "#4b4b11",
+        "table_row_active_text_color": "#1a2e47",
         "button_color": "#a8252e",
         "button_hover_color": "#ffffff",
         "button_bg_color": "",
@@ -1171,8 +1261,8 @@
         "second_button_bg_hover_color": "#791119",
         "second_button_border_color": "#a8252e",
         "second_button_border_hover_color": "#791119",
-        "heading_color": "#2f1718",
-        "background_color": "#dddda3",
+        "heading_color": "#333333",
+        "background_color": "#efefef",
         "background_gradient": "",
         "border_color": "#000000",
         "margin_top": 0,
@@ -1207,7 +1297,7 @@
           "type": "button",
           "settings": {
             "style": "solid",
-            "text": "Hier mehr erfahren",
+            "text": "WAS UNS ANTREIBT",
             "url": "shopify://pages/unsere-story",
             "background": "",
             "text_color": ""
@@ -1220,10 +1310,10 @@
         "button_3bHDYD"
       ],
       "settings": {
-        "color_scheme": "scheme-a1676d08-59f3-4c80-ac67-b359dad0e749",
+        "color_scheme": "scheme-1",
         "separate_section_with_border": true,
-        "image": "shopify://shop_images/Deutsches_Design_PP_1.jpg",
-        "mobile_image": "shopify://shop_images/Deutsches_Design_PP_mobile_2.jpg",
+        "image": "shopify://shop_images/Deutsches_Design_PP_desktop.jpg",
+        "mobile_image": "shopify://shop_images/Deutsches_Design_PP_mobile_8a7bd8ba-ece4-40e1-a448-397aea7724a7.jpg",
         "reveal_on_scroll": true,
         "image_position": "end",
         "content_width": "md",
@@ -1269,8 +1359,7 @@
       "blocks": {
         "vendor_4r7a9B": {
           "type": "vendor",
-          "settings": {
-          }
+          "settings": {}
         },
         "title_tVW7FB": {
           "type": "title",
@@ -1280,8 +1369,7 @@
         },
         "badges_cj48rD": {
           "type": "badges",
-          "settings": {
-          }
+          "settings": {}
         },
         "price_PjeH4H": {
           "type": "price",
@@ -1298,13 +1386,11 @@
         },
         "payment_terms_Vxr6dA": {
           "type": "payment_terms",
-          "settings": {
-          }
+          "settings": {}
         },
         "separator_QR37LP": {
           "type": "separator",
-          "settings": {
-          }
+          "settings": {}
         },
         "variant_picker_7tWPM4": {
           "type": "variant_picker",
@@ -1318,13 +1404,11 @@
         },
         "quantity_selector_GjDi6f": {
           "type": "quantity_selector",
-          "settings": {
-          }
+          "settings": {}
         },
         "pickup_availability_ELLNen": {
           "type": "pickup_availability",
-          "settings": {
-          }
+          "settings": {}
         },
         "button_i3MW3N": {
           "type": "button",
@@ -1370,23 +1454,6 @@
         "content": ""
       }
     },
-    "1f0a9771-60b7-4358-bf65-f2614dad1f63": {
-      "type": "recently-viewed-products",
-      "settings": {
-        "separate_section_with_border": true,
-        "color_scheme": "",
-        "hide_product_information": false,
-        "stack_products": false,
-        "products_count": 9,
-        "products_per_row_mobile": "2",
-        "products_per_row_desktop": 4,
-        "horizontal_spacing_factor": 1,
-        "vertical_spacing_factor": 1,
-        "subheading": "",
-        "title": "Zuletzt angesehene Produkte:",
-        "content": ""
-      }
-    },
     "a78f91e1-686e-42d2-a905-68d9fdf778a1": {
       "type": "featured-collections",
       "blocks": {
@@ -1420,23 +1487,23 @@
         "subheading": ""
       }
     },
-    "judgeme_section_review_widget_76f6": {
+    "173970599421c5af4e": {
       "type": "apps",
       "blocks": {
-        "b3f45c9b-d847-4730-b573-5887ad12b6e4": {
+        "loox_reviews_loox_dynamic_section_yBmeNU": {
           "type": "shopify://apps/loox-reviews/blocks/loox-dynamic-section/5c3b337f-fd14-4df5-b1d6-80ec13e6e28e",
           "settings": {
-            "only_photos": false,
+            "only_photos": true,
             "aggregated": false,
             "limit": 20,
             "hide_thumbnails": false,
             "maxwidth": 1080,
-            "is_sample": true
+            "is_sample": false
           }
         }
       },
       "block_order": [
-        "b3f45c9b-d847-4730-b573-5887ad12b6e4"
+        "loox_reviews_loox_dynamic_section_yBmeNU"
       ],
       "settings": {
         "color_scheme": "",
@@ -1454,6 +1521,8 @@
     "9f314136-efbb-4f8f-af06-df2ac48f1315",
     "multi_column_L6FJ3E",
     "2f39b2a3-bf65-4870-bddb-1333fdde47ea",
+    "1f0a9771-60b7-4358-bf65-f2614dad1f63",
+    "related_products_Ea69jP",
     "image_with_text_dcdnCU",
     "image_with_text_rMMGEt",
     "image_with_text_JFtnjw",
@@ -1466,8 +1535,7 @@
     "image_with_text_VmjN4D",
     "image_with_text_fQVh6c",
     "featured_product_GRKjQQ",
-    "1f0a9771-60b7-4358-bf65-f2614dad1f63",
     "a78f91e1-686e-42d2-a905-68d9fdf778a1",
-    "judgeme_section_review_widget_76f6"
+    "173970599421c5af4e"
   ]
 }

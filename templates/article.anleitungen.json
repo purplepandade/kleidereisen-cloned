@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -21,7 +30,9 @@
       "blocks": {
         "template--18472604631304__299c3d1c-d345-4648-8206-557f286d39ce-title-1": {
           "type": "title",
-          "settings": { "heading_tag": "h3" }
+          "settings": {
+            "heading_tag": "h3"
+          }
         },
         "template--18472604631304__299c3d1c-d345-4648-8206-557f286d39ce-badges-1": {
           "type": "badges",
@@ -29,11 +40,16 @@
         },
         "template--18472604631304__299c3d1c-d345-4648-8206-557f286d39ce-price-1": {
           "type": "price",
-          "settings": { "show_taxes_notice": false }
+          "settings": {
+            "show_taxes_notice": false
+          }
         },
         "template--18472604631304__299c3d1c-d345-4648-8206-557f286d39ce-rating-1": {
           "type": "rating",
-          "settings": { "show_empty": true, "rating_mode": "rating" }
+          "settings": {
+            "show_empty": true,
+            "rating_mode": "rating"
+          }
         },
         "template--18472604631304__299c3d1c-d345-4648-8206-557f286d39ce-separator-1": {
           "type": "separator",
@@ -136,7 +152,7 @@
         "916d3f04-a58a-45b7-826b-27bc53098900"
       ],
       "settings": {
-        "color_scheme": "scheme-a1676d08-59f3-4c80-ac67-b359dad0e749",
+        "color_scheme": "scheme-1",
         "product": "{{ article.metafields.custom.blog_manuals_products.value }}",
         "separate_section_with_border": true,
         "container_size": "lg",
@@ -171,7 +187,7 @@
       "type": "recently-viewed-products",
       "settings": {
         "separate_section_with_border": true,
-        "color_scheme": "scheme-14f5bd78-93ad-4f23-b43c-2ed46920dc38",
+        "color_scheme": "scheme-2",
         "hide_product_information": false,
         "stack_products": false,
         "products_count": 9,

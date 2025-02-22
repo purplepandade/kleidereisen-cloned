@@ -1,12 +1,12 @@
 /*
-* ------------------------------------------------------------
-* IMPORTANT: The contents of this file are auto-generated.
-*
-* This file may be updated by the Shopify admin theme editor
-* or related systems. Please exercise caution as any changes
-* made to this file may be overwritten.
-* ------------------------------------------------------------
-*/
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -17,6 +17,10 @@
           "settings": {
             "heading_tag": "h3"
           }
+        },
+        "vendor_JkBpnR": {
+          "type": "vendor",
+          "settings": {}
         },
         "text_QVjwwz": {
           "type": "text",
@@ -34,16 +38,10 @@
             "alignment": "left",
             "layout": "",
             "textColor": "",
-            "starColor": "",
+            "starColor": "#6f4e37",
             "showAllReviews": false,
             "looxOpenFloatingWidget": true,
             "emptyRatingWidget": true
-          }
-        },
-        "b3eac17a-677b-4eb5-b227-1775c37b27d8": {
-          "type": "price",
-          "settings": {
-            "show_taxes_notice": false
           }
         },
         "7582488c-435a-47aa-854d-eece4ef1a61d": {
@@ -52,10 +50,22 @@
             "text": "{{ product.metafields.custom.versand_metafield | metafield_tag }}"
           }
         },
+        "b3eac17a-677b-4eb5-b227-1775c37b27d8": {
+          "type": "price",
+          "settings": {
+            "show_taxes_notice": false
+          }
+        },
+        "liquid_3mELqf": {
+          "type": "liquid",
+          "disabled": true,
+          "settings": {
+            "liquid": "{% if product.metafields.custom.price_compare != blank %}\n<div class=\"lb-other-price-badge\">\n<img src=\"https://cdn.shopify.com/s/files/1/0151/9917/4742/files/mengenrabatt-icon.png?v=1729016605\">\n{{ product.metafields.custom.price_compare }}\n</div>\n{% endif %}\n\n<style>\n.lb-other-price-badge {\nbackground: #d0efcc; /* Hintergrundfarbe */\ncolor: black; /* Schriftfarbe */\nborder-radius: 50px; /* Ecken Abrundung */\npadding: 3px 18px 3px 3px;\nfont-size: 12px;\nfont-weight: bold;\nline-height: 14px;\ndisplay: inline-flex;\nalign-items: center;\n}\n\n.lb-other-price-badge img {\nborder-radius: 50px;\nbackground: white;\npadding: 3px;\nborder-radius: 50px;\nwidth: 30px;\nmargin-right: 5px;\n}\n</style>"
+          }
+        },
         "separator_ig9KzM": {
           "type": "separator",
-          "settings": {
-          }
+          "settings": {}
         },
         "dd61d5ed-84bc-4ec8-845b-a523ba40d342": {
           "type": "feature_with_icon",
@@ -76,10 +86,10 @@
             "text": "<strong>unendlich erweiterbares System</strong>",
             "link": "",
             "icon": "none",
-            "custom_icon": "shopify://shop_images/Check_mark_icon_product_page.png",
+            "custom_icon": "shopify://shop_images/Copy_of_Check_mark_icon_product_page.jpg",
             "icon_width": 20,
-            "background": "#caca94",
-            "text_color": "#333303",
+            "background": "#e2c491",
+            "text_color": "#1c2b39",
             "border_color": ""
           }
         },
@@ -89,10 +99,10 @@
             "text": "<strong>Einfache Montage</strong>",
             "link": "",
             "icon": "none",
-            "custom_icon": "shopify://shop_images/Check_mark_icon_product_page.png",
+            "custom_icon": "shopify://shop_images/Copy_of_Check_mark_icon_product_page.jpg",
             "icon_width": 20,
-            "background": "#caca94",
-            "text_color": "#333303",
+            "background": "#e2c491",
+            "text_color": "#1c2b39",
             "border_color": ""
           }
         },
@@ -102,10 +112,10 @@
             "text": "<strong>lebenslanger Nutzen</strong>",
             "link": "",
             "icon": "none",
-            "custom_icon": "shopify://shop_images/Check_mark_icon_product_page.png",
+            "custom_icon": "shopify://shop_images/Copy_of_Check_mark_icon_product_page.jpg",
             "icon_width": 20,
-            "background": "#caca94",
-            "text_color": "#333303",
+            "background": "#e2c491",
+            "text_color": "#333333",
             "border_color": ""
           }
         },
@@ -115,17 +125,16 @@
             "text": "<strong>{{ product.metafields.custom.feature_with_icon_benefit_ohne_bohren.value }}</strong>",
             "link": "",
             "icon": "none",
-            "custom_icon": "shopify://shop_images/Check_mark_icon_product_page.png",
+            "custom_icon": "shopify://shop_images/Copy_of_Check_mark_icon_product_page.jpg",
             "icon_width": 20,
-            "background": "#caca94",
-            "text_color": "#333303",
+            "background": "#e2c491",
+            "text_color": "#333333",
             "border_color": "rgba(0,0,0,0)"
           }
         },
         "17510d79-57c4-434b-b0f9-7d00aca3bc15": {
           "type": "separator",
-          "settings": {
-          }
+          "settings": {}
         },
         "7edb2177-a560-4aaf-9501-893605b9fdab": {
           "type": "variant_picker",
@@ -139,11 +148,11 @@
         },
         "quantity_selector": {
           "type": "quantity_selector",
-          "settings": {
-          }
+          "settings": {}
         },
         "inventory_99jnGr": {
           "type": "inventory",
+          "disabled": true,
           "settings": {
             "show_in_stock_quantity": false,
             "low_inventory_threshold": 0,
@@ -153,23 +162,22 @@
         },
         "new_inventory_UNTYtk": {
           "type": "new-inventory",
-          "disabled": true,
           "settings": {
             "inventory_available_text": "Auf Lager | Lieferung bis",
             "inventory_low_stock_text": "Nur noch wenige vorhanden",
-            "inventory_not_available_text": "Bald wieder verfügbar",
-            "show_date": true,
-            "show_date_wenig": true,
+            "inventory_not_available_text": "Lieferbar ab Mitte Dezember",
+            "show_date": false,
+            "show_date_wenig": false,
             "time_offset": "1",
-            "liefertage": 20,
+            "liefertage": 6,
             "inventory_font_size": 14,
             "inventory_justify_content": "flex-start",
-            "inventory_low_stock_threshold": 10,
+            "inventory_low_stock_threshold": 30,
             "new_inventory_margin_top": 1,
             "new_inventory_margin_bottom": 1,
             "new_inventory_auf_lager_color": "#74d2b4",
-            "new_inventory_wenig_auf_lager_color": "#ffa500",
-            "new_inventory_nicht_auf_lager_color": "#ff4500"
+            "new_inventory_wenig_auf_lager_color": "#74d2b4",
+            "new_inventory_nicht_auf_lager_color": "#74d2b4"
           }
         },
         "buy_buttons": {
@@ -177,7 +185,7 @@
           "settings": {
             "show_payment_button": false,
             "show_gift_card_recipient": true,
-            "atc_button_background": "#4b4b11",
+            "atc_button_background": "#1c2b39",
             "atc_button_text_color": "#ffffff",
             "payment_button_background": "",
             "payment_button_text_color": ""
@@ -199,6 +207,7 @@
         },
         "10a69c30-8302-495f-9eb3-d39e97d36b71": {
           "type": "liquid",
+          "disabled": true,
           "settings": {
             "liquid": "<!-- Ändern Sie in Ihrem Code\ndata-pp-amount dynamisch mit dem Preis oder Warenkorbbetrag.\nBeispiel: data-pp-amount=“89.99”\nfür Produkt über 89,99 €\n-->\n<div\n    data-pp-message\n    data-pp-style-layout=\"text\"\n    data-pp-style-logo-type=\"primary\"\n    data-pp-style-text-color=\"black\"\n    data-pp-amount=\"\">\n</div>"
           }
@@ -229,20 +238,10 @@
             "border_color": ""
           }
         },
-        "c114a097-e8b0-4f5b-b824-b1973bf14390": {
-          "type": "complementary_products",
-          "settings": {
-            "title": "Passt besonders gut zusammen mit:",
-            "products_count": 3,
-            "show_below_gallery": true,
-            "stack_products": true,
-            "show_quick_buy": true
-          }
-        },
         "eb9e8d48-de06-4641-8903-0483ca600805": {
           "type": "accordion",
           "settings": {
-            "show_below_gallery": false,
+            "show_below_gallery": true,
             "icon": "none",
             "title": "Produktinformation",
             "content": "{{ product.metafields.custom.text_beschreibung_rich | metafield_tag }}",
@@ -253,7 +252,7 @@
         "4c487f50-cbcf-412c-92f6-9cddd2909af1": {
           "type": "accordion",
           "settings": {
-            "show_below_gallery": false,
+            "show_below_gallery": true,
             "icon": "none",
             "title": "Abmessungen & Montage",
             "content": "{{ product.metafields.custom.text_produktma_e_rich | metafield_tag }}",
@@ -265,7 +264,7 @@
           "type": "accordion",
           "source": "{{ product.metafields.custom.versandbedingungen_produktpage.value }}",
           "settings": {
-            "show_below_gallery": false,
+            "show_below_gallery": true,
             "icon": "none",
             "title": "Versand",
             "content": "{{ product.metafields.custom.versandbedingungen_produktpage.value.versandbedingungen | metafield_tag }}",
@@ -276,12 +275,31 @@
         "22f47b78-4128-4953-ac89-85d43c3b5e91": {
           "type": "accordion",
           "settings": {
-            "show_below_gallery": false,
+            "show_below_gallery": true,
             "icon": "none",
             "title": "FAQ",
-            "content": "<p>{{ product.metafields.custom.text_faq_rich | metafield_tag }}</p>",
+            "content": "{{ product.metafields.custom.text_faq_rich | metafield_tag }}",
             "liquid": "",
             "page": ""
+          }
+        },
+        "accordion_contact_byYEY4": {
+          "type": "accordion_contact",
+          "settings": {
+            "show_below_gallery": true,
+            "icon": "picto-mailbox",
+            "title": "Andere Größe benötigt?",
+            "text": "<p>Schicke uns gerne eine Anfrage und wir melden uns bei Dir - Ganz ohne extra Kosten:</p>"
+          }
+        },
+        "c114a097-e8b0-4f5b-b824-b1973bf14390": {
+          "type": "complementary_products",
+          "settings": {
+            "title": "Passt besonders gut zusammen mit:",
+            "products_count": 3,
+            "show_below_gallery": true,
+            "stack_products": true,
+            "show_quick_buy": true
           }
         },
         "f51f1b5d-8dcb-4ecb-8381-ddba0abfb582": {
@@ -295,15 +313,6 @@
             "background": "#efefef",
             "text_color": "#1c1c1c",
             "border_color": ""
-          }
-        },
-        "accordion_contact_byYEY4": {
-          "type": "accordion_contact",
-          "settings": {
-            "show_below_gallery": false,
-            "icon": "picto-mailbox",
-            "title": "Andere Größe benötigt?",
-            "text": "<p>Schicke uns gerne eine Anfrage und wir melden uns bei Dir - Ganz ohne extra Kosten:</p>"
           }
         },
         "4f0b685a-a4d4-4df4-acd5-1d9e4d0ee74a": {
@@ -326,21 +335,24 @@
         },
         "button_ytYqN7": {
           "type": "button",
+          "disabled": true,
           "settings": {
             "link": "{{ product.metafields.custom.produkt_anleitung.value }}",
             "text": "{{ product.metafields.custom.anleitung_berschrift.value }}",
             "stretch": true,
-            "background": "#caca94",
-            "text_color": "#1c1c1c"
+            "background": "#1c2b39",
+            "text_color": "#ffffff"
           }
         }
       },
       "block_order": [
         "1fd16d19-321d-4bfa-99ba-49dff434d5bc",
+        "vendor_JkBpnR",
         "text_QVjwwz",
         "d1cb42eb-90b1-4e73-a657-194f1cc9deaa",
-        "b3eac17a-677b-4eb5-b227-1775c37b27d8",
         "7582488c-435a-47aa-854d-eece4ef1a61d",
+        "b3eac17a-677b-4eb5-b227-1775c37b27d8",
+        "liquid_3mELqf",
         "separator_ig9KzM",
         "dd61d5ed-84bc-4ec8-845b-a523ba40d342",
         "b32896a8-a963-4010-9fd0-f42791bb24d1",
@@ -358,13 +370,13 @@
         "10a69c30-8302-495f-9eb3-d39e97d36b71",
         "5e8827a4-19d6-40ee-9ebf-2fcdfbb15ffd",
         "6452ee76-94fd-44e3-889a-a9d58a42be36",
-        "c114a097-e8b0-4f5b-b824-b1973bf14390",
         "eb9e8d48-de06-4641-8903-0483ca600805",
         "4c487f50-cbcf-412c-92f6-9cddd2909af1",
         "72747786-ebe8-43c1-8d65-a07258847fe5",
         "22f47b78-4128-4953-ac89-85d43c3b5e91",
-        "f51f1b5d-8dcb-4ecb-8381-ddba0abfb582",
         "accordion_contact_byYEY4",
+        "c114a097-e8b0-4f5b-b824-b1973bf14390",
+        "f51f1b5d-8dcb-4ecb-8381-ddba0abfb582",
         "4f0b685a-a4d4-4df4-acd5-1d9e4d0ee74a",
         "button_gWyQqF",
         "button_ytYqN7"
@@ -375,7 +387,7 @@
         ".feature-badge {border-radius: 10px;}"
       ],
       "settings": {
-        "color_scheme": "scheme-a1676d08-59f3-4c80-ac67-b359dad0e749",
+        "color_scheme": "scheme-1",
         "container_size": "lg",
         "product_info_size": 35,
         "show_sticky_add_to_cart": true,
@@ -413,7 +425,7 @@
             "link_klarna": true,
             "link_paypal": false,
             "icon": "picto-award-gift",
-            "custom_icon": "shopify://shop_images/Untitled_design_4.png",
+            "custom_icon": "shopify://shop_images/3a2293c1-3e28-4dcb-8ed2-1d8182448d82.png",
             "icon_width": 52,
             "mobile_icon_width": 48,
             "text": "In 30 Tagen bezahlen",
@@ -426,7 +438,7 @@
         "link_icon_YetibP"
       ],
       "settings": {
-        "color_scheme": "scheme-7d3480f1-61df-472e-840b-88de0ecacdbd",
+        "color_scheme": "scheme-3",
         "separate_section_with_border": true,
         "remove_vertical_spacing": false,
         "remove_horizontal_spacing": false
@@ -434,8 +446,9 @@
     },
     "masonry_pp_bTzTzD": {
       "type": "masonry-pp",
+      "disabled": true,
       "settings": {
-        "color_scheme": "scheme-a1676d08-59f3-4c80-ac67-b359dad0e749",
+        "color_scheme": "scheme-1",
         "separate_section_with_border": true,
         "hide_inspiration": true,
         "remove_vertical_spacing": false,
@@ -589,7 +602,7 @@
         ".prose {font-size: 14px;}"
       ],
       "settings": {
-        "color_scheme": "scheme-7d3480f1-61df-472e-840b-88de0ecacdbd",
+        "color_scheme": "scheme-2",
         "separate_section_with_border": true,
         "stack_on_mobile": false,
         "icon_color": "",
@@ -673,9 +686,7 @@
         "template--18443775082760__2f39b2a3-bf65-4870-bddb-1333fdde47ea-richtext-1"
       ],
       "disabled": true,
-      "custom_css": [
-
-      ],
+      "custom_css": [],
       "settings": {
         "color_scheme": "scheme-14f5bd78-93ad-4f23-b43c-2ed46920dc38",
         "separate_section_with_border": true,
@@ -709,7 +720,7 @@
         "richtext_fybPNg"
       ],
       "settings": {
-        "color_scheme": "scheme-a1676d08-59f3-4c80-ac67-b359dad0e749",
+        "color_scheme": "scheme-1",
         "separate_section_with_border": true,
         "image": "{{ product.metafields.custom.pp_informative_image_with_text_1_image_desktop_2000x1400.value }}",
         "mobile_image": "{{ product.metafields.custom.pp_informative_image_with_text_1_image_mobile_1000x1000.value }}",
@@ -774,7 +785,7 @@
         "richtext_wRrELj"
       ],
       "settings": {
-        "color_scheme": "scheme-a1676d08-59f3-4c80-ac67-b359dad0e749",
+        "color_scheme": "scheme-1",
         "separate_section_with_border": true,
         "image": "{{ product.metafields.custom.pp_informative_image_with_text_2_image_desktop_2000x1400.value }}",
         "mobile_image": "{{ product.metafields.custom.pp_informative_image_with_text_2_image_mobile_1000x1000.value }}",
@@ -839,7 +850,7 @@
         "richtext_xDgFMc"
       ],
       "settings": {
-        "color_scheme": "scheme-a1676d08-59f3-4c80-ac67-b359dad0e749",
+        "color_scheme": "scheme-1",
         "separate_section_with_border": true,
         "image": "{{ product.metafields.custom.pp_informative_image_with_text_3_image_desktop_2000x1400.value }}",
         "mobile_image": "{{ product.metafields.custom.pp_informative_image_with_text_3_image_mobile_1000x1000.value }}",
@@ -871,9 +882,7 @@
         "template--18443775082760__33e86b03-be46-4675-91de-6754cf7081d2-richtext-1"
       ],
       "disabled": true,
-      "custom_css": [
-
-      ],
+      "custom_css": [],
       "settings": {
         "color_scheme": "",
         "separate_section_with_border": true,
@@ -950,7 +959,7 @@
         "@media only screen and (max-width: 600px) {.multi-column {padding: 22px; }}"
       ],
       "settings": {
-        "color_scheme": "scheme-9135bcf1-5966-4851-85b0-6687d0171c58",
+        "color_scheme": "scheme-2",
         "separate_section_with_border": true,
         "columns_per_row": 4,
         "stack_on_mobile": true,
@@ -993,8 +1002,9 @@
         "before_XT9iGj",
         "after_LBtnjK"
       ],
+      "disabled": true,
       "settings": {
-        "color_scheme": "scheme-a1676d08-59f3-4c80-ac67-b359dad0e749",
+        "color_scheme": "scheme-1",
         "separate_section_with_border": true,
         "subheading": "",
         "title": "Unendlich erweiterbares System",
@@ -1078,9 +1088,9 @@
         "item_c3M4pY"
       ],
       "settings": {
-        "heading": "<h1>Warum Kleidereisen?</h1>",
+        "heading": "<h1><strong>Warum Kleidereisen?</strong></h1>",
         "heading_custom": true,
-        "heading_font": "helvetica_n4",
+        "heading_font": "nunito_n4",
         "heading_size": 40,
         "heading_size_mobile": 26,
         "heading_height": 130,
@@ -1101,7 +1111,7 @@
         "third_heading": "",
         "four_heading": "",
         "table_heading_custom": true,
-        "table_heading_font": "montserrat_n4",
+        "table_heading_font": "nunito_n4",
         "table_heading_size": 16,
         "table_heading_size_mobile": 12,
         "table_heading_height": 130,
@@ -1118,15 +1128,15 @@
         "table_row_heading_image_size": 38,
         "table_row_heading_image_size_mobile": 40,
         "table_row_heading_width_mobile": 28,
-        "table_row_heading_custom": false,
-        "table_row_heading_font": "montserrat_n4",
+        "table_row_heading_custom": true,
+        "table_row_heading_font": "open_sans_n4",
         "table_row_heading_size": 22,
         "table_row_heading_size_mobile": 12,
         "table_row_heading_height": 130,
         "table_row_heading_align": "left",
-        "table_row_text_custom": false,
-        "table_row_text_font": "montserrat_n4",
-        "table_row_text_size": 14,
+        "table_row_text_custom": true,
+        "table_row_text_font": "open_sans_n4",
+        "table_row_text_size": 12,
         "table_row_text_size_mobile": 10,
         "table_row_text_height": 130,
         "table_row_text_align": "center",
@@ -1164,7 +1174,7 @@
         "table_row_border_color": "#1c1c1c",
         "table_row_heading_color": "#2f1718",
         "table_row_text_color": "#655758",
-        "table_row_active_text_color": "#4b4b11",
+        "table_row_active_text_color": "#1a2e47",
         "button_color": "#a8252e",
         "button_hover_color": "#ffffff",
         "button_bg_color": "",
@@ -1177,8 +1187,8 @@
         "second_button_bg_hover_color": "#791119",
         "second_button_border_color": "#a8252e",
         "second_button_border_hover_color": "#791119",
-        "heading_color": "#2f1718",
-        "background_color": "#dddda3",
+        "heading_color": "#333333",
+        "background_color": "#efefef",
         "background_gradient": "",
         "border_color": "#000000",
         "margin_top": 0,
@@ -1213,7 +1223,7 @@
           "type": "button",
           "settings": {
             "style": "solid",
-            "text": "Hier mehr erfahren",
+            "text": "WAS UNS ANTREIBT",
             "url": "shopify://pages/unsere-story",
             "background": "",
             "text_color": ""
@@ -1226,10 +1236,10 @@
         "button_3bHDYD"
       ],
       "settings": {
-        "color_scheme": "scheme-a1676d08-59f3-4c80-ac67-b359dad0e749",
+        "color_scheme": "scheme-1",
         "separate_section_with_border": true,
-        "image": "shopify://shop_images/Deutsches_Design_PP_1.jpg",
-        "mobile_image": "shopify://shop_images/Deutsches_Design_PP_mobile_2.jpg",
+        "image": "shopify://shop_images/Deutsches_Design_PP_desktop.jpg",
+        "mobile_image": "shopify://shop_images/Deutsches_Design_PP_mobile_8a7bd8ba-ece4-40e1-a448-397aea7724a7.jpg",
         "reveal_on_scroll": true,
         "image_position": "end",
         "content_width": "md",
@@ -1275,8 +1285,7 @@
       "blocks": {
         "vendor_4r7a9B": {
           "type": "vendor",
-          "settings": {
-          }
+          "settings": {}
         },
         "title_tVW7FB": {
           "type": "title",
@@ -1286,8 +1295,7 @@
         },
         "badges_cj48rD": {
           "type": "badges",
-          "settings": {
-          }
+          "settings": {}
         },
         "price_PjeH4H": {
           "type": "price",
@@ -1304,13 +1312,11 @@
         },
         "payment_terms_Vxr6dA": {
           "type": "payment_terms",
-          "settings": {
-          }
+          "settings": {}
         },
         "separator_QR37LP": {
           "type": "separator",
-          "settings": {
-          }
+          "settings": {}
         },
         "variant_picker_7tWPM4": {
           "type": "variant_picker",
@@ -1324,13 +1330,11 @@
         },
         "quantity_selector_GjDi6f": {
           "type": "quantity_selector",
-          "settings": {
-          }
+          "settings": {}
         },
         "pickup_availability_ELLNen": {
           "type": "pickup_availability",
-          "settings": {
-          }
+          "settings": {}
         },
         "button_i3MW3N": {
           "type": "button",
@@ -1380,7 +1384,7 @@
       "type": "recently-viewed-products",
       "settings": {
         "separate_section_with_border": true,
-        "color_scheme": "",
+        "color_scheme": "scheme-2",
         "hide_product_information": false,
         "stack_products": false,
         "products_count": 9,

@@ -1,1 +1,75 @@
-{"sections":{"main":{"type":"main-article","settings":{"color_scheme":"scheme-a1676d08-59f3-4c80-ac67-b359dad0e749","show_image":true,"enable_parallax":true,"image_size":"medium","content_width":"xs","show_date":false,"show_category":false,"show_author":false,"show_share_buttons":true,"show_sticky_bar":true,"toolbar_color_scheme":"scheme-a1676d08-59f3-4c80-ac67-b359dad0e749"}},"prev-next-blog-posts":{"type":"prev-next-blog-posts","settings":{"color_scheme":"scheme-7d3480f1-61df-472e-840b-88de0ecacdbd","separate_section_with_border":false,"subheading":"","title":"Weiterlesen:","show_category":true,"show_excerpt":true,"show_read_more":true}},"8ef98b67-b291-4bca-83f0-f61bf06b6eac":{"type":"featured-collections","blocks":{"template--18104868897032__8ef98b67-b291-4bca-83f0-f61bf06b6eac-collection-1":{"type":"collection","settings":{"collection":"diy","products_count":8,"title":"UNSERE EINZELTEILE","link_url":"","link_text":"Zu unseren Einzelteilen"}}},"block_order":["template--18104868897032__8ef98b67-b291-4bca-83f0-f61bf06b6eac-collection-1"],"settings":{"color_scheme":"scheme-a1676d08-59f3-4c80-ac67-b359dad0e749","separate_section_with_border":true,"hide_product_information":false,"stack_products":false,"products_per_row_mobile":"2","products_per_row_desktop":4,"horizontal_spacing_factor":1,"vertical_spacing_factor":1,"subheading":""}}},"order":["main","prev-next-blog-posts","8ef98b67-b291-4bca-83f0-f61bf06b6eac"]}
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-article",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "show_image": true,
+        "enable_parallax": true,
+        "image_size": "medium",
+        "content_width": "xs",
+        "show_date": false,
+        "show_category": false,
+        "show_author": false,
+        "show_share_buttons": true,
+        "show_sticky_bar": true,
+        "toolbar_color_scheme": "scheme-a1676d08-59f3-4c80-ac67-b359dad0e749"
+      }
+    },
+    "prev-next-blog-posts": {
+      "type": "prev-next-blog-posts",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "separate_section_with_border": false,
+        "subheading": "",
+        "title": "Weiterlesen:",
+        "show_category": true,
+        "show_excerpt": true,
+        "show_read_more": true
+      }
+    },
+    "8ef98b67-b291-4bca-83f0-f61bf06b6eac": {
+      "type": "featured-collections",
+      "blocks": {
+        "template--18104868897032__8ef98b67-b291-4bca-83f0-f61bf06b6eac-collection-1": {
+          "type": "collection",
+          "settings": {
+            "collection": "diy",
+            "products_count": 8,
+            "title": "UNSERE EINZELTEILE",
+            "link_url": "",
+            "link_text": "Zu unseren Einzelteilen"
+          }
+        }
+      },
+      "block_order": [
+        "template--18104868897032__8ef98b67-b291-4bca-83f0-f61bf06b6eac-collection-1"
+      ],
+      "settings": {
+        "color_scheme": "scheme-2",
+        "separate_section_with_border": true,
+        "hide_product_information": false,
+        "stack_products": false,
+        "products_per_row_mobile": "2",
+        "products_per_row_desktop": 4,
+        "horizontal_spacing_factor": 1,
+        "vertical_spacing_factor": 1,
+        "subheading": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "prev-next-blog-posts",
+    "8ef98b67-b291-4bca-83f0-f61bf06b6eac"
+  ]
+}

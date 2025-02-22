@@ -1,12 +1,12 @@
 /*
-* ------------------------------------------------------------
-* IMPORTANT: The contents of this file are auto-generated.
-*
-* This file may be updated by the Shopify admin theme editor
-* or related systems. Please exercise caution as any changes
-* made to this file may be overwritten.
-* ------------------------------------------------------------
-*/
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "type": "header",
   "name": "Header group",
@@ -31,7 +31,7 @@
           "type": "message",
           "disabled": true,
           "settings": {
-            "text": "END OF SUMMER SALE - Bis zu 20% auf ausgewählte Produkte -NUR BIS HEUTE"
+            "text": "SINGLES DAY SALE -11% auf alle Kleiderständer - Code: <strong>SINGLE11</strong>"
           }
         },
         "message-1": {
@@ -52,27 +52,17 @@
           "settings": {
             "text": "Garantierte Lieferung vor Weihnachten bei Bestellungen bis zum 19.12"
           }
-        },
-        "message_R8GadT": {
-          "type": "message",
-          "disabled": true,
-          "settings": {
-            "text": "NEU IM SHOP: KLEIDERSTANGEN MIT HOLZ - 12% LAUNCH RABATT AUF ALLES"
-          }
         }
       },
       "block_order": [
         "1194fff1-c5a2-4b47-b346-7cea6902584c",
         "message-1",
         "02f2a1a6-80fd-4f4c-9bbe-9f76a6344a9b",
-        "5b953c92-7f9d-4398-bca8-b8777907d704",
-        "message_R8GadT"
+        "5b953c92-7f9d-4398-bca8-b8777907d704"
       ],
-      "custom_css": [
-
-      ],
+      "custom_css": [],
       "settings": {
-        "color_scheme": "scheme-6111d6c1-b24b-49b7-a57d-5595d6aa0767",
+        "color_scheme": "scheme-3",
         "enable_sticky": false,
         "autoplay": true,
         "cycle_speed": 5,
@@ -91,15 +81,15 @@
         "enable_sticky": true,
         "hide_on_scroll": false,
         "show_separation_border": true,
-        "reduce_padding": false,
+        "reduce_padding": true,
         "logo": "shopify://shop_images/kleidereisen-font-logo22.png",
         "logo_max_width": 95,
         "logo_mobile_max_width": 100,
-        "menu": "website-design-2-0",
-        "sidebar_menu": "mobile-1-0",
+        "menu": "desktop-r-ume-befestigungsart-startseite",
+        "sidebar_menu": "mobile-live",
         "menu_open_trigger": "hover",
         "enable_search": true,
-        "sidebar_color_scheme": "scheme-14f5bd78-93ad-4f23-b43c-2ed46920dc38",
+        "sidebar_color_scheme": "scheme-2",
         "sidebar_text_font": "heading",
         "sidebar_show_dividers": true,
         "layout": "logo_left_navigation_center",

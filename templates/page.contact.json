@@ -1,12 +1,12 @@
 /*
-* ------------------------------------------------------------
-* IMPORTANT: The contents of this file are auto-generated.
-*
-* This file may be updated by the Shopify admin theme editor
-* or related systems. Please exercise caution as any changes
-* made to this file may be overwritten.
-* ------------------------------------------------------------
-*/
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -32,15 +32,13 @@
       "block_order": [
         "9bb8ef85-6d8e-4fe9-bed5-0d8009c6965b"
       ],
-      "custom_css": [
-
-      ],
+      "custom_css": [],
       "settings": {
-        "color_scheme": "scheme-a1676d08-59f3-4c80-ac67-b359dad0e749",
+        "color_scheme": "scheme-1",
         "separate_section_with_border": true,
         "subheading": "",
-        "title": "<strong>KONTAKT<\/strong>",
-        "content": "<p>Du hast Fragen zu Deiner Bestellung oder ein anderes Anliegen? Schau gerne in unseren <a href=\"https:\/\/kleidereisen.de\/pages\/faq\" title=\"FAQ\">FAQs <\/a>vorbei. Ansonsten kannst Du uns gerne hier eine Nachricht schicken. Wir antworten in der Regel innerhalb von 48h.<br\/><br\/>Falls Du eine <strong>Sonderanfertigung <\/strong>möchtest schicke uns gerne eine Skizze an support@kleidereisen.de.<br\/><br\/><strong>Bitte überprüfe auch den Spam Ordner.<\/strong> Wir antworten in der Regel innerhalb von 48h.<\/p>"
+        "title": "<strong>KONTAKT</strong>",
+        "content": "<p>Du hast Fragen zu Deiner Bestellung oder ein anderes Anliegen? Schau gerne in unseren <a href=\"https://kleidereisen.de/pages/faq\" title=\"FAQ\">FAQs </a>vorbei. Ansonsten kannst Du uns gerne hier eine Nachricht schicken. Wir antworten in der Regel innerhalb von 48h.<br/><br/>Falls Du eine <strong>Sonderanfertigung </strong>möchtest schicke uns gerne eine Skizze an support@kleidereisen.de.<br/><br/><strong>Bitte überprüfe auch den Spam Ordner.</strong> Wir antworten in der Regel innerhalb von 48h.</p>"
       }
     },
     "20afbc81-73bf-4d9b-af5c-575155248785": {
@@ -58,21 +56,21 @@
           "type": "question",
           "settings": {
             "question": "Wann wird meine Bestellung versendet?",
-            "answer": "<p>Deine Bestellung wird innerhalb von drei Werktagen nach Bestelleingang versendet und sollte Dich somit innerhalb von zwei bis sechs Tagen erreichen. Mehr dazu findest Du <a href=\"\/pages\/versandbedingungen\" target=\"_blank\" title=\"Versandbedingungen\">hier<\/a>.<\/p>"
+            "answer": "<p>Deine Bestellung wird innerhalb von drei Werktagen nach Bestelleingang versendet und sollte Dich somit innerhalb von zwei bis sechs Tagen erreichen. Mehr dazu findest Du <a href=\"/pages/versandbedingungen\" target=\"_blank\" title=\"Versandbedingungen\">hier</a>.</p>"
           }
         },
         "template--18443774918920__20afbc81-73bf-4d9b-af5c-575155248785-question-2": {
           "type": "question",
           "settings": {
             "question": "Wie wird mein Paket versendet?",
-            "answer": "<p>Wir versenden unsere Produkte mit DHL. Solltest Du Zuhause nicht anzutreffen sein, wird das Paket in eine Filiale geliefert in der Du es sieben Tage lang abholen kannst.<\/p>"
+            "answer": "<p>Wir versenden unsere Produkte mit DHL. Solltest Du Zuhause nicht anzutreffen sein, wird das Paket in eine Filiale geliefert in der Du es sieben Tage lang abholen kannst.</p>"
           }
         },
         "template--18443774918920__20afbc81-73bf-4d9b-af5c-575155248785-question-3": {
           "type": "question",
           "settings": {
             "question": "Wie viel kostet der Versand?",
-            "answer": "<p>Die Versandkosten sind abhängig von Deiner Lieferadresse. National versenden wir Deine Bestellung ab  59€ Bestellwert versandkostenfrei. Sollte der Bestellwert unter 59€ liegen, erheben wir Versandkosten in Höhe von 4,99€.<\/p>"
+            "answer": "<p>Die Versandkosten sind abhängig von Deiner Lieferadresse. National versenden wir Deine Bestellung ab  59€ Bestellwert versandkostenfrei. Sollte der Bestellwert unter 59€ liegen, erheben wir Versandkosten in Höhe von 4,99€.</p>"
           }
         },
         "311fc3b8-a3fe-40fe-9e4d-e9b6b21d19c5": {
@@ -85,30 +83,31 @@
         },
         "fe7121f9-ca4f-4fdc-b097-8e02be1b0157": {
           "type": "question",
+          "disabled": true,
           "settings": {
             "question": "Ich habe die falschen Maße bestellt. Kann ich diese umtauschen?",
-            "answer": "<p>Natürlich kannst Du alle Maße umtauschen. Bevor Du die Kleiderstange zurückschickst, schreibe uns bitte über unser <a href=\"\/pages\/kontakt\" title=\"KONTAKT\">Kontaktformular<\/a>.<\/p>"
+            "answer": "<p>Natürlich kannst Du alle Maße umtauschen. Bevor Du die Kleiderstange zurückschickst, schreibe uns bitte über unser <a href=\"/pages/kontakt\" title=\"KONTAKT\">Kontaktformular</a>.</p>"
           }
         },
         "937b7187-5ea5-4ca5-863d-c831aaec8d47": {
           "type": "question",
           "settings": {
             "question": "Kann ich meine Lieferadresse nachträglich ändern?",
-            "answer": "<p>Aufgrund der AGBs unserer Zahlungsdienstleister ist es uns leider nicht möglich eine Lieferadresse nachträglich zu ändern. Bitte gib dann eine neue Bestellung auf und storniere die falsche.<\/p>"
+            "answer": "<p>Aufgrund der AGBs unserer Zahlungsdienstleister ist es uns leider nicht möglich eine Lieferadresse nachträglich zu ändern. Bitte gib dann eine neue Bestellung auf und storniere die falsche.</p>"
           }
         },
         "9dde1238-5881-47d4-964a-1c372343cbdd": {
           "type": "question",
           "settings": {
             "question": "Teile meiner Bestellung fehlen. Was kann ich machen?",
-            "answer": "<p>Sollten Teile der Bestellung fehlen entschuldigen wir uns für die Unannehmlichkeiten. Dies sollte so natürlich nicht passieren. Bitte überprüfe Deine Versandemail ob Du bereits alle Pakete erhalten hast. Bei schweren Bestellungen müssen wir die Bestellungen auf mehrere Pakete aufteilen. Sollten Teile fehlen, schreibe uns gerne über unser <a href=\"\/pages\/kontakt\" title=\"KONTAKT\">Kontaktformular<\/a> und wir senden Dir die fehlenden Teile kostenlos nach.<\/p>"
+            "answer": "<p>Sollten Teile der Bestellung fehlen entschuldigen wir uns für die Unannehmlichkeiten. Dies sollte so natürlich nicht passieren. Bitte überprüfe Deine Versandemail ob Du bereits alle Pakete erhalten hast. Bei schweren Bestellungen müssen wir die Bestellungen auf mehrere Pakete aufteilen. Sollten Teile fehlen, schreibe uns gerne über unser <a href=\"/pages/kontakt\" title=\"KONTAKT\">Kontaktformular</a> und wir senden Dir die fehlenden Teile kostenlos nach.</p>"
           }
         },
         "85ad61a1-8d45-41ef-a693-3c597873b4fa": {
           "type": "question",
           "settings": {
             "question": "Was mache ich wenn ein Einzelteil kein Gewinde hat?",
-            "answer": "<p>Für den seltenen Fall, dass Gewinde in Produkte fehlen, senden wir Dir dieses Teil selbstverständlich kostenlos nach.<\/p>"
+            "answer": "<p>Für den seltenen Fall, dass Gewinde in Produkte fehlen, senden wir Dir dieses Teil selbstverständlich kostenlos nach.</p>"
           }
         },
         "f8734d73-505b-4557-b219-935b6220578b": {
@@ -123,21 +122,21 @@
           "type": "question",
           "settings": {
             "question": "Welches Rückgaberecht habe ich?",
-            "answer": "<p>Wir möchten sicherstellen, dass Du absolut zufrieden bist. Darum kannst Du Deine Bestellung innerhalb von Deutschland 100 Tagen nach Erhalt kostenfrei zurücksenden.<\/p>"
+            "answer": "<p>Wir möchten sicherstellen, dass Du absolut zufrieden bist. Darum kannst Du Deine Bestellung innerhalb von Deutschland 100 Tagen nach Erhalt zurücksenden.</p>"
           }
         },
         "88b7473e-bb9b-4aca-a0e8-0e5f6e624d6d": {
           "type": "question",
           "settings": {
-            "question": "Wie sende ich meine Bestellung zurück?",
-            "answer": "<p>Du kannst Deine Retoure ganz bequem über unser <a href=\"https:\/\/kleidereisen.de\/apps\/returns\" target=\"_blank\" title=\"Retouren\">Retourenportal<\/a> anmelden. Wähle die Artikel aus die Du zurückschicken möchtest. Im Anschluss erhältst Du ein kostenfreies Retourenlabel für DHL. Bitte verpacke Deine Bestellung sorgfältig, damit diese beim Versand nicht beschädigt wird oder Teile verloren gehen.<\/p>"
+            "question": "<strong>Habe ich für eine Sonderanfertigung ein Rückgaberecht?</strong>",
+            "answer": "<p>Unsere Modelle sind nach einem Baukastensystem zusammengestellt. Somit wird bei einer Sonderanfertigung nichts extra zugeschnitten sondern lediglich anders zusammengestellt, genau passend für dich. Dein Rückgaberecht wird dadurch nicht eingeschränkt und beträgt ganz normal 100 Tage.</p>"
           }
         },
         "1787c9e2-bc04-4fdb-9d0f-bcfeadbab3e6": {
           "type": "question",
           "settings": {
             "question": "Wann erhalte ich meine Rückerstattung?",
-            "answer": "<p>Nachdem die Rücksendung bei uns eingetroffen ist wird diese innerhalb von 7 Tagen bei uns bearbeitet. Deine Rückerstattung erhältst Du im Anschluss. In Ausnahmefällen kann die Bearbeitung bis zu 14 Tage in Anspruch nehmen.<\/p>"
+            "answer": "<p>Nachdem die Rücksendung bei uns eingetroffen ist wird diese innerhalb von 7 Tagen bei uns bearbeitet. Deine Rückerstattung erhältst Du im Anschluss. In Ausnahmefällen kann die Bearbeitung bis zu 14 Tage in Anspruch nehmen.</p>"
           }
         },
         "916bd8cc-8784-4fa0-b45a-f34c1d4dc3cc": {
@@ -152,21 +151,21 @@
           "type": "question",
           "settings": {
             "question": "Wie viel Gewicht halten die Stangen?",
-            "answer": "<p>Unsere Kleiderstangen halten über 100kg aus, da sie aus stabilen Eisenrohren bestehen. Es ist jedoch wichtig, dass die Wände und Decken stabil genug sind (Gips oder Holzwände sind weniger stabil). Bei einer normalen Nutzung gibt es in der Regel aber keine Probleme. Unsere Kleiderstangen sind nicht als Fitnessgeräte geeignet.<\/p>"
+            "answer": "<p>Unsere Kleiderstangen halten über 100kg aus, da sie aus stabilen Eisenrohren bestehen. Es ist jedoch wichtig, dass die Wände und Decken stabil genug sind (Gips oder Holzwände sind weniger stabil). Bei einer normalen Nutzung gibt es in der Regel aber keine Probleme. Unsere Kleiderstangen sind nicht als Fitnessgeräte geeignet.</p>"
           }
         },
         "45bcbbc6-276d-4544-8a9c-0a40b794d879": {
           "type": "question",
           "settings": {
             "question": "Ich brauche eine Spezialanfertigung.",
-            "answer": "<p>Unsere Produkte lassen sich alle miteinander kombinieren. Solltest Du Unterstützung für eine Spezialanfertigung brauchen schreibe uns gerne eine Email unter support@kleidereisen.de oder kontaktiere uns über unser <a href=\"\/pages\/kontakt\" title=\"KONTAKT\">Kontaktformular<\/a>. Wir unterstützen Dich so lange bis Du mit dem Ergebnis zufrieden bist.<\/p>"
+            "answer": "<p>Unsere Produkte lassen sich alle miteinander kombinieren. Solltest Du Unterstützung für eine Spezialanfertigung brauchen schreibe uns gerne eine Email unter support@kleidereisen.de oder kontaktiere uns über unser <a href=\"/pages/kontakt\" title=\"KONTAKT\">Kontaktformular</a>. Wir unterstützen Dich so lange bis Du mit dem Ergebnis zufrieden bist.</p>"
           }
         },
         "e15ebc27-b1b0-4cb0-9d38-2e1701f4efaa": {
           "type": "question",
           "settings": {
             "question": "Ich bin Geschäftskunde",
-            "answer": "<p>Wir bieten Lösungen für Geschäftskunden an. Schreibe uns dafür gerne eine Email an support@kleidereisen.de oder kontaktiere uns über unser <a href=\"\/pages\/kontakt\" title=\"KONTAKT\">Kontaktformular<\/a>. Wir bieten auch innergemeinschaftliche Lieferungen innerhalb der EU an.<\/p>"
+            "answer": "<p>Wir bieten Lösungen für Geschäftskunden an. Schreibe uns dafür gerne eine Email an support@kleidereisen.de oder kontaktiere uns über unser <a href=\"/pages/kontakt\" title=\"KONTAKT\">Kontaktformular</a>. Wir bieten auch innergemeinschaftliche Lieferungen innerhalb der EU an.</p>"
           }
         },
         "b0dda1b3-5669-4787-a370-d060bed5ce5a": {
@@ -181,7 +180,7 @@
           "type": "question",
           "settings": {
             "question": "Ich habe eine Idee für eine Kleiderstange die Ihr so nicht anbietet",
-            "answer": "<p>Bei uns hast Du die Möglichkeit Deiner Kreativität freien Lauf zu lassen. Dir ist eine Idee für eine Kleiderstange gekommen welche wir noch nicht anbieten? Schicke uns gerne eine Nachricht über unser <a href=\"\/pages\/kontakt\" title=\"KONTAKT\">Kontaktformular<\/a>. Sollten wir die Kleiderstange in unser Sortiment aufnehmen erhältst Du Dein Modell von uns kostenlos.<\/p>"
+            "answer": "<p>Bei uns hast Du die Möglichkeit Deiner Kreativität freien Lauf zu lassen. Dir ist eine Idee für eine Kleiderstange gekommen welche wir noch nicht anbieten? Schicke uns gerne eine Nachricht über unser <a href=\"/pages/kontakt\" title=\"KONTAKT\">Kontaktformular</a>. Sollten wir die Kleiderstange in unser Sortiment aufnehmen erhältst Du Dein Modell von uns kostenlos.</p>"
           }
         }
       },
@@ -212,7 +211,7 @@
         ".accordion__toggle {font-weight: bold;}"
       ],
       "settings": {
-        "color_scheme": "",
+        "color_scheme": "scheme-2",
         "separate_section_with_border": true,
         "show_categories": false,
         "subheading": "",
@@ -224,7 +223,7 @@
       "type": "recently-viewed-products",
       "settings": {
         "separate_section_with_border": true,
-        "color_scheme": "scheme-14f5bd78-93ad-4f23-b43c-2ed46920dc38",
+        "color_scheme": "scheme-1",
         "hide_product_information": false,
         "stack_products": false,
         "products_count": 9,
@@ -246,41 +245,41 @@
             "icon": "picto-delivery-truck",
             "icon_width": 36,
             "mobile_icon_width": 36,
-            "title": "<strong>Kostenloser Versand ab 59€<\/strong>",
-            "content": "<p>Ab 59€ erhältst Du bei uns nationalen kostenlosen Versand. Wir versenden klimaneutral mit DHL.<\/p>"
+            "title": "<strong>Kostenloser Versand ab 59€</strong>",
+            "content": "<p>Ab 59€ erhältst Du bei uns nationalen kostenlosen Versand. Wir versenden klimaneutral mit DHL.</p>"
           }
         },
         "template--18443774918920__805eb520-3b96-4b85-b05e-c1f7750c3219-item-2": {
           "type": "item",
           "settings": {
             "icon": "picto-customer-support",
-            "custom_icon": "shopify:\/\/shop_images\/CUSTOMER_SATIFACTORY_GUARANTEE_002_128X128_a2244752-1062-4e29-ae61-0c4205e0a3be.png",
+            "custom_icon": "shopify://shop_images/CUSTOMER_SATIFACTORY_GUARANTEE_002_128X128_a2244752-1062-4e29-ae61-0c4205e0a3be.png",
             "icon_width": 36,
             "mobile_icon_width": 36,
-            "title": "<strong>Kleidereisen Zufriedenheitsgarantie<\/strong>",
-            "content": "<p>Deine Zufriedenheit ist das wichtigste für uns. Daher geben wir Dir 100 Tage Zeit die Produkte zu testen. <\/p>"
+            "title": "<strong>Kleidereisen Zufriedenheitsgarantie</strong>",
+            "content": "<p>Deine Zufriedenheit ist das wichtigste für uns. Daher geben wir Dir 100 Tage Zeit die Produkte zu testen. </p>"
           }
         },
         "895ba998-e6e8-4db3-94be-d207ed90e462": {
           "type": "item",
           "settings": {
             "icon": "picto-award-gift",
-            "custom_icon": "shopify:\/\/shop_images\/icons8-blatt-48.png",
+            "custom_icon": "shopify://shop_images/icons8-blatt-48.png",
             "icon_width": 36,
             "mobile_icon_width": 36,
-            "title": "<strong>Klimaneutraler versand<\/strong>",
-            "content": "<p>Um die Umwelt zu schonen verschicken wir alle nationalen Pakete mit DHL Go Green und gleichen damit den CO2 Ausstoß aus.<\/p>"
+            "title": "<strong>Klimaneutraler versand</strong>",
+            "content": "<p>Um die Umwelt zu schonen verschicken wir alle nationalen Pakete mit DHL Go Green und gleichen damit den CO2 Ausstoß aus.</p>"
           }
         },
         "template--18443774918920__805eb520-3b96-4b85-b05e-c1f7750c3219-item-3": {
           "type": "item",
           "settings": {
             "icon": "picto-shield",
-            "custom_icon": "shopify:\/\/shop_images\/PERSONAL_CUSTOMER_SERVICE_002_128X128_405dd908-5d01-4edc-9db2-28b3c3338b0a.png",
+            "custom_icon": "shopify://shop_images/PERSONAL_CUSTOMER_SERVICE_002_128X128_405dd908-5d01-4edc-9db2-28b3c3338b0a.png",
             "icon_width": 36,
             "mobile_icon_width": 36,
-            "title": "<strong>Persönlicher Kundenservice<\/strong>",
-            "content": "<p>Deine Kleiderstange braucht eine Erweiterung oder Du hast ein eigenes DIY Projekt? Wir helfen Dir gerne jederzeit bei Fragen und Anliegen weiter!<\/p>"
+            "title": "<strong>Persönlicher Kundenservice</strong>",
+            "content": "<p>Deine Kleiderstange braucht eine Erweiterung oder Du hast ein eigenes DIY Projekt? Wir helfen Dir gerne jederzeit bei Fragen und Anliegen weiter!</p>"
           }
         }
       },
@@ -295,7 +294,7 @@
         ".prose {font-size: 14px;}"
       ],
       "settings": {
-        "color_scheme": "scheme-7d3480f1-61df-472e-840b-88de0ecacdbd",
+        "color_scheme": "scheme-2",
         "separate_section_with_border": true,
         "stack_on_mobile": false,
         "icon_color": "",
