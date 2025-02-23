@@ -48,7 +48,6 @@
         },
         "5b953c92-7f9d-4398-bca8-b8777907d704": {
           "type": "message",
-          "disabled": true,
           "settings": {
             "text": "Täglicher Versand für Bestellungen bis 14 Uhr"
           }
