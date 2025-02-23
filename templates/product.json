@@ -60,7 +60,7 @@
         "liquid_RGRKtV": {
           "type": "liquid",
           "settings": {
-            "liquid": "{% assign price_difference = product.selected_or_first_available_variant.compare_at_price | minus: product.selected_or_first_available_variant.price %}\n\n{% if product.selected_or_first_available_variant.compare_at_price != blank %}\n<div class=\"lb-price-badge-save\">\nDu sparst {{ price_difference | money }} \n</div>\n{% endif %}\n\n<style>\n\n.lb-price-badge-save {\nbackground: #d0efcc;\ncolor: black; \ndisplay: inline-block;\npadding: 3px 12px;\nborder-radius: 5px;\nfont-weight: bold;\nfont-size: 12px;\nposition: relative;\nz-index: 5;\nmargin-bottom: -12px;\n}\n\n\n</style>"
+            "liquid": "{% assign price_difference = product.selected_or_first_available_variant.compare_at_price | minus: product.selected_or_first_available_variant.price %}\n\n{% if product.selected_or_first_available_variant.compare_at_price != blank %}\n<div class=\"lb-price-badge-save\">\nDu sparst {{ price_difference | money }} \n</div>\n{% endif %}\n\n<style>\n\n.lb-price-badge-save {\nbackground: #d0efcc;\ncolor: black; \ndisplay: inline-block;\npadding: 3px 12px;\nborder-radius: 5px;\nfont-weight: bold;\nfont-size: 14px;\nposition: relative;\nz-index: 5;\nmargin-bottom: -12px;\n}\n\n\n</style>"
           }
         },
         "liquid_3mELqf": {
