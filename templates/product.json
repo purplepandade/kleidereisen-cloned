@@ -63,6 +63,12 @@
             "liquid": "{% if product.metafields.custom.price_compare != blank %}\n<div class=\"lb-other-price-badge\">\n<img src=\"https://cdn.shopify.com/s/files/1/0151/9917/4742/files/mengenrabatt-icon.png?v=1729016605\">\n{{ product.metafields.custom.price_compare }}\n</div>\n{% endif %}\n\n<style>\n.lb-other-price-badge {\nbackground: #d0efcc; /* Hintergrundfarbe */\ncolor: black; /* Schriftfarbe */\nborder-radius: 50px; /* Ecken Abrundung */\npadding: 3px 18px 3px 3px;\nfont-size: 12px;\nfont-weight: bold;\nline-height: 14px;\ndisplay: inline-flex;\nalign-items: center;\n}\n\n.lb-other-price-badge img {\nborder-radius: 50px;\nbackground: white;\npadding: 3px;\nborder-radius: 50px;\nwidth: 30px;\nmargin-right: 5px;\n}\n</style>"
           }
         },
+        "liquid_RGRKtV": {
+          "type": "liquid",
+          "settings": {
+            "liquid": "{% assign price_difference = product.selected_or_first_available_variant.compare_at_price | minus: product.selected_or_first_available_variant.price %}\n\n{% if product.selected_or_first_available_variant.compare_at_price != blank %}\n<div class=\"lb-price-badge-save\">\nDu sparst {{ price_difference | money }} \n</div>\n{% endif %}\n\n<style>\n\n.lb-price-badge-save {\nbackground: orange;\ncolor: black; \ndisplay: inline-block;\npadding: 3px 12px;\nborder-radius: 5px;\nfont-weight: bold;\nfont-size: 12px;\nposition: relative;\nz-index: 5;\nmargin-bottom: -12px;\n}\n\n\n</style>"
+          }
+        },
         "separator_ig9KzM": {
           "type": "separator",
           "settings": {}
@@ -394,6 +400,7 @@
         "7582488c-435a-47aa-854d-eece4ef1a61d",
         "b3eac17a-677b-4eb5-b227-1775c37b27d8",
         "liquid_3mELqf",
+        "liquid_RGRKtV",
         "separator_ig9KzM",
         "dd61d5ed-84bc-4ec8-845b-a523ba40d342",
         "liquid_d6HLk9",
