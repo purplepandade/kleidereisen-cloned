@@ -870,35 +870,6 @@
         "remove_horizontal_spacing": false
       }
     },
-    "featured_collections_tLaDQP": {
-      "type": "featured-collections",
-      "blocks": {
-        "collection_g7kedc": {
-          "type": "collection",
-          "settings": {
-            "collection": "kleiderstangen-silber",
-            "products_count": 8,
-            "title": "",
-            "link_url": "",
-            "link_text": "Jetzt entdecken"
-          }
-        }
-      },
-      "block_order": [
-        "collection_g7kedc"
-      ],
-      "settings": {
-        "color_scheme": "scheme-1",
-        "separate_section_with_border": true,
-        "hide_product_information": false,
-        "stack_products": false,
-        "products_per_row_mobile": "2",
-        "products_per_row_desktop": 4,
-        "horizontal_spacing_factor": 1,
-        "vertical_spacing_factor": 1,
-        "subheading": "AUCH IN SILBER:"
-      }
-    },
     "16504549851626ea05": {
       "type": "testimonials",
       "blocks": {
@@ -1095,7 +1066,7 @@
         "pickup_availability_TLczVQ"
       ],
       "settings": {
-        "color_scheme": "scheme-a1676d08-59f3-4c80-ac67-b359dad0e749",
+        "color_scheme": "scheme-1",
         "product": "kleiderstange-ava",
         "separate_section_with_border": true,
         "container_size": "lg",
@@ -1186,7 +1157,7 @@
         "button_HBRVkM"
       ],
       "settings": {
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-2",
         "separate_section_with_border": false,
         "image": "shopify://shop_images/Ueber_uns_-_homepage_-_desktop.jpg",
         "mobile_image": "shopify://shop_images/ueber_uns_homepage_mobile.jpg",
@@ -1245,7 +1216,7 @@
             "show-border": false,
             "border-radius": 15,
             "font-size": 25,
-            "background-color": "#efefef",
+            "background-color": "#faf9f7",
             "secondary-background-color": "rgba(0,0,0,0)",
             "text-color": "",
             "rating-icon-color": "",
@@ -1257,7 +1228,7 @@
         "a4a1884b-5900-43bd-a5d8-1702096430bc"
       ],
       "settings": {
-        "color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
         "separate_section_with_border": true,
         "remove_vertical_spacing": false,
         "remove_horizontal_spacing": false
@@ -1337,7 +1308,6 @@
     "media_grid_RYNGFN",
     "image_with_text_tBDMM9",
     "171025852068b756c7",
-    "featured_collections_tLaDQP",
     "16504549851626ea05",
     "featured-product",
     "featured_product_Ej4mDD",

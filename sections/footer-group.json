@@ -16,7 +16,6 @@
       "blocks": {
         "91c001a3-a764-4e2b-b222-33b01f7da318": {
           "type": "shopify://apps/klaviyo-email-marketing-sms/blocks/form-embed-block/2632fe16-c075-4321-a88b-50b567f42507",
-          "disabled": true,
           "settings": {
             "formId": "<div class=\"klaviyo-form-TcfxXc\"></div>"
           }
