@@ -147,6 +147,11 @@
         "type": "shopify://apps/order-status-tracker/blocks/app/66c7eba3-dd2f-4580-9aa0-f17552f0b971",
         "disabled": false,
         "settings": {}
+      },
+      "14429071373314833104": {
+        "type": "shopify://apps/candy-rack/blocks/head/cb9c657f-334f-4905-80c2-f69cca01460c",
+        "disabled": false,
+        "settings": {}
       }
     },
     "color_schemes": {
