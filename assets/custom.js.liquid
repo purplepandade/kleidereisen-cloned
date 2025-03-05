@@ -257,7 +257,6 @@ document.documentElement.addEventListener("gallery:custom:change", (e) => {
     "product-gallery-navigation button"
   );
 
-  console.log(productGalleryItems);
   productGalleryItems.forEach((item, index) => {
     console.log(item);
     let item_variants = JSON.parse(item.getAttribute("data-variants"));
@@ -278,6 +277,34 @@ document.documentElement.addEventListener("gallery:custom:change", (e) => {
         thumbnails[index]?.setAttribute("hidden", true);
       }
     }
+
+    let item_options = JSON.parse(item.getAttribute('data-options'));
+    console.log(item_options);
+
+    if(item_options && item_options.length){
+      let hide = true;
+      let downcased_options = [...variant.options].map((option) => {
+        return option.toLowerCase();
+      })
+      console.log(downcased_options)
+      item_options.forEach((option) => {
+        if(downcased_options.includes(option)){
+         hide = false;
+        }
+      })
+
+      if(hide){
+        item.setAttribute("hidden", true);
+        buttonItems[index]?.setAttribute("hidden", true);
+        thumbnails[index]?.setAttribute("hidden", true);
+      }else{
+        item.removeAttribute("hidden");
+        buttonItems[index]?.removeAttribute("hidden");
+        thumbnails[index]?.removeAttribute("hidden");
+      }
+
+    }
+
   });
 
   let firstButton = document.querySelector(

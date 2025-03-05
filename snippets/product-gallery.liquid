@@ -150,7 +150,7 @@ only way to do it on Shopify right now.
             {% assign media_variants_json = null | json %}
             {% assign render = true %}
             {% if media.alt contains "|||" %}
-              {% assign alt_text = media.alt | split: "|||" | first %}
+              {% assign alt_text = media.alt | split: "|||" | first | split: ":::" | first %}
               {% assign media_variants = media.alt | split: "|||" | last | replace: " ", "" |  split: "," %}
               {% assign media_variants_json = media_variants | json %}
               {% assign current_id = product.selected_or_first_available_variant.id | append: "" %}
@@ -160,8 +160,23 @@ only way to do it on Shopify right now.
                 {% assign render = false %}
               {% endif %}
             {% endif %}
+
+            {% assign media_options_json = null | json %}
+            {%if media.alt contains ":::" %}
+              {% assign media_options = media.alt | split: ":::" | last | replace: " ", "" |  split: "," %}
+              {% assign media_options_json = media_options | json %}
+              {% assign current_options = product.selected_or_first_available_variant.options  %}
+              {% assign render = false %}
+              {% for option_val in current_options %}
+                {% assign option_val_downcase = option_val | downcase %}
+                {% if media_options contains option_val_downcase %}
+                  {% assign render = true %}
+                  {% break %}
+                {% endif %}
+              {% endfor %}
+            {% endif %}
           {% endcase %}
-            <div data-variants='{{ media_variants_json }}' class="product-gallery__media snap-center {% if media == default_media %}is-initial{% endif %}" data-media-type="{{ media.media_type }}" data-media-id="{{ media.id }}" role="group" aria-label="{{ 'general.accessibility.item_nth_of_count' | t: index: media.position, count: product.media.size }}" {% if filtered_indexes contains media.position or render == false %}hidden{% endif %}>
+            <div data-options='{{ media_options_json }}' data-variants='{{ media_variants_json }}' class="product-gallery__media snap-center {% if media == default_media %}is-initial{% endif %}" data-media-type="{{ media.media_type }}" data-media-id="{{ media.id }}" role="group" aria-label="{{ 'general.accessibility.item_nth_of_count' | t: index: media.position, count: product.media.size }}" {% if filtered_indexes contains media.position or render == false %}hidden{% endif %}>
               {%- if default_media == media -%}
                 {%- assign preload = true -%}
               {%- else -%}
@@ -245,7 +260,7 @@ only way to do it on Shopify right now.
               {% assign media_variants_json = null | json %}
               {% assign render = true %}
               {% if media.alt contains "|||" %}
-                {% assign alt_text = media.alt | split: "|||" | first %}
+                {% assign alt_text = media.alt | split: "|||" | first | split: ":::" | first %}
                 {% assign media_variants = media.alt | split: "|||" | last | split: "," %}
                 {% assign media_variants_json = media_variants | json %}
                 {% assign current_id = product.selected_or_first_available_variant.id | append: "" %}
@@ -255,6 +270,21 @@ only way to do it on Shopify right now.
                   {% assign render = false %}
                 {% endif %}
               {% endif %}
+
+            {% assign media_options_json = null | json %}
+            {%if media.alt contains ":::" %}
+              {% assign media_options = media.alt | split: ":::" | last | replace: " ", "" |  split: "," %}
+              {% assign media_options_json = media_options | json %}
+              {% assign current_options = product.selected_or_first_available_variant.options  %}
+              {% assign render = false %}
+              {% for option_val in current_options %}
+                {% assign option_val_downcase = option_val | downcase %}
+                {% if media_options contains option_val_downcase %}
+                  {% assign render = true %}
+                  {% break %}
+                {% endif %}
+              {% endfor %}
+            {% endif %}
             {% endcase %}
               <button type="button" class="product-gallery__thumbnail" {% if filtered_indexes contains media.position or render == false %}hidden{% endif %} data-media-type="{{ media.media_type }}" data-media-position="{{ media.position }}" data-media-id="{{ media.id }}" aria-current="{% if media == default_media %}true{% else %}false{% endif %}" aria-label="{{ 'general.accessibility.go_to_item' | t: index: forloop.index | escape }}">
                 {{- media | image_url: width: media.preview_image.width | image_tag: loading: 'lazy', sizes: '56px', widths: '56,112,168', class: 'object-contain' -}}
@@ -293,7 +323,7 @@ only way to do it on Shopify right now.
           {% assign media_variants_json = null | json %}
           {% assign render = true %}
           {% if media.alt contains "|||" %}
-            {% assign alt_text = media.alt | split: "|||" | first %}
+            {% assign alt_text = media.alt | split: "|||" | first | split: ":::" | first %}
             {% assign media_variants = media.alt | split: "|||" | last | split: "," %}
             {% assign media_variants_json = media_variants | json %}
             {% assign current_id = product.selected_or_first_available_variant.id | append: "" %}
@@ -303,6 +333,22 @@ only way to do it on Shopify right now.
               {% assign render = false %}
             {% endif %}
           {% endif %}
+
+          {% assign media_options_json = null | json %}
+            {%if media.alt contains ":::" %}
+              {% assign media_options = media.alt | split: ":::" | last | replace: " ", "" |  split: "," %}
+              {% assign media_options_json = media_options | json %}
+              {% assign current_options = product.selected_or_first_available_variant.options  %}
+              {% assign render = false %}
+              {% for option_val in current_options %}
+                {% assign option_val_downcase = option_val | downcase %}
+                {% if media_options contains option_val_downcase %}
+                  {% assign render = true %}
+                  {% break %}
+                {% endif %}
+              {% endfor %}
+            {% endif %}
+
         {% endcase %}
             <button type="button" class="tap-area" {% if filtered_indexes contains media.position or render == false %}hidden{% endif %} aria-current="{% if media == default_media %}true{% else %}false{% endif %}">
               <span class="sr-only">{{ 'general.accessibility.go_to_item' | t: index: media.position }}</span>

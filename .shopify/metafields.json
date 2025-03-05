@@ -1,0 +1,1110 @@
+{
+  "article": [
+    {
+      "key": "blog_featured_collection",
+      "namespace": "custom",
+      "name": "blog-featured-collection",
+      "description": "",
+      "type": {
+        "name": "collection_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "blog_features_collection_heading",
+      "namespace": "custom",
+      "name": "blog-features-collection-heading",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "featured_collection_background_image",
+      "namespace": "custom",
+      "name": "featured-collection-background-image",
+      "description": "",
+      "type": {
+        "name": "file_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "blog_manuals_products",
+      "namespace": "custom",
+      "name": "blog-manuals-products",
+      "description": "",
+      "type": {
+        "name": "product_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "diy_blog_content",
+      "namespace": "custom",
+      "name": "DIY Blog Content",
+      "description": "",
+      "type": {
+        "name": "metaobject_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "dominik_blog_titel",
+      "namespace": "custom",
+      "name": "Vorlage - Blog Titel",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "dominik_einleitung_text",
+      "namespace": "custom",
+      "name": "Vorlage - Einleitung Text",
+      "description": "",
+      "type": {
+        "name": "multi_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "dominik_herobanner_desktop",
+      "namespace": "custom",
+      "name": "Vorlage - Herobanner Bild Desktop Format 2500x900",
+      "description": "",
+      "type": {
+        "name": "file_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "vorlage_herobanner_bild_mobile",
+      "namespace": "custom",
+      "name": "Vorlage - Herobanner Bild Mobile Format 1100 x 1500",
+      "description": "",
+      "type": {
+        "name": "file_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "vorlage_text_block_1",
+      "namespace": "custom",
+      "name": "Vorlage - Text Block 1",
+      "description": "",
+      "type": {
+        "name": "rich_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "vorlage_kategorie_1_berschrift",
+      "namespace": "custom",
+      "name": "Vorlage - Kollektion 1 Überschrift",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "vorlage_kollektion_1",
+      "namespace": "custom",
+      "name": "Vorlage - Kollektion 1",
+      "description": "",
+      "type": {
+        "name": "collection_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "vorlage_kollektion_button_1_text",
+      "namespace": "custom",
+      "name": "Vorlage - Kollektion 1 Button Text",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "vorlage_kollektion_1_button_url",
+      "namespace": "custom",
+      "name": "Vorlage - Kollektion 1 Button URL",
+      "description": "",
+      "type": {
+        "name": "url",
+        "category": "URL"
+      }
+    },
+    {
+      "key": "vorlage_text_block_2",
+      "namespace": "custom",
+      "name": "Vorlage - Text Block 2",
+      "description": "",
+      "type": {
+        "name": "rich_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "vorlage_icon_1_bild_format_128x128",
+      "namespace": "custom",
+      "name": "Vorlage - Icon 1 Bild Format 128x128",
+      "description": "Format 128x128",
+      "type": {
+        "name": "file_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "vorlage_icon_1_berschrift",
+      "namespace": "custom",
+      "name": "Vorlage - Icon 1 Überschrift",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "vorlage_icon_1_text",
+      "namespace": "custom",
+      "name": "Vorlage - Icon 1 Text",
+      "description": "",
+      "type": {
+        "name": "multi_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "vorlage_icon_2_bild_format_128x128",
+      "namespace": "custom",
+      "name": "Vorlage - Icon 2 Bild Format 128x128",
+      "description": "",
+      "type": {
+        "name": "file_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "vorlage_icon_3_bild_format_128x128",
+      "namespace": "custom",
+      "name": "Vorlage - Icon 3 Bild Format 128x128",
+      "description": "",
+      "type": {
+        "name": "file_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "vorlage_icon_2_text",
+      "namespace": "custom",
+      "name": "Vorlage - Icon 2 Text",
+      "description": "",
+      "type": {
+        "name": "multi_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "vorlage_icon_3_text",
+      "namespace": "custom",
+      "name": "Vorlage - Icon 3 Text",
+      "description": "",
+      "type": {
+        "name": "multi_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "vorlage_icon_2_berschrift",
+      "namespace": "custom",
+      "name": "Vorlage - Icon 2 Überschrift",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "vorlage_icon_3_berschrift",
+      "namespace": "custom",
+      "name": "Vorlage - Icon 3 Überschrift",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "vorlage_text_block_3",
+      "namespace": "custom",
+      "name": "Vorlage - Text Block 3",
+      "description": "",
+      "type": {
+        "name": "rich_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "vorlage_kollektion_2_berschrift",
+      "namespace": "custom",
+      "name": "Vorlage - Kollektion 2 Überschrift",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "vorlage_kollektion_2",
+      "namespace": "custom",
+      "name": "Vorlage - Kollektion 2",
+      "description": "",
+      "type": {
+        "name": "collection_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "vorlage_kollektion_2_button_text",
+      "namespace": "custom",
+      "name": "Vorlage - Kollektion 2 Button Text",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "vorlage_kollektion_2_button_link",
+      "namespace": "custom",
+      "name": "Vorlage - Kollektion 2 Button URL",
+      "description": "",
+      "type": {
+        "name": "url",
+        "category": "URL"
+      }
+    },
+    {
+      "key": "vorlage_faq_titel",
+      "namespace": "custom",
+      "name": "Vorlage - FAQ Titel",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "vorlage_faq_frage_1",
+      "namespace": "custom",
+      "name": "Vorlage - FAQ 1 Frage",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "vorlage_faq_1_antwort",
+      "namespace": "custom",
+      "name": "Vorlage - FAQ 1 Antwort",
+      "description": "",
+      "type": {
+        "name": "rich_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "vorlage_faq_2_frage",
+      "namespace": "custom",
+      "name": "Vorlage - FAQ 2 Frage",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "vorlage_faq_2_antwort",
+      "namespace": "custom",
+      "name": "Vorlage - FAQ 2 Antwort",
+      "description": "",
+      "type": {
+        "name": "rich_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "vorlage_faq_3_frage",
+      "namespace": "custom",
+      "name": "Vorlage - FAQ 3 Frage",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "vorlage_faq_3_antwort",
+      "namespace": "custom",
+      "name": "Vorlage - FAQ 3 Antwort",
+      "description": "",
+      "type": {
+        "name": "rich_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "vorlage_slideshow_1_desktop_format_3200x1200",
+      "namespace": "custom",
+      "name": "Vorlage - Slideshow 1 Desktop Format 3200x1200",
+      "description": "",
+      "type": {
+        "name": "file_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "vorlage_slideshow_1_mobile_format_1200x1600",
+      "namespace": "custom",
+      "name": "Vorlage - Slideshow 1 Mobile Format 1200x1600",
+      "description": "",
+      "type": {
+        "name": "file_reference",
+        "category": "REFERENCE"
+      }
+    }
+  ],
+  "blog": [],
+  "brand": [],
+  "collection": [
+    {
+      "key": "categorie_ceiling_seo_text",
+      "namespace": "custom",
+      "name": "Categorie-seo-text",
+      "description": "",
+      "type": {
+        "name": "rich_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "categorie_seo_heading",
+      "namespace": "custom",
+      "name": "categorie-SEO-Heading",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "categorie_banner_main_picture",
+      "namespace": "custom",
+      "name": "categorie-banner-main-picture-desktop-3000x1000",
+      "description": "",
+      "type": {
+        "name": "file_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "_categorie_banner_main_picture_mobile_1125x140",
+      "namespace": "custom",
+      "name": " categorie-banner-main-picture-mobile-1125x140",
+      "description": "",
+      "type": {
+        "name": "file_reference",
+        "category": "REFERENCE"
+      }
+    }
+  ],
+  "company": [],
+  "company_location": [],
+  "location": [],
+  "market": [],
+  "order": [],
+  "page": [
+    {
+      "key": "versand_benefit_textwithicon",
+      "namespace": "custom",
+      "name": "versand-benefit-textwithicon",
+      "description": "",
+      "type": {
+        "name": "multi_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "inspirationsbilder",
+      "namespace": "custom",
+      "name": "Inspirationsbilder",
+      "description": "",
+      "type": {
+        "name": "metaobject_reference",
+        "category": "REFERENCE"
+      }
+    }
+  ],
+  "product": [
+    {
+      "key": "queries",
+      "namespace": "shopify--discovery--product_search_boost",
+      "name": "Produktboosts suchen",
+      "description": "Liste an Suchabfragen, für die ein Produkt in den Suchergebnissen im Rang aufsteigt",
+      "type": {
+        "name": "list.single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "related_products",
+      "namespace": "shopify--discovery--product_recommendation",
+      "name": "Ähnliche Produkte",
+      "description": "Liste ähnlicher Produkte",
+      "type": {
+        "name": "list.product_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "related_products_display",
+      "namespace": "shopify--discovery--product_recommendation",
+      "name": "Einstellungen für ähnliche Produkte",
+      "description": "Diese Option legt fest, wie ähnliche Produkte zusammen mit algorithmischen Produktempfehlungen angezeigt werden",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "complementary_products",
+      "namespace": "shopify--discovery--product_recommendation",
+      "name": "Ergänzende Produkte",
+      "description": "Liste ergänzender Produkte",
+      "type": {
+        "name": "list.product_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "text_faq_rich",
+      "namespace": "custom",
+      "name": "TEXT FAQ Rich",
+      "description": "",
+      "type": {
+        "name": "rich_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "text_produktma_e_rich",
+      "namespace": "custom",
+      "name": "TEXT PRODUKTMAßE RICH",
+      "description": "",
+      "type": {
+        "name": "rich_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "text_beschreibung_rich",
+      "namespace": "custom",
+      "name": "TEXT BESCHREIBUNG RICH",
+      "description": "",
+      "type": {
+        "name": "rich_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "versand_metafield",
+      "namespace": "custom",
+      "name": "Versand Metafield 1.0",
+      "description": "",
+      "type": {
+        "name": "rich_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "inspirationsbilder",
+      "namespace": "custom",
+      "name": "inspirationsbilder",
+      "description": "",
+      "type": {
+        "name": "metaobject_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "versandbedingungen_produktpage",
+      "namespace": "custom",
+      "name": "Versandbedingungen Produktpage",
+      "description": "",
+      "type": {
+        "name": "metaobject_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "anleitung_berschrift",
+      "namespace": "custom",
+      "name": "Anleitung Überschrift",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "produkt_anleitung",
+      "namespace": "custom",
+      "name": "Produkt Anleitung",
+      "description": "",
+      "type": {
+        "name": "url",
+        "category": "URL"
+      }
+    },
+    {
+      "key": "custom_product",
+      "namespace": "mm-google-shopping",
+      "name": "Google: Custom Product",
+      "description": "Use to indicate whether or not the unique product identifiers (UPIs) GTIN, MPN, and brand are available for your product.",
+      "type": {
+        "name": "boolean",
+        "category": "TRUE_FALSE"
+      }
+    },
+    {
+      "key": "customer_images_title",
+      "namespace": "custom",
+      "name": "Customer Images Title",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "customer_images_subtitle",
+      "namespace": "custom",
+      "name": "Customer Images Subtitle",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "customer_images_slider",
+      "namespace": "custom",
+      "name": "Customer Images Slider",
+      "description": "",
+      "type": {
+        "name": "metaobject_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "produkttitel_untertitel",
+      "namespace": "custom",
+      "name": "Produkttitel - Untertitel",
+      "description": "Untertitel Produkte",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "gleiches_produkt_andere_farbe",
+      "namespace": "custom",
+      "name": "Gleiches Produkt andere Farbe",
+      "description": "",
+      "type": {
+        "name": "product_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "gleiches_produkt_andere_farbe_berschrift",
+      "namespace": "custom",
+      "name": "Gleiches Produkt andere Farbe Überschrift",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "gleiches_produkt_andere_farbe_link",
+      "namespace": "custom",
+      "name": "Gleiches Produkt andere Farbe Link",
+      "description": "",
+      "type": {
+        "name": "url",
+        "category": "URL"
+      }
+    },
+    {
+      "key": "gleiches_produkt_andere_farbe_link_text",
+      "namespace": "custom",
+      "name": "Gleiches Produkt andere Farbe Link Text",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "feature_with_icon_benefit_ohne_bohren",
+      "namespace": "custom",
+      "name": "feature with icon benefit Product page",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "color-pattern",
+      "namespace": "shopify",
+      "name": "Farbe",
+      "description": "Defines the primary color or pattern, such as blue or striped",
+      "type": {
+        "name": "list.metaobject_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "furniture-fixture-material",
+      "namespace": "shopify",
+      "name": "Material der Möbel/Einrichtung",
+      "description": "Identifies the main material used in furniture or fixtures, like wood or metal",
+      "type": {
+        "name": "list.metaobject_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "pp_informative_image_with_text_1_header",
+      "namespace": "custom",
+      "name": "pp_1_header_informative_image_with_text",
+      "description": "Image with text Bilder 1 - Überschrift",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "pp_informative_image_with_text_2_header",
+      "namespace": "custom",
+      "name": "pp_2_header_informative_image_with_text",
+      "description": "Image with text Bilder 2 - Überschrift",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "pp_informative_image_with_text_3_header",
+      "namespace": "custom",
+      "name": "pp_3_header_informative_image_with_text",
+      "description": "Image with text Bilder 3 - Überschrift",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "pp_informative_image_with_text_1_paragraph",
+      "namespace": "custom",
+      "name": "pp_1_paragraph_informative_image_with_text",
+      "description": "Image with text Bilder 1 - Text",
+      "type": {
+        "name": "multi_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "pp_informative_image_with_text_2_paragraph",
+      "namespace": "custom",
+      "name": "pp_2_paragraph_informative_image_with_text",
+      "description": "Image with text Bilder 2 - Text",
+      "type": {
+        "name": "multi_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "pp_informative_image_with_text_3_paragraph",
+      "namespace": "custom",
+      "name": "pp_3_paragraph_informative_image_with_text",
+      "description": "Image with text Bilder 3 - Text",
+      "type": {
+        "name": "multi_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "pp_informative_image_with_text_1_image_mobile_1000x1000",
+      "namespace": "custom",
+      "name": "pp_1_image_mobile_1000x1000_informative_image_with_text",
+      "description": "Image with text Bilder 1 - Mobile image 1000x1000",
+      "type": {
+        "name": "file_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "pp_informative_image_with_text_2_image_mobile_1000x1000",
+      "namespace": "custom",
+      "name": "pp_2_image_mobile_1000x1000_informative_image_with_text",
+      "description": "Image with text Bilder 2 - Mobile image 1000x1000",
+      "type": {
+        "name": "file_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "pp_informative_image_with_text_3_image_mobile_1000x1000",
+      "namespace": "custom",
+      "name": "pp_3_image_mobile_1000x1000_informative_image_with_text",
+      "description": "Image with text Bilder 3 - Mobile image 1000x1000",
+      "type": {
+        "name": "file_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "pp_informative_image_with_text_1_image_desktop_2000x1400",
+      "namespace": "custom",
+      "name": "pp_1_image_desktop_2000x1400_informative_image_with_text",
+      "description": "Image with text Bilder 1 - Desktop image 2000x1400",
+      "type": {
+        "name": "file_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "pp_informative_image_with_text_2_image_desktop_2000x1400",
+      "namespace": "custom",
+      "name": "pp_2_image_desktop_2000x1400_informative_image_with_text",
+      "description": "Image with text Bilder 2 - Desktop image 2000x1400",
+      "type": {
+        "name": "file_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "pp_informative_image_with_text_3_image_desktop_2000x1400",
+      "namespace": "custom",
+      "name": "pp_3_image_desktop_2000x1400_informative_image_with_text",
+      "description": "Image with text Bilder 3 - Desktop image 2000x1400",
+      "type": {
+        "name": "file_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "price_compare",
+      "namespace": "custom",
+      "name": "price compare",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "size",
+      "namespace": "shopify",
+      "name": "Größe",
+      "description": "Used to specify the size of a product, such as 0-3 months or Extra large (XL)",
+      "type": {
+        "name": "list.metaobject_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "badges",
+      "namespace": "custom",
+      "name": "Badges",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "produktfarbe",
+      "namespace": "custom",
+      "name": "Produktfarbe",
+      "description": "",
+      "type": {
+        "name": "list.single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "befestigungsart",
+      "namespace": "custom",
+      "name": "Befestigungsart",
+      "description": "",
+      "type": {
+        "name": "list.single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "regalbrett",
+      "namespace": "custom",
+      "name": "Regalbrett",
+      "description": "",
+      "type": {
+        "name": "list.single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "raum",
+      "namespace": "custom",
+      "name": "Raum",
+      "description": "",
+      "type": {
+        "name": "list.single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "breite",
+      "namespace": "custom",
+      "name": "Breite",
+      "description": "",
+      "type": {
+        "name": "list.dimension",
+        "category": "MEASUREMENT"
+      }
+    },
+    {
+      "key": "subtitle",
+      "namespace": "custom",
+      "name": "subtitle",
+      "description": "Benefits Badge",
+      "type": {
+        "name": "multi_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "usp2",
+      "namespace": "custom",
+      "name": "Usp2",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "usp3",
+      "namespace": "custom",
+      "name": "Usp3",
+      "description": "Belastbarkeit",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "usp4",
+      "namespace": "custom",
+      "name": "Usp4",
+      "description": "Custom USP",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "usp1",
+      "namespace": "custom",
+      "name": "Usp1",
+      "description": "Aufbauzeit",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "benefit_box_1_image",
+      "namespace": "custom",
+      "name": "benefit box 1 image",
+      "description": "",
+      "type": {
+        "name": "file_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "benefit_box_1",
+      "namespace": "custom",
+      "name": "benefit box 1",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "benefit_box_2_image",
+      "namespace": "custom",
+      "name": "benefit box 2 image",
+      "description": "",
+      "type": {
+        "name": "file_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "benefit_box_2",
+      "namespace": "custom",
+      "name": "benefit box 2",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "furniture-fixture-features",
+      "namespace": "shopify",
+      "name": "Eigenschaften der Möbel/Einrichtung",
+      "description": "Highlights special characteristics of furniture or fixtures, like adjustable shelves or built-in mirror",
+      "type": {
+        "name": "list.metaobject_reference",
+        "category": "REFERENCE"
+      }
+    }
+  ],
+  "variant": [
+    {
+      "key": "custom_label_4",
+      "namespace": "mm-google-shopping",
+      "name": "Google: Custom Label 4",
+      "description": "Label that you assign to a product to help organize bidding and reporting in Shopping campaigns",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "custom_label_3",
+      "namespace": "mm-google-shopping",
+      "name": "Google: Custom Label 3",
+      "description": "Label that you assign to a product to help organize bidding and reporting in Shopping campaigns",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "custom_label_2",
+      "namespace": "mm-google-shopping",
+      "name": "Google: Custom Label 2",
+      "description": "Label that you assign to a product to help organize bidding and reporting in Shopping campaigns",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "custom_label_1",
+      "namespace": "mm-google-shopping",
+      "name": "Google: Custom Label 1",
+      "description": "Label that you assign to a product to help organize bidding and reporting in Shopping campaigns",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "custom_label_0",
+      "namespace": "mm-google-shopping",
+      "name": "Google: Custom Label 0",
+      "description": "Label that you assign to a product to help organize bidding and reporting in Shopping campaigns",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "size_system",
+      "namespace": "mm-google-shopping",
+      "name": "Google: Size System",
+      "description": "The country of the size system used by your product.",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "size_type",
+      "namespace": "mm-google-shopping",
+      "name": "Google: Size Type",
+      "description": "Your apparel product’s cut.",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "mpn",
+      "namespace": "mm-google-shopping",
+      "name": "Google: MPN",
+      "description": "Your product’s Manufacturer Part Number (MPN).",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "gender",
+      "namespace": "mm-google-shopping",
+      "name": "Google: Gender",
+      "description": "The gender for which your product is intended.",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "condition",
+      "namespace": "mm-google-shopping",
+      "name": "Google: Condition",
+      "description": "The condition of your product at time of sale.",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "age_group",
+      "namespace": "mm-google-shopping",
+      "name": "Google: Age Group",
+      "description": "The demographic for which your product is intended.",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    }
+  ],
+  "shop": []
+}
