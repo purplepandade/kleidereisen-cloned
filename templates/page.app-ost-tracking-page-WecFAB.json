@@ -15,9 +15,12 @@
         "order_status_tracker_search_bar_kbnUwH": {
           "type": "shopify://apps/order-status-tracker/blocks/search-bar/66c7eba3-dd2f-4580-9aa0-f17552f0b971",
           "settings": {
+            "searchMode": "orderNumberEmail",
             "searchTitle": "Deine Bestellung Live verfolgen:",
             "buttonLabel": "",
             "SearchPlaceHolder": "",
+            "SearchEmailPlaceHolder": "",
+            "SearchOrderPlaceHolder": "",
             "SearchErrorMsg": "",
             "rightToLeft": false,
             "titleColor": "#000000",
