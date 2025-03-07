@@ -110,6 +110,13 @@
             "answer": "<p>Für den seltenen Fall, dass Gewinde in Produkte fehlen, senden wir Dir dieses Teil selbstverständlich kostenlos nach.</p>"
           }
         },
+        "question_waGdr4": {
+          "type": "question",
+          "settings": {
+            "question": "<strong>Ich wollte meine Bestellung stornieren aber sie wurde schon versandt. Was mache ich?</strong>",
+            "answer": "<p>Durch unsere schnellen Versandzeiten können Bestellungen leider nicht immer rechtzeitig storniert werden. Das einfachste ist es die Bestellung einfach anzulehnen. Dann wird dieses an uns zurückgesandt und Du erhältst deine Rückerstattung.</p>"
+          }
+        },
         "f8734d73-505b-4557-b219-935b6220578b": {
           "type": "category",
           "settings": {
@@ -194,6 +201,7 @@
         "937b7187-5ea5-4ca5-863d-c831aaec8d47",
         "9dde1238-5881-47d4-964a-1c372343cbdd",
         "85ad61a1-8d45-41ef-a693-3c597873b4fa",
+        "question_waGdr4",
         "f8734d73-505b-4557-b219-935b6220578b",
         "d7c0df71-cb62-484e-9271-a6c92104827a",
         "88b7473e-bb9b-4aca-a0e8-0e5f6e624d6d",
