@@ -110,14 +110,21 @@
         "question_apYGPT": {
           "type": "question",
           "settings": {
-            "question": "Wo ist meine Bestellung?",
+            "question": "<strong>Wo ist meine Bestellung?</strong>",
             "answer": "<p>Per Email erhältst Du die Sendungsverfolgung sobald dein Paket versandt wurde. Darüber kannst Du den Status verfolgen.</p>"
+          }
+        },
+        "question_QPUxgh": {
+          "type": "question",
+          "settings": {
+            "question": "<strong>Ich wollte meine Bestellung stornieren aber sie wurde schon versandt. Was mache ich?</strong>",
+            "answer": "<p>Durch unsere schnellen Versandzeiten können Bestellungen leider nicht immer rechtzeitig storniert werden. Das einfachste ist es die Bestellung einfach anzulehnen. Dann wird dieses an uns zurückgesandt und Du erhältst deine Rückerstattung.</p>"
           }
         },
         "question_NVVMLb": {
           "type": "question",
           "settings": {
-            "question": "Mein Paket ist in einer Paketfiliale aber ich habe keinen Abholzettel?",
+            "question": "<strong>Mein Paket ist in einer Paketfiliale aber ich habe keinen Abholzettel?</strong>",
             "answer": "<p>Um dein Paket bei einer Postfiliale abzuholen benötigst Du KEINEN Abholzettel. Ein Ausweisdokument reicht vollkommen für die Abholung aus.</p>"
           }
         },
@@ -218,6 +225,7 @@
         "question_4zEhQX",
         "category_GmiCKb",
         "question_apYGPT",
+        "question_QPUxgh",
         "question_NVVMLb",
         "634fbff5-dd47-4675-aa46-0f9f3832a60c",
         "question_kTTt6b",
