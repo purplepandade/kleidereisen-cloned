@@ -488,6 +488,9 @@
       },
       "shipping": {
         "delivery_title": "Deine Lieferadresse:"
+      },
+      "payment": {
+        "card_security_notice": "Alle Transaktionen sind sicher und SSL verschlüsselt."
       }
     }
   }
