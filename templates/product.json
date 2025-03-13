@@ -65,6 +65,7 @@
         },
         "liquid_3mELqf": {
           "type": "liquid",
+          "disabled": true,
           "settings": {
             "liquid": "{% if product.metafields.custom.price_compare != blank %}\n<div class=\"lb-other-price-badge\">\n<img src=\"https://cdn.shopify.com/s/files/1/0151/9917/4742/files/mengenrabatt-icon.png?v=1729016605\">\n{{ product.metafields.custom.price_compare }}\n</div>\n{% endif %}\n\n<style>\n.lb-other-price-badge {\nbackground: #d0efcc; /* Hintergrundfarbe */\ncolor: black; /* Schriftfarbe */\nborder-radius: 50px; /* Ecken Abrundung */\npadding: 3px 18px 3px 3px;\nfont-size: 12px;\nfont-weight: bold;\nline-height: 14px;\ndisplay: inline-flex;\nalign-items: center;\n}\n\n.lb-other-price-badge img {\nborder-radius: 50px;\nbackground: white;\npadding: 3px;\nborder-radius: 50px;\nwidth: 30px;\nmargin-right: 5px;\n}\n</style>"
           }
