@@ -477,6 +477,9 @@
     "checkout": {
       "general": {
         "pay_now_button_label": "Jetzt bestellen"
+      },
+      "contact": {
+        "email_placeholder": "Deine E-Mail"
       }
     }
   }
