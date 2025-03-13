@@ -480,7 +480,8 @@
       },
       "contact": {
         "email_placeholder": "Deine E-Mail",
-        "email_label": "Deine E-Mail"
+        "email_label": "E-Mail",
+        "contact_method_title": "Deine E-Mail"
       },
       "order_summary": {
         "apply_discount_button_label": "Einlösen"
