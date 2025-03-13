@@ -480,6 +480,9 @@
       },
       "contact": {
         "email_placeholder": "Deine E-Mail"
+      },
+      "order_summary": {
+        "apply_discount_button_label": "Einlösen"
       }
     }
   }
