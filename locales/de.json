@@ -496,6 +496,9 @@
       },
       "thank_you": {
         "login": "Kundenkonto"
+      },
+      "customer_account": {
+        "sign_in_link_label": "Kundenkonto"
       }
     }
   }
