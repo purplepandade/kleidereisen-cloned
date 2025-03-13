@@ -479,7 +479,8 @@
         "pay_now_button_label": "Jetzt bestellen"
       },
       "contact": {
-        "email_placeholder": "Deine E-Mail"
+        "email_placeholder": "Deine E-Mail",
+        "email_label": "Deine E-Mail"
       },
       "order_summary": {
         "apply_discount_button_label": "Einlösen"
