@@ -484,6 +484,9 @@
       },
       "order_summary": {
         "apply_discount_button_label": "Einlösen"
+      },
+      "shipping": {
+        "delivery_title": "Deine Lieferadresse:"
       }
     }
   }
