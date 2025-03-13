@@ -493,6 +493,9 @@
         "card_security_notice": "Alle Transaktionen sind sicher und SSL verschlüsselt.",
         "same_billing_address_label": "Lieferadresse",
         "different_billing_address_label": "Andere Rechnungsadresse"
+      },
+      "thank_you": {
+        "login": "Kundenkonto"
       }
     }
   }
