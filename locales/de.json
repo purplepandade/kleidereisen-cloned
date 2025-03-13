@@ -472,5 +472,12 @@
       "view_products": "Produkte anzeigen",
       "view_product": "Produkt anzeigen"
     }
+  },
+  "shopify": {
+    "checkout": {
+      "general": {
+        "pay_now_button_label": "Jetzt bestellen"
+      }
+    }
   }
 }
