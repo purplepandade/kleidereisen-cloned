@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "slideshow": {
@@ -6,15 +15,15 @@
         "image_YzdJMA": {
           "type": "image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/Ab_sofort_verfuegbar_Kleiderstangen_mit_Holzregal.png",
-            "mobile_image": "shopify:\/\/shop_images\/Untitled_design.jpg",
+            "image": "shopify://shop_images/Ab_sofort_verfuegbar_Kleiderstangen_mit_Holzregal.png",
+            "mobile_image": "shopify://shop_images/Untitled_design.jpg",
             "subheading": "",
             "title": "",
             "mobile_text_position": "place-self-end-center text-center",
             "desktop_text_position": "sm:place-self-end-center sm:text-center",
             "content_max_width": 780,
             "button_1_text": "JETZT ENTDECKEN",
-            "button_1_link": "shopify:\/\/collections\/holz",
+            "button_1_link": "shopify://collections/holz",
             "button_1_style": "solid",
             "button_1_background": "#4b4b11",
             "button_1_text_color": "#ffffff",
@@ -34,20 +43,20 @@
           "type": "image",
           "disabled": true,
           "settings": {
-            "image": "shopify:\/\/shop_images\/silberlaunchneu-desktop.jpg",
-            "mobile_image": "shopify:\/\/shop_images\/silberlaunchneu-mobile.jpg",
+            "image": "shopify://shop_images/silberlaunchneu-desktop.jpg",
+            "mobile_image": "shopify://shop_images/silberlaunchneu-mobile.jpg",
             "subheading": "",
             "title": "",
             "mobile_text_position": "place-self-end-center text-center",
             "desktop_text_position": "sm:place-self-end-center sm:text-center",
             "content_max_width": 780,
             "button_1_text": "Jetzt entdecken",
-            "button_1_link": "shopify:\/\/collections\/alle-kleiderstangen",
+            "button_1_link": "shopify://collections/kleiderstange",
             "button_1_style": "solid",
             "button_1_background": "#4b4b11",
             "button_1_text_color": "#ffffff",
             "button_2_text": "",
-            "button_2_link": "https:\/\/kleidereisen.de\/blogs\/news\/wir-veranderen-unsere-produktpalette",
+            "button_2_link": "https://kleidereisen.de/blogs/news/wir-veranderen-unsere-produktpalette",
             "button_2_style": "solid",
             "button_2_background": "#4b4b11",
             "button_2_text_color": "#000000",
@@ -62,8 +71,8 @@
           "type": "image",
           "disabled": true,
           "settings": {
-            "image": "shopify:\/\/shop_images\/Silber-Launch-Desktop.jpg",
-            "mobile_image": "shopify:\/\/shop_images\/Silber-Launch-Mobile.jpg",
+            "image": "shopify://shop_images/Silber-Launch-Desktop.jpg",
+            "mobile_image": "shopify://shop_images/Silber-Launch-Mobile.jpg",
             "subheading": "",
             "title": "",
             "mobile_text_position": "place-self-center text-center",
@@ -96,7 +105,7 @@
             "desktop_text_position": "sm:place-self-center sm:text-center",
             "content_max_width": 780,
             "button_1_text": "Jetzt shoppen",
-            "button_1_link": "shopify:\/\/collections\/einzelteile",
+            "button_1_link": "shopify://collections/einzelteile",
             "button_1_style": "solid",
             "button_1_background": "#ffffff",
             "button_1_text_color": "#000000",
@@ -116,14 +125,14 @@
           "type": "image",
           "disabled": true,
           "settings": {
-            "image": "shopify:\/\/shop_images\/7_7943fd10-89f2-4f01-9919-3d09945b92f5.jpg",
+            "image": "shopify://shop_images/7_7943fd10-89f2-4f01-9919-3d09945b92f5.jpg",
             "subheading": "",
             "title": "",
             "mobile_text_position": "place-self-center text-center",
             "desktop_text_position": "sm:place-self-center sm:text-center",
             "content_max_width": 780,
             "button_1_text": "UNSERE SCHUHREGALE",
-            "button_1_link": "shopify:\/\/collections\/flur",
+            "button_1_link": "shopify://collections/flur",
             "button_1_style": "solid",
             "button_1_background": "#ffffff",
             "button_1_text_color": "#000000",
@@ -170,8 +179,8 @@
         "image_size": "auto",
         "subheading": "",
         "title": "Einführungsrabatt Silber",
-        "content": "<p>Noch bis zum 28.04 20% auf Silber sichern<\/p>",
-        "button_link": "shopify:\/\/collections\/kleiderstangen-silber",
+        "content": "<p>Noch bis zum 28.04 20% auf Silber sichern</p>",
+        "button_link": "shopify://collections/kleiderstangen-silber",
         "button_text": "Zur Silber Kollektion",
         "expiration_date": "2024-04-28 23:59",
         "expiration_behavior": "hide",
@@ -188,7 +197,7 @@
       "type": "apps",
       "blocks": {
         "a4a1884b-5900-43bd-a5d8-1702096430bc": {
-          "type": "shopify:\/\/apps\/loox-reviews\/blocks\/loox-trust-badge\/5c3b337f-fd14-4df5-b1d6-80ec13e6e28e",
+          "type": "shopify://apps/loox-reviews/blocks/loox-trust-badge/5c3b337f-fd14-4df5-b1d6-80ec13e6e28e",
           "settings": {
             "layout": "horizontal-slim",
             "alignment": "fillContainer",
@@ -210,7 +219,7 @@
           }
         },
         "loox_reviews_loox_card_carousel_section_afCJpD": {
-          "type": "shopify:\/\/apps\/loox-reviews\/blocks\/loox-card-carousel-section\/5c3b337f-fd14-4df5-b1d6-80ec13e6e28e",
+          "type": "shopify://apps/loox-reviews/blocks/loox-card-carousel-section/5c3b337f-fd14-4df5-b1d6-80ec13e6e28e",
           "disabled": true,
           "settings": {
             "maxWidth": 1430,
@@ -283,7 +292,7 @@
             "collection": "bestseller",
             "products_count": 8,
             "title": "unsere kleiderstangen bestseller",
-            "link_url": "shopify:\/\/collections\/alle-kleiderstangen",
+            "link_url": "shopify://collections/kleiderstange",
             "link_text": "Zu allen kleiderstangen"
           }
         }
@@ -310,44 +319,44 @@
           "type": "item",
           "settings": {
             "icon": "picto-delivery-truck",
-            "custom_icon": "shopify:\/\/shop_images\/FREE_DELIVERY_002_128X128_1d66fb87-0e68-417b-b63f-d8880ceff54d.png",
+            "custom_icon": "shopify://shop_images/FREE_DELIVERY_002_128X128_1d66fb87-0e68-417b-b63f-d8880ceff54d.png",
             "icon_width": 40,
             "mobile_icon_width": 36,
-            "title": "<strong>Kostenloser Versand ab 59€<\/strong>",
-            "content": "<p>Ab 59€ erhältst Du bei uns nationalen kostenlosen Versand. Wir versenden klimaneutral mit DHL.<\/p>"
+            "title": "<strong>Kostenloser Versand ab 59€</strong>",
+            "content": "<p>Ab 59€ erhältst Du bei uns nationalen kostenlosen Versand. Wir versenden klimaneutral mit DHL.</p>"
           }
         },
         "template--18443774853384__512c2286-797c-461a-b4a6-e5fd3eeeb2f0-item-2": {
           "type": "item",
           "settings": {
             "icon": "picto-happy-face",
-            "custom_icon": "shopify:\/\/shop_images\/CUSTOMER_SATIFACTORY_GUARANTEE_002.png",
+            "custom_icon": "shopify://shop_images/CUSTOMER_SATIFACTORY_GUARANTEE_002.png",
             "icon_width": 40,
             "mobile_icon_width": 36,
-            "title": "<strong>Kleidereisen Zufriedenheitsgarantie<\/strong>",
-            "content": "<p>Deine Zufriedenheit ist das wichtigste für uns. Daher geben wir Dir 100 Tage Zeit die Produkte zu testen. <\/p>"
+            "title": "<strong>Kleidereisen Zufriedenheitsgarantie</strong>",
+            "content": "<p>Deine Zufriedenheit ist das wichtigste für uns. Daher geben wir Dir 100 Tage Zeit die Produkte zu testen. </p>"
           }
         },
         "template--18443774853384__512c2286-797c-461a-b4a6-e5fd3eeeb2f0-item-3": {
           "type": "item",
           "settings": {
             "icon": "picto-return",
-            "custom_icon": "shopify:\/\/shop_images\/FREE_RETURNS_002_128X128_6515a840-6762-4468-b865-96ef03c298a7.png",
+            "custom_icon": "shopify://shop_images/FREE_RETURNS_002_128X128_6515a840-6762-4468-b865-96ef03c298a7.png",
             "icon_width": 40,
             "mobile_icon_width": 36,
-            "title": "<strong>Kostenlose nationale retoure<\/strong>",
-            "content": "<p>Unsere Produkte passen doch nicht in Deine Wohnung? Bei uns kannst Du diese kostenlos 100 Tage lang zurückschicken.<\/p>"
+            "title": "<strong>Kostenlose nationale retoure</strong>",
+            "content": "<p>Unsere Produkte passen doch nicht in Deine Wohnung? Bei uns kannst Du diese kostenlos 100 Tage lang zurückschicken.</p>"
           }
         },
         "f95f5e09-1463-48cc-b8be-fc2a3edf9593": {
           "type": "item",
           "settings": {
             "icon": "picto-customer-support",
-            "custom_icon": "shopify:\/\/shop_images\/PERSONAL_CUSTOMER_SERVICE_002_128X128_405dd908-5d01-4edc-9db2-28b3c3338b0a.png",
+            "custom_icon": "shopify://shop_images/PERSONAL_CUSTOMER_SERVICE_002_128X128_405dd908-5d01-4edc-9db2-28b3c3338b0a.png",
             "icon_width": 40,
             "mobile_icon_width": 36,
-            "title": "<strong>Persönlicher Kundenservice<\/strong>",
-            "content": "<p>Deine Kleiderstange braucht eine Erweiterung oder Du hast ein eigenes DIY Projekt? Wir helfen Dir gerne jederzeit bei Fragen und Anliegen weiter!<\/p>"
+            "title": "<strong>Persönlicher Kundenservice</strong>",
+            "content": "<p>Deine Kleiderstange braucht eine Erweiterung oder Du hast ein eigenes DIY Projekt? Wir helfen Dir gerne jederzeit bei Fragen und Anliegen weiter!</p>"
           }
         }
       },
@@ -377,13 +386,13 @@
           "type": "collection",
           "settings": {
             "color_scheme": "scheme-a1676d08-59f3-4c80-ac67-b359dad0e749",
-            "collection": "alle-kleiderstangen",
+            "collection": "kleiderstange",
             "expand_collection": false,
             "content_position": "place-self-end-center text-center",
             "subheading": "",
             "title": "",
             "button_text": "ALLE KLEIDERSTANGEN",
-            "button_link": "shopify:\/\/collections\/alle-kleiderstangen",
+            "button_link": "shopify://collections/kleiderstange",
             "overlay_color": "#000000",
             "overlay_opacity": 0
           }
@@ -398,7 +407,7 @@
             "subheading": "",
             "title": "",
             "button_text": "WANDMONTIERT",
-            "button_link": "shopify:\/\/collections\/wandmontiert",
+            "button_link": "shopify://collections/wandmontiert",
             "overlay_color": "#000000",
             "overlay_opacity": 0
           }
@@ -413,7 +422,7 @@
             "subheading": "",
             "title": "",
             "button_text": "DECKENMONTIERT",
-            "button_link": "shopify:\/\/collections\/deckenmontiert",
+            "button_link": "shopify://collections/deckenmontiert",
             "overlay_color": "#000000",
             "overlay_opacity": 0
           }
@@ -428,7 +437,7 @@
             "subheading": "",
             "title": "",
             "button_text": "FREISTEHEND",
-            "button_link": "shopify:\/\/collections\/freistehend",
+            "button_link": "shopify://collections/freistehend",
             "overlay_color": "#000000",
             "overlay_opacity": 0
           }
@@ -443,7 +452,7 @@
             "subheading": "",
             "title": "",
             "button_text": "ECKENMONTIERT",
-            "button_link": "shopify:\/\/collections\/eckenmontage",
+            "button_link": "shopify://collections/eckenmontage",
             "overlay_color": "#000000",
             "overlay_opacity": 0
           }
@@ -458,7 +467,7 @@
             "subheading": "",
             "title": "",
             "button_text": "BADEZIMMER",
-            "button_link": "shopify:\/\/collections\/badezimmer",
+            "button_link": "shopify://collections/badezimmer",
             "overlay_color": "#000000",
             "overlay_opacity": 0
           }
@@ -473,7 +482,7 @@
             "subheading": "",
             "title": "",
             "button_text": "FLURkollektion",
-            "button_link": "shopify:\/\/collections\/flur",
+            "button_link": "shopify://collections/flur",
             "overlay_color": "#000000",
             "overlay_opacity": 0
           }
@@ -483,13 +492,13 @@
           "settings": {
             "color_scheme": "scheme-a1676d08-59f3-4c80-ac67-b359dad0e749",
             "collection": "diy",
-            "image": "shopify:\/\/shop_images\/Einzelteile.jpg",
+            "image": "shopify://shop_images/Einzelteile.jpg",
             "expand_collection": false,
             "content_position": "place-self-end-center text-center",
             "subheading": "",
             "title": "",
             "button_text": "DO IT YOURSELF",
-            "button_link": "shopify:\/\/collections\/diy",
+            "button_link": "shopify://collections/diy",
             "overlay_color": "#000000",
             "overlay_opacity": 0
           }
@@ -499,13 +508,13 @@
           "settings": {
             "color_scheme": "scheme-a1676d08-59f3-4c80-ac67-b359dad0e749",
             "collection": "zubehoer",
-            "image": "shopify:\/\/shop_images\/starting_page_categories_accessorys_1500x1500_8d8689f6-9a1f-47f8-a556-bee109fc2e8f.jpg",
+            "image": "shopify://shop_images/starting_page_categories_accessorys_1500x1500_8d8689f6-9a1f-47f8-a556-bee109fc2e8f.jpg",
             "expand_collection": false,
             "content_position": "place-self-end-center text-center",
             "subheading": "",
             "title": "",
             "button_text": "ZUBEHÖR",
-            "button_link": "shopify:\/\/collections\/zubehoer",
+            "button_link": "shopify://collections/zubehoer",
             "overlay_color": "#000000",
             "overlay_opacity": 0
           }
@@ -571,7 +580,7 @@
       "type": "apps",
       "blocks": {
         "loox_reviews_loox_card_carousel_section_QRNWcm": {
-          "type": "shopify:\/\/apps\/loox-reviews\/blocks\/loox-card-carousel-section\/5c3b337f-fd14-4df5-b1d6-80ec13e6e28e",
+          "type": "shopify://apps/loox-reviews/blocks/loox-card-carousel-section/5c3b337f-fd14-4df5-b1d6-80ec13e6e28e",
           "settings": {
             "maxWidth": 1420,
             "borderRadius": 8,
@@ -610,7 +619,7 @@
         "1650454985b72ab0e2-0": {
           "type": "testimonial",
           "settings": {
-            "content": "<p>Share what your customers are saying about your products, customer service or shipping rates.<\/p>",
+            "content": "<p>Share what your customers are saying about your products, customer service or shipping rates.</p>",
             "logo_max_width": 140,
             "logo_mobile_max_width": 100,
             "author": ""
@@ -619,7 +628,7 @@
         "1650454985b72ab0e2-1": {
           "type": "testimonial",
           "settings": {
-            "content": "<p>Share what your customers are saying about your products, customer service or shipping rates.<\/p>",
+            "content": "<p>Share what your customers are saying about your products, customer service or shipping rates.</p>",
             "logo_max_width": 140,
             "logo_mobile_max_width": 100,
             "author": ""
@@ -628,7 +637,7 @@
         "1650454985b72ab0e2-2": {
           "type": "testimonial",
           "settings": {
-            "content": "<p>Share what your customers are saying about your products, customer service or shipping rates.<\/p>",
+            "content": "<p>Share what your customers are saying about your products, customer service or shipping rates.</p>",
             "logo_max_width": 140,
             "logo_mobile_max_width": 100,
             "author": ""
@@ -637,7 +646,7 @@
         "7a7536d9-5f43-4462-a681-c19530d959ce": {
           "type": "testimonial",
           "settings": {
-            "content": "<p>Share what your customers are saying about your products, customer service or shipping rates.<\/p>",
+            "content": "<p>Share what your customers are saying about your products, customer service or shipping rates.</p>",
             "logo_max_width": 140,
             "logo_mobile_max_width": 100,
             "author": ""
@@ -667,8 +676,7 @@
       "blocks": {
         "share-buttons": {
           "type": "share_buttons",
-          "settings": {
-          }
+          "settings": {}
         },
         "buy-buttons": {
           "type": "buy_buttons",
@@ -719,14 +727,14 @@
         "template--18443774853384__92a15bd3-3027-41fa-bf2d-6a114e60ac76-richtext-1": {
           "type": "richtext",
           "settings": {
-            "content": "<p>Dir ist eine Idee für eine DIY Kleiderstange gekommen welche wir noch nicht anbieten? Wir suchen immer nach neuen Produktideen. Schicke uns deinen Entwurf und nutze die Chance deine Kleiderstange kostenlos zu erhalten.<\/p>"
+            "content": "<p>Dir ist eine Idee für eine DIY Kleiderstange gekommen welche wir noch nicht anbieten? Wir suchen immer nach neuen Produktideen. Schicke uns deinen Entwurf und nutze die Chance deine Kleiderstange kostenlos zu erhalten.</p>"
           }
         },
         "aa961b73-c2f1-4320-a6fc-f5529bf68d2d": {
           "type": "link",
           "settings": {
             "text": "Mehr erfahren",
-            "url": "shopify:\/\/blogs\/news\/du-hast-eine-idee-fur-ein-modell-welches-wir-noch-nicht-anbieten"
+            "url": "shopify://blogs/news/du-hast-eine-idee-fur-ein-modell-welches-wir-noch-nicht-anbieten"
           }
         }
       },
@@ -738,7 +746,7 @@
       "settings": {
         "color_scheme": "",
         "separate_section_with_border": true,
-        "image": "shopify:\/\/shop_images\/Kleiderstange_custom.jpg",
+        "image": "shopify://shop_images/Kleiderstange_custom.jpg",
         "reveal_on_scroll": true,
         "image_position": "end",
         "content_width": "lg",
@@ -754,7 +762,7 @@
             "collection": "bestseller-diy",
             "products_count": 8,
             "title": "UNSERE DIY BESTSELLER",
-            "link_url": "shopify:\/\/collections\/diy",
+            "link_url": "shopify://collections/diy",
             "link_text": "Jetzt entdecken"
           }
         }
@@ -762,9 +770,7 @@
       "block_order": [
         "template--18088936014088__bb577d58-4660-4418-a4e4-5610d15d0c66-collection-1"
       ],
-      "custom_css": [
-
-      ],
+      "custom_css": [],
       "settings": {
         "color_scheme": "scheme-a1676d08-59f3-4c80-ac67-b359dad0e749",
         "separate_section_with_border": true,
@@ -786,7 +792,7 @@
         "image_size": "auto",
         "subheading": "Keep updated",
         "title": "Newsletter",
-        "content": "<p>A short sentence describing what someone will receive by subscribing<\/p>",
+        "content": "<p>A short sentence describing what someone will receive by subscribing</p>",
         "button_text": "Subscribe",
         "overlay_color": "#000000",
         "overlay_opacity": 0
@@ -807,7 +813,7 @@
         "subheading": "",
         "title": "Du möchtest eine individuelle Kleiderstange selber bauen?",
         "content": "",
-        "button_link": "shopify:\/\/blogs\/news\/rohrmoebel-selber-bauen",
+        "button_link": "shopify://blogs/news/rohrmoebel-selber-bauen",
         "button_text": "Zu allen artikeln"
       }
     },
