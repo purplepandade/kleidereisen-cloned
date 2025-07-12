@@ -416,13 +416,13 @@
           "type": "collection",
           "settings": {
             "color_scheme": "scheme-a1676d08-59f3-4c80-ac67-b359dad0e749",
-            "collection": "deckenmontiert",
+            "collection": "kleiderstange-deckenmontage",
             "expand_collection": false,
             "content_position": "place-self-end-center text-center",
             "subheading": "",
             "title": "",
             "button_text": "DECKENMONTIERT",
-            "button_link": "shopify://collections/deckenmontiert",
+            "button_link": "shopify://collections/kleiderstange-deckenmontage",
             "overlay_color": "#000000",
             "overlay_opacity": 0
           }
