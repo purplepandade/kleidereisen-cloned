@@ -507,13 +507,13 @@
           "type": "collection",
           "settings": {
             "color_scheme": "scheme-a1676d08-59f3-4c80-ac67-b359dad0e749",
-            "collection": "eckenmontage",
+            "collection": "kleiderstange-ueber-eck",
             "expand_collection": false,
             "content_position": "place-self-end-center text-center",
             "subheading": "",
             "title": "",
             "button_text": "ECKENMONTIERT",
-            "button_link": "shopify://collections/eckenmontage",
+            "button_link": "shopify://collections/kleiderstange-ueber-eck",
             "overlay_color": "#000000",
             "overlay_opacity": 0
           }
@@ -659,7 +659,7 @@
             "heading_tag": "h4",
             "content": "",
             "link_text": "ECKENMONTIERT",
-            "link_url": "shopify://collections/eckenmontage",
+            "link_url": "shopify://collections/kleiderstange-ueber-eck",
             "link_style": "solid",
             "text_position": "place-self-end-start text-start",
             "overlay_color": "#ffffff",
