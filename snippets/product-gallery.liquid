@@ -325,270 +325,159 @@
 </div>
 
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-  const gallery = document.querySelector('.product-gallery');
-  if (!gallery) return;
-
-  const productId = '{{ product.id }}';
-
-  {% comment %}
-  // Show More Functionality
-  const showMoreBtn = gallery.querySelector('.product-gallery__show-more');
-  const hiddenItems = gallery.querySelectorAll('.product-gallery__item--hidden');
+  document.addEventListener('DOMContentLoaded', function() {
+    const gallery = document.querySelector('.product-gallery');
+    if (!gallery) return;
   
-  if (showMoreBtn) {
-    let isExpanded = false;
-    
-    showMoreBtn.addEventListener('click', function() {
-      isExpanded = !isExpanded;
-      const showText = this.dataset.showText;
-      const hideText = this.dataset.hideText;
-      const textElement = this.querySelector('.product-gallery__show-more-text');
-      const iconElement = this.querySelector('.product-gallery__show-more-icon');
-      
-      hiddenItems.forEach(item => {
-        if (isExpanded) {
-          item.classList.remove('product-gallery__item--hidden');
-        } else {
-          item.classList.add('product-gallery__item--hidden');
-        }
-      });
-      
-      textElement.textContent = isExpanded ? hideText : showText;
-      iconElement.style.transform = isExpanded ? 'rotate(180deg)' : 'rotate(0deg)';
-      
-      if (!isExpanded) {
-        gallery.scrollIntoView({ 
-          behavior: 'smooth', 
-          block: 'start',
-          inline: 'nearest'
-        });
-      }
-    });
-  }
-  {% endcomment %}
-
-  // Mobile Gallery Functionality
-  const mobileGallery = gallery.querySelector('.product-gallery__mobile');
-  if (!mobileGallery) return;
+    const productId = '{{ product.id }}';
   
-  const track = mobileGallery.querySelector('[data-slider-track]');
-  const slides = mobileGallery.querySelectorAll('.product-gallery__slide');
-  const bullets = mobileGallery.querySelectorAll('[data-bullet]');
-  const prevBtn = mobileGallery.querySelector('[data-prev]');
-  const nextBtn = mobileGallery.querySelector('[data-next]');
+    const mobileGallery = gallery.querySelector('.product-gallery__mobile');
+    if (!mobileGallery) return;
   
-  let currentIndex = 0;
-  const totalSlides = slides.length;
+    const track   = mobileGallery.querySelector('[data-slider-track]');
+    const slides  = Array.from(mobileGallery.querySelectorAll('.product-gallery__slide'));
+    const bullets = mobileGallery.querySelectorAll('[data-bullet]');
+    const prevBtn = mobileGallery.querySelector('[data-prev]');
+    const nextBtn = mobileGallery.querySelector('[data-next]');
   
-  function updateSlider() {
-    const translateX = -currentIndex * 100;
-    track.style.transform = `translateX(${translateX}%)`;
-    
-    bullets.forEach((bullet, index) => {
-      bullet.classList.toggle('product-gallery__bullet--active', index === currentIndex);
-    });
-  }
+    let currentIndex = 0;
   
-  function goToSlide(index) {
-    currentIndex = Math.max(0, Math.min(index, totalSlides - 1));
-    updateSlider();
-  }
-  
-  function nextSlide() {
-    goToSlide(currentIndex + 1);
-  }
-  
-  function prevSlide() {
-    goToSlide(currentIndex - 1);
-  }
-  
-  bullets.forEach((bullet, index) => {
-    bullet.addEventListener('click', () => goToSlide(index));
-  });
-  
-  if (nextBtn) nextBtn.addEventListener('click', nextSlide);
-  if (prevBtn) prevBtn.addEventListener('click', prevSlide);
-  
-  let touchStartX = 0;
-  let touchEndX = 0;
-  
-  track.addEventListener('touchstart', function(e) {
-    touchStartX = e.changedTouches[0].screenX;
-  });
-  
-  track.addEventListener('touchend', function(e) {
-    touchEndX = e.changedTouches[0].screenX;
-    const difference = touchStartX - touchEndX;
-    
-    if (Math.abs(difference) > 50) {
-      if (difference > 0) {
-        nextSlide();
-      } else {
-        prevSlide();
-      }
-    }
-  });
-
-  document.addEventListener('keydown', function(e) {
-    if (gallery.contains(e.target)) {
-      if (e.key === 'ArrowLeft') {
-        prevSlide();
-      } else if (e.key === 'ArrowRight') {
-        nextSlide();
-      }
-    }
-  });
-
-  // Load Shopify features
-  if (window.Shopify && window.Shopify.loadFeatures) {
-    window.Shopify.loadFeatures([
-      {
-        name: 'model-viewer-ui',
-        version: '1.0'
-      }
-    ]);
-  }
-});
-
-// Global Lightbox Functions (müssen global sein für onclick)
-window.lightboxState = window.lightboxState || {};
-
-window.openLightbox = function(imageSrc, index, productId) {
-  if (!window.lightboxState[productId]) {
-    window.lightboxState[productId] = {
-      zoomLevel: 1,
-      translateX: 0,
-      translateY: 0,
-      isDragging: false,
-      startX: 0,
-      startY: 0
+    const isHidden = (el) => {
+      if (!el) return true;
+      if (el.hidden) return true;
+      if (el.getAttribute && el.getAttribute('aria-hidden') === 'true') return true;
+      const cl = el.classList || { contains: () => false };
+      if (cl.contains('product-gallery__item--hidden') || cl.contains('is-hidden')) return true;
+      const cs = window.getComputedStyle(el);
+      if (cs.display === 'none' || cs.visibility === 'hidden') return true;
+      if (el.offsetParent === null && cs.position !== 'fixed') return true;
+      return false;
     };
-  }
-
-  const state = window.lightboxState[productId];
-  const lightbox = document.getElementById('lightbox-' + productId);
-  const lightboxImage = document.getElementById('lightbox-image-' + productId);
   
-  lightboxImage.src = imageSrc;
-  lightbox.classList.add('active');
+    const visibleOrder = () =>
+      slides.map((el, i) => (!isHidden(el) ? i : null)).filter(i => i !== null);
   
-  // Reset zoom
-  state.zoomLevel = 1;
-  state.translateX = 0;
-  state.translateY = 0;
-  updateZoom(productId);
+    const firstVisible = () => {
+      const vis = visibleOrder();
+      return vis.length ? vis[0] : null;
+    };
   
-  // Prevent body scroll
-  document.body.style.overflow = 'hidden';
-};
-
-window.closeLightbox = function(event, productId) {
-  if (event && event.target !== event.currentTarget && !event.target.classList.contains('lightbox-close')) {
-    return;
-  }
+    const lastVisible = () => {
+      const vis = visibleOrder();
+      return vis.length ? vis[vis.length - 1] : null;
+    };
   
-  const lightbox = document.getElementById('lightbox-' + productId);
-  lightbox.classList.remove('active');
-  document.body.style.overflow = '';
-};
-
-window.zoomIn = function(productId) {
-  const state = window.lightboxState[productId];
-  state.zoomLevel = Math.min(state.zoomLevel + 0.5, 3);
-  updateZoom(productId);
-};
-
-window.zoomOut = function(productId) {
-  const state = window.lightboxState[productId];
-  state.zoomLevel = Math.max(state.zoomLevel - 0.5, 1);
-  updateZoom(productId);
-};
-
-window.resetZoom = function(productId) {
-  const state = window.lightboxState[productId];
-  state.zoomLevel = 1;
-  state.translateX = 0;
-  state.translateY = 0;
-  updateZoom(productId);
-};
-
-function updateZoom(productId) {
-  const state = window.lightboxState[productId];
-  const lightboxImage = document.getElementById('lightbox-image-' + productId);
-  lightboxImage.style.transform = `translate(${state.translateX}px, ${state.translateY}px) scale(${state.zoomLevel})`;
+    const nextVisibleFrom = (domIdx) => {
+      for (let i = domIdx + 1; i < slides.length; i++) {
+        if (!isHidden(slides[i])) return i;
+      }
+      return null;
+    };
   
-  if (state.zoomLevel > 1) {
-    lightboxImage.classList.add('zoomed');
-  } else {
-    lightboxImage.classList.remove('zoomed');
-  }
-}
-
-// Setup drag functionality for all lightbox images
-document.addEventListener('DOMContentLoaded', function() {
-  // Add event listeners for all lightbox images
-  const lightboxImages = document.querySelectorAll('[id^="lightbox-image-"]');
+    const prevVisibleFrom = (domIdx) => {
+      for (let i = domIdx - 1; i >= 0; i--) {
+        if (!isHidden(slides[i])) return i;
+      }
+      return null;
+    };
   
-  lightboxImages.forEach(function(img) {
-    const productId = img.id.replace('lightbox-image-', '');
-    
-    img.addEventListener('mousedown', function(e) { startDrag(e, productId); });
-    img.addEventListener('touchstart', function(e) { startDrag(e, productId); });
-  });
-  
-  document.addEventListener('mousemove', drag);
-  document.addEventListener('touchmove', drag);
-  document.addEventListener('mouseup', endDrag);
-  document.addEventListener('touchend', endDrag);
-});
-
-function startDrag(e, productId) {
-  const state = window.lightboxState[productId];
-  if (state.zoomLevel <= 1) return;
-  
-  state.isDragging = true;
-  state.currentProductId = productId;
-  e.preventDefault();
-  
-  const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-  const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-  
-  state.startX = clientX - state.translateX;
-  state.startY = clientY - state.translateY;
-}
-
-function drag(e) {
-  // Find the currently dragging productId
-  let currentProductId = null;
-  for (const [productId, state] of Object.entries(window.lightboxState || {})) {
-    if (state.isDragging) {
-      currentProductId = productId;
-      break;
+    function getVisiblePos(domIdx) {
+      return visibleOrder().indexOf(domIdx);
     }
-  }
   
-  if (!currentProductId) return;
+    function clampToVisibleOrNearest(domIdx) {
+      if (domIdx != null && !isHidden(slides[domIdx])) return domIdx;
+      const n = domIdx != null ? nextVisibleFrom(domIdx) : null;
+      if (n != null) return n;
+      const p = domIdx != null ? prevVisibleFrom(domIdx) : null;
+      if (p != null) return p;
+      return firstVisible(); 
+    }
   
-  const state = window.lightboxState[currentProductId];
-  if (!state.isDragging || state.zoomLevel <= 1) return;
-  
-  e.preventDefault();
-  
-  const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-  const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-  
-  state.translateX = clientX - state.startX;
-  state.translateY = clientY - state.startY;
-  
-  updateZoom(currentProductId);
-}
+    function updateSlider() {
+      let pos = getVisiblePos(currentIndex);
+      if (pos === -1) {
+        const snapped = clampToVisibleOrNearest(currentIndex);
+        if (snapped == null) return;
+        currentIndex = snapped;
+        pos = getVisiblePos(currentIndex);
+        if (pos === -1) return;
+      }
+      const translateX = -(pos * 100);
+      track.style.transform = `translateX(${translateX}%)`;
 
-function endDrag() {
-  for (const [productId, state] of Object.entries(window.lightboxState || {})) {
-    state.isDragging = false;
-  }
-}
+      bullets.forEach((bullet, index) => {
+        bullet.classList.toggle('product-gallery__bullet--active', index === currentIndex);
+      });
+
+    }
+  
+    function goToSlide(domIndex) {
+      const bounded = Math.max(0, Math.min(domIndex, slides.length - 1));
+      const target = clampToVisibleOrNearest(bounded);
+      if (target == null) return;
+      currentIndex = target;
+      updateSlider();
+    }
+  
+    function nextSlide() {
+      const next = nextVisibleFrom(currentIndex);
+      if (next == null) return;
+      currentIndex = next;
+      updateSlider();
+    }
+  
+    function prevSlide() {
+      const prev = prevVisibleFrom(currentIndex);
+      if (prev == null) return;
+      currentIndex = prev;
+      updateSlider();
+    }
+  
+    bullets.forEach((bullet, index) => {
+      bullet.addEventListener('click', () => goToSlide(index));
+    });
+  
+    if (nextBtn) nextBtn.addEventListener('click', nextSlide);
+    if (prevBtn) prevBtn.addEventListener('click', prevSlide);
+  
+    let touchStartX = 0;
+    track.addEventListener('touchstart', function(e) {
+      touchStartX = e.changedTouches[0].screenX;
+    });
+  
+    track.addEventListener('touchend', function(e) {
+      const diff = touchStartX - e.changedTouches[0].screenX;
+      if (Math.abs(diff) > 50) (diff > 0 ? nextSlide() : prevSlide());
+    });
+  
+    document.addEventListener('keydown', function(e) {
+      if (gallery.contains(e.target)) {
+        if (e.key === 'ArrowLeft')  prevSlide();
+        if (e.key === 'ArrowRight') nextSlide();
+      }
+    });
+  
+
+    window.updateMobileProductGallery = function() {
+      const snapped = clampToVisibleOrNearest(currentIndex);
+      if (snapped == null) return; 
+      currentIndex = snapped;
+      updateSlider();
+    };
+
+    document.addEventListener("custom:gallery:edited", () => {
+      window.updateMobileProductGallery();
+    })
+  
+    const initIdx = clampToVisibleOrNearest(0);
+    if (initIdx != null) currentIndex = initIdx;
+    updateSlider();
+  
+    if (window.Shopify && window.Shopify.loadFeatures) {
+      window.Shopify.loadFeatures([{ name: 'model-viewer-ui', version: '1.0' }]);
+    }
+  });
 </script>
 
 <style>

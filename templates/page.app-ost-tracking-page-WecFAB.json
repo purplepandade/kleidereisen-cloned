@@ -13,7 +13,7 @@
       "type": "apps",
       "blocks": {
         "order_status_tracker_search_bar_kbnUwH": {
-          "type": "shopify:\/\/apps\/order-status-tracker\/blocks\/search-bar\/66c7eba3-dd2f-4580-9aa0-f17552f0b971",
+          "type": "shopify://apps/order-status-tracker/blocks/search-bar/66c7eba3-dd2f-4580-9aa0-f17552f0b971",
           "settings": {
             "searchMode": "orderNumberEmail",
             "searchTitle": "Deine Bestellung Live verfolgen:",
@@ -34,7 +34,7 @@
           }
         },
         "order_status_tracker_ost_empty_space_QRtcAt": {
-          "type": "shopify:\/\/apps\/order-status-tracker\/blocks\/ost-empty-space\/66c7eba3-dd2f-4580-9aa0-f17552f0b971",
+          "type": "shopify://apps/order-status-tracker/blocks/ost-empty-space/66c7eba3-dd2f-4580-9aa0-f17552f0b971",
           "settings": {
             "desktop_height": 40,
             "mobile_height": 28
@@ -56,7 +56,7 @@
       "type": "apps",
       "blocks": {
         "order_status_tracker_cross_sells_pmrKVx": {
-          "type": "shopify:\/\/apps\/order-status-tracker\/blocks\/cross-sells\/66c7eba3-dd2f-4580-9aa0-f17552f0b971",
+          "type": "shopify://apps/order-status-tracker/blocks/cross-sells/66c7eba3-dd2f-4580-9aa0-f17552f0b971",
           "disabled": true,
           "settings": {
             "header": "",
@@ -68,11 +68,8 @@
             "pickLink": "",
             "layout": "slider",
             "numOfItems": 20,
-            "imageAction": "view_item",
             "rightToLeft": false,
             "textColor": "#000000",
-            "viewAllColor": "#00C864",
-            "viewAllHoverColor": "#008040",
             "cssStyle": ""
           }
         }
