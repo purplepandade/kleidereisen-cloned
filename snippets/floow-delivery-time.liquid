@@ -1,0 +1,362 @@
+{% comment %}
+  renders the delivery time text
+  !!!Make sure to include this in the sections rendering the snippet:
+  {% if ss.show_delivery_time %}
+    {% render 'floow-delivery-time', si: section.id, ss: section.settings %}
+  {% endif %}
+
+  {
+    "type": "checkbox",
+    "id": "show_only_in_editor",
+    "label": "Show Only In Editor"
+  },
+  {
+    "type": "header",
+    "content": "Sold Out Settings"
+  },
+  {
+    "type": "text",
+    "id": "sold_out_metafield",
+    "label": "Sold Out metafield",
+    "default": "delivery_time_sold_out_text"
+  },
+  {
+    "type": "header",
+    "content": "Low Inventory Settings"
+  },
+  {
+    "type": "number",
+    "id": "inventory_quantity_threshold",
+    "label": "Inventory Quantity Threshold",
+    "default": 100,
+    "info": "It will be checked whether the inventory quantity of the selected variant is between 0 and the provided number."
+  },
+  {
+    "type": "color",
+    "id": "low_inventory_color",
+    "label": "Low Inventory Remaining Time Color",
+    "default": "#FF0000"
+  },
+  {
+    "type": "inline_richtext",
+    "label": "Low Inventory Text",
+    "id": "low_inventory_text",
+    "default": "Lieferung am <strong>delivery_date</strong>, wenn Bestellung innerhalb remaining_time. Nur noch wenige Produkte von der ausgewählten Variante verfügbar!",
+    "info": "Type delivery_date to display the day of delivery. Type remaining_time to display the time which is left for delivery to arrive on the delivery day. Type time to display the time of shipment."
+  },
+  {
+    "type": "header",
+    "content": "Oversell Allowed Settings",
+    "info": "This applies to product variants which have an inventory quantity of or below 0 and are allowed to be oversold."
+  },
+  {
+    "type": "color",
+    "id": "oversold_color",
+    "label": "Oversold Remaining Time Color",
+    "default": "#FF0000"
+  },
+  {
+    "type": "inline_richtext",
+    "label": "Oversold Text",
+    "id": "oversold_text",
+    "default": "Lieferung am <strong>delivery_date</strong>, wenn Bestellung innerhalb remaining_time.",
+    "info": "Type delivery_date to display the day of delivery. Type remaining_time to display the time which is left for delivery to arrive on the delivery day. Type time to display the time of shipment."
+  },
+  {
+    "type": "header",
+    "content": "Delivery Settings"
+  },
+  {
+    "type": "checkbox",
+    "id": "allow_saturday_delivery",
+    "label": "Lieferungen am Samstag erlauben",
+    "default": true
+  },
+  {
+    "type": "text",
+    "id": "least_days",
+    "label": "Least days to deliver the product",
+    "default": "2"
+  },
+  {
+    "type": "text",
+    "id": "least_days_metafield",
+    "label": "Least days metafield",
+    "default": "least_days_to_deliver",
+    "visible_if": "{{ section.settings.least_days == blank }}"
+  },
+  {
+    "type": "text",
+    "id": "most_days",
+    "label": "Most days to deliver the product",
+    "default": "5"
+  },
+  {
+    "type": "text",
+    "id": "most_days_metafield",
+    "label": "Most days metafield",
+    "default": "most_days_to_deliver",
+    "visible_if": "{{ section.settings.most_days == blank }}"
+  },
+  {
+    "type": "inline_richtext",
+    "label": "Text",
+    "id": "text",
+    "default": "Lieferung am <strong>delivery_date</strong>, wenn Bestellung innerhalb remaining_time. Der Versand erfolgt werktags um time Uhr.",
+    "info": "Type delivery_date to display the day of delivery. Type remaining_time to display the time which is left for delivery to arrive on the delivery day. Type time to display the time of shipment."
+  },
+  {
+    "type": "header",
+    "content": "Url Settings"
+  },
+  {
+    "type": "url",
+    "id": "url",
+    "label": "Url for Details Text"
+  },
+  {
+    "type": "text",
+    "id": "url_text",
+    "default": "Details",
+    "label": "Text for Url"
+  },
+  {
+    "type": "range",
+    "id": "time_hours",
+    "label": "Time Hours for calculating delivery",
+    "default": 11,
+    "step": 1,
+    "min": 0,
+    "max": 23,
+    "unit": "h"
+  },
+  {
+    "type": "range",
+    "id": "time_min",
+    "label": "Time Minutes for calculating delivery",
+    "default": 0,
+    "step": 1,
+    "min": 0,
+    "max": 59,
+    "unit": "min"
+  },
+  {
+    "type": "color",
+    "id": "remaining_time_color",
+    "label": "Remaining Time Color",
+    "default": "#308d2a"
+  },
+  {
+    "type": "color",
+    "id": "url_color",
+    "label": "Url Color",
+    "default": "#587aa7"
+  },
+  {
+    "type": "range",
+    "id": "font_size",
+    "label": "Font Size",
+    "unit": "px",
+    "default": 14,
+    "step": 1,
+    "min": 0,
+    "max": 30
+  }
+{% endcomment %}
+
+<div class="floow-delivery-date-{{ si }}">
+  <p class="text-{{ si }}"></p>
+</div>
+
+<style>
+  .text-{{ si }} {
+    font-size: {{ ss.font_size }}px;
+    text-align: {{ ss.text_alignment }};
+    margin: 0;
+  }
+  .url-{{ si }} {
+    color: {{ ss.url_color }};
+    text-decoration: underline;
+  }
+</style>
+
+<script>
+(function() {
+  const originalText = '{{ ss.text }}';
+  const hours = {{ ss.time_hours }};
+  const mins = {{ ss.time_min }};
+  const normalColor = '{{ ss.remaining_time_color }}';
+  const allowSaturdayDelivery = {{ ss.allow_saturday_delivery }};
+  const lowInventoryColor = '{{ ss.low_inventory_color }}';
+  const lowInventoryText = '{{ ss.low_inventory_text }}';
+  const inventoryThreshold = {{ ss.inventory_quantity_threshold }};
+  const oversoldText = '{{ ss.oversold_text }}';
+  const oversoldColor = '{{ ss.oversold_color }}';
+  const HOLIDAYS = [
+    '01-01', // Neujahr
+    '05-01', // Tag der Arbeit
+    '10-03', // Tag der Deutschen Einheit
+    '12-25', // 1. Weihnachtstag
+    '12-26'  // 2. Weihnachtstag
+  ];
+  let variant = {{ product.selected_or_first_available_variant | json }};
+  const variantMap = [
+    {%- for v in product.variants -%}
+      {
+        "id": {{ v.id }},
+        "inventory_quantity": {{ v.inventory_quantity | default: 0 }},
+        "inventory_policy": {{ v.inventory_policy | json }},
+        "available": {{ v.available | json }},
+        "sold_out_text": '{{ v.metafields.custom[ss.sold_out_metafield] }}'
+      }{%- unless forloop.last -%},{%- endunless -%}
+    {%- endfor -%}
+  ];
+  {% if ss.least_days != blank %}
+    {% assign least_days = ss.least_days %}
+  {% else %}
+    {% for metafield in product.metafields.custom %}
+      {% if metafield.first == ss.least_days_metafield %}
+        {% assign least_days = metafield.last.value %}
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+  {% if ss.most_days != blank %}
+    {% assign most_days = ss.most_days %}
+  {% else %}
+    {% for metafield in product.metafields.custom %}
+      {% if metafield.first == ss.most_days_metafield %}
+        {% assign most_days = metafield.last.value %}
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+  
+  document.addEventListener('DOMContentLoaded', initializeText);
+  document.addEventListener('shopify:section:load', initializeText);
+
+  document.addEventListener('variant:change', (event) => {
+    variant = event.detail.variant;
+    initializeText();
+  });
+
+  function isSoldOutAndOversellAllowed(variantId) {
+    const v = variantMap.find(x => x.id == variantId);
+    return v.inventory_quantity <= 0 && v.inventory_policy == 'continue';
+  }
+
+  function getInventoryQuantityForVariantId(variantId) {
+    const v = variantMap.find(v => String(v.id) === String(variantId));
+    return v.inventory_quantity;
+  }
+
+  function getSoldOutText(variantId) {
+    const v = variantMap.find(x => x.id == variantId);
+    return v.sold_out_text;
+  }
+
+  function formatDate(date) {
+    return date.toLocaleDateString(undefined, {
+      day: 'numeric',
+      month: 'long'
+    });
+  }
+
+  function isHoliday(date) {
+    const monthDay = ('0' + (date.getMonth() + 1)).slice(-2) + '-' + ('0' + date.getDate()).slice(-2);
+    const fullDate = date.toISOString().split('T')[0];
+    return HOLIDAYS.includes(monthDay) || HOLIDAYS.includes(fullDate);
+  }
+
+  //Bestellungen sollen von Montag-Freitag möglich sein und nicht an Feiertagen
+  function isOrderBlockedDay(date) {
+    const day = date.getDay();
+    return day === 0 || day === 6 || isHoliday(date);
+  }
+
+  //Lieferungen sollen von Montag-Freitag/Samstag möglich sein und nicht an Feiertagen
+  function isValidDeliveryDay(date) {
+    const day = date.getDay(); // 0 = Sonntag, 6 = Samstag
+    if (isHoliday(date)) return false;
+    if (day === 0) return false; // niemals Sonntag
+    if (day === 6) return allowSaturdayDelivery; // Samstag nur wenn erlaubt
+    return true; // Montag–Freitag
+  }
+
+  function addDeliveryDays(startDate, daysToAdd) {
+    let currentDate = new Date(startDate);
+    let addedDays = 0;
+  
+    while (addedDays < daysToAdd) {
+      currentDate.setDate(currentDate.getDate() + 1);
+      if (isValidDeliveryDay(currentDate)) {
+        addedDays++;
+      }
+    }
+  
+    return currentDate;
+  }
+
+  function initializeText() {
+    const textEl = document.querySelector('.text-{{ si }}');
+  
+    function updateCountdown() {
+      const now = new Date();
+      const cutoff = new Date();
+      cutoff.setHours(hours, mins, 0, 0);
+  
+      let effectiveOrderDate = new Date(now);
+
+      if (now > cutoff) {
+        effectiveOrderDate.setDate(effectiveOrderDate.getDate() + 1);
+      }
+      
+      // Bestellung nur Mo–Fr möglich
+      while (isOrderBlockedDay(effectiveOrderDate)) {
+        effectiveOrderDate.setDate(effectiveOrderDate.getDate() + 1);
+        effectiveOrderDate.setHours(0, 0, 0, 0);
+      }
+  
+      let deliveryDaysEarliest = {{ least_days }};
+      let deliveryDaysLatest = {{ most_days }};
+  
+      const deliveryStartDate = addDeliveryDays(effectiveOrderDate, deliveryDaysEarliest);
+      const deliveryEndDate = addDeliveryDays(effectiveOrderDate, deliveryDaysLatest);
+  
+      let deliveryText = formatDate(deliveryStartDate);
+      if (deliveryDaysEarliest !== deliveryDaysLatest) {
+        deliveryText += ' - ' + formatDate(deliveryEndDate);
+      }
+  
+      const timeDiff = effectiveOrderDate.setHours(hours, mins, 0, 0) - now;
+      const remainingHours = Math.floor((timeDiff / (1000 * 60 * 60)) % 24);
+      const remainingMinutes = Math.floor((timeDiff / (1000 * 60)) % 60);
+      let color;
+      let newText;
+      if (variant && isSoldOutAndOversellAllowed(variant.id)) {
+        color = oversoldColor;
+        newText = oversoldText;
+      } else if (variant && (getInventoryQuantityForVariantId(variant.id) < inventoryThreshold && getInventoryQuantityForVariantId(variant.id) > 0)) {
+        color = lowInventoryColor;
+        newText = lowInventoryText;
+      } else if (variant && !variant.available) {
+        newText = getSoldOutText(variant.id);
+      } else {
+        color = normalColor;
+        newText = originalText;
+      }
+      const remainingTimeHTML = `<span style="color: ${color}">${remainingHours} Stdn. ${remainingMinutes} Min.</span>`;
+      const timeString = `${hours}:${String(mins).padStart(2, '0')}`;
+  
+      let text = newText
+        .replace(/delivery_date/gi, deliveryText)
+        .replace(/remaining_time/gi, remainingTimeHTML)
+        .replace(/time/gi, timeString);
+  
+      text += ` <a href="{{ ss.url }}" class="url-{{ si }}">{{ ss.url_text }}</a>`;
+      textEl.innerHTML = text;
+    }
+  
+    updateCountdown();
+    setInterval(updateCountdown, 10000);
+  }
+})();
+</script>

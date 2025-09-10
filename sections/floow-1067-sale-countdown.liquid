@@ -1,0 +1,199 @@
+{% assign ss = section.settings %}
+{% assign si = section.id %}
+{% assign current_date = 'now' | date: '%Y-%m-%d' %}
+
+<div class="content-wrapper-{{ si }}">
+  <p class="sale-text-{{ si }}">{{ ss.sale_text }}</p>
+  <div class="countdown-container-{{ si }}">
+    <div class="countdown-box-{{ si }}">
+      <p id="hours-{{ si }}" class="countdown-number-{{ si }}">00</p>
+      <p class="countdown-unit-{{ si }}">hrs</p>
+    </div>
+    <div class="countdown-box-{{ si }}">
+      <p id="min-{{ si }}" class="countdown-number-{{ si }}">00</p>
+      <p class="countdown-unit-{{ si }}">min</p>
+    </div>
+    <div class="countdown-box-{{ si }}">
+      <p id="sec-{{ si }}" class="countdown-number-{{ si }}">00</p>
+      <p class="countdown-unit-{{ si }}">sec</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const targetDate = new Date('{{ ss.countdown_date }}').getTime();
+
+  const countdownInterval = setInterval(function () {
+    const now = new Date().getTime();
+    const timeDifference = targetDate - now;
+
+    // Calculate days, hours, minutes, and seconds
+    const days = Math.floor(timeDifference / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((timeDifference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((timeDifference % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((timeDifference % (1000 * 60)) / 1000);
+
+    // Total hours (days converted to hours plus remaining hours)
+    const totalHours = days * 24 + hours;
+
+    // Update the countdown display with padded numbers
+    document.getElementById('hours-{{ si }}').textContent = String(totalHours).padStart(2, '0');
+    document.getElementById('min-{{ si }}').textContent = String(minutes).padStart(2, '0');
+    document.getElementById('sec-{{ si }}').textContent = String(seconds).padStart(2, '0');
+
+    // If the countdown is finished, hide the section
+    if (timeDifference < 0) {
+      clearInterval(countdownInterval);
+      document.getElementById('shopify-section-{{ si }}').style.display = 'none';
+    }
+  }, 1000);
+
+  document.addEventListener("DOMContentLoaded", (event) => {
+    document.querySelector("[data-section-id='header']").style.top =  {{ ss.section_height }} + 'px';
+  });
+</script>
+
+<style>
+  .content-wrapper-{{ si }} {
+    {%- if ss.countdown_date < current_date -%}
+        display: none;
+    {%- endif -%}
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    height: {{ ss.section_height }}px;
+    @media (max-width: 800px) {
+        height: {{ ss.section_height_mobile }}px;
+    }
+    background: linear-gradient(45deg, {{ ss.bg_color_left }}, {{ ss.bg_color_right }});
+    width: 100%;
+    position: fixed;
+    top: 0;
+    z-index: 1000 !important;
+  }
+  .sale-text-{{ si }} {
+    color: {{ ss.font_color }};
+    margin: 0;
+    font-weight: bold;
+    font-size: {{ ss.font_size }}px;
+    @media (max-width: 800px) {
+        font-size: {{ ss.font_size_mobile }}px;
+    }
+  }
+  .countdown-container-{{ si }} {
+    display: flex;
+    gap: 5px;
+  }
+  .countdown-box-{{ si }} {
+    display: flex;
+    background-color: white;
+    border-radius: {{ ss.countdown_box_border_radius }}px;
+    padding: 0 5px;
+
+    p {
+        margin: 0;
+        color: {{ ss.bg_color_left }};
+    }
+  }
+  .countdown-number-{{ si }} {
+    font-weight: bold;
+    font-size: {{ ss.font_size }}px;
+    @media (max-width: 800px) {
+        font-size: {{ ss.font_size_mobile }}px;
+    }
+  }
+  .countdown-unit-{{ si }} {
+    font-size: {{ ss.font_size | minus: 3 }}px;
+    @media (max-width: 800px) {
+        font-size: {{ ss.font_size_mobile | minus: 3 }}px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Floow Sale Countdown",
+  "presets": [{ "name": "Floow Sale Countdown" }],
+  "settings": [
+    {
+      "type": "text",
+      "id": "countdown_date",
+      "label": "Countdown-Datum",
+      "info": "Example: November 11, 2024 16:39:00",
+      "default": "November 29, 2024 00:00:00"
+    },
+    {
+      "type": "color",
+      "id": "font_color",
+      "label": "Font Color"
+    },
+    {
+      "type": "color",
+      "id": "bg_color_left",
+      "label": "Background Color (Top Left Corner)"
+    },
+    {
+      "type": "color",
+      "id": "bg_color_right",
+      "label": "Background Color (Bottom Right Corner)"
+    },
+    {
+      "type": "text",
+      "id": "sale_text",
+      "label": "Sale Text",
+      "default": "Black Friday Deals end in: "
+    },
+    {
+      "type": "range",
+      "id": "section_height",
+      "label": "Section Height",
+      "min": 10,
+      "max": 200,
+      "default": 60,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "section_height_mobile",
+      "label": "Section Height Mobile",
+      "min": 10,
+      "max": 200,
+      "default": 60,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "label": "Font Size",
+      "min": 5,
+      "max": 70,
+      "default": 20,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "font_size_mobile",
+      "label": "Font Size Mobile",
+      "min": 5,
+      "max": 60,
+      "default": 15,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "countdown_box_border_radius",
+      "label": "Countdown Box Border Radius",
+      "min": 0,
+      "max": 40,
+      "default": 3,
+      "step": 1,
+      "unit": "px"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,249 @@
+<div id="lb-pdp-buybox-shop-benefits" style="display: none; height: 0px; overflow: hidden;">
+<div class="lb-pdp-shop-benefits-2">
+{% for block in section.blocks %}
+<div>
+<img src="{{ block.settings.icon | img_url: '50x' }}">
+<p>{{ block.settings.text }}</p>
+</div>
+{% endfor %}
+</div> 
+<style>
+.lb-pdp-shop-benefits-2 {
+margin: {{ section.settings.margintop }}px 0px {{ section.settings.marginbottom }}px 0px!important; /* Abstand Oben, Rechts, Unten, Links */
+overflow: hidden;
+{% if section.settings.itemsinrow == 1 %}
+padding: {{ section.settings.padding }}px;
+border: {{ section.settings.bordersize }} solid #BEBEBE; /* Randfarbe */
+background: {{ section.settings.backgroundcolor }}; /* Hintergrundfarbe */
+border-radius: {{ section.settings.border-radius }}px!important;
+{% endif %}
+}
+.lb-pdp-shop-benefits-2 div {
+{% unless section.settings.itemsinrow == 1 %}
+border: {{ section.settings.bordersize }} solid {{ section.settings.bordercolor }}; /* Randfarbe */
+background: {{ section.settings.backgroundcolor }}; /* Hintergrundfarbe */
+border-radius: {{ section.settings.border-radius }}px!important;
+padding: {{ section.settings.padding }}px;
+{% endunless %}
+{% if section.settings.alignment == 'left' %}
+display: flex;
+align-items: center;
+text-align: left;
+{% if section.settings.textalignment == 'left' %}
+justify-content: flex-start;
+text-align: left;
+{% else %}
+text-align: center;
+justify-content: center;
+{% endif %} 
+{% endif %}
+color: {{ section.settings.fontcolor }}; /* Schriftfarbe */
+{% if section.settings.itemsinrow == 1 %}
+width: 100%;
+margin: 0%;
+{% elsif section.settings.itemsinrow == 2 %}
+width: 49%;
+margin: 0.5%;
+{% elsif section.settings.itemsinrow == 3 %}
+width: 32.333%;
+margin: 0.5%;
+{% endif %}
+float: left;
+font-size: 12px;
+line-height: 14px; 
+}
+.lb-pdp-shop-benefits-2 div img {
+width: {{ section.settings.iconsize }}px;
+display: block; 
+{% if section.settings.alignment == 'left' %}
+margin: 0px 9px 0px 0px;
+{% else %}
+margin: 0px auto 4px auto;
+{% endif %}
+} 
+.lb-pdp-shop-benefits-2 p {
+margin: 0px!important;
+} 
+</style>
+</div>
+{% schema %}
+{
+  "name": "lb buybox shop benefits",
+  "settings": [
+   {
+      "type": "header",
+      "content": "Badge Abstände"
+    },
+    {
+      "type": "range",
+      "id": "margintop",
+      "min": -30,
+      "max": 30,
+      "default": 0,
+      "label": "Abstand Oben"
+    },
+    {
+      "type": "range",
+      "id": "marginbottom",
+      "min": -30,
+      "max": 30,
+      "default": 0,
+      "label": "Abstand Unten"
+    },
+    {
+      "type": "header",
+      "content": "."
+    },
+    {
+      "type": "header",
+      "content": "Badge Design"
+    },
+    {
+      "type": "range",
+      "id": "itemsinrow",
+      "label": "Items in row",
+      "default": 2,
+      "min": 1,
+      "max": 3,
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Ausrichtung",
+      "options": [
+        {
+          "value": "left",
+          "label": "Nebeneinander"
+        },
+        {
+          "value": "center",
+          "label": "Übereinander"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "textalignment",
+      "label": "Text Ausrichtung",
+      "options": [
+        {
+          "value": "left",
+          "label": "left"
+        },
+        {
+          "value": "center",
+          "label": "center"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "padding",
+      "label": "Innerer Abstand",
+      "default": 9,
+      "min": 0,
+      "max": 50,
+    },
+    {
+      "type": "color",
+      "id": "fontcolor",
+      "label": "Schriftfarbe",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "backgroundcolor",
+      "label": "Backgroundcolor",
+      "default": "#faf9f4"
+    },
+    {
+      "type": "color",
+      "id": "bordercolor",
+      "label": "Bordercolor",
+      "default": "#BEBEBE"
+    },
+    {
+      "type": "range",
+      "id": "border-radius",
+      "label": "Border radius",
+      "default": 6,
+      "min": 0,
+      "max": 50,
+    },
+    {
+      "type": "select",
+      "id": "bordersize",
+      "label": "Border size",
+      "options": [
+        {
+          "value": "0px",
+          "label": "0px"
+        },
+        {
+          "value": "1px",
+          "label": "1px"
+        },
+        {
+          "value": "2px",
+          "label": "2px"
+        },
+        {
+          "value": "3px",
+          "label": "3px"
+        }
+      ],
+      "default": "1px"
+    },
+    {
+      "type": "range",
+      "id": "iconsize",
+      "label": "Icon Größe",
+      "default": 20,
+      "min": 10,
+      "max": 50,
+    },
+  ],
+  "blocks": [
+    {
+      "name": "Benefit",
+      "type": "block",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "html",
+          "id": "text",
+          "info": "Erstelle Zeileinumbrüche mit <br> und fettgedrucktes mit <b>FETT</b>",
+          "default": "<b>Vorteil</b><br>Deines Shops",
+          "label": "Text"
+        }
+      ]
+    }
+  ], 
+  "presets": [
+    {
+      "name": "lb buybox shop benefits",
+      "settings": {},
+      "blocks": [
+        {
+          "type": "block",
+          "settings": {
+            "text": "<b>Kostenlose Lieferung</b><br> ab 50€"
+          }
+        },
+        {
+          "type": "block",
+          "settings": {
+            "text": "<b>60 Tage</b><br> Geld zurück"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

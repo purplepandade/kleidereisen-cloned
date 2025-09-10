@@ -1,1 +1,144 @@
-{"sections":{"566251d3-5046-4889-a005-86fd248f3f1f":{"type":"featured-collections","blocks":{"template--17939449741576__566251d3-5046-4889-a005-86fd248f3f1f-1681201033fe69e0d2-0":{"type":"collection","settings":{"collection":"diy","title":"ROHRMÖBEL"}}},"block_order":["template--17939449741576__566251d3-5046-4889-a005-86fd248f3f1f-1681201033fe69e0d2-0"],"settings":{}},"1decdbb0-8754-4226-8b52-860b3c2c7f0d":{"type":"image-with-text-block","disabled":true,"custom_css":[],"settings":{"image":"shopify:\/\/shop_images\/720_x_720_Pixel_fuer_Google.jpg"}},"2954c5c6-1f34-4739-88ac-e84d170755c0":{"type":"custom-liquid","custom_css":["ul {list-style: none;}"],"settings":{"liquid":"<div style=\"text-align:center\">\n<ul>\n  <li><i class=\"fa fa-check\" style= \"color:green\"><\/i> Einfache Montage <\/li>\n  <li> <i class=\"fa fa-check\" style= \"color:green\"><\/i>Aufbaufertige Lieferung <\/li>\n  <li><i class=\"fa fa-check\" style= \"color:green\"><\/i> Nachhaltig: Die stabilen Rohre halten ewig<\/li>\n<\/ul>\n<\/div>"}},"main":{"type":"main-article","settings":{"show_date":false,"show_category":false,"show_author":false,"show_share_buttons":true}},"1bd7c27e-8dae-4560-a73f-bedfc19522ac":{"type":"testimonials","blocks":{"template--17939449741576__1bd7c27e-8dae-4560-a73f-bedfc19522ac-168120259254126b2d-0":{"type":"testimonial","settings":{}},"template--17939449741576__1bd7c27e-8dae-4560-a73f-bedfc19522ac-168120259254126b2d-1":{"type":"testimonial","settings":{}},"template--17939449741576__1bd7c27e-8dae-4560-a73f-bedfc19522ac-168120259254126b2d-2":{"type":"testimonial","settings":{}}},"block_order":["template--17939449741576__1bd7c27e-8dae-4560-a73f-bedfc19522ac-168120259254126b2d-0","template--17939449741576__1bd7c27e-8dae-4560-a73f-bedfc19522ac-168120259254126b2d-1","template--17939449741576__1bd7c27e-8dae-4560-a73f-bedfc19522ac-168120259254126b2d-2"],"disabled":true,"settings":{"cycle_speed":5}},"c00a1b7b-1056-4359-8a01-6a38e174b1ee":{"type":"custom-liquid","disabled":true,"custom_css":["div.center {border-style: groove; padding: 20px; margin: auto;}"],"settings":{"liquid":"<p>\n<div class=\"center\">\n<i> Unsere Empfehlung um Keyword zu befestigen: <br>\n<ul>\n<li> Wand: Befestige Deine Rohrmöbel einfach mit unserem <a href=\"https:\/\/https:\/\/kleidereisen.de\/products\/flansch-schwarz\">Flansch<\/a> <\/li>\n<li> Boden: Du kannst Dir ganz einfach <a href=\"https:\/\/https:\/\/kleidereisen.de\/products\/flansch-schwarz\">Flansch<\/a>  <\/li>\n<li> Freistehend: <\/li>\n<\/ul>\n<\/i>\n\n<\/div>\n<\/p>"}},"2c20f3e9-0eea-4b59-b981-eb8e7ae7c2f6":{"type":"image-with-text-block","settings":{"image":"shopify:\/\/shop_images\/5C5C5C.png"}},"69024665-959a-462e-80b4-b8932535ea3b":{"type":"featured-collections","blocks":{"template--17939449741576__69024665-959a-462e-80b4-b8932535ea3b-1681202063aca16e10-0":{"type":"collection","settings":{"collection":"alle-kleiderstangen","title":"UNSERE KLEIDERSTANGEN"}}},"block_order":["template--17939449741576__69024665-959a-462e-80b4-b8932535ea3b-1681202063aca16e10-0"],"settings":{}},"168120217422e791eb":{"type":"apps","blocks":{"0c960a0f-4c0a-422a-aea4-203e036d22ce":{"type":"shopify:\/\/apps\/klaviyo-email-marketing-sms\/blocks\/form-embed-block\/2632fe16-c075-4321-a88b-50b567f42507","settings":{"formId":"<div class=\"klaviyo-form-RKEtRZ\"><<\/div>"}}},"block_order":["0c960a0f-4c0a-422a-aea4-203e036d22ce"],"settings":{}},"prev-next-blog-posts":{"type":"prev-next-blog-posts","settings":{}}},"order":["566251d3-5046-4889-a005-86fd248f3f1f","prev-next-blog-posts","1decdbb0-8754-4226-8b52-860b3c2c7f0d","2954c5c6-1f34-4739-88ac-e84d170755c0","main","1bd7c27e-8dae-4560-a73f-bedfc19522ac","c00a1b7b-1056-4359-8a01-6a38e174b1ee","2c20f3e9-0eea-4b59-b981-eb8e7ae7c2f6","69024665-959a-462e-80b4-b8932535ea3b","168120217422e791eb"]}
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "566251d3-5046-4889-a005-86fd248f3f1f": {
+      "type": "featured-collections",
+      "blocks": {
+        "template--17939449741576__566251d3-5046-4889-a005-86fd248f3f1f-1681201033fe69e0d2-0": {
+          "type": "collection",
+          "settings": {
+            "collection": "diy",
+            "title": "ROHRMÖBEL"
+          }
+        }
+      },
+      "block_order": [
+        "template--17939449741576__566251d3-5046-4889-a005-86fd248f3f1f-1681201033fe69e0d2-0"
+      ],
+      "settings": {}
+    },
+    "1decdbb0-8754-4226-8b52-860b3c2c7f0d": {
+      "type": "image-with-text-block",
+      "disabled": true,
+      "custom_css": [],
+      "settings": {
+        "image": "shopify:\/\/shop_images\/720_x_720_Pixel_fuer_Google.jpg"
+      }
+    },
+    "2954c5c6-1f34-4739-88ac-e84d170755c0": {
+      "type": "custom-liquid",
+      "custom_css": [
+        "ul {list-style: none;}"
+      ],
+      "settings": {
+        "liquid": "<div style=\"text-align:center\">\n<ul>\n  <li><i class=\"fa fa-check\" style= \"color:green\"><\/i> Einfache Montage <\/li>\n  <li> <i class=\"fa fa-check\" style= \"color:green\"><\/i>Aufbaufertige Lieferung <\/li>\n  <li><i class=\"fa fa-check\" style= \"color:green\"><\/i> Nachhaltig: Die stabilen Rohre halten ewig<\/li>\n<\/ul>\n<\/div>"
+      }
+    },
+    "main": {
+      "type": "main-article",
+      "settings": {
+        "show_date": false,
+        "show_category": false,
+        "show_author": false,
+        "show_share_buttons": true
+      }
+    },
+    "1bd7c27e-8dae-4560-a73f-bedfc19522ac": {
+      "type": "testimonials",
+      "blocks": {
+        "template--17939449741576__1bd7c27e-8dae-4560-a73f-bedfc19522ac-168120259254126b2d-0": {
+          "type": "testimonial",
+          "settings": {}
+        },
+        "template--17939449741576__1bd7c27e-8dae-4560-a73f-bedfc19522ac-168120259254126b2d-1": {
+          "type": "testimonial",
+          "settings": {}
+        },
+        "template--17939449741576__1bd7c27e-8dae-4560-a73f-bedfc19522ac-168120259254126b2d-2": {
+          "type": "testimonial",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "template--17939449741576__1bd7c27e-8dae-4560-a73f-bedfc19522ac-168120259254126b2d-0",
+        "template--17939449741576__1bd7c27e-8dae-4560-a73f-bedfc19522ac-168120259254126b2d-1",
+        "template--17939449741576__1bd7c27e-8dae-4560-a73f-bedfc19522ac-168120259254126b2d-2"
+      ],
+      "disabled": true,
+      "settings": {
+        "cycle_speed": 5
+      }
+    },
+    "c00a1b7b-1056-4359-8a01-6a38e174b1ee": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "custom_css": [
+        "div.center {border-style: groove; padding: 20px; margin: auto;}"
+      ],
+      "settings": {
+        "liquid": "<p>\n<div class=\"center\">\n<i> Unsere Empfehlung um Keyword zu befestigen: <br>\n<ul>\n<li> Wand: Befestige Deine Rohrmöbel einfach mit unserem <a href=\"https:\/\/https:\/\/kleidereisen.de\/products\/flansch-schwarz\">Flansch<\/a> <\/li>\n<li> Boden: Du kannst Dir ganz einfach <a href=\"https:\/\/https:\/\/kleidereisen.de\/products\/flansch-schwarz\">Flansch<\/a>  <\/li>\n<li> Freistehend: <\/li>\n<\/ul>\n<\/i>\n\n<\/div>\n<\/p>"
+      }
+    },
+    "2c20f3e9-0eea-4b59-b981-eb8e7ae7c2f6": {
+      "type": "image-with-text-block",
+      "settings": {
+        "image": "shopify:\/\/shop_images\/5C5C5C.png"
+      }
+    },
+    "69024665-959a-462e-80b4-b8932535ea3b": {
+      "type": "featured-collections",
+      "blocks": {
+        "template--17939449741576__69024665-959a-462e-80b4-b8932535ea3b-1681202063aca16e10-0": {
+          "type": "collection",
+          "settings": {
+            "collection": "kleiderstange",
+            "title": "UNSERE KLEIDERSTANGEN"
+          }
+        }
+      },
+      "block_order": [
+        "template--17939449741576__69024665-959a-462e-80b4-b8932535ea3b-1681202063aca16e10-0"
+      ],
+      "settings": {}
+    },
+    "168120217422e791eb": {
+      "type": "apps",
+      "blocks": {
+        "0c960a0f-4c0a-422a-aea4-203e036d22ce": {
+          "type": "shopify:\/\/apps\/klaviyo-email-marketing-sms\/blocks\/form-embed-block\/2632fe16-c075-4321-a88b-50b567f42507",
+          "settings": {
+            "formId": "<div class=\"klaviyo-form-RKEtRZ\"><<\/div>"
+          }
+        }
+      },
+      "block_order": [
+        "0c960a0f-4c0a-422a-aea4-203e036d22ce"
+      ],
+      "settings": {}
+    },
+    "prev-next-blog-posts": {
+      "type": "prev-next-blog-posts",
+      "settings": {}
+    }
+  },
+  "order": [
+    "566251d3-5046-4889-a005-86fd248f3f1f",
+    "prev-next-blog-posts",
+    "1decdbb0-8754-4226-8b52-860b3c2c7f0d",
+    "2954c5c6-1f34-4739-88ac-e84d170755c0",
+    "main",
+    "1bd7c27e-8dae-4560-a73f-bedfc19522ac",
+    "c00a1b7b-1056-4359-8a01-6a38e174b1ee",
+    "2c20f3e9-0eea-4b59-b981-eb8e7ae7c2f6",
+    "69024665-959a-462e-80b4-b8932535ea3b",
+    "168120217422e791eb"
+  ]
+}

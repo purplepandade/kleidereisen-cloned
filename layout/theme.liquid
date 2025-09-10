@@ -1,61 +1,7 @@
 <!doctype html>
 
-<html class="no-js" lang="{{ request.locale.iso_code }}" dir="{% render 'direction' %}">
+<html lang="{{ request.locale.iso_code }}" dir="{% render 'direction' %}">
   <head>
-    <!-- Google Tag Manager -->
-    <script>
-      (function (w, d, s, l, i) {
-        w[l] = w[l] || [];
-        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
-        var f = d.getElementsByTagName(s)[0],
-          j = d.createElement(s),
-          dl = l != 'dataLayer' ? '&l=' + l : '';
-        j.async = true;
-        j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
-        f.parentNode.insertBefore(j, f);
-      })(window, document, 'script', 'dataLayer', 'GTM-KJZGCPZ');
-    </script>
-    <!-- End Google Tag Manager -->
-
-    <!-- Start ProfitMetrics - GA4  - (v1) -->
-
-    <script>
-      function _pm_executeGtag() {
-        const scriptExists = document.querySelector('script[src^="https://www.googletagmanager.com/gtag/js?id="]');
-
-        if (scriptExists) {
-          window.dataLayer = window.dataLayer || [];
-          function gtag() {
-            dataLayer.push(arguments);
-          }
-
-          gtag('config', 'G-RXEJG4CF2R');
-          gtag('config', 'G-RV0571Q83L');
-        } else {
-          const script = document.createElement('script');
-          script.async = true;
-          script.id = 'profitmetrics-ga4-script-G-RXEJG4CF2R';
-          script.src = 'https://www.googletagmanager.com/gtag/js?id=G-RXEJG4CF2R';
-          document.head.appendChild(script);
-
-          script.addEventListener('load', function () {
-            window.dataLayer = window.dataLayer || [];
-            function gtag() {
-              dataLayer.push(arguments);
-            }
-
-            gtag('config', 'G-RXEJG4CF2R');
-            gtag('config', 'G-RV0571Q83L');
-          });
-        }
-      }
-
-      _pm_executeGtag();
-    </script>
-
-    <!-- End ProfitMetrics - GA4  - (v1) -->
-
-    {% render 'pandectes-rules' %}
     <meta charset="utf-8">
     <meta
       name="viewport"
@@ -102,16 +48,6 @@
       <script src="{{ 'vendor/qrcode.js' | shopify_asset_url }}" defer></script>
     {%- endif -%}
 
-    <script>
-      if (!(HTMLScriptElement.supports && HTMLScriptElement.supports('importmap'))) {
-        const importMapPolyfill = document.createElement('script');
-        importMapPolyfill.async = true;
-        importMapPolyfill.src = "{{ 'es-module-shims.min.js' | asset_url }}";
-
-        document.head.appendChild(importMapPolyfill);
-      }
-    </script>
-
     <script type="importmap">
       {%- comment -%}On Safari 16.3 and lower, a polyfill is used to load importmap{%- endcomment -%}
       {
@@ -130,33 +66,38 @@
     {{ content_for_header }}
 
     {{- 'theme.css' | asset_url | stylesheet_tag: preload: true -}}
-    {{- 'custom.css' | asset_url | stylesheet_tag: preload: true -}}
+    <!-- FLOOW CSS -->
+    <link rel="stylesheet" href="{{ 'floow.css' | asset_url }}">
+    <!-- FLOOW JS -->
+    <script src="{{ 'floow.js' | asset_url }}" defer="defer"></script>
 
-    <script type="text/javascript">
-      (function (c, l, a, r, i, t, y) {
-        c[a] =
-          c[a] ||
-          function () {
-            (c[a].q = c[a].q || []).push(arguments);
-          };
-        t = l.createElement(r);
-        t.async = 1;
-        t.src = 'https://www.clarity.ms/tag/' + i;
-        y = l.getElementsByTagName(r)[0];
-        y.parentNode.insertBefore(t, y);
-      })(window, document, 'clarity', 'script', 'm176j8pyoj');
-    </script>
+    <!-- Swiper -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    >
 
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+      integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    >
+
+    <!-- Bodymovin -->
     <script
-      async
-      data-environment="production"
-      src="https://js.klarna.com/web-sdk/v1/klarna.js"
-      data-client-id="fe6254cf-8195-5093-ad30-3755b72b2ec0"
+      src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"
+      integrity="sha512-jEnuDt6jfecCjthQAJ+ed0MTVA++5ZKmlUcmDGBv2vUI/REn6FuIdixLNnQT+vKusE2hhTk2is3cFvv5wA+Sgg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
     ></script>
 
-    <script src="https://www.paypal.com/sdk/js?client-id=AbFfPY7SJo6JthxLkjeV-8LQ00JVBJQPFn_qVVw5wg5WF-WFcWS4bd7O447hW2Id9AJ2jspKDdaimCse&currency=EUR&components=messages,buttons&enable-funding=paylater">
-    </script>
-
+    <!-- Ablyft -->
+    <script src="https://cdn.ablyft.com/s/70117262.js"></script>
   </head>
 
   {% liquid
@@ -169,25 +110,10 @@
     if settings.show_image_zoom_on_hover
       assign features_class = features_class | append: 'features--zoom-image '
     endif
-
-    if settings.show_page_transition
-      assign features_class = features_class | append: 'features--page-transition '
-    endif
   %}
 
   <body class="{{ features_class }} color-scheme color-scheme--{{ settings.default_color_scheme.id }}">
     {%- render 'shadow-dom-templates' -%}
-
-    <!-- Google Tag Manager (noscript) -->
-    <noscript
-      ><iframe
-        src="https://www.googletagmanager.com/ns.html?id=GTM-KJZGCPZ"
-        height="0"
-        width="0"
-        style="display:none;visibility:hidden"
-      ></iframe
-    ></noscript>
-    <!-- End Google Tag Manager (noscript) -->
 
     <loading-bar class="loading-bar" aria-hidden="true"></loading-bar>
     <a href="#main" allow-hash-change class="skip-to-content sr-only">
@@ -217,6 +143,10 @@
           moving it inside the main allows to have all the sections (including sections inside the footer group) to be
           consecutive, and hence having a cleaner margin collapsing management.
       {%- endcomment -%}
+
+      {% if request.page_type == 'product' %}
+        {% sections 'buy-box-group' %}
+      {% endif %}
       {%- if request.page_type != 'password' -%}
         {%- sections 'footer-group' -%}
       {%- endif -%}

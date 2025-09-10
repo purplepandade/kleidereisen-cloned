@@ -1,0 +1,216 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "slideshow_Mp6exC": {
+      "type": "slideshow",
+      "blocks": {
+        "image_jzPNeC": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Untitled_design_17.png",
+            "mobile_image": "shopify:\/\/shop_images\/Shopify_Karriere_Desktop_1200_x_1600_px.png",
+            "subheading": "Kleidereisen",
+            "title": "{{ page.title }}",
+            "mobile_text_position": "place-self-center text-center",
+            "desktop_text_position": "sm:place-self-center sm:text-center",
+            "content_max_width": 780,
+            "button_1_text": "",
+            "button_1_link": "",
+            "button_1_style": "solid",
+            "button_1_background": "#ffffff",
+            "button_1_text_color": "#000000",
+            "button_2_text": "",
+            "button_2_link": "",
+            "button_2_style": "outline",
+            "button_2_background": "#ffffff",
+            "button_2_text_color": "#000000",
+            "background": "",
+            "background_opacity": 50,
+            "text_color": "#ffffff",
+            "border_color": "",
+            "gradient_overlay": "linear-gradient(180deg, rgba(54, 54, 54, 0.2), rgba(4, 4, 4, 0.65) 100%)"
+          }
+        }
+      },
+      "block_order": [
+        "image_jzPNeC"
+      ],
+      "custom_css": [
+        ".h1 {font-size: 70px;}",
+        ".h6 {font-size: 25px;}"
+      ],
+      "settings": {
+        "allow_transparent_header": true,
+        "show_next_section_button": false,
+        "media_size": "auto",
+        "show_initial_transition": false,
+        "autoplay": true,
+        "autoplay_pause_on_video": true,
+        "cycle_speed": 5,
+        "background": "#000000",
+        "controls_color": "#ffffff"
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "",
+        "show_title": true,
+        "page_width": "xs"
+      }
+    },
+    "text_with_icons_4nR4n4": {
+      "type": "text-with-icons",
+      "blocks": {
+        "item_nTFmHb": {
+          "type": "item",
+          "settings": {
+            "icon": "picto-happy-face",
+            "custom_icon": "shopify:\/\/shop_images\/Homeoffice_Icon_3cb147c6-c107-4563-a888-b635b289cbe8.png",
+            "icon_width": 52,
+            "mobile_icon_width": 40,
+            "title": "<strong>100% Homeoffice<\/strong>",
+            "content": "<p>Wir sind alle überall in Deutschland verteilt. Dementsprechend ist Home Office bei uns Standard. Wir sehen uns aber wöchentlich bei unseren Team Calls. Hier darf Spaß auch nie zu kurz kommen.<\/p>"
+          }
+        },
+        "item_6Ng6fx": {
+          "type": "item",
+          "settings": {
+            "icon": "picto-customer-support",
+            "custom_icon": "shopify:\/\/shop_images\/Development_Icon_cc4d3b2b-4f9d-4313-b53c-c236be994055.png",
+            "icon_width": 52,
+            "mobile_icon_width": 40,
+            "title": "<strong>Entwicklung<\/strong>",
+            "content": "<p>Wir wünschen uns natürlich dass jeder mit seinen Aufgaben wächst und das ausübt was ihn begeistert. Falls Du hier mehr Erfahrungen sammeln möchtest ist das auf jeden Fall möglich.<\/p>"
+          }
+        },
+        "item_Q3MGi9": {
+          "type": "item",
+          "settings": {
+            "icon": "picto-shield",
+            "custom_icon": "shopify:\/\/shop_images\/Per_Du_Icon_9f6ed1dc-cf63-4491-93cc-b559087a05b1.png",
+            "icon_width": 52,
+            "mobile_icon_width": 40,
+            "title": "<strong>#gerneperDu<\/strong>",
+            "content": "<p>Als junges Unternehmen unterhalten wir uns alle auf einer Augenhöhe und lernen voneinander. Das fördern wir auch aktiv. Ganz nach dem Motto: fail, learn, improve<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "item_nTFmHb",
+        "item_6Ng6fx",
+        "item_Q3MGi9"
+      ],
+      "custom_css": [
+        ".h6 {font-size: 16px;}",
+        ".prose {font-size: 14px;}"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "separate_section_with_border": true,
+        "stack_on_mobile": false,
+        "icon_color": "",
+        "text_color": "",
+        "text_alignment": "center"
+      }
+    },
+    "16771472538ece2bd8": {
+      "type": "apps",
+      "blocks": {
+        "85c6c226-90f4-42c3-97d6-7970e7353a37": {
+          "type": "shopify:\/\/apps\/klaviyo-email-marketing-sms\/blocks\/form-embed-block\/2632fe16-c075-4321-a88b-50b567f42507",
+          "disabled": true,
+          "settings": {
+            "formId": "<div class=\"klaviyo-form-RKEtRZ\"><\/div>"
+          }
+        }
+      },
+      "block_order": [
+        "85c6c226-90f4-42c3-97d6-7970e7353a37"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": true,
+        "remove_vertical_spacing": false,
+        "remove_horizontal_spacing": false
+      }
+    },
+    "faq_WrAbRq": {
+      "type": "faq",
+      "blocks": {
+        "question_xh8xdh": {
+          "type": "question",
+          "settings": {
+            "question": "<strong>Email Marketing Manager-\/in (m\/w\/d) (Minijob)<\/strong>",
+            "answer": "<h4><strong>Deine Aufgaben:<\/strong><\/h4><ul><li><strong>Strategische Planung und Umsetzung:<\/strong> Entwicklung und Umsetzung von zielgruppenspezifischen Email-Marketing-Kampagnen.<\/li><li><strong>Personalisierung & Segmentierung:<\/strong> Erstellung von personalisierten Inhalten und Kampagnen basierend auf Kundendaten, Segmentierung und Verhaltensanalysen.<\/li><li><strong>Automatisierung:<\/strong> Aufbau und Optimierung von automatisierten Customer Journeys (Email-Flows) sowie deren kontinuierlicher Optimierung.<\/li><li><strong>Analyse und Optimierung:<\/strong> Monitoring von KPIs (z. B. Open Rate, Click-Through-Rate, Conversion) und kontinuierliche Optimierung der Kampagnen- und Flow Leistung.<\/li><li><strong>Kollaboration:<\/strong> Enge Zusammenarbeit mit dem-Marketing-Team, um konsistente Markenbotschaften zu gewährleisten.<\/li><li><strong>Compliance:<\/strong> Sicherstellung der DSGVO-Konformität und Beachtung von Best Practices im E-Mail-Marketing.<\/li><li><strong>Wachstum: <\/strong>Stetige Optimierung der Signup Formsfür einen anhalten Anstieg der Newsletter Liste. Entwicklung eigener Automatisierungsideen für weitere personalisierte Email Flows.<\/li><\/ul><h4><strong>Dein Profil:<\/strong><\/h4><ul><li>Kreativität und ein Gespür für ansprechende Texte und Designs.<\/li><li>Kenntnisse in Designprogrammen wie Lightroom und Canva sind vorteilhaft.<\/li><li>Kommunikationsfähigkeit, Eigeninitiative und eine strukturierte Arbeitsweise.<\/li><li>Interesse mit den eigenen Aufgaben zu wachsen und eigenständige Ideenfindung.<\/li><li>Ausgeprägte Analytische Fähigkeiten und ein sicherer sowie strukturierter Umgang mit Daten (z.B. A\/B Testing, Google Analytics)<\/li><li>Erfahrung im Umgang mit Email Programmen (Klaviyo, Mailchimp) sind vorteilhaft.<\/li><\/ul><h4><strong>Was wir bieten:<\/strong><\/h4><ul><li>Eine Abwechslungsreiche und verantwortungsvolle Position in einem jungen dynamischen Startup.<\/li><li>Viel eigenen Gestaltungsspielraum in der Umsetzung deiner Arbeit.<\/li><li>Flache Hierarchie und die Möglichkeit eigene Ideen und Konzepte mit einzubringen.<\/li><li>Flexible Arbeitszeiten und 100% Homeoffice.<\/li><li>Deine eigene Kleiderstange :)<\/li><\/ul>"
+          }
+        },
+        "question_7d4Vne": {
+          "type": "question",
+          "settings": {
+            "question": "<strong>Initiativbewerbung (m\/w\/d)<\/strong>",
+            "answer": "<p>Auch wenn wir derzeit nicht deine Traumstelle anbieten nehmen wir gerne Intiativbewerbungen entgegen.<\/p><p>In deiner Bewerbung ist es wichtig, dass Du deinen gewünschten Tätigkeitsbereich genauestens beschreibst. Damit können wir schneller überprüfen ob wir in diesem Bereich Verstärkung benötigen würden. Deine Bewerbung sollte zusätzlich beinhalten warum Du eine Bereicherung für das Team und Kleidereisen wärst und welche Erfahrungen Du mitbringst.<\/p><p>Bitte hab Verständnis wenn wir bei einer Initiativbewerbung etwas länger zum Antworten benötigen. Wir freuen uns dennoch über jede Bewerbung und darauf dich besser kennenlernen zu dürfen.<\/p><p>Bitte teile uns zusätzlich dein gewünschtes Startdatum und deine Gehaltsvorstellungen für das benannte Tätigkeitsfeld mit.<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_xh8xdh",
+        "question_7d4Vne"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": true,
+        "show_categories": false,
+        "subheading": "",
+        "title": "<strong>Unsere offenen Stellen:<\/strong>",
+        "content": "<p>Hier veröffentlichen wir regelmäßig offene Stellenangebote. Schaue gerne regelmäßig hier vorbei wenn Du Interesse daran hast bei uns im Team zu arbeiten.<\/p>"
+      }
+    },
+    "rich_text_ajnehM": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_T97Cmb": {
+          "type": "heading",
+          "settings": {
+            "text": "Wie gehts es jetzt weiter?",
+            "heading_tag": "h1"
+          }
+        },
+        "richtext_fkt6rD": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>Sollte eine Stelle dabei sein, welche Dir gefällt, schicke uns gerne deine Bewerbungsunterlagen sowie deinen Lebenslauf an <strong>info@kleidereisen.de<\/strong>.<\/p><p>Wir freuen uns darauf dich kennenzulernen!<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_T97Cmb",
+        "richtext_fkt6rD"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": true,
+        "content_width": "sm",
+        "text_position": "center",
+        "remove_vertical_spacing": false
+      }
+    }
+  },
+  "order": [
+    "slideshow_Mp6exC",
+    "main",
+    "text_with_icons_4nR4n4",
+    "16771472538ece2bd8",
+    "faq_WrAbRq",
+    "rich_text_ajnehM"
+  ]
+}

@@ -1,0 +1,28 @@
+    <script>
+  function floowAnimation() {
+    // Function to track the element's position
+    function trackElement(element) {
+      const elPos = element.getBoundingClientRect();
+      if (elPos.top < window.innerHeight * 0.8 && elPos.top > 100 ) { // replace the 100 with the value of the header height
+        element.classList.add("floow-animated");
+      }
+    }
+
+    // Track all elements with the class "floow-animation" initially
+    document.querySelectorAll(".floow-animation").forEach((element) => {
+      trackElement(element);
+    });
+
+    // Add a scroll event listener to track the element's position on scroll
+    document.addEventListener("scroll", () => {
+      document.querySelectorAll(".floow-animation").forEach((element) => {
+        trackElement(element);
+      });
+    });
+  }
+      setTimeout(floowAnimation, 500)
+
+      
+
+  // document.addEventListener("DOMContentLoaded", floowAnimation);
+</script>

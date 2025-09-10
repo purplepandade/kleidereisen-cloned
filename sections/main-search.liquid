@@ -116,7 +116,7 @@
                                   <x-listbox class="popover__value-list">
                                     {%- for sort_option in search.sort_options -%}
                                       {%- if sort_option.name != blank -%}
-                                        <button type="button" class="popover-listbox__option group" role="option" value="{{ sort_option.value }}" {% if sort_option.value == selected_sort_by_value %}aria-selected="true"{% endif %}>
+                                        <button type="button" class="popover__value-option group" role="option" value="{{ sort_option.value }}" {% if sort_option.value == selected_sort_by_value %}aria-selected="true"{% endif %}>
                                           <span class="reversed-link">{{ sort_option.name }}</span>
                                         </button>
                                       {%- endif -%}
@@ -138,7 +138,10 @@
 
                             <div slot="footer">
                               {%- assign button_content = 'collection.faceting.apply_filters' | t -%}
-                              {%- render 'button', type: 'button', content: button_content, stretch: true, is: 'dialog-close-button' -%}
+
+                              <dialog-close-button class="contents">
+                                {%- render 'button', type: 'button', content: button_content, stretch: true -%}
+                              </dialog-close-button>
                             </div>
                           </facets-drawer>
 
@@ -149,13 +152,15 @@
 
                         {%- if search.results_count == 0 -%}
                           <div class="empty-state">
-                            <div class="prose">
+                            <div class="v-stack gap-4">
                               <p>{{ 'collection.faceting.no_results' | t }}</p>
 
                               {%- assign button_content = 'collection.faceting.clear_filters' | t -%}
                               {%- capture clean_search_url -%}{{ routes.search_url }}?q={{ search.terms }}{%- endcapture -%}
 
-                              {%- render 'button', href: clean_search_url, is: 'facet-link', content: button_content -%}
+                              <facet-link>
+                                {%- render 'button', href: clean_search_url, content: button_content -%}
+                              </facet-link>
                             </div>
                           </div>
                         {%- else -%}
@@ -164,7 +169,10 @@
 
                             <product-list id="product-list-{{ section.id }}" class="product-list">
                               {%- for product in product_results -%}
-                                {%- render 'product-card', product: product, stacked: true, reveal: settings.stagger_products_apparition -%}
+                                {% if product.tags contains 'hidden' %}
+                    {% continue %}
+                  {% endif %}
+                                {%- render 'product-card', product: product, stacked: true, reveal: settings.stagger_products_apparition, position: forloop.index -%}
                               {%- endfor -%}
                             </product-list>
 
@@ -184,7 +192,7 @@
                       {%- capture sizes -%}(max-width: 699px) 95vw, (max-width: 1149px) calc(100vw / 2), calc((80rem - (5rem * (3 - 1) / 3){%- endcapture -%}
 
                       {%- for article in article_results -%}
-                        {%- render 'blog-post-card', article: article, show_category: section.settings.show_category, show_excerpt: section.settings.show_excerpt, show_read_more: section.settings.show_read_more, sizes: sizes -%}
+                        {%- render 'blog-post-card', article: article, show_category: section.settings.show_category, show_excerpt: section.settings.show_excerpt, show_read_more: section.settings.show_read_more, sizes: sizes, position: forloop.index -%}
                       {%- endfor -%}
                     </blog-posts>
                   </div>
@@ -216,7 +224,7 @@
           <div class="v-stack gap-4">
             <div class="prose">
               <h1 class="h4">{{ 'search.general.title' | t }}</h1>
-              <p>{{ 'search.general.no_results' | t }}</p>
+              <p>{{ 'search.general.no_results' | t: terms: search.terms }}</p>
             </div>
 
             <form class="main-search-form" action="{{ routes.search_url }}" method="get" role="search">

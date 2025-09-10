@@ -1,0 +1,218 @@
+{% assign ss = section.settings %}
+{% assign si = section.id %}
+
+<div class="html-{{ si }}">
+  <div class="heading-info-{{ si }}">
+  <div class="heading-{{ si }}">{{ ss.heading }}</div>
+  <div class="more-info-{{ si }}" onclick="floowOpenModal(document.querySelector('.box-{{ si }} .floow-modal-hidden-content'))">
+    <svg class="info-icon-{{ si }}" xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><title>information_line</title><g id="information_line" fill='none'><path d='M24 0v24H0V0zM12.593 23.258l-.011.002-.071.035-.02.004-.014-.004-.071-.035c-.01-.004-.019-.001-.024.005l-.004.01-.017.428.005.02.01.013.104.074.015.004.012-.004.104-.074.012-.016.004-.017-.017-.427c-.002-.01-.009-.017-.017-.018m.265-.113-.013.002-.185.093-.01.01-.003.011.018.43.005.012.008.007.201.093c.012.004.023 0 .029-.008l.004-.014-.034-.614c-.003-.012-.01-.02-.02-.022m-.715.002a.023.023 0 0 0-.027.006l-.006.014-.034.614c0 .012.007.02.017.024l.015-.002.201-.093.01-.008.004-.011.017-.43-.003-.012-.01-.01z'/><path fill='currentcolor' d='M12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2m0 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16m-.01 6c.558 0 1.01.452 1.01 1.01v5.124A1 1 0 0 1 12.5 18h-.49A1.01 1.01 0 0 1 11 16.99V12a1 1 0 1 1 0-2zM12 7a1 1 0 1 1 0 2 1 1 0 0 1 0-2'/></g></svg>
+    <span>{{ ss.icon_info_text }}</span>
+  </div>
+  </div>
+  <div class="box-{{ si }}">
+    <div class="title-{{ si }}">{% if ss.title == blank %}{{ ss.product.title }}{% else %}{{ ss.title }}{% endif %}</div>
+    <div class="price-{{ si }}">{{ ss.price_text }} {{ ss.product.price | money_without_currency | append: ' ' | append: cart.currency.symbol }}</div>
+    <div class="button-{{ si }} {{ ss.button_selector | replace: '.', ' ' }}" onclick="floowAddToCart({{ ss.product.first_available_variant.id }}, 1, event.target); floowOpenCart()">{{ ss.button_text }}</div>
+
+    <div class="floow-modal-hidden-content">
+    <div class="info-{{ si }}">
+      {% if ss.info_text != blank %}
+        {{ ss.info_text }}
+      {% else %}
+        {{ ss.product.description }}
+      {% endif %}
+    </div>
+  </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const section = document.querySelector('.html-{{ si }}').innerHTML;
+    const block = document.querySelector('#floow-single-upsell'); // Replace with your Block ID
+    if (block) {
+      block.innerHTML = section;
+    }
+
+    document.addEventListener('shopify:section:load', function () {
+      const updatedSection = document.querySelector('.html-{{ si }}').innerHTML;
+      if (block && updatedSection) {
+        block.innerHTML = updatedSection;
+      }
+    });
+  });
+</script>
+
+<style>
+  .heading-{{ si }} {
+    margin-bottom: 4px;
+    {% if ss.color_heading contains '#' %}
+      color: {{ ss.color_heading }};
+    {% endif %}
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  .heading-info-{{ si }} {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+  .box-{{ si }} {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: small;
+    {% if ss.color_font contains '#' %}
+      color: {{ ss.color_font }};
+    {% endif %}
+    padding: 8px 16px;
+    border-radius: {{ ss.radius_box }}px;
+    background: {{ ss.background_box }};
+
+    @media(max-width: 700px) {
+      padding: 8px 8px;
+    }
+  }
+
+  .more-info-{{ si }} {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    font-size: small;
+    text-decoration: underline;
+  }
+
+  .info-icon-{{ si }} {
+    height: 16px;
+    width: 16px;
+  }
+
+  .title-{{ si }} {
+    @media(max-width: 500px) {
+      font-size: x-small;
+    }
+  }
+
+  .price-{{ si }} {
+     font-weight: bold;
+    margin-left: auto;
+    {% if ss.color_price contains '#' %}
+      color: {{ ss.color_price }};
+    {% endif %}
+
+    @media(max-width: 500px) {
+      font-size: x-small;
+    }
+  }
+
+  .button-{{ si }} {
+    font-size: x-small;
+    max-height: 32px;
+    min-width: 0 !important;
+    width: fit-content;
+    padding: 0px 8px;
+  }
+  
+  #shopify-section-{{ si }} {
+     display: none;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Floow Single Upsell",
+  "settings": [
+    {
+  "type": "product",
+  "id": "product",
+  "label": "Product"
+  },
+    {
+  "type": "inline_richtext",
+  "id": "heading",
+  "label": "Heading",
+  "default": "Heading"
+  },
+    {
+  "type": "inline_richtext",
+  "id": "title",
+  "label": "Title",
+  "default": "Vertrauenspaket"
+  },
+  {
+  "type": "text",
+  "id": "price_text",
+  "label": "Price text",
+  "default": "Einmalig"
+  },
+  {
+  "type": "text",
+  "id": "button_text",
+  "label": "Button text",
+  "default": "Hinzufügen"
+  },
+    {
+  "type": "text",
+  "id": "button_selector",
+  "label": "Button selector",
+  "default": ".button"
+  },
+    {
+  "type": "text",
+  "id": "icon_info_text",
+  "label": "Icon info text",
+  "default": "Mehr Info"
+  },
+    {
+  "type": "richtext",
+  "id": "info_text",
+  "label": "Info text",
+  },
+    {
+      "type": "header",
+      "content": "Styling"
+    },
+    {
+      "type": "color",
+      "id": "color_heading",
+      "label": "Font heading"
+    },
+    {
+      "type": "color",
+      "id": "color_font",
+      "label": "Font color"
+    },
+    {
+      "type": "color",
+      "id": "color_price",
+      "label": "Price color"
+    },
+    {
+      "type": "color",
+      "id": "background_box",
+      "label": "Background box"
+    },
+    {
+      "type": "range",
+      "id": "radius_box",
+      "label": "Radius box",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "Floow Single Upsell"
+    }
+  ]
+}
+{% endschema %}

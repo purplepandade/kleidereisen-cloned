@@ -1,0 +1,99 @@
+{% assign ss = section.settings %}
+{% assign si = section.id %}
+
+<div class="html-{{ si }}">
+  <!-- Content goes here -->
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const section = document.querySelector('.html-{{ si }}').innerHTML;
+    const block = document.querySelector('#floow-xy'); // Replace with your Block ID
+    if (block) {
+      block.innerHTML = section;
+    }
+
+    document.addEventListener('shopify:section:load', function () {
+      const updatedSection = document.querySelector('.html-{{ si }}').innerHTML;
+      if (block && updatedSection) {
+        block.innerHTML = updatedSection;
+      }
+    });
+  });
+</script>
+
+<style>
+  {% if ss.show_only_in_editor %}
+    #floow-xy { /*Replace with your Block ID*/
+      display: none;
+    }
+    {% if request.design_mode %}
+      #floow-xy { /*Replace with your Block ID*/
+        display: block;
+      }
+    {% endif %}
+  {% endif %}
+  #shopify-section-{{ si }} {
+     display: none;
+  }
+</style>
+
+{% comment %}
+  Place this Block in the main-product.liquid file above the other FLOOW Blocks if you are developing in the live-sections Theme,
+  else search for the file that contains the Blocks for the Buy Box. Don't forget to replace the name and ID.
+
+  {% when 'floow-xy' %}
+    <div
+      id="floow-xy"
+      style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;" {{ block.shopify_attributes }}
+    ></div>
+
+
+  Place these settings in the blocks section of main-product.liquid if you are developing in the live-sections Theme,
+  else search for the file that contains the Blocks for the Buy Box.
+
+  {
+        "type": "floow-xy",
+        "name": "Floow XY",
+        "settings": [
+          {
+            "type": "range",
+            "id": "margin_top",
+            "min": -20,
+            "max": 20,
+            "step": 1,
+            "unit": "px",
+            "label": "Margin top",
+            "default": 0
+          },
+          {
+            "type": "range",
+            "id": "margin_bottom",
+            "min": -20,
+            "max": 20,
+            "step": 1,
+            "unit": "px",
+            "label": "Margin bottom",
+            "default": 0
+          }
+        ]
+      },
+{% endcomment %}
+
+{% schema %}
+{
+  "name": "Floow BB Section Template",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_only_in_editor",
+      "label": "Show Only In Editor"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Floow BB Section Template"
+    }
+  ]
+}
+{% endschema %}

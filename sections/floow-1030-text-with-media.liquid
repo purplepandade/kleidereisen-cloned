@@ -1,0 +1,788 @@
+{% assign ss = section.settings %}
+{% assign si = section.id %}
+{% assign icons = section.blocks | where: 'type', 'icon' %}
+
+<div class="content-wrapper-{{ si }}">
+  <div class="icon-underlay-{{ si }}">
+    {% for block in icons %}
+      {% assign bs = block.settings %}
+      {% assign bi = block.id %}
+      <img
+        class="icon-{{ si }} icon-{{ bi }}"
+        src="{{ bs.icon | image_url: width: 200 }}"
+        loading="lazy"
+        {{ block.shopify_attributes }}
+      >
+    {% endfor %}
+  </div>
+  <div class="content-{{ si }}">
+    <div class="text-container-{{ si }}">
+      {% for block in section.blocks %}
+        {% assign bi = block.id %}
+        {% assign bs = block.settings %}
+        {% case block.type %}
+          {% when 'heading' %}
+            <{{ bs.heading_type }}
+              class="block-{{ si }} {% unless bs.heading_type == 'div' %}{{ bs.heading_type }}{% endunless %} heading-{{ si }}"
+              style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
+              {{ block.shopify_attributes }}
+            >
+              {{- bs.heading -}}
+            </{{ bs.heading_type }}>
+          {% when 'subheading' %}
+            <div
+              class="block-{{ si }} subheading-{{ si }}"
+              style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
+              {{ block.shopify_attributes }}
+            >
+              {{ bs.subheading }}
+            </div>
+          {% when 'text' %}
+            <div
+              class="block-{{ si }} text-{{ si }}"
+              style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
+              {{ block.shopify_attributes }}
+            >
+              {{ bs.text }}
+            </div>
+          {% when 'button' %}
+            <a
+              href="{{ bs.button_link }}"
+              class="block-{{ si }} {{ bs.button_selector | replace: ".", " " | replace: "#", " " }} button-{{ si }}"
+              style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
+              {{ block.shopify_attributes }}
+            >
+              {{- bs.button_text -}}
+            </a>
+        {% endcase %}
+      {% endfor %}
+    </div>
+    <div class="media-container-{{ si }}">
+      {% if ss.detail_img != blank %}
+        <img class="detail-{{ si }}" src="{{ ss.detail_img | image_url: width: 120  }}">
+      {% endif %}
+      {% if ss.video_shopify == blank and ss.video_youtube == blank %}
+        <img src="{{ ss.image | image_url: width: 1000 }}" class="image-{{ si }}">
+      {% else %}
+        {% if ss.video_shopify != blank %}
+          <video class="video-{{ si }}" src="{{ ss.video_shopify.sources[1].url }}" autoplay loop muted></video>
+        {% else %}
+          <iframe
+            class="video-{{ si }}"
+
+            src="https://www.youtube.com/embed/{{ ss.video_youtube | split: 'v=' | last }}?autoplay=1&mute=1&loop=1&playlist={{ ss.video_youtube | split: 'v=' | last }}"
+            title="YouTube video player"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          >
+          </iframe>
+        {% endif %}
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<script></script>
+
+<style>
+      .text-container-{{ si }} {
+        @media (max-width: 800px) {
+        }
+      }
+
+      .media-container-{{ si }} {
+        order: {{ ss.order }};
+        position: relative;
+
+        @media(max-width: 800px) {
+          {% if ss.mobile_margin == true %}margin: 0 -{{ ss.section_margin }}px;{% endif %}
+          order: {{ ss.order_mobile }};
+        }
+      }
+
+      .text-container-{{ si }} {
+    text-align: {{ ss.content_alignment }};
+  }
+
+      .detail-{{ si }} {
+        position: absolute;
+        {% if ss.order == '-1' %}
+        right: 0%;
+        translate: 50% -50%;
+          {% else %}
+        left: 0%;
+        translate: -50% -50%;
+        {% endif %}
+        top: {{ ss.position_desktop }}%;
+        object-fit: cover;
+        object-position: center;
+        border-radius: 100%;
+        outline: {{ ss.detail_outline_width }}px solid {{ ss.border_detail }};
+        height: {{ ss.detail_size }}px;
+        width: {{ ss.detail_size }}px;
+
+        @media(max-width: 800px) {
+          {% if ss.order_mobile == '-1' %}
+        bottom: 0%;
+            top: auto;
+        translate: -50% 50%;
+          {% else %}
+        top: 0%;
+            bottom: auto;
+        translate: 50% -50%;
+        {% endif %}
+          left: {{ ss.position_mobile }}%;
+        }
+      }
+
+      .block-{{ si }} {
+        margin: 0;
+      }
+
+      .heading-{{ si }} {
+        line-height: 1.4;
+        {% if ss.color_heading contains '#'%}
+          color: {{ ss.color_heading }};
+        {% endif %}
+        font-size: {{ ss.font_size_desktop }}px;
+
+        @media(max-width: 800px) {
+          font-size: {{ ss.font_size_mobile }}px;
+        }
+      }
+
+      .subheading-{{ si }} {
+        {% if ss.color_subheading contains '#'%}
+          color: {{ ss.color_subheading }};
+        {% endif %}
+      }
+
+      .text-{{ si }} {
+        {% if ss.color_text contains '#'%}
+          color: {{ ss.color_text }};
+        {% endif %}
+      }
+
+      .button-{{ si }} {
+
+      }
+
+      .media-container-{{ si }} {
+
+      }
+
+      .video-{{ si }}, .image-{{ si }} {
+        max-width: 100%;
+        width: 100%;
+        border-radius: {{ ss.radius_media }}px;
+        min-height: 300px;
+
+        @media(max-width: 800px) {
+         /* max-width: 600px; */
+        min-height: 0px;
+          width: 100%;
+        }
+      }
+
+      #shopify-section-{{ si }} {
+        {% if ss.background_section contains '#' %}
+          background: {{ ss.background_section }};
+        {% endif %}
+        padding: {{ ss.margin_top_bottom_desktop }}px {{ ss.section_margin }}px;
+        @media (max-width: 800px) {
+          padding: {{ ss.margin_top_bottom_mobile }}px {{ ss.section_margin }}px;
+        }
+        overflow: hidden;
+      }
+
+      .content-wrapper-{{ si }} {
+        {% unless ss.section_width == 1700 %}max-width: {{ ss.section_width }}px;{% endunless %}
+          margin: auto;
+            {% if ss.box_layout %}
+              {% if ss.shadow_content contains '#' %}
+        box-shadow: 0px 0px 15px 0px {{ss.shadow_content | color_modify: 'alpha', ss.alpha_content }};
+                {% endif %}
+          border-radius: {{ ss.radius_content }}px;
+          {% endif %}
+          position: relative;
+      }
+
+       .content-{{ si }} {
+        position: relative;
+        z-index: 1;
+        display: grid;
+          grid-template-columns: 1fr 1fr;
+          align-items: center;
+          gap: calc(24px {% if ss.detail_img != blank %}+ {{ ss.detail_size | divided_by: 2 }}px{% endif %});
+        {% if ss.box_layout %}
+          {% if ss.background_content contains '#' %}
+          background: {{ ss.background_content | color_modify: 'alpha', ss.alpha_content_opacity }};
+          {% endif %}
+          backdrop-filter: blur(6px);
+              padding: 48px;
+        border-radius: 16px;
+        {% if ss.border_color_content contains '#' %}
+        border: 1px solid {{ ss.border_color_content }};
+                {% endif %}
+
+        {% endif %}
+
+        @media(max-width: 800px) {
+          {% if ss.box_layout %}
+          padding: 24px;
+          {% endif %}
+          grid-template-columns: 1fr;
+        }
+      }
+
+    .icon-underlay-{{ si }} {
+        position: absolute;
+        left: 0px;
+        top: 0px;
+        width: 100%;
+        height: 100%;
+        border-radius: {{ ss.radius_content }}px;
+      }
+
+      .icon-{{ si }} {
+        position: absolute;
+      }
+
+      {% for block in icons %}
+            {% assign bi = block.id %}
+            {% assign bs = block.settings %}
+
+            .icon-{{ bi }} {
+              top: {{ bs.y_axis }}%;
+              left: {{ bs.x_axis }}%;
+              transform: translate(-50%, -50%);
+              height: {{ bs.image_size }}px;
+            }
+      {% endfor %}
+</style>
+
+{% schema %}
+{
+  "name": "Floow Text with Media",
+  "presets": [
+    {
+      "name": "Floow Text with Media"
+    }
+  ],
+  "settings": [
+    {
+      "type": "header",
+      "content": "Media"
+    },
+    {
+      "type": "select",
+      "id": "content_alignment",
+      "label": "Content-Ausrichtung",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "left"
+        },
+        {
+          "value": "center",
+          "label": "center"
+        },
+        {
+          "value": "right",
+          "label": "right"
+        }
+      ]
+    },
+    {
+      "type": "radio",
+      "id": "order",
+      "label": "Order",
+      "options": [
+        {
+          "value": "-1",
+          "label": "Media first"
+        },
+        {
+          "value": "1",
+          "label": "Content first"
+        }
+      ],
+      "default": "1"
+    },
+    {
+      "type": "radio",
+      "id": "order_mobile",
+      "label": "Order mobile",
+      "options": [
+        {
+          "value": "-1",
+          "label": "Media first"
+        },
+        {
+          "value": "1",
+          "label": "Content first"
+        }
+      ],
+      "default": "1"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "video",
+      "id": "video_shopify",
+      "label": "Video from Shopify"
+    },
+    {
+      "type": "video_url",
+      "id": "video_youtube",
+      "label": "Video from YouTube",
+      "accept": ["youtube"]
+    },
+    {
+      "type": "header",
+      "content": "Detail"
+    },
+    {
+      "type": "image_picker",
+      "id": "detail_img",
+      "label": "Detail image"
+    },
+    {
+      "type": "range",
+      "id": "detail_size",
+      "min": 20,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Image size",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "detail_outline_width",
+      "min": 0,
+      "max": 12,
+      "step": 1,
+      "unit": "px",
+      "label": "Border width",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "position_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "%",
+      "label": "Position desktop",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "position_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "%",
+      "label": "Position mobile",
+      "default": 50
+    },
+    {
+      "type": "header",
+      "content": "Heading font size"
+    },
+    {
+      "type": "range",
+      "id": "font_size_desktop",
+      "min": 12,
+      "max": 64,
+      "step": 2,
+      "unit": "px",
+      "label": "Desktop",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "font_size_mobile",
+      "min": 12,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Mobile",
+      "default": 18
+    },
+    {
+      "type": "header",
+      "content": "Backgrounds"
+    },
+    {
+      "type": "color",
+      "id": "background_section",
+      "label": "Section"
+    },
+    {
+      "type": "color",
+      "id": "background_content",
+      "label": "Content"
+    },
+    {
+      "type": "range",
+      "id": "alpha_content_opacity",
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "label": "Content opacity",
+      "default": 1
+    },
+    {
+      "type": "header",
+      "content": "Font color"
+    },
+    {
+      "type": "color",
+      "id": "color_heading",
+      "label": "Heading"
+    },
+    {
+      "type": "color",
+      "id": "color_subheading",
+      "label": "Subheading"
+    },
+    {
+      "type": "color",
+      "id": "color_text",
+      "label": "Text"
+    },
+    {
+      "type": "header",
+      "content": "Shadows"
+    },
+    {
+      "type": "color",
+      "id": "shadow_content",
+      "label": "Content"
+    },
+    {
+      "type": "range",
+      "id": "alpha_content",
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "label": "Content shadow opacity",
+      "default": 1
+    },
+    {
+      "type": "header",
+      "content": "Border color"
+    },
+    {
+      "type": "color",
+      "id": "border_detail",
+      "label": "Detail"
+    },
+    {
+      "type": "header",
+      "content": "Border radius"
+    },
+    {
+      "type": "range",
+      "id": "radius_content",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Content",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "radius_media",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Media",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "checkbox",
+      "id": "box_layout",
+      "label": "Box Layout",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "section_width",
+      "min": 700,
+      "max": 1700,
+      "step": 10,
+      "unit": "px",
+      "label": "Maximum content width",
+      "default": 1000,
+      "info": "Set to 1700 for full width"
+    },
+    {
+      "type": "range",
+      "id": "section_margin",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "label": "Left/Right content margin",
+      "default": 15
+    },
+    {
+      "type": "checkbox",
+      "id": "mobile_margin",
+      "label": "Ignore margin on mobile",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "margin_top_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top/Bottom Margin Desktop",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "margin_top_bottom_mobile",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "unit": "px",
+      "label": "Top/Bottom Margin Mobile",
+      "default": 36
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "name": "Heading",
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Heading"
+        },
+        {
+          "type": "select",
+          "id": "heading_type",
+          "label": "Heading type",
+          "options": [
+            {
+              "value": "h1",
+              "label": "H1"
+            },
+            {
+              "value": "h2",
+              "label": "H2"
+            },
+            {
+              "value": "h3",
+              "label": "H3"
+            },
+            {
+              "value": "h4",
+              "label": "H4"
+            },
+            {
+              "value": "h5",
+              "label": "H5"
+            },
+            {
+              "value": "h6",
+              "label": "H6"
+            },
+            {
+              "value": "div",
+              "label": "div"
+            }
+          ],
+          "default": "h2"
+        },
+        {
+          "type": "range",
+          "id": "margin_top",
+          "min": -20,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "label": "Margin top",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom",
+          "min": -20,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "label": "Margin bottom",
+          "default": 0
+        }
+      ]
+    },
+    {
+      "type": "subheading",
+      "name": "Subheading",
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "subheading",
+          "label": "Subheading",
+          "default": "Subheading"
+        },
+        {
+          "type": "range",
+          "id": "margin_top",
+          "min": -20,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "label": "Margin top",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom",
+          "min": -20,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "label": "Margin bottom",
+          "default": 0
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "range",
+          "id": "margin_top",
+          "min": -20,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "label": "Margin top",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom",
+          "min": -20,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "label": "Margin bottom",
+          "default": 0
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "Button",
+      "settings": [
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button text",
+          "default": "Jetzt anschauen"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button link"
+        },
+        {
+          "type": "text",
+          "id": "button_selector",
+          "label": "Button selector",
+          "default": ".button"
+        },
+        {
+          "type": "range",
+          "id": "margin_top",
+          "min": -20,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "label": "Margin top",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom",
+          "min": -20,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "label": "Margin bottom",
+          "default": 0
+        }
+      ]
+    },
+    {
+      "type": "icon",
+      "name": "Icon",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "range",
+          "id": "image_size",
+          "min": 20,
+          "max": 200,
+          "step": 4,
+          "unit": "px",
+          "label": "Image size",
+          "default": 80
+        },
+        {
+          "type": "range",
+          "id": "x_axis",
+          "min": 0,
+          "max": 100,
+          "step": 2,
+          "unit": "%",
+          "label": "X-Axis",
+          "default": 50
+        },
+        {
+          "type": "range",
+          "id": "y_axis",
+          "min": 0,
+          "max": 100,
+          "step": 2,
+          "unit": "%",
+          "label": "Y-Axis",
+          "default": 50
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

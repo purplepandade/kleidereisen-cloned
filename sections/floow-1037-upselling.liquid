@@ -1,0 +1,584 @@
+{% liquid
+  assign ss = section.settings
+  assign si = section.id
+
+  if ss.product_source == 'settings'
+    assign rec_products = ss.rec_products | where: 'available', true
+  elsif ss.product_source == 'api'
+    if recommendations.performed? and recommendations.products_count > 0
+      assign rec_products = recommendations.products
+    endif
+  else
+    for metafield in product.metafields.custom
+      if metafield.first == ss.metafield
+        assign rec_products = metafield.last.value
+      endif
+    endfor
+  endif
+%}
+
+{%- unless ss.show_when_sold_out and product.available -%}
+
+<div class="recommendations-{{ si }}" id="upselling-{{ si }}">
+  <div class="heading-arrows-{{ si }}">
+    <div class="recommendations-heading-{{ si }}">{{ ss.heading }}</div>
+    <div class="arrow-{{ si }}" onclick="floowUpsellingCalculateSlider()">
+      <svg name="left-{{ si }}" height="30" width="30" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <g style="pointer-events: none;" data-name="Circle kiri"><circle cx="12" cy="12" r="10" style="fill:{{ ss.background_slider_card_arrows | default: '#f7f7f7' }}"/><path d="M13 16a1 1 0 0 1-.707-.293l-3-3a1 1 0 0 1 0-1.414l3-3a1 1 0 0 1 1.414 1.414L11.414 12l2.293 2.293A1 1 0 0 1 13 16z" style="fill:{{ ss.font_slider_card_arrows | default: '#000000' }}; pointer-events: none;"/></g>
+      </svg>
+    </div>
+    <div class="arrow-{{ si }}" onclick="floowUpsellingCalculateSlider()">
+      <svg name="right-{{ si }}" height="30" width="30" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <g style="pointer-events: none;" data-name="Circle kanan"><circle cx="12" cy="12" r="10" style="fill:{{ ss.background_slider_card_arrows | default: '#f7f7f7' }}"/><path d="M11 16a1 1 0 0 1-.707-1.707L12.586 12l-2.293-2.293a1 1 0 0 1 1.414-1.414l3 3a1 1 0 0 1 0 1.414l-3 3A1 1 0 0 1 11 16z" style="fill:{{ ss.font_slider_card_arrows | default: '#000000' }}; pointer-events: none;"/></g>
+      </svg>
+    </div>
+  </div>
+  <div class="slider-{{ si }}">
+    {% for prod in rec_products %}
+      {% assign available_variants = prod.variants | where: 'available', true %}
+
+      <div class="product-card-{{ si }}">
+        <div class="floow-modal-hidden-content">
+          <div class="modal-{{ si }}">
+            <div class="modal-heading-{{ si }}">{{ ss.select_variant_text }}</div>
+            <select>
+              {% for variant in available_variants %}
+                <option value="{{ variant.id }}">{{ variant.title }}</option>
+              {% endfor %}
+            </select>
+            <div
+              class="modal-button-{{ si }} {{ ss.button_selector | replace: '.', ' '}}"
+              onclick="floowAddToCart(event.target.closest('.modal-{{ si }}').querySelector('select').value, 1, event.target); floowOpenCart(); floowCloseModal();"
+            >
+              {{ ss.button_text }}
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="circle-button-{{ si }} floow-upselling-atc"
+          {% if available_variants.size == 1 %}
+            onclick="floowAddToCart({{ prod.first_available_variant.id }}, 1, event.target); floowOpenCart();"
+          {% else %}
+            onclick="floowOpenModal(event.target.closest('.product-card-{{ si }}').querySelector('.floow-modal-hidden-content'))"
+          {% endif %}
+        >
+          <svg
+            style="pointer-events: none;"
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+          >
+            <title>add_fill</title><g id="add_fill" fill='none' fill-rule='nonzero'><path d='M24 0v24H0V0h24ZM12.593 23.258l-.011.002-.071.035-.02.004-.014-.004-.071-.035c-.01-.004-.019-.001-.024.005l-.004.01-.017.428.005.02.01.013.104.074.015.004.012-.004.104-.074.012-.016.004-.017-.017-.427c-.002-.01-.009-.017-.017-.018Zm.265-.113-.013.002-.185.093-.01.01-.003.011.018.43.005.012.008.007.201.093c.012.004.023 0 .029-.008l.004-.014-.034-.614c-.003-.012-.01-.02-.02-.022Zm-.715.002a.023.023 0 0 0-.027.006l-.006.014-.034.614c0 .012.007.02.017.024l.015-.002.201-.093.01-.008.004-.011.017-.43-.003-.012-.01-.01-.184-.092Z'/><path fill='{{ ss.font_slider_button | default: '#ffffff' }}' d='M10.5 20a1.5 1.5 0 0 0 3 0v-6.5H20a1.5 1.5 0 0 0 0-3h-6.5V4a1.5 1.5 0 0 0-3 0v6.5H4a1.5 1.5 0 0 0 0 3h6.5V20Z'/></g>
+          </svg>
+        </div>
+        <div class="product-info-{{ si }}">
+          <img
+            loading="lazy"
+            class="product-image-{{ si }}"
+            src="{% if prod.first_available_variant.featured_image %}{{ prod.first_available_variant.featured_image | image_url: width: 100 }}{% else %}{{ prod.featured_image.src | image_url: width: 100  }}{% endif %}"
+          >
+          <div class="price-{{ si }}">
+            <div class="product-title-{{ si }}">{{ prod.title }}</div>
+            {% if prod.first_available_variant.compare_at_price > prod.first_available_variant.compare_at_price %}
+              <s
+                style="opacity: 0.75; margin-right: 4px;"
+                class="compare-price-{{ si }}"
+              >
+                {{-
+                  prod.first_available_variant.compare_at_price
+                  | money_without_currency
+                  | append: ' '
+                  | append: cart.currency.symbol
+                -}}
+              </s>
+            {% endif %}
+            <span
+              class="final-price-{{ si }}"
+              style="{% if prod.first_available_variant.compare_at_price > prod.first_available_variant.price %}{{ ss.font_compare_at_price }}{% else %}{{ ss.font_product_card }}{% endif %}"
+            >
+              {{-
+                prod.first_available_variant.price
+                | money_without_currency
+                | append: ' '
+                | append: cart.currency.symbol
+              -}}
+            </span>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+<script>
+
+
+async function floowUpsellingFetchRec() {
+      const products = await floowRequestSection(`{{ routes.product_recommendations_url }}?section_id={{ si }}&product_id={{ product.id }}`);
+      const newHTML = products.querySelector(".recommendations-{{ si }}").innerHTML;
+      document.querySelector(".recommendations-{{ si }}").innerHTML = newHTML;
+}
+
+function floowUpsellingCalculateSlider() {
+  const scrollContainer = document.querySelector(".slider-{{ si }}");
+  if (event.target.getAttribute("name") === 'right-{{ si }}') {
+    scrollContainer.scrollLeft += 280;
+  } else {
+    scrollContainer.scrollLeft -= 280;
+  }
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+  const section = document.querySelector('#shopify-section-{{ si }}').innerHTML;
+    const block = document.querySelector('#floow-vue-upselling');
+    if (block) {
+      block.innerHTML = section;
+    }
+  {% if ss.product_source == 'api' %}
+    floowUpsellingFetchRec();
+  {% endif %}
+})
+</script>
+
+<style>
+  #floow-vue-upselling {
+    {% if ss.show_only_in_editor %}
+     display: none;
+     {% if request.design_mode %}
+       display: block;
+     {% endif %}
+   {% endif %}
+  }
+  #shopify-section-{{si}} {
+    display: none;
+  }
+
+  .modal-{{ si }} {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 36px;
+
+    & select {
+      font-size: medium;
+      padding: 8px;
+    }
+  }
+
+  .modal-heading-{{ si }} {
+    font-size: large;
+  }
+
+  .modal-button-{{ si }} {
+
+  }
+
+   .recommendations-{{si}} {
+      position: relative;
+      margin-top: 30px;
+      width: calc(100% + {{ ss.negativeMargin | times: 2 }}px);
+      transform: translateX(-{{ ss.negativeMargin }}px);
+      background: {{ss.background_slider}};
+      {% if ss.background_slider contains '#' %}
+        padding: 10px 0px;
+      {% endif %}
+      @media(max-width: {{ss.mobile_breakpoint}}px) {
+        width: calc(100% + {{ ss.mobileNegativeMargin | times: 2 }}px);
+      transform: translateX(-{{ ss.mobileNegativeMargin }}px);
+      }
+      {% if ss.slider_sticky %}
+      position: sticky;
+      bottom: -15px;
+      {% endif %}
+
+     &:not(:has(.product-card-{{ si }})) {
+       display: none;
+     }
+    }
+
+    .heading-arrows-{{ si }} {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: calc(100% - {{ss.negativeMargin}}px);
+      margin-bottom: 8px;
+
+      @media(max-width: 500px) {
+        calc(100% - {{ss.mobileNegativeMargin}}px);
+      }
+    }
+
+    .recommendations-heading-{{si}} {
+      padding-left: {{ss.negativeMargin}}px;
+      {% if ss.font_heading contains '#' %}
+        color: {{ ss.font_heading }};
+        {% endif %}
+      {% if ss.font_slider_heading contains '#' %} color: {{ss.font_slider_heading}};{% endif %}
+      @media(max-width: 500px) {
+        padding-left: {{ss.mobileNegativeMargin}}px;
+      }
+    }
+
+    .slider-{{si}} {
+      overflow: auto;
+      display: flex;
+      scroll-behavior: smooth;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding-top: 16px;
+      padding-left: {{ ss.negativeMargin }}px;
+      padding-right: {{ ss.negativeMargin }}px;
+      margin-top: -10px;
+      @media(max-width: {{ss.mobile_breakpoint}}px) {
+        padding-left: {{ ss.mobileNegativeMargin }}px;
+        padding-right: {{ ss.mobileNegativeMargin }}px;
+      }
+    }
+
+    .slider-{{si}}::-webkit-scrollbar {
+      display: none;
+    }
+
+  .arrow-{{ si }}:has([name="left-{{ si }}"]) {
+    margin-left: auto;
+  }
+
+    [name="left-{{ si }}"] {
+      cursor: pointer;
+      transition: scale 0.3s ease;
+      {% if ss.shadow_box contains '#' %}
+      box-shadow: 0px 0px 15px 0px {{ss.shadow_box | color_modify: 'alpha', ss.alpha_box }};
+      {% endif %}
+      background: {{ ss.background_box | default: '#f7f7f7' }};
+      border-radius: 100px;
+
+      @media(max-width: {{ ss.mobile_breakpoint}}px) {
+        right: {{ ss.mobileNegativeMargin | plus: 35 }}px;
+      }
+    }
+
+    [name="right-{{ si }}"] {
+      cursor: pointer;
+      transition: scale 0.2s ease;
+      {% if ss.shadow_box contains '#' %}
+      box-shadow: 0px 0px 15px 0px {{ss.shadow_box | color_modify: 'alpha', ss.alpha_box }};
+      {% endif %}
+      background: {{ ss.background_box | default: '#f7f7f7' }};
+      border-radius: 100px;
+      @media(max-width: {{ ss.mobile_breakpoint}}px) {
+        right: {{ ss.mobileNegativeMargin }}px;
+      }
+    }
+
+    @media(min-width: 750px) {
+      [name="right-{{ si }}"]:hover, [name="left-{{ si }}"]:hover {
+        scale: 1.3;
+      }
+    }
+
+
+    .product-card-{{si}} {
+      position: relative;
+      border-radius: {{ ss.radius_box }}px;
+      padding: 10px;
+      background: {{ss.background_box}};
+      margin-right: 20px;
+      font-size: small;
+      scroll-snap-align: center;
+      min-width: 280px;
+      height: fit-content;
+
+      @media(max-width: 499px) {
+        max-width: calc(100vw - 10vw - 40px);
+      }
+      {% if ss.shadow_box contains '#' %}
+      box-shadow: 0px 0px 15px 0px {{ss.shadow_box | color_modify: 'alpha', ss.alpha_box }};
+      {% endif %}
+    }
+
+    .product-card-{{si}}:last-child {
+      margin-right: 0px;
+    }
+
+
+    .product-title-{{si}} {
+  font-weight: bold;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+
+      @media(max-width: 500px) {
+        font-size: smaller
+      }
+    }
+
+    .product-info-{{si}} {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .product-image-{{si}} {
+      height: 80px;
+      object-fit: contain;
+      aspect-ratio: 1 / 1;
+      border-radius: {{ ss.radius_image }}px !important;
+    }
+
+    .circle-button-{{si}} {
+        position: absolute;
+        top: -10px;
+        right: -10px;
+        width: 30px;
+        height: 30px;
+        border-radius: 60px;
+        font-weight: bold;
+      background: {{ss.background_button | default: '#000000'}};
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+</style>
+
+
+{%- endunless -%}
+
+{% schema %}
+{
+  "name": "Floow Upselling",
+  "presets": [
+    {
+      "name": "Floow Upselling"
+    }
+  ],
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_only_in_editor",
+      "label": "Show Only In Editor"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_when_sold_out",
+      "label": "Show only when sold out?"
+    },
+    {
+      "type": "select",
+      "id": "product_source",
+      "label": "Product source",
+      "options": [
+        {
+          "value": "api",
+          "label": "API"
+        },
+        {
+          "value": "settings",
+          "label": "Settings"
+        },
+        {
+          "value": "metafield",
+          "label": "Metafield"
+        }
+      ],
+      "default": "api"
+    },
+    {
+      "type": "product_list",
+      "id": "rec_products",
+      "label": "Products"
+    },
+    {
+      "type": "text",
+      "id": "metafield",
+      "label": "Metafield key",
+      "info": "Create a metafield of type 'product' as an array"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Passend dazu"
+    },
+    {
+      "type": "text",
+      "id": "select_variant_text",
+      "label": "Select variant text",
+      "default": "Wähle eine Variante"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Hinzufügen"
+    },
+    {
+      "type": "text",
+      "id": "button_selector",
+      "label": "Button selector",
+      "default": ".button"
+    },
+    {
+      "type": "header",
+      "content": "Backgrounds"
+    },
+    {
+      "type": "color",
+      "id": "background_slider",
+      "label": "Slider"
+    },
+    {
+      "type": "color",
+      "id": "background_box",
+      "label": "Box"
+    },
+    {
+      "type": "color",
+      "id": "background_button",
+      "label": "Button"
+    },
+    {
+      "type": "color",
+      "id": "background_input",
+      "label": "Input"
+    },
+    {
+      "type": "header",
+      "content": "Fonts"
+    },
+    {
+      "type": "color",
+      "id": "font_heading",
+      "label": "Heading"
+    },
+    {
+      "type": "color",
+      "id": "font_title",
+      "label": "Title"
+    },
+    {
+      "type": "color",
+      "id": "font_price",
+      "label": "Price"
+    },
+    {
+      "type": "color",
+      "id": "font_compare_at_price",
+      "label": "Compare at price"
+    },
+    {
+      "type": "color",
+      "id": "font_input",
+      "label": "Input"
+    },
+    {
+      "type": "color",
+      "id": "font_button",
+      "label": "Button"
+    },
+    {
+      "type": "header",
+      "content": "Border radius"
+    },
+    {
+      "type": "range",
+      "id": "radius_box",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Box",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "radius_image",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Image",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "radius_input",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Input",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Shadows"
+    },
+    {
+      "type": "color",
+      "id": "shadow_box",
+      "label": "Box"
+    },
+    {
+      "type": "range",
+      "id": "alpha_box",
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "label": "Box shadow opacity",
+      "default": 1
+    },
+    {
+      "type": "color",
+      "id": "shadow_image",
+      "label": "Image"
+    },
+    {
+      "type": "range",
+      "id": "alpha_image",
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "label": "Image shadow opacity",
+      "default": 1
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "mobile_breakpoint",
+      "label": "Mobile breakpoint",
+      "min": 400,
+      "max": 1000,
+      "step": 10,
+      "unit": "px",
+      "default": 500
+    },
+    {
+      "type": "range",
+      "id": "negativeMargin",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Negative Margin",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "mobileNegativeMargin",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Mobile Negative Margin",
+      "default": 20
+    }
+  ]
+}
+{% endschema %}

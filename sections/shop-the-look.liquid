@@ -128,22 +128,38 @@
               </div>
             {%- else -%}
               <div class="floating-controls-container">
+                {%- if section.blocks.size > 1 -%}
+                  <carousel-prev-button class="floating-controls-container__control" aria-controls="shop-the-look-carousel-{{ section.id }}-md">
+                    <button type="button" class="prev-next-button prev-next-button--prev circle-button circle-button--lg hover:animate-icon-inline">
+                      <span class="sr-only">{{ 'general.accessibility.previous' | t }}</span>
+                      {%- render 'icon' with 'arrow-left', direction_aware: true -%}
+                    </button>
+                  </carousel-prev-button>
+                {%- endif -%}
+
                 <shop-the-look-desktop-carousel class="shop-the-look__carousel is-scrollable" id="shop-the-look-carousel-{{ section.id }}-md">
                   {{- content -}}
                 </shop-the-look-desktop-carousel>
 
                 {%- if section.blocks.size > 1 -%}
-                  <button is="carousel-prev-button" type="button" class="prev-next-button prev-next-button--prev circle-button circle-button--lg hover:animate-icon-inline" aria-controls="shop-the-look-carousel-{{ section.id }}-md">
-                    <span class="sr-only">{{ 'general.accessibility.previous' | t }}</span>
-                    {%- render 'icon' with 'arrow-left', direction_aware: true -%}
-                  </button>
-
-                  <button is="carousel-next-button" type="button" class="prev-next-button prev-next-button--next circle-button circle-button--lg hover:animate-icon-inline" aria-controls="shop-the-look-carousel-{{ section.id }}-md">
-                    <span class="sr-only">{{ 'general.accessibility.next' | t }}</span>
-                    {%- render 'icon' with 'arrow-right', direction_aware: true -%}
-                  </button>
+                  <carousel-next-button class="floating-controls-container__control" aria-controls="shop-the-look-carousel-{{ section.id }}-md">
+                    <button type="button" class="prev-next-button prev-next-button--next circle-button circle-button--lg hover:animate-icon-inline">
+                      <span class="sr-only">{{ 'general.accessibility.next' | t }}</span>
+                      {%- render 'icon' with 'arrow-right', direction_aware: true -%}
+                    </button>
+                  </carousel-next-button>
                 {%- endif -%}
               </div>
+
+              {%- if section.blocks.size > 1 -%}
+                <carousel-navigation aria-controls="shop-the-look-carousel-{{ section.id }}-md" class="page-dots page-dots--shop-the-look-carousel-md">
+                  {%- for i in section.blocks -%}
+                    <button class="tap-area" aria-current="{% if forloop.first %}true{% else %}false{% endif %}" aria-label="{{ 'general.accessibility.go_to_item' | t: index: forloop.index | escape }}">
+                      <span class="sr-only">{{- 'general.accessibility.go_to_item' | t: index: forloop.index -}}</span>
+                    </button>
+                  {%- endfor -%}
+                </carousel-navigation>
+              {%- endif -%}
             {%- endif -%}
           </div>
         {%- endfor -%}

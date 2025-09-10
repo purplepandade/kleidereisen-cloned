@@ -1,0 +1,953 @@
+{% liquid
+  assign ss = section.settings
+  assign si = section.id
+  assign menu = ss.active_menu
+
+  assign custom_links = section.blocks | where: 'type', 'custom_link'
+  assign block_images = section.blocks | where: 'type', 'block_image'
+  assign custom_icons = section.blocks | where: 'type', 'custom_icon'
+%}
+
+{% if request.design_mode or ss.show_section == true %}
+  <div id="floow-mobile-menu" section-id="{{ si }}" style="display: none;">
+    <!-- Menu Background -->
+    <div class="menu-background-{{ si }}" onclick="floowOpenMenu()"></div>
+
+    <!-- Menu Container -->
+    <div class="menu-{{ si }}">
+      <!-- Menu Content -->
+      <div class="menu-content-{{ si }}">
+        <div class="menu-header-{{ si }}">
+          <svg
+            onclick="floowOpenMenu()"
+            role="presentation"
+            stroke-width="2"
+            focusable="false"
+            width="24"
+            height="24"
+            class="close-{{ si }}"
+            viewBox="0 0 24 24"
+          >
+            <path d="M17.658 6.343 6.344 17.657M17.658 17.657 6.344 6.343"></path>
+          </svg>
+
+          <a href="/" class="menu-logo-{{ si }}">
+            <img src="{{ ss.menu_logo | default: settings.logo | image_url: width: 120 }}" alt="Logo">
+          </a>
+        </div>
+
+        <div class="menu-body-{{ si }}">
+          <!-- Block images -->
+          <div class="block-image-container-{{ si }}">
+            {% for block in block_images %}
+              {% assign bs = block.settings %}
+              <a class="block-image-link-{{ si }}" href="{{ bs.link }}">
+                <img class="block-image-{{ si }}" src="{{ bs.image | image_url: width: 1000 }}" loading="lazy">
+                <div class="block-image-content-{{ si }}">
+                  <div class="block-image-title-{{ si }}">{{ bs.title }}</div>
+                  <div class="block-image-button-{{ si }} {{ ss.button_class | replace: '.', ' ' }}">
+                    {{ bs.button_text }}
+                  </div>
+                </div>
+              </a>
+            {% endfor %}
+          </div>
+
+          <div class="link-container-{{ si }}">
+            {% for link in menu.links %}
+              <!-- First level -->
+              <div class="accordion-{{ si }}" level="1" index="{{ forloop.index }}">
+                {% for block in custom_links %}
+                  {% liquid
+                    assign bs = block.settings
+                    if link.title == block.settings.title
+                      assign link_image = bs.image
+                      assign link_text = bs.text
+                      if bs.show_as_image == true
+                        assign show_as = 'image'
+                      else
+                        assign show_as = 'block'
+                      endif
+                      break
+                    endif
+
+                    assign show_block = false
+                  %}
+                {% endfor %}
+
+                {% unless forloop.first or show_as == 'image' or show_as == 'block' %}
+                  <div class="divider-{{ si }}"></div>
+                {% endunless %}
+
+                <div
+                  class="link-{{ si }}"
+                  {% if show_as == 'block' %}
+                    style="padding: 8px; border-radius: 8px;"
+                  {% endif %}
+                >
+                  <div
+                    class="image-link-arrow-{{ si }}"
+                    {% if link.active or link.child_active %}
+                      class="active-{{ si }}"
+                    {% endif %}
+                  >
+                    {% if show_as == 'block' %}
+                      <div class="image-container-{{ si }}">
+                        <img class="link-image-{{ si }}" src="{{ link_image | image_url: width: 200 }}">
+                      </div>
+                    {% endif %}
+
+                    <a class="link-title-text-{{ si }}" href="{{ link.url }}">
+                      <div class="link-title-{{ si }} {% if show_as == 'image' %}has-image-{{ si }}{% endif %}">
+                        {{ link.title }}
+                      </div>
+                      {% if show_as == 'image' %}
+                        <img class="banner-image-{{ si }}" src="{{ link_image | image_url: width: 200 }}">
+                      {% endif %}
+                      {% if show_as == 'block' %}
+                        <div class="link-text-{{ si }}">{{ link_text }}</div>
+                      {% endif %}
+                    </a>
+
+                    {% if link.levels > 0 %}
+                      <!-- <div class="divider-vertical-{{ si }}"></div> -->
+                      <div class="arrow-wrapper-{{ si }}">
+                        <div
+                          class="arrow-clickable-{{ si }}"
+                          onclick="floowToggleAccordion(event, {{ forloop.index }})"
+                        ></div>
+                        <svg
+                          class="arrow-{{ si }}"
+                          onclick="floowToggleAccordion(event, {{ forloop.index }})"
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="24"
+                          height="24"
+                          viewBox="0 0 24 24"
+                        >
+                          <title>up_small_fill</title><g id="up_small_fill" fill='none' fill-rule='evenodd'><path d='M24 0v24H0V0h24ZM12.594 23.258l-.012.002-.071.035-.02.004-.014-.004-.071-.036c-.01-.003-.019 0-.024.006l-.004.01-.017.428.005.02.01.013.104.074.015.004.012-.004.104-.074.012-.016.004-.017-.017-.427c-.002-.01-.009-.017-.016-.018Zm.264-.113-.014.002-.184.093-.01.01-.003.011.018.43.005.012.008.008.201.092c.012.004.023 0 .029-.008l.004-.014-.034-.614c-.003-.012-.01-.02-.02-.022Zm-.715.002a.023.023 0 0 0-.027.006l-.006.014-.034.614c0 .012.007.02.017.024l.015-.002.201-.093.01-.008.003-.011.018-.43-.003-.012-.01-.01-.184-.092Z'/><path fill='#09244BFF' d='M11.293 9.464a1 1 0 0 1 1.414 0l2.829 2.829A1 1 0 0 1 14.828 14H9.172a1 1 0 0 1-.708-1.707l2.829-2.829Z'/></g>
+                        </svg>
+                      </div>
+                    {% endif %}
+                  </div>
+
+                  <!-- Second Level -->
+                  {% if link.levels > 0 %}
+                    <div class="accordion-{{ si }}" level="2" index="{{ forloop.index }}">
+                      <div class="accordion-content-{{ si }}">
+                        {% for child_link in link.links %}
+                          {% for block in custom_links %}
+                            {% liquid
+                              assign bs = block.settings
+                              if child_link.title == block.settings.title
+                                assign show_block = true
+                                assign link_image = bs.image
+                                assign link_text = bs.text
+                                break
+                              endif
+
+                              assign show_block = false
+                            %}
+                          {% endfor %}
+
+                          <div
+                            class="link-{{ si }}"
+                            {% if show_block == true %}
+                              style="padding: 8px; border-radius: 8px;"
+                            {% endif %}
+                          >
+                            <div
+                              class="image-link-arrow-{{ si }}"
+                              {% if child_link.active or child_link.child_active %}
+                                class="active-{{ si }}"
+                              {% endif %}
+                            >
+                              {% if show_block == true %}
+                                <div class="image-container-{{ si }}">
+                                  <img class="link-image-{{ si }}" src="{{ link_image | image_url: width: 200 }}">
+                                </div>
+                              {% endif %}
+
+                              <a class="link-title-text-{{ si }}" href="{{ child_link.url }}">
+                                <div class="link-title-{{ si }}">{{ child_link.title }}</div>
+                                {% if show_block == true and link_text != blank %}
+                                  <div class="link-text-{{ si }}">{{ link_text }}</div>
+                                {% endif %}
+                              </a>
+
+                              {% if child_link.levels > 0 %}
+                                <!-- <div class="divider-vertical-{{ si }}"></div> -->
+                                <svg
+                                  class="arrow-{{ si }}"
+                                  onclick="floowToggleAccordion(event, {{ forloop.index }})"
+                                  xmlns="http://www.w3.org/2000/svg"
+                                  width="24"
+                                  height="24"
+                                  viewBox="0 0 24 24"
+                                >
+                                  <title>up_small_fill</title><g id="up_small_fill" fill='none' fill-rule='evenodd'><path d='M24 0v24H0V0h24ZM12.594 23.258l-.012.002-.071.035-.02.004-.014-.004-.071-.036c-.01-.003-.019 0-.024.006l-.004.01-.017.428.005.02.01.013.104.074.015.004.012-.004.104-.074.012-.016.004-.017-.017-.427c-.002-.01-.009-.017-.016-.018Zm.264-.113-.014.002-.184.093-.01.01-.003.011.018.43.005.012.008.008.201.092c.012.004.023 0 .029-.008l.004-.014-.034-.614c-.003-.012-.01-.02-.02-.022Zm-.715.002a.023.023 0 0 0-.027.006l-.006.014-.034.614c0 .012.007.02.017.024l.015-.002.201-.093.01-.008.003-.011.018-.43-.003-.012-.01-.01-.184-.092Z'/><path fill='#09244BFF' d='M11.293 9.464a1 1 0 0 1 1.414 0l2.829 2.829A1 1 0 0 1 14.828 14H9.172a1 1 0 0 1-.708-1.707l2.829-2.829Z'/></g>
+                                </svg>
+                              {% endif %}
+                            </div>
+
+                            <!-- Third Level -->
+                            {% if child_link.levels > 0 %}
+                              <div class="accordion-{{ si }}" level="3" index="{{ forloop.index }}">
+                                <div class="accordion-content-{{ si }}">
+                                  {% for child_child_link in child_link.links %}
+                                    {% for block in custom_links %}
+                                      {% liquid
+                                        assign bs = block.settings
+                                        if child_child_link.title == block.settings.title
+                                          assign show_block = true
+                                          assign link_image = bs.image
+                                          assign link_text = bs.text
+                                          break
+                                        endif
+
+                                        assign show_block = false
+                                      %}
+                                    {% endfor %}
+
+                                    <div
+                                      class="link-{{ si }}"
+                                      {% if show_block == true %}
+                                        style="padding: 8px; border-radius: 8px;"
+                                      {% endif %}
+                                    >
+                                      <a
+                                        class="image-link-arrow-{{ si }}"
+                                        {% if child_child_link.levels > 0 %}
+                                          onclick="floowToggleAccordion(event, {{ forloop.index }})"
+                                        {% endif %}
+                                        href="{% if child_child_link.levels > 0 %}#{% else %}{{ child_child_link.url }}{% endif %}"
+                                        {% if child_child_link.active or child_child_link.child_active %}
+                                          class="active-{{ si }}"
+                                        {% endif %}
+                                      >
+                                        {% if show_block == true %}
+                                          <div class="image-container-{{ si }}">
+                                            <img
+                                              class="link-image-{{ si }}"
+                                              src="{{ link_image | image_url: width: 200 }}"
+                                            >
+                                          </div>
+                                        {% endif %}
+
+                                        <div class="link-title-text-{{ si }}">
+                                          <div class="link-title-{{ si }}">{{ child_child_link.title }}</div>
+                                          {% if show_block == true and link_text != blank %}
+                                            <div class="link-text-{{ si }}">{{ link_text }}</div>
+                                          {% endif %}
+                                        </div>
+                                      </a>
+                                    </div>
+                                  {% endfor %}
+                                </div>
+                              </div>
+                            {% endif %}
+                          </div>
+                        {% endfor %}
+                      </div>
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+          {% if custom_icons.size > 0 %}
+            <div class="custom-icon-container-{{ si }}">
+              {% for block in custom_icons %}
+                {% assign bs = block.settings %}
+                <a href="{{ bs.link }}" class="custom-icon-link-{{ si }}">
+                  <img
+                    class="custom-icon-{{ si }}"
+                    src="{{ bs.icon | image_url: width: 24, height: 24 }}"
+                    alt="{{ bs.icon.alt }}"
+                    loading="lazy"
+                  >
+                    <span class="custom-icon-text-{{ si }}">{{ bs.text }}</span>
+                </a>
+              {% endfor %}
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Initialize Cart
+    document.addEventListener('DOMContentLoaded', floowInitializeMenu);
+    document.addEventListener('shopify:section:load', floowInitializeMenu);
+
+    function floowInitializeMenu() {
+      // Avoid flickering on Page Load
+      document.querySelector('#floow-mobile-menu').style.display = 'block';
+
+      // Add Event Listener to Menu Icon
+      document.querySelectorAll(`{{ ss.menu_icon_class }}`).forEach((button) => {
+        button.addEventListener('click', (event) => {
+          event.preventDefault();
+          floowOpenMenu();
+        });
+      });
+    }
+
+    // Open and close Cart
+    function floowOpenMenu() {
+      document.querySelector('#floow-mobile-menu').toggleAttribute('open');
+    }
+
+    function floowToggleAccordion(event, index) {
+      event.target.closest('.link-{{ si }}').querySelector(`.arrow-{{ si }}`).classList.toggle('spin-{{ si }}');
+      event.target
+        .closest('.accordion-{{ si }}')
+        .querySelector(`.accordion-{{ si }}[index="${index}"]`)
+        .toggleAttribute('open');
+    }
+  </script>
+
+  <style>
+            .banner-image-{{ si }} {
+              height: {{ ss.height_block_images }}px;
+              width: 100%;
+              object-fit: cover;
+              border-radius: {{ ss.radius_link_images }}px;
+            }
+
+              .link-title-text-{{ si }} {
+                position: relative;
+                width: 100%;
+              }
+
+              .link-title-{{ si }}.has-image-{{ si }} {
+                position: absolute;
+                top: 50%;
+                transform: translateY(-50%);
+                color: {{ ss.font_images }};
+                left: 16px;
+                font-weight: bold;
+              }
+
+            #floow-mobile-menu {
+
+              @media(min-width: {{ ss.breakpoint }}px) {
+                display: none !important;
+              }
+
+              /* Styles when Menu is opened */
+              &[open] {
+
+                & .menu-background-{{ si }} {
+                  opacity: 1;
+                  pointer-events: auto;
+                }
+
+                & .menu-{{ si }} {
+                  transition: width 0.3s ease;
+                    width: min({{ss.drawer_width_vw}}vw, {{ss.drawer_width_px}}px);
+                }
+
+                & .menu-content-{{ si }} {
+                  opacity: 1;
+                  transition: opacity 0.3s ease 0.3s;
+                }
+              }
+            }
+
+            .menu-{{ si }} {
+                width: 0px;
+                height: 100%;
+                max-height: 100vh;
+                background: white;
+                position: fixed;
+                top: 0;
+                left: 0;
+                z-index: 9998;
+                transition: width 0.3s ease 0.3s;
+                overflow: hidden;
+              }
+
+            .menu-content-{{ si }} {
+                height: 100%;
+                display: flex;
+                flex-direction: column;
+                opacity: 0;
+                transition: opacity 0.3s ease;
+                position: relative;
+                overflow: auto;
+              }
+
+            /* Cart Background */
+            .menu-background-{{ si }} {
+              background: #00000080;
+              position: fixed;
+              width: 200vw !important;
+              height: 200vh;
+              top: 0;
+              right: 0;
+              z-index: 9997;
+              display: block !important;
+              pointer-events: none;
+              opacity: 0;
+              transition: opacity 0.6s ease;
+            }
+
+            .menu-header-{{ si }} {
+                {% if ss.border_header_footer contains '#' %}
+                border-bottom: 1px solid {{ ss.border_header_footer }};
+                {% endif %}
+                padding: 10px 16px;
+                justify-content: space-between;
+                display: flex;
+                align-items: center;
+              }
+
+              .menu-logo-{{ si }} img {
+          max-height: 50px;
+          width: auto;
+        }
+
+            .close-{{ si }} {
+                cursor: pointer;
+                background: {{ ss.background_header_footer }};
+                transition: all 0.2s;
+
+                & path {
+                  stroke: {% if ss.font_header_footer contains '#' %}{{ ss.font_header_footer }}{% else %}#000000{% endif %};
+                }
+
+                &:hover {
+                  scale: 1.2;
+                }
+              }
+
+            .accordion-{{ si }} {
+                display: grid;
+                grid-template-rows: 0fr;
+                overflow: hidden;
+                transition: grid-template-rows 0.4s;
+
+                &[open] {
+                  grid-template-rows: 1fr;
+
+                  & > .accordion-content-{{ si }} {
+                    visibility: visible;
+                    animation: floowAccordionOpacity 0.8s;
+                  }
+                }
+              }
+
+              @keyframes floowAccordionOpacity {
+                0% {
+                  opacity: 0;
+                }
+                50% {
+                  opacity: 0;
+                }
+
+                100% {
+                  opacity: 1;
+                }
+              }
+
+              .accordion-content-{{ si }} {
+                min-height: 0;
+                transition: visibility 0.4s;
+                visibility: hidden;
+                padding-left: 16px;
+                margin-left: 8px;
+              }
+
+
+              .accordion-{{ si }}[level="1"] > .link-{{ si }} {
+                font-size: medium;
+                margin-top: 4px;
+                margin-bottom: 4px;
+
+                &[style] {
+                  background: {{ ss.background_first_level }};
+                  {% if ss.font_first_level contains '#' %}
+                    color: {{ ss.font_first_level }};
+                  {% endif %}
+                  font-size: medium;
+                }
+
+                & .accordion-content-{{ si }} {
+                  border-left: 1px solid {{ ss.font_first_level | color_modify: 'alpha', 0.1 | default: '#eeeeee' }};
+                }
+              }
+
+              .accordion-{{ si }}[level="2"] > .accordion-content-{{ si }} {
+
+                border-left: 1px solid {{ ss.font_second_level | color_modify: 'alpha', 0.1 | default: '#eeeeee' }};
+
+                & .link-{{ si }} {
+                font-size: small;
+
+                  & .link-text-{{ si }} {
+                font-size: x-small;
+                }
+
+                &[style] {
+                  background: {{ ss.background_second_level }};
+                  {% if ss.font_second_level contains '#' %}
+                    color: {{ ss.font_second_level }};
+                  {% endif %}
+                }
+                }
+
+                & .image-container-{{ si }} {
+                  height: 60px;
+                }
+              }
+
+              .accordion-{{ si }}[level="3"] > .accordion-content-{{ si }} {
+
+                & .image-container-{{ si }} {
+                  height: 40px;
+                }
+
+                & .link-title-{{ si }} {
+                font-size: x-small;
+                }
+
+                & .link-text-{{ si }} {
+                font-size: x-small;
+                }
+
+                .link-{{ si }} {
+
+                  &[style] {
+                  background: {{ ss.background_third_level }};
+                  {% if ss.font_third_level contains '#' %}
+                    color: {{ ss.font_third_level }};
+                  {% endif %}
+                }
+                }
+              }
+
+              .link-title-text-{{ si }}:has(.link-text-{{ si }}) .link-title-{{ si }} {
+                font-weight: bold;
+              }
+
+              .link-{{ si }} {
+                margin-top: 8px;
+                margin-bottom: 8px;
+                transition: padding 0.5s;
+                border-radius: {{ ss.radius_link_block }}px;
+              }
+
+              .link-text-{{ si }} {
+                font-size: small;
+              }
+
+              .image-container-{{ si }} {
+                height: 80px;
+                aspect-ratio: 1/1;
+                display: flex;
+                align-items: center;
+              }
+
+              .link-image-{{ si }} {
+                max-width: 100%;
+                max-height: 100%;
+                border-radius: {{ ss.radius_link_images }}px;
+              }
+
+              .image-link-arrow-{{ si }} {
+                display: flex;
+                gap: 8px;
+                align-items: center;
+                text-decoration: none;
+                color: currentColor;
+            }
+
+            .arrow-wrapper-{{ si }} {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 100%;
+      flex-shrink: 0;
+    }
+
+    .arrow-clickable-{{ si }} {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      cursor: pointer;
+      z-index: 1;
+    }
+
+                .arrow-{{ si }} {
+    width: 32px;
+    height: 32px;
+                    cursor: pointer;
+                transition: rotate 0.5s;
+                rotate: 180deg;
+                background: {{ ss.background_arrow }};
+    transition: rotate 0.5s;
+    pointer-events: none;
+    z-index: 0;
+                }
+
+              .spin-{{ si }} {
+                rotate: 0deg;
+              }
+
+            .menu-body-{{ si }} {
+              margin: 16px;
+            }
+
+            .active-{{ si }} {
+              font-weight: bold;
+            }
+
+            .divider-{{ si }} {
+              display: block !important;
+              height: 1px;
+              background: {{ ss.background_divider }};
+              margin: 8px 0;
+            }
+
+            .divider-vertical-{{ si }} {
+              display: block !important;
+              height: 24px;
+              width: 1px;
+              background: {{ ss.background_divider }};
+              margin-left: auto;
+            }
+
+              .accordion-{{ si }}:has(.link-{{ si }}[style]) + .accordion-{{ si }} .divider-{{ si }} {
+                display: none !important;
+              }
+
+            {{ ss.hide_old_menu_class }} {
+              display: none !important;
+            }
+
+            .block-image-container-{{ si }} {
+
+            }
+
+            .block-image-link-{{ si }} {
+              position: relative;
+            }
+
+            .block-image-title-{{ si }} {
+              margin-bottom: 12px;
+              {% if ss.font_images contains '#' %}
+                color: {{ ss.font_images }};
+              {% endif %}
+              font-size: large;
+            }
+
+            .block-image-content-{{ si }} {
+              position: absolute !important;
+              right: 24px;
+              bottom: 40px;
+              width: fit-content !important;
+              text-align: center;
+            }
+
+            .block-image-{{ si }} {
+              border-radius: {{ ss.radius_block_images }}px;
+              height: {{ ss.height_block_images }}px;
+              width: 100%;
+              object-fit: cover;
+              margin-bottom: 16px;
+            }
+
+            body:has(#floow-mobile-menu[open]), html:has(#floow-mobile-menu[open]) {
+              overflow: hidden !important;
+            }
+
+            {% if custom_icons.size > 0 %}
+
+              .custom-icon-container-{{ si }} {
+                margin-top: 16px;
+              }
+
+              .custom-icon-{{ si }} {
+                height: 24px;
+                aspect-ratio: 1 / 1;
+              }
+
+              .custom-icon-link-{{ si }} {
+                display: flex;
+                gap: 8px;
+                align-items: center;
+                text-decoration: none;
+                margin-bottom: 12px;
+                font-size: small;
+
+                &:hover .custom-icon-text-{{ si }} {
+                 text-decoration: underline;
+                }
+              }
+
+              .custom-icon-text-{{ si }} {
+              }
+            {% endif %}
+  </style>
+{% endif %}
+{% schema %}
+{
+  "name": "Floow Mobile Menu",
+  "presets": [
+    {
+      "name": "Floow Mobile Menu"
+    }
+  ],
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_section",
+      "label": "Show section live",
+      "default": true,
+      "info": "If unchecked, the section is only visible in the editor"
+    },
+    {
+      "type": "image_picker",
+      "id": "menu_logo",
+      "label": "Mobile Menü Logo"
+    },
+    {
+      "type": "link_list",
+      "id": "active_menu",
+      "label": "Active menu"
+    },
+    {
+      "type": "number",
+      "id": "breakpoint",
+      "label": "Hide drawer at ... px",
+      "default": 768
+    },
+    {
+      "type": "header",
+      "content": "CSS selectors"
+    },
+    {
+      "type": "text",
+      "id": "menu_icon_class",
+      "label": "Menu icon class",
+      "default": ".header__icon--menu"
+    },
+    {
+      "type": "text",
+      "id": "hide_old_menu_class",
+      "label": "Old menu drawer class",
+      "default": "menu-drawer"
+    },
+    {
+      "type": "text",
+      "id": "button_class",
+      "label": "Button class",
+      "default": ".btn"
+    },
+    {
+      "type": "header",
+      "content": "Styling"
+    },
+    {
+      "type": "range",
+      "id": "drawer_width_px",
+      "min": 400,
+      "max": 700,
+      "step": 10,
+      "unit": "px",
+      "label": "Max width of drawer in px",
+      "default": 600
+    },
+    {
+      "type": "range",
+      "id": "drawer_width_vw",
+      "min": 75,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "label": "Max width of drawer in %",
+      "default": 90
+    },
+    {
+      "type": "header",
+      "content": "Color"
+    },
+    {
+      "type": "color",
+      "id": "background_first_level",
+      "label": "Background first level"
+    },
+    {
+      "type": "color",
+      "id": "background_second_level",
+      "label": "Background second level"
+    },
+    {
+      "type": "color",
+      "id": "background_third_level",
+      "label": "Background third level"
+    },
+    {
+      "type": "color",
+      "id": "background_arrow",
+      "label": "Background arrow"
+    },
+    {
+      "type": "color",
+      "id": "font_first_level",
+      "label": "Font color first level"
+    },
+    {
+      "type": "color",
+      "id": "font_second_level",
+      "label": "Font color second level"
+    },
+    {
+      "type": "color",
+      "id": "font_third_level",
+      "label": "Font color third level"
+    },
+    {
+      "type": "color",
+      "id": "font_images",
+      "label": "Font color images",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "background_divider",
+      "label": "Divider color",
+      "default": "#eeeeee"
+    },
+    {
+      "type": "header",
+      "content": "Border radius"
+    },
+    {
+      "type": "range",
+      "id": "radius_link_block",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "label": "Link block",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "radius_link_images",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "label": "Link images",
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "radius_block_images",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "label": "Block images",
+      "default": 4
+    },
+    {
+      "type": "header",
+      "content": "Image height"
+    },
+    {
+      "type": "range",
+      "id": "height_block_images",
+      "min": 100,
+      "max": 400,
+      "step": 10,
+      "unit": "px",
+      "label": "Block images",
+      "default": 300
+    }
+  ],
+  "blocks": [
+    {
+      "type": "custom_link",
+      "name": "Custom Link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_as_image",
+          "label": "Show as image",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "block_image",
+      "name": "Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button text"
+        }
+      ]
+    },
+    {
+      "type": "custom_icon",
+      "name": "Custom Icon",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

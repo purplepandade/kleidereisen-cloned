@@ -1,0 +1,181 @@
+{% assign si = section.id %}
+{% assign ss = section.settings %}
+
+<div class="popup-background-{{ si }}">
+  <div class="popup-container-{{ si }}">
+    <img class="image-{{ si }}" src="{{ ss.image | image_url: width: 600 }}">
+    <div class="content-{{ si }}">
+      {{ ss.content }}
+        <a class="button-{{ si }} {{ ss.button_selector | replace: ".", " " }}" {% if ss.button_link != blank %}href="{{ ss.button_link }}"{% else %} onclick="hidePopup()"{% endif %}>{{ ss.button_text }}</a>
+  
+    </div>
+  </div>
+</div>
+  
+<script>
+  const popup = document.querySelector(".popup-container-{{ si }}");
+  const background = document.querySelector(".popup-background-{{ si }}");
+  document.addEventListener("DOMContentLoaded", function() {
+    const showPopup = localStorage.getItem("popupShown");
+    if (!Shopify.designMode) {
+     if (showPopup == "true") return; 
+    }
+    popup.classList.add("show-popup-{{ si }}");
+    background.classList.add("show-background-{{ si }}")
+    localStorage.setItem("popupShown", true);
+  });
+
+  function hidePopup() {
+    popup.classList.remove("show-popup-{{ si }}");
+    background.classList.remove("show-background-{{ si }}");
+  }
+</script>
+<style>
+
+.popup-background-{{ si }} {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor-events: none;
+  background: #00000080;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.2s 0.2s ease;
+
+}
+
+.popup-container-{{ si }} {
+  z-index: 500;
+  scale: 0;
+  cursor-events: none;
+  transition: scale 0.2s ease;
+  background: {{ ss.background_popup }};
+  {% if ss.border_popup contains '#' %}
+  border: 1px solid {{ ss.border_popup }};
+    {% endif %}
+  {% if ss.color_popup contains '#' %}
+  color: {{ ss.color_popup }};
+  {% endif %}
+  max-width: min(80vw, 800px);
+  max-height: min(80vh, 1200px);
+  border-radius: {{ ss.radius_popup }}px;
+  overflow: hidden;
+}
+
+  .show-popup-{{ si }} {
+    scale: 1;
+  }
+
+  .show-background-{{ si }} {
+    opacity: 1;
+    cursor-events: auto;
+  }
+
+  .image-{{ si }} {
+    max-height: {{ ss.image_height }}px;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  .content-{{ si }} {
+    padding: 32px;
+    background: {{ ss.background_popup }};
+    @media (max-width: 800px) {
+      padding: 16px;
+    }
+  }
+  
+</style>
+{% schema %}
+  {
+    "name": "Floow Pop-Up",
+    "settings": [
+      {
+  "type": "image_picker",
+  "id": "image",
+  "label": "Image"
+},
+      {
+  "type": "richtext",
+  "id": "content",
+  "label": "Content"
+},
+      {
+  "type": "text",
+  "id": "button_text",
+  "label": "Button text",
+  "default": "Schließen"
+},
+      {
+  "type": "text",
+  "id": "button_selector",
+  "label": "Button selector",
+  "default": ".button"
+},
+      {
+  "type": "url",
+  "id": "button_link",
+  "label": "Button link",
+  "info": "When left empty, the button will close the window"
+},
+      {
+        "type": "header",
+        "content": "Sizing"
+      },
+      {
+  "type": "range",
+  "id": "image_height",
+  "min": 100,
+  "max": 400,
+  "step": 4,
+  "unit": "px",
+  "label": "Max image height",
+  "default": 240
+},
+      {
+        "type": "header",
+        "content": "Colors"
+      },
+      {
+  "type": "color",
+  "id": "color_popup",
+  "label": "Font",
+},
+      {
+  "type": "color",
+  "id": "background_popup",
+  "label": "Background",
+},
+  {
+  "type": "color",
+  "id": "border_popup",
+  "label": "Border",
+},
+      {
+        "type": "header",
+        "content": "Border Radius"
+      },
+      {
+  "type": "range",
+  "id": "radius_popup",
+  "min": 0,
+  "max": 20,
+  "step": 2,
+  "unit": "px",
+  "label": "Popup",
+  "default": 12
+}
+      
+    ],
+    "presets": [
+      {
+        "name": "Floow Pop-Up"
+      }
+    ]
+  }
+{% endschema %}

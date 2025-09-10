@@ -1,1 +1,36 @@
-{"sections":{"main":{"type":"main-customers-account","blocks":{"480417d4-f547-4cd9-96c7-827bccf28434":{"type":"liquid","settings":{"liquid":""}},"9acf7129-7455-49b5-a330-acdd2da92e6c":{"type":"orders","settings":{}}},"block_order":["480417d4-f547-4cd9-96c7-827bccf28434","9acf7129-7455-49b5-a330-acdd2da92e6c"],"settings":{}}},"order":["main"]}
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-customers-account",
+      "blocks": {
+        "480417d4-f547-4cd9-96c7-827bccf28434": {
+          "type": "liquid",
+          "settings": {
+            "liquid": ""
+          }
+        },
+        "9acf7129-7455-49b5-a330-acdd2da92e6c": {
+          "type": "orders",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "480417d4-f547-4cd9-96c7-827bccf28434",
+        "9acf7129-7455-49b5-a330-acdd2da92e6c"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -1,0 +1,195 @@
+{%- assign ss = section.settings -%}
+{%- assign si = section.id -%}
+
+<div class="content-wrapper-{{ si }}">
+  <div class="grid-{{ si }}">
+    {% for block in section.blocks %}
+      {% assign bs = block.settings %}
+
+      <div class="grid-item-{{ si }}">
+        <img
+          src="{{ bs.icon | image_url }}"
+          alt="Badge Icon"
+          width="{{ ss.image_size }}px"
+          height="{{ ss.image_size }}px"
+          class="icon-{{ si }}"
+          loading="lazy"
+        >
+        <div class="text-container-{{ si }}">
+          <p class="text-{{ si }}">{{ bs.text }}</p>
+          <p class="subtext-{{ si }}">{{ bs.subtext }}</p>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<style>
+  #shopify-section-{{ si }} {
+     display: none;
+  }
+  .content-wrapper-{{ si }} {
+    padding: 5px;
+    p {
+        margin: 0;
+    }
+  }
+  .grid-{{ si }} {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 1fr;
+    gap: {{ ss.table-line-height }}px;
+    background-color: {{ ss.table_color }};
+  }
+  .grid-item-{{ si }} {
+    display: flex;
+    align-items: center;
+    gap: {{ ss.grid-item-gap }}px;
+    padding: {{ ss.grid-item-padding }}px;
+    background-color: white;
+  }
+  .icon-{{ si }} {
+    width: {{ ss.image_size }}px;
+    height: {{ ss.image_size }}px;
+  }
+  .text-{{ si }} {
+    color: {{ ss.text_color }};
+    font-size: {{ ss.text-font-size }}px;
+  }
+  .subtext-{{ si }} {
+    color: {{ ss.subtext_color }};
+    font-size: {{ ss.subtext-font-size }}px;
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const section = document.querySelector('#shopify-section-{{ si }}').innerHTML;
+    const block = document.querySelector('#floow-table-badges');
+    if (block) {
+      block.innerHTML = section;
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Floow Table Badges 1119",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Color"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color"
+    },
+    {
+      "type": "color",
+      "id": "subtext_color",
+      "label": "Subtext Color",
+      "default": "#9b9b9b"
+    },
+    {
+      "type": "color",
+      "id": "table_color",
+      "label": "Table Color",
+      "default": "#9b9b9b"
+    },
+    {
+      "type": "header",
+      "content": "Range"
+    },
+    {
+      "type": "range",
+      "id": "image_size",
+      "label": "Image Size",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "grid-item-padding",
+      "label": "Grid Item Padding",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "grid-item-gap",
+      "label": "Grid Item Gap",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "text-font-size",
+      "label": "Text Font Size",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "subtext-font-size",
+      "label": "Subtext Font Size",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 13
+    },
+    {
+      "type": "range",
+      "id": "table-line-height",
+      "label": "Table Line Height",
+      "min": 0,
+      "max": 5,
+      "step": 0.1,
+      "unit": "px",
+      "default": 1
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "subtext",
+          "label": "Subtext"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Floow Table Badges 1119"
+    }
+  ]
+}
+{% endschema %}

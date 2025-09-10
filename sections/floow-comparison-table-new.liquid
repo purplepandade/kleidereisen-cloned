@@ -1,0 +1,677 @@
+{% assign ss = section.settings %}
+{% assign si = section.id %}
+{% assign icons = section.blocks | where: "type", "icon" %}
+{% assign rows = section.blocks | where: "type", "row" %}
+
+
+<div class="content-wrapper-{{ si }}">
+  <div class="icon-underlay-{{ si }}">
+  {% for block in icons %}
+    {% assign bs = block.settings %}
+    {% assign bi = block.id %}
+            <img class="icon-{{ si }} icon-{{ bi }}" src="{{ bs.icon | image_url: width: 200 }}" loading="lazy" {{ block.shopify_attributes }}>
+  {% endfor %}
+  </div>
+  <div class="content-{{ si }}">
+    {% unless ss.heading == blank %}
+      <{{ ss.heading_type }} class="heading-{{ si }} {% unless ss.heading_type == 'div' %}{{ ss.heading_type }}{% endunless %}">{{ ss.heading }}</{{ ss.heading_type }}>
+    {% endunless %}
+
+  <table class="table-{{ si }}">
+    {% comment %}
+    <thead>
+      <tr>
+      <th class="filler-{{ si }}"></th>
+      <th class="highlighted-product-container-{{ si }} first-in-column-{{ si }}"><img src="{{ ss.product_image_highlighted | image_url: width: 240 }}" loading="lazy"></th>
+      <th class="not-highlighted-product-container-{{ si }}"><img src="{{ ss.product_image_not_highlighted | image_url: width: 240 }}" loading="lazy"></th>
+      </tr>
+    </thead>
+    {% endcomment %}
+    <tbody>
+    {% for block in rows %}
+      {% assign bs = block.settings %}
+      <tr {{ block.shopify_attributes }}>
+      <td class="text-{{ si }}">{{ bs.text }}</td>
+      <td class="highlighted-product-container-{{ si }}">
+        <img class="table-icon-{{ si }}" src="{% if bs.yes_no_highlighted == 'yes' %}{{ ss.yes_icon | image_url | width: 120 }}{% else %}{{ ss.no_icon| image_url | width: 120 }}{% endif %}" loading="lazy">
+      </td>
+      <td class="not-highlighted-product-container-{{ si }}">
+        <img class="table-icon-{{ si }}" src="{% if bs.yes_no_not_highlighted == 'yes' %}{{ ss.yes_icon | image_url | width: 120 }}{% else %}{{ ss.no_icon | image_url | width: 120 }}{% endif %}" loading="lazy">
+      </td>
+      </tr>
+    {% endfor %}
+      </tbody>
+  </table>
+  </div>
+</div>
+
+<script>
+  
+</script>
+
+<style>
+
+  #shopify-section-{{ si }} {
+    {% if ss.background_section != blank %}
+      background: {{ ss.background_section }};
+    {% endif %}
+    padding: {{ ss.margin_top_bottom_desktop }}px {{ ss.section_margin }}px;
+    @media (max-width: 800px) {
+      padding: {{ ss.margin_top_bottom_mobile }}px {{ ss.section_margin }}px;
+    }
+    overflow: hidden;
+  }
+
+  .heading-{{ si }} {
+    text-align: center;
+    padding: 0 !important;
+    margin-bottom: 48px !important;
+    font-size: {{ ss.font_size_desktop }}px !important;
+    line-height: 1.4;
+    {% if ss.color_heading contains '#' %}
+    color: {{ ss.color_heading }} !important;
+    {% endif %}
+
+    @media(max-width: 800px) {
+      font-size: {{ ss.font_size_mobile }}px !important;
+    }
+  }
+
+  .content-wrapper-{{ si }} {
+    max-width: {{ ss.section_width }}px;
+    margin: auto;
+    position: relative;
+    {% if ss.shadow_content contains '#' %}
+    box-shadow: 0px 0px 15px 0px {{ss.shadow_content | color_modify: 'alpha', ss.alpha_content }};
+            {% endif %}
+  }
+
+  .highlighted-product-container-{{ si }} {
+    {% if ss.background_highlighted_column contains '#' %}
+    background: {{ ss.background_highlighted_column }} !important;
+    {% endif %}
+    position: relative;
+  }
+
+  .first-in-column-{{ si }} {
+    border-top-left-radius: {{ ss.radius_table }}px;
+    border-top-right-radius: {{ ss.radius_table }}px;
+  }
+
+  .last-in-column-{{ si }} {
+    border-bottom-left-radius: {{ ss.radius_table }}px;
+    border-bottom-right-radius: {{ ss.radius_table }}px;
+    height: 48px;
+  }
+
+  .content-{{ si }} {
+    position: relative;
+    {% if ss.box_layout %}
+        padding: 48px;
+        @media(max-width: 800px) {
+          padding: 24px;
+        }
+        {% if ss.shadow_content contains '#' %}
+          box-shadow: 0px 0px 15px 0px {{ss.shadow_content }};
+        {% endif %}
+        {% if ss.background_content contains '#' %}
+      background: {{ ss.background_content | color_modify: 'alpha', ss.alpha_content_opacity }};
+        backdrop-filter: blur(6px);
+      {% endif %}
+        border-radius: {{ ss.radius_content }}px;
+      {% endif %}
+    z-index: 1;
+  }
+
+.table-{{ si }} tbody tr:first-child td:first-child {
+  border-top-left-radius: {{ ss.radius_table }}px;
+}
+
+.table-{{ si }} tbody tr:first-child td:last-child {
+  border-top-right-radius: {{ ss.radius_table }}px;
+}
+
+.table-{{ si }} tbody tr:last-child td:first-child {
+  border-bottom-left-radius: {{ ss.radius_table }}px;
+}
+
+.table-{{ si }} tbody tr:last-child td:last-child {
+  border-bottom-right-radius: {{ ss.radius_table }}px;
+}
+
+
+.table-{{ si }}>tbody:after {
+        content: '';
+        border-radius: {{ ss.radius_table }}px;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        {% if ss.shadow_table contains '#' %}
+      box-shadow: 0px 0px 15px 0px {{ss.shadow_table | color_modify: 'alpha', ss.alpha_table }};
+      -webkit-box-shadow:  0px 0px 15px 0px {{ss.shadow_table | color_modify: 'alpha', ss.alpha_table }}; 
+  -moz-box-shadow:  0px 0px 15px 0px {{ss.shadow_table | color_modify: 'alpha', ss.alpha_table }};
+    {% endif %}
+    }
+  
+  .table-{{ si }} {
+  margin: auto;
+    margin-bottom: 20px;
+    margin-top: 100px;
+  width: fit-content;
+  background: none !important;
+   border-collapse: separate; /* Ensure borders are separate for radius to work */
+  border-spacing: 0; /* No spacing between cells */
+
+    & tr:first-child {
+      position: relative;
+
+      & .highlighted-product-container-{{ si }}:before {
+        content: '';
+        border-top-right-radius: {{ ss.radius_table }}px;
+        border-top-left-radius: {{ ss.radius_table }}px;
+        {% if ss.background_highlighted_column contains '#' %}
+        background-color: {{ ss.background_highlighted_column }} !important;
+        {% endif %}
+        background-image: url("{{ ss.product_image_highlighted | image_url: width: 240 }}");
+        background-size: 50%, contain;
+        width: 68px;
+        position: absolute;
+        bottom: calc(100% + 1px);
+        left: 0;
+        height: 68px;
+        background-repeat: no-repeat;
+        background-position: center;
+        @media(min-width: 800px) {
+        width: 100px;
+        height: 80px;
+      }
+      }
+
+      & .not-highlighted-product-container-{{ si }}:before {
+        content: '';
+        background-image: url("{{ ss.product_image_not_highlighted | image_url: width: 240 }}");
+        background-size: 50%, contain;
+        position: absolute;
+        bottom: calc(100% + 1px);
+        right: 0;
+        height: 68px;
+        background-repeat: no-repeat;
+        background-position: center;
+        width: 68px;
+        @media(min-width: 800px) {
+        width: 100px;
+        height: 80px;
+      }
+      }
+    }
+
+    
+    & th:not(.highlighted-product-container-{{ si }}) {
+      background: none !important;
+    }
+
+    & tbody {
+      position: relative;
+  width: 100%; /* Ensures proper layout */
+      {% if ss.background_table contains '#' %}
+        background: {{ ss.background_table }};
+        {% endif %}
+    }
+
+
+    /* Last colored empty container on bottom of table */
+    & tr:last-child .highlighted-product-container-{{ si }}:after {      
+      content: '';
+      height: 20px;
+      {% if ss.background_highlighted_column contains '#' %}
+    background: {{ ss.background_highlighted_column }} !important;
+    {% endif %}
+    border-bottom-left-radius: {{ ss.radius_table }}px;
+      border-bottom-right-radius: {{ ss.radius_table }}px;
+      display: block;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 68px;
+      @media(min-width: 800px) {
+        width: 100px;
+      }
+    }
+    
+    & td {
+      text-align: center;
+      min-height: 24px;
+      background: none;
+       border-top: 1px solid {{ ss.border_table }};
+    }
+
+    & tr:first-child td {
+       border-top: 1px solid transparent;
+    }
+
+    & tr:nth-child(even) {
+      {% if ss.background_row_accent contains '#' %}
+      background: {{ss.background_row_accent}};
+      {% endif %}
+    }
+  }
+    
+
+  .filler-{{ si }} {
+    display: block !important;
+  }
+
+  .highlighted-product-container-{{ si }}, .not-highlighted-product-container-{{ si }} {
+    width: 100px;
+    @media(max-width: 800px) {
+      width: 68px;
+    }
+    & img {
+      max-width: 100%;
+      vertical-align: middle;
+      padding: 4px;
+      @media(max-width: 800px) {
+        padding: 2px;
+      }
+    }
+  }
+
+  .text-{{ si }} {
+    text-align: left !important;
+    @media(max-width: 800px) {
+      font-size: small;
+    }
+  }
+
+  .table-icon-{{si}} {
+    margin: auto;
+    height: 32px;
+
+    @media(max-width: 800px) {
+      height: 24px;
+    }
+  }
+
+   .icon-underlay-{{ si }} {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    width: 100%;
+    height: 100%;
+    border-radius: {{ ss.radius_content }}px;
+  }
+  
+  .icon-{{ si }} {
+    position: absolute;
+  }
+
+  {% for block in icons %}
+        {% assign bi = block.id %}
+        {% assign bs = block.settings %}
+
+        .icon-{{ bi }} {
+          top: {{ bs.y_axis }}%;
+          left: {{ bs.x_axis }}%;
+          transform: translate(-50%, -50%);
+          height: {{ bs.image_size }}px;
+        }
+  {% endfor %}
+
+</style>
+
+
+{% schema %}
+{
+    "name": "Floow Comparison Table 2",
+  "presets": [
+        {
+            "name": "Floow Comparison Table 2"
+        }
+    ],
+    "settings": [
+      {
+  "type": "inline_richtext",
+  "id": "heading",
+  "default": "Heading",
+  "label": "Heading"
+},
+      {
+  "type": "select",
+  "id": "heading_type",
+  "label": "Heading type",
+  "options": [
+    {
+      "value": "h1",
+      "label": "H1"
+    },
+    {
+      "value": "h2",
+      "label": "H2"
+    },
+    {
+      "value": "h3",
+      "label": "H3"
+    },
+    {
+      "value": "h4",
+      "label": "H4"
+    },
+    {
+      "value": "h5",
+      "label": "H5"
+    },
+    {
+      "value": "h6",
+      "label": "H6"
+    },
+    {
+      "value": "div",
+      "label": "div"
+    }
+  ],
+  "default": "h2"
+},
+      {
+  "type": "image_picker",
+  "id": "product_image_highlighted",
+  "label": "Product image highlighted column"
+},
+      {
+  "type": "image_picker",
+  "id": "product_image_not_highlighted",
+  "label": "Product image not highlighted column"
+},
+      {
+  "type": "image_picker",
+  "id": "yes_icon",
+  "label": "Icon for yes"
+},    
+  {
+  "type": "image_picker",
+  "id": "no_icon",
+  "label": "Icon for no"
+},
+      {
+      "type": "header",
+      "content": "Heading font size"
+    },
+      {
+  "type": "range",
+  "id": "font_size_desktop",
+  "min": 12,
+  "max": 64,
+  "step": 2,
+  "unit": "px",
+  "label": "Desktop",
+  "default": 24
+},
+              {
+  "type": "range",
+  "id": "font_size_mobile",
+  "min": 12,
+  "max": 48,
+  "step": 2,
+  "unit": "px",
+  "label": "Mobile",
+  "default": 18
+},
+  {
+      "type": "header",
+      "content": "Backgrounds"
+    },
+      {
+      "type": "color_background",
+      "id": "background_section",
+      "label": "Section"
+    },
+    {
+      "type": "color",
+      "id": "background_content",
+      "label": "Content"
+    },
+      {
+      "type": "range",
+      "id": "alpha_content_opacity",
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "label": "Content opacity",
+      "default": 1
+    },
+      {
+      "type": "color",
+      "id": "background_table",
+      "label": "Table"
+    },
+    {
+      "type": "color",
+      "id": "background_row_accent",
+      "label": "Row accent"
+    },
+      {
+      "type": "color",
+      "id": "background_highlighted_column",
+      "label": "Highlighted column"
+    },
+    {
+      "type": "header",
+      "content": "Font color"
+    },
+      {
+      "type": "color",
+      "id": "color_heading",
+      "label": "Heading"
+    },
+      {
+      "type": "color",
+      "id": "color_text",
+      "label": "Text"
+    },
+      {
+      "type": "header",
+      "content": "Border color"
+    },
+    {
+      "type": "color",
+      "id": "border_table",
+      "label": "Table",
+      "default": "#e1e1e1"
+    },
+      {
+      "type": "header",
+      "content": "Shadows"
+    },
+    {
+      "type": "color",
+      "id": "shadow_content",
+      "label": "Content"
+    },
+    {
+      "type": "range",
+      "id": "alpha_content",
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "label": "Content shadow opacity",
+      "default": 1
+    },
+    {
+      "type": "color",
+      "id": "shadow_table",
+      "label": "Table"
+    },
+    {
+      "type": "range",
+      "id": "alpha_table",
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "label": "Table shadow opacity",
+      "default": 1
+    },
+      {
+      "type": "header",
+      "content": "Border radius"
+    },
+    {
+      "type": "range",
+      "id": "radius_content",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Content",
+      "default": 16
+    },
+      {
+      "type": "range",
+      "id": "radius_table",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Table",
+      "default": 16
+    },
+      {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "checkbox",
+      "id": "box_layout",
+      "label": "Box Layout",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "section_width",
+      "min": 700,
+      "max": 1700,
+      "step": 10,
+      "unit": "px",
+      "label": "Maximum content width",
+      "default": 1000
+    },
+    {
+      "type": "range",
+      "id": "section_margin",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "label": "Left/Right content margin",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "margin_top_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top/Bottom Margin Desktop",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "margin_top_bottom_mobile",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "unit": "px",
+      "label": "Top/Bottom Margin Mobile",
+      "default": 36
+    }
+    ],
+  "blocks": [
+        {
+            "type": "row",
+            "name": "Row",
+            "settings": [
+                {
+  "type": "inline_richtext",
+  "id": "text",
+  "default": "Text",
+  "label": "Text"
+},
+              {
+  "type": "radio",
+  "id": "yes_no_highlighted",
+  "label": "Yes or no highlighted column",
+  "options": [
+    {
+      "value": "yes",
+      "label": "Yes"
+    },
+    {
+      "value": "no",
+      "label": "No"
+    }
+  ],
+  "default": "yes"
+},
+              {
+  "type": "radio",
+  "id": "yes_no_not_highlighted",
+  "label": "Yes or no not highlighted column",
+  "options": [
+    {
+      "value": "yes",
+      "label": "Yes"
+    },
+    {
+      "value": "no",
+      "label": "No"
+    }
+  ],
+  "default": "no"
+}
+            ]
+        },
+        {
+            "type": "icon",
+            "name": "Icon",
+            "settings": [
+                {
+  "type": "image_picker",
+  "id": "icon",
+  "label": "Icon"
+},
+{
+  "type": "range",
+  "id": "image_size",
+  "min": 20,
+  "max": 200,
+  "step": 4,
+  "unit": "px",
+  "label": "Image size",
+  "default": 80
+},
+              {
+  "type": "range",
+  "id": "x_axis",
+  "min": 0,
+  "max": 100,
+  "step": 2,
+  "unit": "%",
+  "label": "X-Axis",
+  "default": 50
+},
+              {
+  "type": "range",
+  "id": "y_axis",
+  "min": 0,
+  "max": 100,
+  "step": 2,
+  "unit": "%",
+  "label": "Y-Axis",
+  "default": 50
+}
+            ]
+        }
+    ]
+}
+{% endschema %}

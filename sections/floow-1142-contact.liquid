@@ -1,0 +1,782 @@
+{% assign ss = section.settings %}
+{% assign si = section.id %}
+{% assign icons = section.blocks | where: 'type', 'icon' %}
+
+<div class="content-wrapper-{{ si }}">
+  <div class="icon-underlay-{{ si }}">
+    {% for block in icons %}
+      {% assign bs = block.settings %}
+      {% assign bi = block.id %}
+      <img
+        class="icon-{{ si }} icon-{{ bi }}"
+        src="{{ bs.icon | image_url: width: 200 }}"
+        loading="lazy"
+        {{ block.shopify_attributes }}
+      >
+    {% endfor %}
+  </div>
+  <div class="content-{{ si }}">
+    {% unless ss.heading == blank %}
+      <{{ ss.heading_type }} class="heading-{{ si }} {% unless ss.heading_type == 'div' %}{{ ss.heading_type }}{% endunless %}">
+        {{ ss.heading }}
+      </{{ ss.heading_type }}>
+    {% endunless %}
+    {% unless ss.subheading == blank %}
+      <div class="subheading-{{ si }}">{{ ss.subheading }}</div>
+    {% endunless %}
+
+    <div class="floow-blocks-wrapper-{{ si }}">
+      {% assign info_grids_in_order = '' %}
+      {% assign grid_counter = 0 %}
+
+      {% for block in section.blocks %}
+        {% if block.type == 'information_grid' %}
+          {% if grid_counter == 0 %}
+            {% assign info_grids_in_order = info_grids_in_order
+              | append: '<div class="floow-info-grid-container-'
+              | append: si
+              | append: '">'
+            %}
+          {% endif %}
+          {% assign bs = block.settings %}
+          {% assign bi = block.id %}
+          {% assign info_grids_in_order = info_grids_in_order
+            | append: '<div class="floow-info-grid-item-'
+            | append: si
+            | append: ' floow-info-grid-item-'
+            | append: bi
+            | append: '" '
+            | append: block.shopify_attributes
+            | append: '>'
+          %}
+          {% unless bs.info_title == blank %}
+            {% assign info_grids_in_order = info_grids_in_order
+              | append: '<h3 class="floow-info-title-'
+              | append: si
+              | append: '">'
+              | append: bs.info_title
+              | append: '</h3>'
+            %}
+          {% endunless %}
+          {% unless bs.info_description == blank %}
+            {% assign info_grids_in_order = info_grids_in_order
+              | append: '<div class="floow-info-description-'
+              | append: si
+              | append: '">'
+              | append: bs.info_description
+              | append: '</div>'
+            %}
+          {% endunless %}
+          {% assign info_grids_in_order = info_grids_in_order | append: '</div>' %}
+          {% assign grid_counter = grid_counter | plus: 1 %}
+        {% elsif block.type == 'contact_info' %}
+          {% if grid_counter > 0 %}
+            {% assign info_grids_in_order = info_grids_in_order | append: '</div>' %}
+            {{ info_grids_in_order }}
+            {% assign info_grids_in_order = '' %}
+            {% assign grid_counter = 0 %}
+          {% endif %}
+
+          {% assign bs = block.settings %}
+          {% assign bi = block.id %}
+          <div class="floow-contact-content-{{ si }}" {{ block.shopify_attributes }}>
+            <div class="floow-contact-row-{{ si }}">
+              {% if bs.contact_image %}
+                <img
+                  src="{{ bs.contact_image | image_url }}"
+                  alt="Contact image"
+                  class="floow-contact-avatar-{{ si }}"
+                  loading="lazy"
+                  style="width: {{ bs.contact_image_size }}px; height: {{ bs.contact_image_size }}px;"
+                >
+              {% endif %}
+              {% if bs.contact_text %}
+                <div class="floow-contact-text-{{ si }}">{{ bs.contact_text }}</div>
+              {% endif %}
+            </div>
+            <div class="floow-contact-buttons-{{ si }}" style="margin-top: {{ bs.button_margin_top }}px;">
+              {% if bs.phone_label != blank and bs.phone_link != blank %}
+                <a
+                  href="tel:{{ bs.phone_link }}"
+                  class="floow-btn-{{ si }}"
+                  style="border-radius: {{ bs.button_radius }}px; border-color: {{ bs.button_border_color }}; border-width: {{ bs.button_border_thickness }}px;"
+                >
+                  {% if bs.phone_icon %}
+                    <img
+                      src="{{ bs.phone_icon | image_url: width: 20 }}"
+                      alt="Phone Icon"
+                      style="height: 20px; width: 20px; margin-right: 8px; vertical-align: middle;"
+                    >
+                  {% endif %}
+                  <span style="vertical-align: middle;">{{ bs.phone_label }}</span>
+                </a>
+              {% endif %}
+
+              {% if bs.mail_label != blank and bs.mail_link != blank %}
+                <a
+                  href="mailto:{{ bs.mail_link }}"
+                  class="floow-btn-{{ si }}"
+                  style="border-radius: {{ bs.button_radius }}px; border-color: {{ bs.button_border_color }}; border-width: {{ bs.button_border_thickness }}px;"
+                >
+                  {% if bs.mail_icon %}
+                    <img
+                      src="{{ bs.mail_icon | image_url: width: 20 }}"
+                      alt="Mail Icon"
+                      style="height: 20px; width: 20px; margin-right: 8px; vertical-align: middle;"
+                    >
+                  {% endif %}
+                  <span style="vertical-align: middle;">{{ bs.mail_label }}</span>
+                </a>
+              {% endif %}
+            </div>
+          </div>
+        {% endif %}
+      {% endfor %}
+
+      {% if grid_counter > 0 %}
+        {% assign info_grids_in_order = info_grids_in_order | append: '</div>' %}
+        {{ info_grids_in_order }}
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<style>
+  {% if ss.show_only_in_editor %}
+    #shopify-section-{{ si }} {
+      display: none;
+    }
+    {% if request.design_mode %}
+      #shopify-section-{{ si }} {
+        display: block;
+      }
+    {% endif %}
+  {% endif %}
+
+  #shopify-section-{{ si }} {
+    {% if ss.background_section != blank %}
+      background: {{ ss.background_section }};
+    {% endif %}
+    padding: {{ ss.margin_top_bottom_desktop }}px {{ ss.section_margin }}px;
+    @media (max-width: 800px) {
+      padding: {{ ss.margin_top_bottom_mobile }}px {{ ss.section_margin }}px;
+    }
+    overflow: hidden;
+  }
+
+  .heading-{{ si }} {
+    text-align: center;
+    padding: 0 !important;
+    margin: 0 !important;
+    margin-bottom: {{ ss.header_margin_bottom }}px !important;
+    font-size: {{ ss.font_size_desktop }}px !important;
+    line-height: 1.4;
+    {% if ss.color_heading contains '#' %}
+      color: {{ ss.color_heading }} !important;
+    {% endif %}
+    @media(max-width: 800px) {
+      font-size: {{ ss.font_size_mobile }}px !important;
+    }
+  }
+
+  .subheading-{{ si }} {
+    margin-bottom: 24px;
+    text-align: center;
+    {% if ss.color_text contains '#' %}
+      color: {{ ss.color_text }};
+    {% endif %}
+  }
+
+  .content-{{ si }}:has(.subheading-{{ si }}) .heading-{{ si }} {
+    margin-bottom: 16px !important;
+  }
+
+  .content-wrapper-{{ si }} {
+    {% unless ss.section_width == 1700 %}
+      max-width: {{ ss.section_width }}px;
+    {% endunless %}
+    margin: auto;
+    position: relative;
+    {% if ss.shadow_content contains '#' %}
+      box-shadow: 0px 0px 15px 0px {{ ss.shadow_content | color_modify: 'alpha', ss.alpha_content }};
+    {% endif %}
+  }
+
+  .content-{{ si }} {
+    position: relative;
+    {% if ss.box_layout %}
+      padding: 48px;
+      @media(max-width: 800px) {
+        padding: 24px;
+      }
+      {% if ss.shadow_content contains '#' %}
+        box-shadow: 0px 0px 15px 0px {{ ss.shadow_content }};
+      {% endif %}
+      {% if ss.background_content contains '#' %}
+        background: {{ ss.background_content | color_modify: 'alpha', ss.alpha_content_opacity }};
+        backdrop-filter: blur(6px);
+      {% endif %}
+      border-radius: {{ ss.radius_content }}px;
+    {% endif %}
+    z-index: 1;
+  }
+
+  .icon-underlay-{{ si }} {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: {{ ss.radius_content }}px;
+  }
+
+  .icon-{{ si }} {
+    position: absolute;
+  }
+
+  {% for block in icons %}
+    {% assign bi = block.id %}
+    {% assign bs = block.settings %}
+    .icon-{{ bi }} {
+      top: {{ bs.y_axis }}%;
+      left: {{ bs.x_axis }}%;
+      transform: translate(-50%, -50%);
+      height: {{ bs.image_size }}px;
+    }
+  {% endfor %}
+
+  /* Block Wrapper Styles */
+  .floow-blocks-wrapper-{{ si }} {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .floow-info-grid-container-{{ si }} {
+    {% if ss.enable_grid_layout %}
+      display: grid;
+      grid-template-columns: repeat({{ ss.grid_columns }}, 1fr);
+      gap: {{ ss.grid_gap }}px;
+      @media (max-width: 800px) {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+    {% else %}
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    {% endif %}
+  }
+
+  .floow-info-grid-item-{{ si }} {
+    text-align: center;
+  }
+
+  {% for block in section.blocks %}
+    {% if block.type == 'information_grid' %}
+      {% assign bs = block.settings %}
+      {% assign bi = block.id %}
+      .floow-info-grid-item-{{ bi }} {
+        padding: {{ bs.box_padding | default: 20 }}px;
+        border-radius: {{ bs.box_radius | default: 8 }}px;
+        border: {{ bs.box_border_thickness | default: 0 }}px solid {{ bs.box_border_color | default: '#e6e6e6' }};
+        {% if bs.box_color contains '#' %}
+          background: {{ bs.box_color }};
+        {% else %}
+          {% if ss.background_content contains '#' %}
+            background: {{ ss.background_content | color_modify: 'alpha', 0.1 }};
+          {% else %}
+            background: rgba(0,0,0,0.05);
+          {% endif %}
+        {% endif %}
+      }
+    {% endif %}
+  {% endfor %}
+
+  .floow-info-title-{{ si }} {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 12px 0;
+    {% if ss.color_heading contains '#' %}
+      color: {{ ss.color_heading }};
+    {% endif %}
+  }
+
+  .floow-info-description-{{ si }} {
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0;
+    {% if ss.color_text contains '#' %}
+      color: {{ ss.color_text }};
+    {% endif %}
+  }
+
+  .floow-contact-content-{{ si }} {
+    text-align: center;
+  }
+
+  .floow-contact-row-{{ si }} {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 16px;
+    flex-wrap: nowrap;
+    text-align: left;
+  }
+
+  .floow-contact-avatar-{{ si }} {
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    align-self: center;
+  }
+
+  .floow-contact-text-{{ si }} {
+    font-size: 16px;
+    word-break: break-word;
+    flex: 1;
+    {% if ss.color_text contains '#' %}
+      color: {{ ss.color_text }};
+    {% endif %}
+    max-width: 600px;
+  }
+
+  .floow-contact-buttons-{{ si }} {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .floow-btn-{{ si }} {
+    display: inline-block;
+    padding: 10px 20px;
+    border: 1px solid;
+    text-align: center;
+    text-decoration: none;
+    color: #000;
+    background-color: transparent;
+    transition: background-color 0.2s;
+  }
+
+  .floow-btn-{{ si }}:hover {
+    border-color: black !important;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Floow Contact Info",
+  "presets": [
+    {
+      "name": "Floow Contact Info",
+      "blocks": [{ "type": "contact_info" }]
+    }
+  ],
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_only_in_editor",
+      "label": "Show Section only in Editor",
+      "info": "If checked, the section is only visible in the editor"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "select",
+      "id": "heading_type",
+      "label": "Heading type",
+      "options": [
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" },
+        { "value": "h4", "label": "H4" },
+        { "value": "h5", "label": "H5" },
+        { "value": "h6", "label": "H6" },
+        { "value": "div", "label": "div" }
+      ],
+      "default": "h2",
+      "visible_if": "{{ section.settings.heading != blank }}"
+    },
+    {
+      "type": "range",
+      "id": "header_margin_bottom",
+      "label": "Margin Bottom of Header",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "default": 10
+    },
+    {
+      "type": "header",
+      "content": "Heading font size",
+      "visible_if": "{{ section.settings.heading != blank }}"
+    },
+    {
+      "type": "range",
+      "id": "font_size_desktop",
+      "min": 12,
+      "max": 64,
+      "step": 2,
+      "unit": "px",
+      "label": "Desktop",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "font_size_mobile",
+      "min": 12,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Mobile",
+      "default": 18
+    },
+    {
+      "type": "inline_richtext",
+      "id": "subheading",
+      "label": "Subheading"
+    },
+    {
+      "type": "header",
+      "content": "Information Grid Layout"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_grid_layout",
+      "label": "Enable Grid Layout",
+      "default": true,
+      "info": "When enabled, information grid items will be displayed side by side. When disabled, they will stack vertically."
+    },
+    {
+      "type": "range",
+      "id": "grid_columns",
+      "label": "Grid Columns (Desktop)",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 2,
+      "info": "Only visible when Grid Layout is enabled"
+    },
+    {
+      "type": "range",
+      "id": "grid_gap",
+      "label": "Grid Gap",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "unit": "px",
+      "default": 30,
+      "info": "Only visible when Grid Layout is enabled"
+    },
+    {
+      "type": "header",
+      "content": "Backgrounds"
+    },
+    {
+      "type": "color_background",
+      "id": "background_section",
+      "label": "Section"
+    },
+    {
+      "type": "color",
+      "id": "background_content",
+      "label": "Content",
+      "visible_if": "{{ section.settings.box_layout == true }}"
+    },
+    {
+      "type": "range",
+      "id": "alpha_content_opacity",
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "label": "Content opacity",
+      "default": 1
+    },
+    {
+      "type": "header",
+      "content": "Font color"
+    },
+    {
+      "type": "color",
+      "id": "color_heading",
+      "label": "Heading",
+      "visible_if": "{{ section.settings.heading != blank }}"
+    },
+    {
+      "type": "color",
+      "id": "color_text",
+      "label": "Text"
+    },
+    {
+      "type": "header",
+      "content": "Shadows"
+    },
+    {
+      "type": "color",
+      "id": "shadow_content",
+      "label": "Content"
+    },
+    {
+      "type": "range",
+      "id": "alpha_content",
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "label": "Content shadow opacity",
+      "default": 1,
+      "visible_if": "{{ section.settings.shadow_content contains '#' }}"
+    },
+    {
+      "type": "header",
+      "content": "Border radius"
+    },
+    {
+      "type": "range",
+      "id": "radius_content",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Content",
+      "default": 16,
+      "visible_if": "{{ section.settings.box_layout == true }}"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "checkbox",
+      "id": "box_layout",
+      "label": "Box Layout",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "section_width",
+      "min": 700,
+      "max": 1700,
+      "step": 10,
+      "unit": "px",
+      "label": "Maximum content width",
+      "default": 1000,
+      "info": "Set to 1700 for full width"
+    },
+    {
+      "type": "range",
+      "id": "section_margin",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "label": "Left/Right content margin",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "margin_top_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top/Bottom Margin Desktop",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "margin_top_bottom_mobile",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "unit": "px",
+      "label": "Top/Bottom Margin Mobile",
+      "default": 36
+    }
+  ],
+  "blocks": [
+    {
+      "type": "icon",
+      "name": "Icon",
+      "settings": [
+        { "type": "image_picker", "id": "icon", "label": "Icon" },
+        {
+          "type": "range",
+          "id": "image_size",
+          "min": 20,
+          "max": 200,
+          "step": 4,
+          "unit": "px",
+          "label": "Image size",
+          "default": 80
+        },
+        {
+          "type": "range",
+          "id": "x_axis",
+          "min": 0,
+          "max": 100,
+          "step": 2,
+          "unit": "%",
+          "label": "X-Axis",
+          "default": 50
+        },
+        {
+          "type": "range",
+          "id": "y_axis",
+          "min": 0,
+          "max": 100,
+          "step": 2,
+          "unit": "%",
+          "label": "Y-Axis",
+          "default": 50
+        }
+      ]
+    },
+    {
+      "type": "information_grid",
+      "name": "Information Grid",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Box Content"
+        },
+        {
+          "type": "text",
+          "id": "info_title",
+          "label": "Titel",
+          "default": "Information"
+        },
+        {
+          "type": "textarea",
+          "id": "info_description",
+          "label": "Beschreibung",
+          "default": "Hier können Sie weitere Informationen hinzufügen."
+        },
+        {
+          "type": "header",
+          "content": "Box Styling"
+        },
+        {
+          "type": "color",
+          "id": "box_color",
+          "label": "Box Color",
+          "default": "#f8f9fa"
+        },
+        {
+          "type": "range",
+          "id": "box_radius",
+          "label": "Box Radius",
+          "min": 0,
+          "max": 50,
+          "step": 2,
+          "unit": "px",
+          "default": 8
+        },
+        {
+          "type": "color",
+          "id": "box_border_color",
+          "label": "Box Border Color",
+          "default": "#e6e6e6"
+        },
+        {
+          "type": "range",
+          "id": "box_border_thickness",
+          "label": "Box Border Thickness",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "box_padding",
+          "label": "Box Padding",
+          "min": 0,
+          "max": 60,
+          "step": 4,
+          "unit": "px",
+          "default": 20
+        }
+      ]
+    },
+    {
+      "type": "contact_info",
+      "name": "Contact Info",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Contact Information"
+        },
+        { "type": "image_picker", "id": "contact_image", "label": "Contact Image" },
+        { "type": "textarea", "id": "contact_text", "label": "Contact Text" },
+        {
+          "type": "range",
+          "id": "contact_image_size",
+          "label": "Image Size (px)",
+          "min": 40,
+          "max": 200,
+          "step": 4,
+          "default": 80
+        },
+        {
+          "type": "header",
+          "content": "Phone Button"
+        },
+        {
+          "type": "image_picker",
+          "id": "phone_icon",
+          "label": "Phone Icon"
+        },
+        { "type": "text", "id": "phone_label", "label": "Phone Button Text", "default": "Call" },
+        { "type": "text", "id": "phone_link", "label": "Phone Number (e.g. +49123456789)" },
+        {
+          "type": "header",
+          "content": "Email Button"
+        },
+        {
+          "type": "image_picker",
+          "id": "mail_icon",
+          "label": "Mail Icon"
+        },
+        { "type": "text", "id": "mail_label", "label": "Mail Button Text", "default": "Send Email" },
+        { "type": "text", "id": "mail_link", "label": "Email Address" },
+        {
+          "type": "header",
+          "content": "Button Styling"
+        },
+        {
+          "type": "range",
+          "id": "button_radius",
+          "label": "Button Radius (px)",
+          "min": 0,
+          "max": 50,
+          "step": 2,
+          "default": 10
+        },
+        {
+          "type": "range",
+          "id": "button_border_thickness",
+          "label": "Button Border Thickness (px)",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "default": 1
+        },
+        {
+          "type": "range",
+          "id": "button_margin_top",
+          "label": "Margin top before buttons",
+          "min": 0,
+          "max": 50,
+          "step": 2,
+          "default": 10
+        },
+        { "type": "color", "id": "button_border_color", "label": "Button Border Color", "default": "#e6e6e6" }
+      ]
+    }
+  ]
+}
+{% endschema %}

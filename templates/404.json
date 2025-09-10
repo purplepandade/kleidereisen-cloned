@@ -1,1 +1,82 @@
-{"sections":{"main":{"type":"main-not-found","disabled":true,"settings":{"color_scheme":"scheme-14f5bd78-93ad-4f23-b43c-2ed46920dc38","link":""}},"25e4d4ec-f49d-4b92-9946-a5a9043ce606":{"type":"image-with-text-block","blocks":{"template--18443774689544__25e4d4ec-f49d-4b92-9946-a5a9043ce606-subheading-1":{"type":"subheading","settings":{"text":"<strong>SIEHT SO AUS ALS WÄRE DIESE SEITE UMGEZOGEN...<\/strong>"}},"template--18443774689544__25e4d4ec-f49d-4b92-9946-a5a9043ce606-richtext-1":{"type":"richtext","settings":{"content":"<p>Diese Seite ist leider nicht länger verfügbar. Hier kommst Du zu unseren Kleiderstangen.<\/p>"}},"a1eeb25d-2345-4049-accc-698dd8e2722a":{"type":"link","settings":{"text":"ALLE KLEIDERSTANGEN","url":"shopify:\/\/collections\/alle-kleiderstangen"}}},"block_order":["template--18443774689544__25e4d4ec-f49d-4b92-9946-a5a9043ce606-subheading-1","template--18443774689544__25e4d4ec-f49d-4b92-9946-a5a9043ce606-richtext-1","a1eeb25d-2345-4049-accc-698dd8e2722a"],"custom_css":[],"settings":{"color_scheme":"scheme-a1676d08-59f3-4c80-ac67-b359dad0e749","image_size":"lg","image":"shopify:\/\/shop_images\/404_error_page_desktop.jpg","mobile_image":"shopify:\/\/shop_images\/404_page.jpg","content_width":"md","enable_parallax":false,"remove_vertical_spacing":true}},"fbe3556d-a5ea-4c2b-ba0b-9f761dde3210":{"type":"recently-viewed-products","settings":{"separate_section_with_border":true,"color_scheme":"scheme-14f5bd78-93ad-4f23-b43c-2ed46920dc38","hide_product_information":false,"stack_products":false,"products_count":9,"products_per_row_mobile":"2","products_per_row_desktop":4,"horizontal_spacing_factor":1,"vertical_spacing_factor":1,"subheading":"","title":"Deine zuletzt angesehenen Produkte:","content":""}}},"order":["main","25e4d4ec-f49d-4b92-9946-a5a9043ce606","fbe3556d-a5ea-4c2b-ba0b-9f761dde3210"]}
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-not-found",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "scheme-14f5bd78-93ad-4f23-b43c-2ed46920dc38",
+        "link": ""
+      }
+    },
+    "25e4d4ec-f49d-4b92-9946-a5a9043ce606": {
+      "type": "image-with-text-block",
+      "blocks": {
+        "template--18443774689544__25e4d4ec-f49d-4b92-9946-a5a9043ce606-subheading-1": {
+          "type": "subheading",
+          "settings": {
+            "text": "<strong>SIEHT SO AUS ALS WÄRE DIESE SEITE UMGEZOGEN...<\/strong>"
+          }
+        },
+        "template--18443774689544__25e4d4ec-f49d-4b92-9946-a5a9043ce606-richtext-1": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>Diese Seite ist leider nicht länger verfügbar. Hier kommst Du zu unseren Kleiderstangen.<\/p>"
+          }
+        },
+        "a1eeb25d-2345-4049-accc-698dd8e2722a": {
+          "type": "link",
+          "settings": {
+            "text": "ALLE KLEIDERSTANGEN",
+            "url": "shopify:\/\/collections\/kleiderstange"
+          }
+        }
+      },
+      "block_order": [
+        "template--18443774689544__25e4d4ec-f49d-4b92-9946-a5a9043ce606-subheading-1",
+        "template--18443774689544__25e4d4ec-f49d-4b92-9946-a5a9043ce606-richtext-1",
+        "a1eeb25d-2345-4049-accc-698dd8e2722a"
+      ],
+      "custom_css": [],
+      "settings": {
+        "color_scheme": "scheme-a1676d08-59f3-4c80-ac67-b359dad0e749",
+        "image_size": "lg",
+        "image": "shopify:\/\/shop_images\/404_error_page_desktop.jpg",
+        "mobile_image": "shopify:\/\/shop_images\/404_page.jpg",
+        "content_width": "md",
+        "enable_parallax": false,
+        "remove_vertical_spacing": true
+      }
+    },
+    "fbe3556d-a5ea-4c2b-ba0b-9f761dde3210": {
+      "type": "recently-viewed-products",
+      "settings": {
+        "separate_section_with_border": true,
+        "color_scheme": "scheme-2",
+        "hide_product_information": false,
+        "stack_products": false,
+        "products_count": 9,
+        "products_per_row_mobile": "2",
+        "products_per_row_desktop": 4,
+        "horizontal_spacing_factor": 1,
+        "vertical_spacing_factor": 1,
+        "subheading": "",
+        "title": "Deine zuletzt angesehenen Produkte:",
+        "content": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "25e4d4ec-f49d-4b92-9946-a5a9043ce606",
+    "fbe3556d-a5ea-4c2b-ba0b-9f761dde3210"
+  ]
+}

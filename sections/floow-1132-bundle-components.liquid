@@ -1,0 +1,569 @@
+{% assign ss = section.settings %}
+{% assign si = section.id %}
+{% assign icons = section.blocks | where: "type", "icon" %}
+{% assign products = section.blocks | where: "type", "product" %}
+{% assign sum_number = 0 %}
+
+<div class="content-wrapper-{{ si }}">
+  <div class="icon-underlay-{{ si }}">
+  {% for block in icons %}
+    {% assign bs = block.settings %}
+    {% assign bi = block.id %}
+    <img class="icon-{{ si }} icon-{{ bi }}" src="{{ bs.icon | image_url: width: 200 }}" loading="lazy" {{ block.shopify_attributes }}>
+  {% endfor %}
+  </div>
+  <div class="content-{{ si }}">
+    <div class="grid-{{ si }}">
+      <div class="text-container-{{ si }}">
+        {% unless ss.heading == blank %}
+      <{{ ss.heading_type }} class="heading-{{ si }} {% unless ss.heading_type == 'div' %}{{ ss.heading_type }}{% endunless %}">{{ ss.heading }}</{{ ss.heading_type }}>
+    {% endunless %}
+        <div class="bundle-product-title-{{ si }}">
+          {{ ss.bundle_product.title }}
+        </div>
+        <div class="divider-{{ si }}"></div>
+        <div class="products-heading-{{ si }}">{{ ss.products_heading }}</div>
+        {% for block in products %}
+          {% assign bs = block.settings %}
+          {% assign sum_number = sum_number | plus: bs.product.price %}
+          <div class="product-{{ si }}" {{ block.shopify_attributes }}>
+            <div class="product-title-{{ si }}">{{ bs.product.title }}</div>
+            <div class="product-price-{{ si }}">{{ bs.product.price | money_with_currency }}</div>
+          </div>
+        {% endfor %}
+        <div class="divider-{{ si }}"></div>
+        <div class="sum-text-and-number-{{ si }}">
+          <div class="sum-text-{{ si }}">{{ ss.sum_text }}</div>
+          <div class="sum-number-{{ si }}">
+            <span class="crossed-{{ si }}">{{ sum_number | money_with_currency }}</span>
+            <span class="red-{{ si }}">{{ ss.bundle_product.price | money_with_currency }}</span>
+          </div>
+        </div>
+        <div class="button-{{ si }} {{ ss.button_selector | replace: '.', ' ' }}"
+          onclick="cartApp.addToCart({{ ss.bundle_product.first_available_variant.id }}); setTimeout(() => {
+        cartApp.updateCart();
+        cartApp.openCart();
+        }, 1000);">{{ ss.button_text }}</div>
+      </div>
+  
+      <div class="media-container-{{ si }}">
+        <img class="image-{{ si }}" src="{{ ss.bundle_product.featured_image.src | image_url: width: 800  }}" loading="lazy">
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  
+</script>
+
+<style>
+
+.grid-{{ si }} {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 40px;
+  {% if ss.color_text contains '# '%}
+  color: {{ ss.color_text }};
+  {% endif %}
+
+  @media(max-width: 800px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.text-container-{{ si }} {
+
+}
+
+.products-heading-{{ si }} {
+  font-size: small;
+  margin-bottom: 8px;
+  opacity: 0.8;
+}
+
+.bundle-product-title-{{ si }} {
+  
+}
+
+.sum-text-and-number-{{ si }} {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.sum-text-{{ si }} {
+  
+}
+
+.sum-number-{{ si }} {
+  
+}
+
+.crossed-{{ si }} {
+  text-decoration: line-through;
+  margin-right: 8px;
+}
+
+.red-{{ si }} {
+  {% if ss.color_reduced_price contains '#' %}
+    color: {{ ss.color_reduced_price }};
+  {% endif %}
+}
+
+.divider-{{ si }} {
+  display: block !important;
+  height: 1px;
+  background: {{ ss.background_divider }};
+  margin: 16px 0px;
+}
+
+.product-{{ si }} {
+  display: flex;
+  gap: 20px;
+  justify-content: space-between;
+}
+
+.product-{{ si }}:not(:last-child) {
+  margin-bottom: 4px;
+}
+
+.product-title-{{ si }} {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 1; /* Anzahl der Zeilen, nach denen der Text abgeschnitten wird */
+  -webkit-box-orient: vertical;
+}
+
+.product-price-{{ si }} {
+  white-space: nowrap;
+}
+
+.button-{{ si }} {
+  width: 100%;
+}
+  
+.media-container-{{ si }} {
+    order: {{ ss.order }};
+  }
+
+.image-{{ si }} {
+  border-radius: {{ ss.radius_image }}px;
+  width: 100%;
+  max-width: 1000%;
+}
+
+
+  #shopify-section-{{ si }} {
+    {% if ss.background_section contains '#' %}
+      background: {{ ss.background_section }};
+    {% endif %}
+    padding: {{ ss.margin_top_bottom_desktop }}px {{ ss.section_margin }}px;
+    @media (max-width: 800px) {
+      padding: {{ ss.margin_top_bottom_mobile }}px {{ ss.section_margin }}px;
+    }
+    overflow: hidden;
+  }
+
+  .content-wrapper-{{ si }} {
+    {% unless ss.section_width == 1700 %}max-width: {{ ss.section_width }}px;{% endunless %}
+      margin: auto;
+        {% if ss.box_layout %}
+          {% if ss.shadow_content contains '#' %}
+    box-shadow: 0px 0px 15px 0px {{ss.shadow_content | color_modify: 'alpha', ss.alpha_content }};
+            {% endif %}
+      border-radius: {{ ss.radius_content }}px;
+      {% endif %}
+      position: relative;
+  }
+
+   .content-{{ si }} {
+    position: relative;
+    z-index: 1;
+    {% if ss.box_layout %}
+      {% if ss.background_content contains '#' %}
+      background: {{ ss.background_content | color_modify: 'alpha', ss.alpha_content_opacity }};
+      {% endif %}
+      backdrop-filter: blur(6px);
+          padding: 48px;
+    border-radius: 16px;
+    {% if ss.border_color_content contains '#' %}
+    border: 1px solid {{ ss.border_color_content }};
+            {% endif %}
+
+    {% endif %}
+
+    @media(max-width: 800px) {
+      {% if ss.box_layout %}
+      padding: 24px;
+      {% endif %}
+    }
+  }
+
+   .heading-{{ si }} {
+    line-height: 1.4;
+    {% if ss.color_heading contains '#'%}
+      color: {{ ss.color_heading }};
+    {% endif %}
+    font-size: {{ ss.font_size_desktop }}px;
+
+    @media(max-width: 800px) {
+      font-size: {{ ss.font_size_mobile }}px;
+    }
+  }
+  
+.icon-underlay-{{ si }} {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    width: 100%;
+    height: 100%;
+    border-radius: {{ ss.radius_content }}px;
+  }
+  
+  .icon-{{ si }} {
+    position: absolute;
+  }
+
+  {% for block in icons %}
+        {% assign bi = block.id %}
+        {% assign bs = block.settings %}
+
+        .icon-{{ bi }} {
+          top: {{ bs.y_axis }}%;
+          left: {{ bs.x_axis }}%;
+          transform: translate(-50%, -50%);
+          height: {{ bs.image_size }}px;
+        }
+  {% endfor %}
+  
+</style>
+
+
+
+{% schema %}
+{
+    "name": "Floow Bundle Components",
+  "presets": [
+        {
+            "name": "Floow Bundle Components"
+        }
+    ],
+    "settings": [
+      {
+      "type": "header",
+      "content": "Media"
+    },
+      {
+  "type": "radio",
+  "id": "order",
+  "label": "Order",
+  "options": [
+    {
+      "value": "-1",
+      "label": "Media first"
+    },
+    {
+      "value": "1",
+      "label": "Content first"
+    }
+  ],
+  "default": "1"
+},
+      {
+  "type": "product",
+  "id": "bundle_product",
+  "label": "Bundle product"
+  },
+      {
+  "type": "inline_richtext",
+  "id": "heading",
+  "default": "Heading",
+  "label": "Heading"
+},
+      {
+  "type": "select",
+  "id": "heading_type",
+  "label": "Heading type",
+  "options": [
+    {
+      "value": "h1",
+      "label": "H1"
+    },
+    {
+      "value": "h2",
+      "label": "H2"
+    },
+    {
+      "value": "h3",
+      "label": "H3"
+    },
+    {
+      "value": "h4",
+      "label": "H4"
+    },
+    {
+      "value": "h5",
+      "label": "H5"
+    },
+    {
+      "value": "h6",
+      "label": "H6"
+    },
+    {
+      "value": "div",
+      "label": "div"
+    }
+  ],
+  "default": "h2"
+},
+      {
+  "type": "text",
+  "id": "products_heading",
+  "default": "Im Bundle enthalten:",
+  "label": "Components heading"
+},
+      {
+  "type": "text",
+  "id": "sum_text",
+  "default": "Gesamtsumme",
+  "label": "Sum text"
+},
+      {
+  "type": "text",
+  "id": "button_text",
+  "default": "Bundle in den Warenkorb",
+  "label": "Button text"
+},
+      {
+  "type": "text",
+  "id": "button_selector",
+  "default": ".button",
+  "label": "Button selector"
+},
+      
+      {
+      "type": "header",
+      "content": "Heading font size"
+    },
+      {
+  "type": "range",
+  "id": "font_size_desktop",
+  "min": 12,
+  "max": 64,
+  "step": 2,
+  "unit": "px",
+  "label": "Desktop",
+  "default": 24
+},
+              {
+  "type": "range",
+  "id": "font_size_mobile",
+  "min": 12,
+  "max": 48,
+  "step": 2,
+  "unit": "px",
+  "label": "Mobile",
+  "default": 18
+},
+      {
+      "type": "header",
+      "content": "Backgrounds"
+    },
+      {
+  "type": "color",
+  "id": "background_section",
+  "label": "Section"
+},
+      {
+  "type": "color",
+  "id": "background_content",
+  "label": "Content"
+},
+      {
+      "type": "range",
+      "id": "alpha_content_opacity",
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "label": "Content opacity",
+      "default": 1
+    },
+            {
+  "type": "color",
+  "id": "background_divider",
+  "label": "Divider",
+  "default": "#f7f7f7"
+},
+      {
+      "type": "header",
+      "content": "Font color"
+    },
+      {
+      "type": "color",
+      "id": "color_heading",
+      "label": "Heading"
+    },
+      {
+      "type": "color",
+      "id": "color_text",
+      "label": "Text"
+    },
+      {
+      "type": "color",
+      "id": "color_reduced_price",
+      "label": "Reduced price"
+    },
+      {
+      "type": "header",
+      "content": "Shadows"
+    },
+    {
+      "type": "color",
+      "id": "shadow_content",
+      "label": "Content"
+    },
+    {
+      "type": "range",
+      "id": "alpha_content",
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "label": "Content shadow opacity",
+      "default": 1
+    },
+      {
+      "type": "header",
+      "content": "Border radius"
+    },
+    {
+      "type": "range",
+      "id": "radius_content",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Content",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "radius_image",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Image",
+      "default": 16
+    },
+      {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "checkbox",
+      "id": "box_layout",
+      "label": "Box Layout",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "section_width",
+      "min": 700,
+      "max": 1700,
+      "step": 10,
+      "unit": "px",
+      "label": "Maximum content width",
+      "default": 1000,
+      "info": "Set to 1700 for full width"
+    },
+    {
+      "type": "range",
+      "id": "section_margin",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "label": "Left/Right content margin",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "margin_top_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top/Bottom Margin Desktop",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "margin_top_bottom_mobile",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "unit": "px",
+      "label": "Top/Bottom Margin Mobile",
+      "default": 36
+    }
+    ],
+  "blocks": [
+    {
+            "type": "product",
+            "name": "Product",
+            "settings": [
+                {
+  "type": "product",
+  "id": "product",
+  "label": "Product",
+  "info": "Make sure the product status is active or it will not show."
+  }
+              ]
+    },
+        {
+            "type": "icon",
+            "name": "Icon",
+            "settings": [
+                {
+  "type": "image_picker",
+  "id": "icon",
+  "label": "Icon"
+},
+{
+  "type": "range",
+  "id": "image_size",
+  "min": 20,
+  "max": 200,
+  "step": 4,
+  "unit": "px",
+  "label": "Image size",
+  "default": 80
+},
+              {
+  "type": "range",
+  "id": "x_axis",
+  "min": 0,
+  "max": 100,
+  "step": 2,
+  "unit": "%",
+  "label": "X-Axis",
+  "default": 50
+},
+              {
+  "type": "range",
+  "id": "y_axis",
+  "min": 0,
+  "max": 100,
+  "step": 2,
+  "unit": "%",
+  "label": "Y-Axis",
+  "default": 50
+}
+            ]
+
+        }
+    ]
+}
+{% endschema %}

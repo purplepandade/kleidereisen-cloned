@@ -17,7 +17,20 @@ Supported variables
 
 <div class="mega-menu {% if block.settings.images_position == 'left' %}mega-menu--reverse{% endif %}" {{ block.shopify_attributes }}>
   {%- if link.levels > 0 -%}
+    <!-- FLOOW Header Products -->
+      {% if block.settings.products != '' %}
+        <li class="floow-mega-menu-products">
+        <div class="floow-mega-menu-product-heading">{{ block.settings.products_heading }}</div>
+          {% for product in block.settings.products %}
+            {% if product.tags contains 'hidden' %}
+                    {% continue %}
+                  {% endif %}
+            {% render 'floow-mega-menu-product' product: product  %}
+          {% endfor %}
+        </li>
+      {% endif %}
     <ul class="mega-menu__linklist unstyled-list">
+    
       {%- for sub_link in link.links -%}
         <li class="v-stack justify-items-start gap-5">
           <a href="{{ sub_link.url }}" class="h6">{{ sub_link.title }}</a>

@@ -1,0 +1,205 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+
+<div class="swiper" id="swiper-{{ section.id }}">
+  <div class="swiper-wrapper">
+    {% for block in section.blocks %}
+       <div class="swiper-slide" id="swiper-slide-{{ block.id }}">
+         <div class="inhalt-wrapper-{{ block.id }}">
+           <img class="bild-{{ block.id }}" src="{{ block.settings.bild | image_url }}">
+           <span class="text-{{ block.id }}">{{ block.settings.text }}</span>
+         </div>
+       </div>
+
+    <style>
+    #swiper-{{section.id}} {
+      background-color: {{ section.settings.hintergrundfarbe }}{% if section.settings.deckkraft == 10 %}1A{% elsif section.settings.deckkraft == 20 %}33{% elsif section.settings.deckkraft == 30 %}4D{% elsif section.settings.deckkraft == 40 %}66{% elsif section.settings.deckkraft == 50 %}80{% elsif section.settings.deckkraft == 60 %}99{% elsif section.settings.deckkraft == 70 %}B3{% elsif section.settings.deckkraft == 80 %}CC{% elsif section.settings.deckkraft == 90 %}E6{% endif %};
+      height: {{ section.settings.hoehe }}px;
+      width: 100%;
+      border-bottom: {{section.settings.randdicke}}px solid {{ section.settings.randfarbe}};
+      border-top: {{section.settings.randdicke}}px solid {{ section.settings.randfarbe}};
+    }
+
+      #swiper-slide-{{ block.id }} {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .inhalt-wrapper-{{ block.id }} {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: {{ section.settings.abstand }}px;
+      }
+
+      .bild-{{ block.id }} {
+        height: {{ section.settings.hoehe | times: 0.5 }}px;
+        width: auto;
+      }
+
+      .text-{{ block.id }} {
+        font-size: {{ section.settings.textgroesse }}em;
+        color: {{ section.settings.textfarbe }};
+      }
+      
+    </style>
+    
+    {% endfor %}  
+  </div>
+</div>
+
+
+<script>
+var swiper = new Swiper('.swiper', {
+  direction: 'horizontal',
+  loop: true,
+  grabCursor: true,
+  autoplay: {
+    delay: {{ section.settings.autoplay }},
+  },
+   mousewheel: true,
+  speed: {{ section.settings.speed }},
+});
+</script>
+
+
+
+{% schema %}
+{
+  "name": "Floow Announcement Bar",
+  "presets":
+    [
+      {
+        "name": "Floow Announcement Bar",
+        "blocks": [
+          {
+            "type": "slide"
+          },
+          {
+            "type": "slide"
+          },
+          {
+            "type": "slide"
+          }
+        ]
+      }
+    ],
+  "settings": 
+    [
+     {
+            "type": "range",
+            "id": "autoplay",
+            "min": 0,
+            "max": 9900,
+            "step": 100,
+            "unit": "ms",
+            "label": "Autoplay",
+            "default": 3000
+        },
+      {
+            "type": "range",
+            "id": "speed",
+            "min": 100,
+            "max": 5000,
+            "step": 50,
+            "unit": "ms",
+            "label": "Animationsdauer",
+            "default": 1000
+        },
+      {
+            "type": "range",
+            "id": "hoehe",
+            "min": 10,
+            "max": 200,
+            "step": 2,
+            "unit": "px",
+            "label": "Height",
+            "default": 30
+        },
+      {
+            "type": "range",
+            "id": "abstand",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px",
+            "label": "Spacing image and text",
+            "default": 30
+        },
+      {
+  "type": "color",
+  "id": "hintergrundfarbe",
+  "label": "Background color",
+  "default": "#ffffff"
+},
+      {
+                    "type": "range",
+                    "id": "hintergrundfarbedeckkraft",
+                    "min": 10,
+                    "max": 100,
+                    "step": 10,
+                    "unit": "%",
+                    "label": "Background opacity",
+                    "default": 100
+                },
+         {
+  "type": "color",
+  "id": "textfarbe",
+  "label": "Text color",
+  "default": "#000000"
+},
+       {
+                    "type": "range",
+                    "id": "textgroesse",
+                    "min": 0.5,
+                    "max": 3.5,
+                    "step": 0.1,
+                    "unit": "em",
+                    "label": "Font size",
+                    "default": 1
+                },
+      {
+      "type": "range",
+  "id": "randdicke",
+  "min": 0,
+  "max": 10,
+  "step": 1,
+  "unit": "px",
+  "label": "Border thickness",
+  "default": 1 
+},
+              {
+                    "type": "color",
+                    "id": "randfarbe",
+                    "label": "Border color",
+                    "default": "#000000"
+                }
+      
+
+    ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+  "type": "image_picker",
+  "id": "image",
+  "label": "Image"
+},
+        {
+  "type": "text",
+  "id": "text",
+  "label": "Text",
+  "default": "Text"
+}
+
+        
+      ]
+    }
+  ]
+
+}
+{% endschema %}

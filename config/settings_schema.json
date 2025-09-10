@@ -3,9 +3,9 @@
     "name": "theme_info",
     "theme_name": "Prestige",
     "theme_author": "Maestrooo",
-    "theme_version": "9.3.0",
-    "theme_documentation_url": "https://prestige-theme.helpscoutdocs.com",
-    "theme_support_url": "https://prestige-theme.helpscoutdocs.com/article/500-contact-us"
+    "theme_version": "10.9.0",
+    "theme_documentation_url": "https://support.maestrooo.com/",
+    "theme_support_url": "https://support.maestrooo.com/article/203-contact-us"
   },
   {
     "name": "t:theme_settings.appearance.name",
@@ -174,6 +174,7 @@
       {
         "type": "color_scheme",
         "id": "modal_color_scheme",
+        "label": "t:global.colors.scheme",
         "default": "scheme-2"
       },
       {
@@ -401,13 +402,6 @@
       },
       {
         "type": "checkbox",
-        "id": "show_page_transition",
-        "label": "t:theme_settings.animation.show_page_transition",
-        "info": "t:theme_settings.animation.show_page_transition_info",
-        "default": false
-      },
-      {
-        "type": "checkbox",
         "id": "show_button_transition",
         "label": "t:theme_settings.animation.show_button_transition",
         "default": true
@@ -482,6 +476,10 @@
             "label": "t:theme_settings.product_card.product_image_size_options.square"
           },
           {
+            "value": "portrait",
+            "label": "t:theme_settings.product_card.product_image_size_options.portrait"
+          },
+          {
             "value": "tall",
             "label": "t:theme_settings.product_card.product_image_size_options.tall"
           },
@@ -492,6 +490,10 @@
           {
             "value": "square_crop",
             "label": "t:theme_settings.product_card.product_image_size_options.square_crop"
+          },
+          {
+            "value": "portrait_crop",
+            "label": "t:theme_settings.product_card.product_image_size_options.portrait_crop"
           },
           {
             "value": "tall_crop",
@@ -720,27 +722,7 @@
         "placeholder": "t:theme_settings.cart.free_shipping_bar_minimum_amount_placeholder",
         "info": "t:theme_settings.cart.free_shipping_bar_minimum_amount_info",
         "default": "50"
-      },
-      {
-        "type": "text",
-        "id": "shipping_price",
-        "label": "Shipping Price",
-        "info": "Enter Free Shipping Price in Cents",
-        "default": "499"
-      },
-      {
-        "type": "richtext",
-        "id": "tooltip_shipping",
-        "label": "Tooltip Shipping",
-        "info": "Shipping Tooltip Content"
-      },
-      {
-        "type": "richtext",
-        "id": "tooltip_returns",
-        "label": "Tooltip Returns",
-        "info": "Returns Tooltip Content"
       }
-      
     ]
   },
   {

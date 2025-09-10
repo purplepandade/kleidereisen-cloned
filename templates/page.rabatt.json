@@ -1,0 +1,158 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "color_scheme": "",
+        "show_title": true,
+        "page_width": "xs"
+      }
+    },
+    "rich_text_f9CP7W": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_QwdqTm": {
+          "type": "heading",
+          "disabled": true,
+          "settings": {
+            "text": "<strong>{{ page.title }}</strong>",
+            "heading_tag": "h1"
+          }
+        },
+        "subheading_WBykKU": {
+          "type": "subheading",
+          "settings": {
+            "text": ""
+          }
+        },
+        "richtext_UkhGr7": {
+          "type": "richtext",
+          "disabled": true,
+          "settings": {
+            "content": "<p>Du bist auf der Suche nach einem <strong>Kleidereisen Rabattcode?</strong> Den Besten Deal findest Du immer hier bei uns. Egal ob als <strong>Neukunde </strong>oder als begeisterter Vertreter des industrial Designs, in unserem Newsletter erhältst Du immer den Preis und bleibst auf dem Laufenden.</p>"
+          }
+        },
+        "richtext_RAGFJj": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>Aktuell erhältst Du <strong>bis zu 25% Rabatt</strong> in unserem großen <strong>End of Summer Sale. </strong>Finde deine Lieblings Kleiderstange ganz einfach bei dem Link unten.</p>"
+          }
+        },
+        "button_h9KPR4": {
+          "type": "button",
+          "settings": {
+            "style": "solid",
+            "text": "Bis zu 25% sparen",
+            "url": "shopify://collections/kleiderstange",
+            "background": "",
+            "text_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "heading_QwdqTm",
+        "subheading_WBykKU",
+        "richtext_UkhGr7",
+        "richtext_RAGFJj",
+        "button_h9KPR4"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "content_width": "sm",
+        "text_position": "center",
+        "remove_vertical_spacing": false
+      }
+    },
+    "16771472538ece2bd8": {
+      "type": "apps",
+      "blocks": {
+        "85c6c226-90f4-42c3-97d6-7970e7353a37": {
+          "type": "shopify://apps/klaviyo-email-marketing-sms/blocks/form-embed-block/2632fe16-c075-4321-a88b-50b567f42507",
+          "settings": {
+            "formId": "<div class=\"klaviyo-form-XbP3uM\"></div>"
+          }
+        }
+      },
+      "block_order": [
+        "85c6c226-90f4-42c3-97d6-7970e7353a37"
+      ],
+      "settings": {
+        "color_scheme": "scheme-2",
+        "separate_section_with_border": true,
+        "remove_vertical_spacing": false,
+        "remove_horizontal_spacing": false
+      }
+    },
+    "faq_nan6LV": {
+      "type": "faq",
+      "blocks": {
+        "question_TynH7T": {
+          "type": "question",
+          "settings": {
+            "question": "<strong>Kann ich Rabattcodes mit dem Sale kombinieren?</strong>",
+            "answer": "<p>Leider sind unsere Rabattcodes nicht für Sale Artikel zulässig. Gutscheine kannst Du aber selbstverständlich weiterhin einlösen.</p>"
+          }
+        },
+        "question_gFNUKW": {
+          "type": "question",
+          "settings": {
+            "question": "<strong>Wie kann ich meinen KLEIDEREISEN Rabattcode einlösen?</strong>",
+            "answer": "<p>Du kannst deinen Rabattcode ganz bequem im Checkout eingeben und erhältst sofort deinen Rabatt.</p>"
+          }
+        },
+        "question_VK6FE7": {
+          "type": "question",
+          "settings": {
+            "question": "<strong>Wie lange ist mein KLEIDEREISEN Rabattcode gültig?</strong>",
+            "answer": "<p>Rabattcodes sind unterschiedlich lang gültig. Wie lange Du ihn einlösen kannst steht immer daneben vermerkt damit Du auf jeden Fall rechtzeitig sparen kannst bevor er abläuft.</p>"
+          }
+        },
+        "question_hajNkJ": {
+          "type": "question",
+          "settings": {
+            "question": "<strong>Was ist der Unterschied zwischen einem KLEIDEREISEN Gutschein und einem KLEIDEREISEN Rabattcode?</strong>",
+            "answer": "<p>Unsere Gutscheine sind so lange gültig bis Du ihn einlöst. Diese verfallen nie, egal ob gewonnen, geschenkt oder gekauft. Unsere Rabattcodes für bestimmte Events können zeitlich begrenzt sein.</p>"
+          }
+        },
+        "question_mX9Ktb": {
+          "type": "question",
+          "settings": {
+            "question": "<strong>Wie bekomme ich einen Rabattcode bei KLEIDEREISEN?</strong>",
+            "answer": "<p>Als Neukunde erhältst Du deinen Rabattcode ganz bequem per EMail und kannst diesen bei deinem ersten Kauf einlösen. Abgesehen davon informieren wir dich immer auf unseren Social Media Kanälen sowie im Newsletter über Aktionen und Angebote. Abboniere und folge uns gerne, damit Du nichts mehr verpasst.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_TynH7T",
+        "question_gFNUKW",
+        "question_VK6FE7",
+        "question_hajNkJ",
+        "question_mX9Ktb"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "show_categories": false,
+        "subheading": "",
+        "title": "Häufig gestellte Fragen:",
+        "content": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "rich_text_f9CP7W",
+    "16771472538ece2bd8",
+    "faq_nan6LV"
+  ]
+}

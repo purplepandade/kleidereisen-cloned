@@ -1,0 +1,68 @@
+{% assign si = section.id %}
+
+<span id="floow-shipping-hint-text" style="color: #6482a4; font-weight: bold; font-size: small">
+  {% if product and product.price %}
+    {% assign price = product.price | divided_by: 100 %}
+    {% if price > section.settings.threshold %}
+      {{ section.settings.text_b }}
+    {% else %}
+      {{ section.settings.text_a }}
+    {% endif %}
+  {% else %}
+    {{ section.settings.text_a }}
+  {% endif %}
+</span>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const block = document.querySelector('#floow-shipping-hint');
+    const section = document.querySelector('#shopify-section-{{ si }}');
+    if (block && section) {
+      block.innerHTML = section.innerHTML;
+    }
+
+    document.addEventListener('shopify:section:load', function () {
+      const updatedSection = document.querySelector('#shopify-section-{{ si }}');
+      if (block && updatedSection) {
+        block.innerHTML = updatedSection.innerHTML;
+      }
+    });
+  });
+</script>
+
+<style>
+  #shopify-section-{{ si }} {
+    display: none;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Floow Shipping Hint",
+  "presets": [
+    {
+      "name": "Floow Shipping Hint"
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "text_a",
+      "label": "Text A (unter Schwellenwert)",
+      "default": "Inkl. kostenloser Versand ab ... €"
+    },
+    {
+      "type": "text",
+      "id": "text_b",
+      "label": "Text B (über Schwellenwert)",
+      "default": "Versand kostenlos!"
+    },
+    {
+      "type": "number",
+      "id": "threshold",
+      "label": "Schwellenwert (€)",
+      "default": 30
+    }
+  ]
+}
+{% endschema %}

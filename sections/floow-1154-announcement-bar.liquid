@@ -1,0 +1,91 @@
+{% assign si = section.id %}
+{% assign ss = section.settings %}
+
+<div class="content-wrapper-{{ si }}" id="floow-announcement-bar">
+  {% if ss.image %}
+    {% assign image_class = 'image-' | append: si %}
+    {{- ss.image | image_url: width: ss.image.width | image_tag: class: image_class -}}
+  {% endif %}
+  <div class="text-{{ si }}">{{ ss.text }}</div>
+</div>
+
+<style>
+  #shopify-section-{{ si }} {
+    position: sticky;
+    z-index: 100;
+    margin-bottom: -1px;
+  }
+  .content-wrapper-{{ si }} {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: {{ ss.height }}px;
+    gap: 10px;
+    padding: 5px 0;
+    background-color: {{ ss.background_color }};
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    {% if ss.show_only_in_editor %}
+      display: none;
+      {% if request.design_mode %}
+        display: flex;
+      {% endif %}
+    {% endif %}
+  }
+  .image-{{ si }} {
+    height: 100%;
+    width: auto;
+  }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    function updateTop() {
+      const section = document.querySelector("#shopify-section-{{ si }}");
+      const header = document.getElementById("shopify-section-header");
+      const headerHeight = header.offsetHeight - 1;
+      section.style.top = headerHeight + "px";
+    }
+    document.querySelector('.content-wrapper-{{ si }}').style.opacity = "1";
+
+    window.addEventListener('resize', updateTop);
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Floow Announcement Bar",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_only_in_editor",
+      "label": "Show Only In Editor"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Stars Image"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background"
+    },
+    {
+          "type": "range",
+          "id": "height",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Bar Height",
+          "default": 30
+    }
+  ]
+}
+{% endschema %}

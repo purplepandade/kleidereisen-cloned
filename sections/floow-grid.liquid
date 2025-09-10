@@ -1,0 +1,913 @@
+{% assign ss = section.settings %}
+{% assign si = section.id %}
+{% assign blocks = section.blocks | where: 'type', 'tile' %}
+{% assign lines = section.settings.areas | split: '
+' %}
+
+<div class="content-wrapper-{{ si }}">
+  <div class="content-{{ si }}">
+    {% unless ss.heading == blank %}
+      <{{ ss.heading_type }} class="heading-{{ si }} {% unless ss.heading_type == 'div' %}{{ ss.heading_type }}{% endunless %}">
+        {{ ss.heading }}
+      </{{ ss.heading_type }}>
+    {% endunless %}
+    {% unless ss.subheading == blank %}
+      <div class="subheading-{{ si }}">{{ ss.subheading }}</div>
+    {% endunless %}
+
+    {% capture tiles %}
+      {% for block in blocks %}
+        {% liquid
+           assign bs = block.settings
+           assign bi = block.id 
+           
+           if bs.link != blank and bs.button_text == blank 
+            assign tile_element = 'a'
+           else
+            assign tile_element = 'div'
+           endif
+        %}
+        
+        {% unless bs.background_image == blank and bs.background_image_mobile == blank and bs.heading == blank and bs.text == blank and bs.button_text == blank %}
+        <{{ tile_element }} class="tile-{{ si }} tile-{{ bi }} block-{{ si }}" {% if tile_element == 'a' %}href="{{ bs.link }}"{% endif %} {{ block.shopify_attributes }}>
+          {% if bs.background_image != blank %}<img class="background-image-{{ si }} background-image-{{ bi }} desktop-{{ si }} desktop-{{ bi }}" src="{{ bs.background_image | image_url: width: ss.section_width }}" loading="lazy">{% endif %}
+          {% if bs.background_image_mobile != blank %}<img class="background-image-{{ si }} background-image-{{ bi }} mobile-{{ si }} mobile-{{ bi }}" src="{{ bs.background_image_mobile | image_url: width: 800 | default: bs.background_image | image_url: width: 800 }}" loading="lazy">{% endif %}
+            <div class="tile-content-{{ si }} tile-content-{{ bi }}">
+              {% if bs.heading != blank %}<{{ bs.heading_type }} class="tile-heading-{{ si }} {{ bs.heading_type }} tile-heading-{{ bi }}">{{ bs.heading }}</{{ bs.heading_type }}>{% endif %}
+              {% if bs.text != blank %}<div class="text-{{ si }} text-{{ bi }}">{{ bs.text }}</div>{% endif %}
+              {% if bs.button_text != blank %}<a class="button-{{ si }} button-{{ bi }} {{ ss.button_selector | replace: '.', ' ' }}" href="{{ bs.link }}">{{ bs.button_text }}</a>{% endif %}
+            </div>
+        </{{ tile_element }}>
+        {% endunless %}
+        
+      {% endfor %}
+    {% endcapture %}
+
+    {% if ss.show_as_slider == false or ss.show_as_slider_mobile == false %}
+    <div class="grid-{{ si }}">
+      {{ tiles }}
+    </div>
+    {% endif %}
+
+    {% if ss.show_as_slider == true or ss.show_as_slider_mobile == true %}
+      {% render 'floow-slider', slides: tiles, si: section.id, slidesPerView: ss.slides_per_view, slidesPerViewMobile: ss.slides_per_view_mobile, gap: ss.grid_gap, gapMobile: ss.grid_gap_mobile, breakpoint: ss.breakpoint %}
+    {% endif %}
+  </div>
+</div>
+
+<script></script>
+
+<style>
+
+  .slider-{{ si }} {
+    gap: {{ ss.grid_gap }}px;
+
+    @media(max-width: {{ ss.breakpoint }}px) {
+      gap: {{ ss.grid_gap_mobile }}px;
+    }
+  }
+
+  .grid-{{ si }} {
+    display: grid;
+    grid-template-areas:
+    {% for line in lines %}
+      "{{ line | strip }}"
+    {% endfor %};
+    {% assign first_row = lines[0] | strip | split: ' ' %}
+    grid-template-columns: repeat({{ first_row.size }}, 1fr);
+    grid-gap: {{ ss.grid_gap }}px;
+    {% if ss.show_as_slider == true %}
+      display: none;
+    {% endif %}
+    
+    
+
+    @media(max-width: {{ss.breakpoint}}px) {
+      display: grid;
+      grid-template-areas:
+    {% assign lines = section.settings.areas_mobile | split: '
+' %}
+    {% for line in lines %}
+      "{{ line | strip }}"
+    {% endfor %};
+    {% assign first_row = lines[0] | strip | split: ' ' %}
+      grid-template-columns: repeat({{ first_row.size }}, 1fr);
+      grid-gap: {{ ss.grid_gap | at_most: 20 }}px;
+      {% if ss.show_as_slider_mobile == true %}
+        display: none;
+      {% endif %}
+    }
+
+  }
+
+  .tile-{{ si }} {
+    position: relative;
+    overflow: hidden;
+    border-radius: {{ ss.radius_tiles }}px;
+    text-decoration: none !important;
+    {% if ss.shadow_tiles contains '#' %}
+      box-shadow: 0px 0px 15px 0px {{ss.shadow_tiles | color_modify: 'alpha', ss.alpha_tiles }};
+    {% endif %}
+    flex-shrink: 0;
+  }
+
+
+  .tile-content-{{ si }} {
+    z-index: 1;
+    padding: 32px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    
+    @media(max-width: {{ss.breakpoint}}px) {
+      padding: 16px;
+    }
+  }
+
+  /* .tile-{{ si }}:not(:has(.tile-content-{{ si }} div)) {
+    display: none;
+  } */
+
+  .tile-{{ si }}[href]:hover {
+    text-decoration: underline !important;
+  }
+
+  .tile-heading-{{ si }} {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .button-{{ si }} {
+    cursor: pointer;
+  }
+
+  .desktop-{{ si }} {
+    @media(max-width: {{ ss.breakpoint }}px) {
+      display: none;
+    }
+  }
+
+  .mobile-{{ si }} {
+    @media(min-width: {{ ss.breakpoint }}px) {
+      display: none;
+    }
+  }
+
+  .background-image-{{ si }} {
+    grid-area: 1 / 1;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    @media(max-width: {{ ss.breakpoint }}px) {
+      
+    }
+  }
+
+  {% for block in blocks %}
+    {% assign bs = block.settings %}
+    {% assign bi = block.id %}
+
+    .tile-{{ bi }} {
+      grid-area: {{ bs.area }};
+      {% if bs.background_image == blank %}background: {{ bs.background }};{% endif %}
+      {% if bs.color contains '#' %}
+        color: {{ bs.color }};
+      {% endif %}
+    min-height: {% if bs.min_height == 0 %}auto{% else %}{{ bs.min_height }}px{% endif %};
+    max-height: {% if bs.max_height == 0 %}auto{% else %}{{ bs.max_height }}px{% endif %};
+    
+      
+    @media(max-width: {{ ss.breakpoint }}px) {
+      min-height: {% if bs.min_height_mobile == 0 %}auto{% else %}{{ bs.min_height_mobile }}px{% endif %};
+      max-height: {% if bs.max_height_mobile == 0 %}auto{% else %}{{ bs.max_height_mobile }}px{% endif %};
+    }
+  }
+
+    .tile-content-{{ bi }} {
+      {% unless bs.max_content_width == 0 %}
+        max-width: {{ bs.max_content_width }}%;
+      {% endunless %}
+      text-align: {{ bs.text_align }};
+      {% if bs.text_align == "right" %}
+        margin-right: {{ bs.margin_x_axis}}%;
+      {% else %}
+        margin-left: {{ bs.margin_x_axis}}%;
+      {% endif %}
+    {{ bs.placement | replace: 'jc', 'justify-content' | replace: 'ai', 'align-items' | replace: 'fs', 'flex-start' | replace: 'cr', 'center' | replace: 'fe', 'flex-end' }};
+
+      @media(max-width: {{ ss.breakpoint }}px) {
+        text-align: {{ bs.text_align_mobile }};
+    {% if bs.text_align_mobile == "right" %}
+        margin-right: {{ bs.margin_x_axis_mobile}}%;
+      {% else %}
+        margin-left: {{ bs.margin_x_axis_mobile}}%;
+      {% endif %}
+    {% unless bs.max_content_width_mobile == 0 %}
+        max-width: {{ bs.max_content_width_mobile }}%;
+      {% endunless %}
+    {{ bs.placement_mobile | replace: 'jc', 'justify-content' | replace: 'ai', 'align-items' | replace: 'fs', 'flex-start' | replace: 'cr', 'center' | replace: 'fe', 'flex-end' }};
+      }
+    }
+
+    .tile-heading-{{ bi }} {
+      margin-bottom: {{ bs.heading_margin }}px !important;
+      font-size: {{ bs.heading_size_desktop }}px;
+
+      @media(max-width: {{ ss.breakpoint }}px) {
+        font-size: {{ bs.heading_size_mobile }}px;
+      }
+    }
+
+    .text-{{ bi }} {
+      margin-bottom: {{ bs.text_margin }}px;
+    }
+
+  .desktop-{{ bi }} {
+    object-position: {{ bs.background_image.presentation.focal_point }};
+  }
+
+  .mobile-{{ bi }} {
+    object-position: {{ bs.background_image_mobile.presentation.focal_point }};
+  }
+  {% endfor %}
+  
+  {% if ss.show_only_in_editor %}
+    #shopify-section-{{ si }} {
+      display: none;
+    }
+    {% if request.design_mode %}
+      #shopify-section-{{ si }} {
+        display: block;
+      }
+    {% endif %}
+  {% endif %}
+  
+  #shopify-section-{{ si }} {
+    {% if ss.background_section != blank %}
+      background: {{ ss.background_section }};
+    {% endif %}
+    padding: {{ ss.margin_top_bottom_desktop }}px {{ ss.section_margin }}px;
+    @media (max-width: 800px) {
+      padding: {{ ss.margin_top_bottom_mobile }}px {{ ss.section_margin }}px;
+    }
+    overflow: hidden;
+  }
+
+  .heading-{{ si }} {
+    text-align: center;
+    padding: 0 !important;
+    margin: 0 !important;
+    margin-bottom: 48px !important;
+    font-size: {{ ss.font_size_desktop }}px !important;
+    line-height: 1.4;
+    {% if ss.color_heading contains '#' %}
+        color: {{ ss.color_heading }} !important;
+    {% endif %}
+
+    @media(max-width: 800px) {
+      font-size: {{ ss.font_size_mobile }}px !important;
+    }
+  }
+
+  .subheading-{{ si }} {
+    margin-bottom: 24px;
+    text-align: center;
+    {% if ss.color_subheading contains '#' %}
+      color: {{ ss.color_subheading }};
+    {% endif %}
+  }
+
+  .content-{{ si }}:has(.subheading-{{ si }}) .heading-{{ si }} {
+    margin-bottom: 16px !important;
+  }
+
+  .content-wrapper-{{ si }} {
+    {% unless ss.section_width == 1700 %}
+        max-width: {{ ss.section_width }}px;
+    {% endunless %}
+    margin: auto;
+    position: relative;
+  }
+
+  .content-{{ si }} {
+    position: relative;
+    z-index: 1;
+  }
+
+  .slider-wrapper-{{ si }} {
+    display: flex;
+    {% if ss.show_as_slider == false %}
+      display: none;
+    {% endif %}
+
+    @media(max-width: {{ ss.breakpoint }}px) {
+      display: flex;
+      {% if ss.show_as_slider_mobile == false %}
+      display: none;
+    {% endif %}
+    }
+  }
+  
+</style>
+
+{% schema %}
+{
+  "name": "Floow Grid",
+  "presets": [
+    {
+      "name": "Floow Grid"
+    }
+  ],
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_only_in_editor",
+      "label": "Show Section only in Editor",
+      "info": "If checked, the section is only visible in the editor"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "select",
+      "id": "heading_type",
+      "label": "Heading type",
+      "options": [
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        },
+        {
+          "value": "h5",
+          "label": "H5"
+        },
+        {
+          "value": "h6",
+          "label": "H6"
+        },
+        {
+          "value": "div",
+          "label": "div"
+        }
+      ],
+      "default": "h2",
+      "visible_if": "{{ section.settings.heading != blank }}"
+    },
+    {
+      "type": "header",
+      "content": "Heading font size",
+      "visible_if": "{{ section.settings.heading != blank }}"
+    },
+    {
+      "type": "range",
+      "id": "font_size_desktop",
+      "min": 12,
+      "max": 64,
+      "step": 2,
+      "unit": "px",
+      "label": "Desktop",
+      "default": 24,
+      "visible_if": "{{ section.settings.heading != blank }}"
+    },
+    {
+      "type": "range",
+      "id": "font_size_mobile",
+      "min": 12,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Mobile",
+      "default": 18,
+      "visible_if": "{{ section.settings.heading != blank }}"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "subheading",
+      "label": "Subheading"
+    },
+    {
+      "type": "header",
+      "content": "General settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_as_slider",
+      "label": "Show as slider",
+    },
+    {
+      "type": "range",
+      "id": "slides_per_view",
+      "label": "Slides per view",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 2,
+      "visible_if": "{{ section.settings.show_as_slider == true }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_as_slider_mobile",
+      "label": "Show as slider mobile",
+    },
+    {
+      "type": "range",
+      "id": "slides_per_view_mobile",
+      "label": "Slides per view mobile",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "default": 1,
+      "visible_if": "{{ section.settings.show_as_slider_mobile == true }}"
+    },
+    {
+      "type": "textarea",
+      "id": "areas",
+      "label": "Areas desktop",
+      "visible_if": "{{ section.settings.show_as_slider == false }}"
+    },
+    {
+      "type": "textarea",
+      "id": "areas_mobile",
+      "label": "Areas mobile",
+      "visible_if": "{{ section.settings.show_as_slider_mobile == false }}"
+    },
+    {
+      "type": "range",
+      "id": "breakpoint",
+      "label": "Breakpoint",
+      "min": 600,
+      "max": 1000,
+      "step": 8,
+      "unit": "px",
+      "default": 800
+    },
+    {
+      "type": "range",
+      "id": "grid_gap",
+      "label": "Grid gap",
+      "min": 0,
+      "max": 40,
+      "step": 4,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "grid_gap_mobile",
+      "label": "Grid gap mobile",
+      "min": 0,
+      "max": 20,
+      "step": 4,
+      "unit": "px",
+      "default": 12
+    },
+     {
+  "type": "text",
+  "id": "button_selector",
+  "label": "Button selector",
+  "default": ".button"
+},
+    {
+      "type": "header",
+      "content": "Backgrounds"
+    },
+    {
+      "type": "color_background",
+      "id": "background_section",
+      "label": "Section"
+    },
+    {
+      "type": "header",
+      "content": "Font color"
+    },
+    {
+      "type": "color",
+      "id": "color_heading",
+      "label": "Heading",
+      "visible_if": "{{ section.settings.heading != blank }}"
+    },
+    {
+      "type": "color",
+      "id": "color_subheading",
+      "label": "Subheading"
+    },
+    {
+      "type": "header",
+      "content": "Shadows"
+    },
+    {
+      "type": "color",
+      "id": "shadow_tiles",
+      "label": "Tiles"
+    },
+    {
+      "type": "range",
+      "id": "alpha_tiles",
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "label": "Tile shadow opacity",
+      "default": 1,
+      "visible_if": "{{ section.settings.shadow_tiles contains '#' }}"
+    },
+    {
+      "type": "header",
+      "content": "Border radius"
+    },
+    {
+      "type": "range",
+      "id": "radius_tiles",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "label": "Tiles",
+      "default": 12,
+      "visible_if": "{{ section.settings.grid_gap > 0 }}"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "section_width",
+      "min": 700,
+      "max": 1700,
+      "step": 10,
+      "unit": "px",
+      "label": "Maximum content width",
+      "default": 1000,
+      "info": "Set to 1700 for full width"
+    },
+    {
+      "type": "range",
+      "id": "section_margin",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "label": "Left/Right content margin",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "margin_top_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top/Bottom Margin Desktop",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "margin_top_bottom_mobile",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "unit": "px",
+      "label": "Top/Bottom Margin Mobile",
+      "default": 36
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Tile",
+      "settings": [
+        {
+          "type": "text",
+          "id": "area",
+          "label": "Area"
+        },
+        {
+  "type": "select",
+  "id": "placement",
+  "label": "Placement",
+  "options": [
+    {
+      "value": "jc: fs; ai: fs;",
+      "label": "Top left"
+    },
+    {
+      "value": "jc: fs; ai: cr;",
+      "label": "Top middle"
+    },
+    {
+      "value": "jc: fs; ai: fe;",
+      "label": "Top right"
+    },
+    {
+      "value": "jc: cr; ai: fs;",
+      "label": "Middle left"
+    },
+    {
+      "value": "jc: cr; ai: cr;",
+      "label": "Center"
+    },
+    {
+      "value": "jc: cr; ai: fe;",
+      "label": "Middle right"
+    },
+    {
+      "value": "jc: fe; ai: fs;",
+      "label": "Bottom left"
+    },
+    {
+      "value": "jc: fe; ai: cr;",
+      "label": "Bottom center"
+    },
+    {
+      "value": "jc: fe; ai: fe;",
+      "label": "Bottom right"
+    },
+  ],
+  "default": "jc: fe; ai: fs;"
+},
+        {
+  "type": "select",
+  "id": "placement_mobile",
+  "label": "Placement mobile",
+  "options": [
+    {
+      "value": "jc: fs; ai: fs;",
+      "label": "Top left"
+    },
+    {
+      "value": "jc: fs; ai: cr;",
+      "label": "Top middle"
+    },
+    {
+      "value": "jc: fs; ai: fe;",
+      "label": "Top right"
+    },
+    {
+      "value": "jc: cr; ai: fs;",
+      "label": "Middle left"
+    },
+    {
+      "value": "jc: cr; ai: cr;",
+      "label": "Center"
+    },
+    {
+      "value": "jc: cr; ai: fe;",
+      "label": "Middle right"
+    },
+    {
+      "value": "jc: fe; ai: fs;",
+      "label": "Bottom left"
+    },
+    {
+      "value": "jc: fe; ai: cr;",
+      "label": "Bottom center"
+    },
+    {
+      "value": "jc: fe; ai: fe;",
+      "label": "Bottom right"
+    },
+  ],
+  "default": "jc: fe; ai: fs;"
+},
+        {
+      "type": "range",
+      "id": "max_content_width",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "label": "Maximum content width",
+      "default": 100
+    },
+         {
+      "type": "range",
+      "id": "max_content_width_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "label": "Maximum content width mobile",
+      "default": 100
+    },
+        {
+   "type": "text_alignment",
+   "id": "text_align",
+   "label": "Text alignment",
+   "default": "left"
+},
+         {
+   "type": "text_alignment",
+   "id": "text_align_mobile",
+   "label": "Text alignment mobile",
+   "default": "left"
+},
+        {
+      "type": "range",
+      "id": "margin_x_axis",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "%",
+      "label": "Margin x-axis",
+      "default": 0,
+    },
+        {
+      "type": "range",
+      "id": "margin_x_axis_mobile",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "%",
+      "label": "Margin x-axis mobile",
+      "default": 0,
+    },
+        {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "select",
+      "id": "heading_type",
+      "label": "Heading type",
+      "options": [
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        },
+        {
+          "value": "h5",
+          "label": "H5"
+        },
+        {
+          "value": "h6",
+          "label": "H6"
+        },
+        {
+          "value": "div",
+          "label": "div"
+        }
+      ],
+      "default": "h2",
+      "visible_if": "{{ block.settings.heading != blank }}"
+    },
+        {
+      "type": "range",
+      "id": "heading_size_desktop",
+      "min": 12,
+      "max": 64,
+      "step": 2,
+      "unit": "px",
+      "label": "Heading size desktop",
+      "default": 24,
+      "visible_if": "{{ block.settings.heading != blank }}"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "min": 12,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Heading size mobile",
+      "default": 18,
+      "visible_if": "{{ block.settings.heading != blank }}"
+    },
+        {
+      "type": "range",
+      "id": "heading_margin",
+      "min": 0,
+      "max": 40,
+      "step": 4,
+      "unit": "px",
+      "label": "Margin under heading",
+      "default": 20,
+      "visible_if": "{{ block.settings.heading != blank }}"
+    },
+        {
+  "type": "inline_richtext",
+  "id": "text",
+  "label": "Text"
+},
+        {
+      "type": "range",
+      "id": "text_margin",
+      "min": 0,
+      "max": 40,
+      "step": 4,
+      "unit": "px",
+      "label": "Margin under text",
+      "default": 12,
+      "visible_if": "{{ block.settings.text != blank }}"
+    },
+        {
+  "type": "inline_richtext",
+  "id": "button_text",
+  "label": "Button text"
+},
+        {
+  "type": "url",
+  "id": "link",
+  "label": "Link"
+},
+        {
+  "type": "image_picker",
+  "id": "background_image",
+  "label": "Background image"
+},
+        {
+  "type": "image_picker",
+  "id": "background_image_mobile",
+  "label": "Background image mobile"
+},
+        {
+      "type": "range",
+      "id": "min_height",
+      "label": "Min height",
+      "min": 0,
+      "max": 800,
+      "step": 8,
+      "unit": "px",
+      "default": 0,
+      "info": "Set to 0 for auto height"
+    },
+    {
+      "type": "range",
+      "id": "min_height_mobile",
+      "label": "Min height mobile",
+      "min": 0,
+      "max": 600,
+      "step": 8,
+      "unit": "px",
+      "default": 0,
+      "info": "Set to 0 for auto height"
+    },
+        {
+      "type": "range",
+      "id": "max_height",
+      "label": "Max height",
+      "min": 0,
+      "max": 800,
+      "step": 8,
+      "unit": "px",
+      "default": 0,
+      "info": "Set to 0 for auto height"
+    },
+    {
+      "type": "range",
+      "id": "max_height_mobile",
+      "label": "Max height mobile",
+      "min": 0,
+      "max": 600,
+      "step": 8,
+      "unit": "px",
+      "default": 0,
+      "info": "Set to 0 for auto height"
+    },
+      {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "visible_if": "{{ block.settings.background_image == blank }}"
+    },
+      {
+      "type": "color",
+      "id": "color",
+      "label": "Font color",
+    },  
+      ]
+    }
+  ]
+}
+{% endschema %}

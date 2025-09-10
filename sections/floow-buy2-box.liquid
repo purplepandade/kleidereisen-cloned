@@ -1,0 +1,169 @@
+{% assign si = section.id %}
+{% assign ss = section.settings %}
+
+<div id="floow-buy-x-save-y">
+  <div class="container-{{ si }}">
+    <button hidden id="floow-hidden-button"></button>
+    <div class="x2-{{ si }}">2X</div>
+    <div>
+      <div class="title-{{ si }}">{{ ss.title }}</div>
+      <div class="button-{{ si }}">{{ ss.text_1 }}</div>
+    </div>
+
+    <div
+      class="plus-{{ si }}"
+      id="ablyft-trigger"
+      onclick="changeQuantityAddToCart('floow-hidden-button')"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="32px"
+        height="32px"
+        viewBox="0 0 24 24"
+      >
+        <title>add_fill</title>
+        <g
+          id="add_fill"
+          fill='none'
+          fill-rule='nonzero'>
+          <path d='M24 0v24H0V0h24ZM12.593 23.258l-.011.002-.071.035-.02.004-.014-.004-.071-.035c-.01-.004-.019-.001-.024.005l-.004.01-.017.428.005.02.01.013.104.074.015.004.012-.004.104-.074.012-.016.004-.017-.017-.427c-.002-.01-.009-.017-.017-.018Zm.265-.113-.013.002-.185.093-.01.01-.003.011.018.43.005.012.008.007.201.093c.012.004.023 0 .029-.008l.004-.014-.034-.614c-.003-.012-.01-.02-.02-.022Zm-.715.002a.023.023 0 0 0-.027.006l-.006.014-.034.614c0 .012.007.02.017.024l.015-.002.201-.093.01-.008.004-.011.017-.43-.003-.012-.01-.01-.184-.092Z' />
+          <path fill='{{ ss.button_border }}' d='M10.5 20a1.5 1.5 0 0 0 3 0v-6.5H20a1.5 1.5 0 0 0 0-3h-6.5V4a1.5 1.5 0 0 0-3 0v6.5H4a1.5 1.5 0 0 0 0 3h6.5V20Z' /></g>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<style>
+    /* hide original select box */
+    .block-swatch {
+    ;
+
+    display: none;
+  }
+
+  #floow-progress-box {
+    display: none;
+  }
+
+  #shopify-section-{{ section.id }} {
+    display: none;
+  }
+
+  .container-{{ si }} {
+    background: #f7f7f7;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-radius: 10px;
+    @media(max-width: 1000px) {
+      margin-bottom: 20px;
+    }
+  }
+
+  .x2-{{ si }} {
+    font-size: 25px;
+    @media (max-width: 800px) {
+      font-size: 20px;
+    }
+    color: black;
+    font-weight: bold;
+    line-height: 0.7rem;
+  }
+
+  .title-{{ si }} {
+    font-size: 14px;
+    margin-bottom: 5px;
+    width: 100%;
+    @media (max-width: 800px) {
+      display: none;
+    }
+  }
+
+  .button-container-{{ si }} {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .button-{{ si }} {
+    background: {{ ss.button_border }};
+    color: white;
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 12px;
+    @media (max-width: 800px) {
+      font-size: 11px;
+    }
+    width: fit-content;
+  }
+
+  .plus-{{ si }} {
+    margin-left: auto;
+    display: grid;
+    place-items: center;
+  }
+
+  .plus-{{ si }}
+  svg {
+    height: 40px;
+    width: 40px;
+    @media (max-width: 800px) {
+      height: 30px;
+      width: 30px;
+    }
+    padding: 7px;
+    background: white;
+    cursor: pointer;
+    border-radius: 10px;
+    border: 3px solid {{ ss.button_border }};
+  }
+</style>
+
+<script>
+  function updateBox() {
+    const section = document.querySelector('#floow-buy-x-save-y').innerHTML;
+    document.querySelector('#floow-progress-box').innerHTML = section;
+  }
+
+  document.addEventListener('DOMContentLoaded', updateBox);
+
+  function changeQuantityAddToCart(query) {
+    document.querySelector('.quantity__input').value = 2;
+    document.querySelector('.floow-submit-button').click();
+    document.querySelector('.quantity__input').value = 1;
+    document.getElementById(query).click();
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Floow buy X save Y box",
+  "presets": [
+    {
+      "name": "Floow buy X save Y box"
+    }
+  ],
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "icon",
+      "label": "Icon"
+    }, {
+      "type": "color",
+      "id": "button_border",
+      "label": "Button Border"
+    }, {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Denk an deine Freunde und Familie"
+    }, {
+      "type": "text",
+      "id": "text_1",
+      "label": "Button Text 1",
+      "default": "2 Shirts"
+    }
+  ]
+}
+{% endschema %}

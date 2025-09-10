@@ -1,0 +1,105 @@
+{%- assign ss = section.settings -%}
+{%- assign si = section.id -%}
+
+<div class="content-wrapper-{{ si }}">
+  <img
+    class="image-{{ si }}"
+    src="{{ ss.image | image_url: width: 200 }}"
+    loading="lazy"
+  >
+  <p class="text-{{ si }}">{{ ss.text }}</p>&nbsp;
+  <a class="url-text-{{ si }}" id="open-floow-modal" {% comment %}href="{{ ss.url }}" target="_blank"{% endcomment %}>{{ ss.url_text }}</a>
+</div>
+
+<style>
+  #shopify-section-{{ si }} {
+      display: none;
+   }
+   .content-wrapper-{{ si }} {
+    display: flex;
+     align-items: center;
+   }
+   .text-{{ si }} {
+    margin: 0;
+    font-size: small;
+   }
+   .url-text-{{ si }} {
+    color: {{ ss.url-text-color  }};
+    cursor: pointer;
+   }
+
+  .image-{{ si }} {
+    height: {{ ss.image_size }}px;
+    width: auto;
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const section = document.querySelector('#shopify-section-{{ si }}').innerHTML;
+    const block = document.querySelector('#floow-paypal-text');
+    if (block) {
+      block.innerHTML = section;
+    }
+
+     /*the following code must be copied to whereever the modal will be opened*/
+  const openModal = document.querySelector('#open-floow-modal');
+  if (openModal) {
+    openModal.addEventListener('click', (e) => {
+      e.preventDefault();
+      openFloowModal();
+    });
+  }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Floow Paypal Text",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "PayPal Image"
+    },
+    {
+      "type": "color",
+      "id": "url-text-color",
+      "label": "Url Text Color"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text",
+      "default": "Bezahle nach 30 Tagen."
+    },
+    {
+      "type": "text",
+      "id": "url_text",
+      "label": "Url Text",
+      "default": "Mehr erfahren"
+    },
+    {
+      "type": "url",
+      "id": "url",
+      "label": "Url"
+    },
+    {
+      "type": "range",
+      "id": "image_size",
+      "label": "Image Size",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 30
+    }
+  ],
+  "presets": [
+    {
+      "name": "Floow Paypal Text"
+    }
+  ]
+}
+{% endschema %}

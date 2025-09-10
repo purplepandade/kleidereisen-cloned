@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "general": {
     "page": "페이지 {{ page }}",
@@ -438,7 +447,7 @@
   },
   "sections": {
     "before_after": {
-      "not_enough_blocks": "비포/애프터 비교를 표시하려면, 섹션에서 블록을 더 많이 추가하세요.",
+      "not_enough_blocks": "비포\/애프터 비교를 표시하려면, 섹션에서 블록을 더 많이 추가하세요.",
       "percentage_shown": "표시되는 애프터 사진 비율",
       "cursor_accessibility_text": "왼쪽과 오른쪽 화살표 키를 사용하여 이전 및 이후 사진을 탐색하십시오."
     },

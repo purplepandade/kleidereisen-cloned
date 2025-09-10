@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "general": {
     "page": "{{ page }}. lappuse",
@@ -448,7 +457,7 @@
   },
   "sections": {
     "before_after": {
-      "not_enough_blocks": "Lai parādītu salīdzinājumu “pirms/pēc”, iekļaujiet sadaļā vairāk bloku.",
+      "not_enough_blocks": "Lai parādītu salīdzinājumu “pirms\/pēc”, iekļaujiet sadaļā vairāk bloku.",
       "percentage_shown": "Parādāmā “pēc” attēla daļa procentos",
       "cursor_accessibility_text": "Izmantojiet kreiso un labo bulttaustiņus, lai pārvietotos starp pirms un pēc fotoattēliem."
     },

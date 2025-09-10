@@ -50,7 +50,7 @@
                       {%- capture sizes -%}(max-width: 699px) {{ mobile_width }}px, {{ desktop_width }}px{%- endcapture -%}
                       {%- capture style_attribute -%}--image-mobile-max-width: {{ mobile_width }}px; --image-max-width: {{ desktop_width }}px{%- endcapture -%}
 
-                      {{- block.settings.image | image_url: width: block.settings.image.width | image_tag: loading: 'lazy', sizes: sizes, widths: widths, class: 'constrained-image md:hidden', style: style_attribute -}}
+                      {{- block.settings.image | image_url: width: block.settings.image.width | image_tag: sizes: sizes, widths: widths, class: 'constrained-image md:hidden', style: style_attribute -}}
                     {%- endif -%}
 
                     {%- if block.settings.author != blank -%}
@@ -84,7 +84,7 @@
                       {%- capture sizes -%}{{ desktop_width }}px{%- endcapture -%}
                       {%- capture style_attribute -%}--image-max-width: {{ desktop_width }}px{%- endcapture -%}
 
-                      {{- block.settings.image | image_url: width: block.settings.image.width | image_tag: loading: 'lazy', sizes: sizes, widths: widths, style: style_attribute -}}
+                      {{- block.settings.image | image_url: width: block.settings.image.width | image_tag: sizes: sizes, widths: widths, style: style_attribute -}}
                     {%- else -%}
                       {{- 'image' | placeholder_svg_tag: 'placeholder' -}}
                     {%- endif -%}
@@ -138,7 +138,8 @@
       "step": 1,
       "unit": "sec",
       "label": "t:sections.testimonials.cycle_speed",
-      "default": 5
+      "default": 5,
+      "visible_if": "{{ section.settings.auto_rotate_between_testimonials }}"
     },
     {
       "type": "range",

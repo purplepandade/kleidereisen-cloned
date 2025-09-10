@@ -1,0 +1,396 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "",
+        "show_title": true,
+        "page_width": "xs"
+      }
+    },
+    "rich_text_E8JhzM": {
+      "type": "rich-text",
+      "blocks": {
+        "subheading_nTBDPU": {
+          "type": "subheading",
+          "settings": {
+            "text": ""
+          }
+        },
+        "heading_XqCp6Q": {
+          "type": "heading",
+          "settings": {
+            "text": "{{ page.title }}",
+            "heading_tag": "h1"
+          }
+        },
+        "richtext_MFwtdb": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>Willkommen in unserem B2B Bereich. Du möchtest deine<strong> Geschäftsräume, Boutique, Hotel oder Restaurant<\/strong> im Industrial Style upgraden? Du bist Produktmanager und möchtest unsere <strong>Produkte in dein eigenes Sortiment<\/strong> aufnehmen? <\/p><p>Dann unterstützen wir dich gerne bei der Umsetzung deines Projektes! Wir bieten hochwertige Produkte, eine verlässliche Zusammenarbeit sowie das entwickeln von individuellen Lösungen für Geschäftskunden.<\/p><p>Ganz auf deinen Bedarf zugeschnitten!<\/p>"
+          }
+        },
+        "button_3x6aPq": {
+          "type": "button",
+          "settings": {
+            "style": "solid",
+            "text": "Kontakt aufnehmen",
+            "url": "shopify:\/\/pages\/kontakt",
+            "background": "",
+            "text_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "subheading_nTBDPU",
+        "heading_XqCp6Q",
+        "richtext_MFwtdb",
+        "button_3x6aPq"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": true,
+        "content_width": "sm",
+        "text_position": "center",
+        "remove_vertical_spacing": false
+      }
+    },
+    "rich_text_aUiXQM": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_4TeTRz": {
+          "type": "heading",
+          "settings": {
+            "text": "<strong>Du profitierst von:<\/strong>",
+            "heading_tag": "h2"
+          }
+        }
+      },
+      "block_order": [
+        "heading_4TeTRz"
+      ],
+      "custom_css": [
+        ".container {magin-bottom: 1px;}"
+      ],
+      "settings": {
+        "color_scheme": "scheme-2",
+        "separate_section_with_border": false,
+        "content_width": "sm",
+        "text_position": "center",
+        "remove_vertical_spacing": false
+      }
+    },
+    "text_with_icons_wphXJR": {
+      "type": "text-with-icons",
+      "blocks": {
+        "item_U3BdTN": {
+          "type": "item",
+          "settings": {
+            "icon": "picto-delivery-truck",
+            "custom_icon": "shopify:\/\/shop_images\/3_29ce7162-1dfc-4eb4-a1da-9b13d01ee88a.png",
+            "icon_width": 52,
+            "mobile_icon_width": 44,
+            "title": "persönlicher Beratung",
+            "content": "<p>Wir betreuen dich persönlich und kompetent von der Anfrage bis zur Lieferung.  <\/p>"
+          }
+        },
+        "item_DPf6YW": {
+          "type": "item",
+          "settings": {
+            "icon": "picto-customer-support",
+            "custom_icon": "shopify:\/\/shop_images\/2_644e9afc-58d1-4edd-acce-18a0c6bb93df.png",
+            "icon_width": 52,
+            "mobile_icon_width": 44,
+            "title": "<strong>exklusive Sonderkonditionen<\/strong>",
+            "content": "<p>Profitiere von exklusiven Sonderkonditionen für Geschäftskunden. Individuell auf dich abgestimmt.<\/p>"
+          }
+        },
+        "item_ViTfVR": {
+          "type": "item",
+          "settings": {
+            "icon": "picto-shield",
+            "custom_icon": "shopify:\/\/shop_images\/4_44ef8adc-6511-4175-8d8a-7d4d2fd85157.png",
+            "icon_width": 52,
+            "mobile_icon_width": 44,
+            "title": "Individuelle Lösungen",
+            "content": "<p>Mit unserem modularen System finden wir für jede Situation eine geeignete Lösung. Wir unterstützen dich dabei selbstverständlich kostenfrei.<\/p>"
+          }
+        },
+        "item_4jm6ca": {
+          "type": "item",
+          "settings": {
+            "icon": "picto-award-gift",
+            "custom_icon": "shopify:\/\/shop_images\/2_644e9afc-58d1-4edd-acce-18a0c6bb93df.png",
+            "icon_width": 52,
+            "mobile_icon_width": 44,
+            "title": "Optimierte Logistik",
+            "content": "<p>Mit unserem Logistikzentrum sind wir in der Lage auch große Auftragsvolumen innerhalb kürzester Zeit abzuwickeln.<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "item_U3BdTN",
+        "item_DPf6YW",
+        "item_ViTfVR",
+        "item_4jm6ca"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".h6 {font-size: 18px;}"
+      ],
+      "settings": {
+        "color_scheme": "scheme-3",
+        "separate_section_with_border": false,
+        "stack_on_mobile": false,
+        "icon_color": "",
+        "text_color": "",
+        "text_alignment": "center"
+      }
+    },
+    "images_with_text_scroll_n9pzdQ": {
+      "type": "images-with-text-scroll",
+      "blocks": {
+        "image_with_text_8y9HrP": {
+          "type": "image_with_text",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Persoenliche_Beratung_9dafcc09-1811-4609-9070-3ec87aca69d5.png",
+            "subheading": "",
+            "title": "<strong>Persönliche Beratung<\/strong>",
+            "content": "<p>Wir betreuen dich persönlich und kompetent von der Anfrage bis zur Lieferung. Egal ob individuelle Lösung oder fertige Kleiderstangen.<\/p>",
+            "link_text": "Kontakt aufnehmen",
+            "link_url": "shopify:\/\/pages\/kontakt",
+            "link_style": "solid"
+          }
+        },
+        "image_with_text_rz4dBk": {
+          "type": "image_with_text",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Sonderkonditionen.png",
+            "subheading": "",
+            "title": "<strong>Exklusive Sonderkonditionen<\/strong>",
+            "content": "<p>Profitiere von exklusiven Sonderkonditionen für Geschäftskunden. Individuell auf dich abgestimmt. Wir haben auch einen Katalog den wir Dir auf Anfrage gerne zusenden. Kontaktiere uns hierfür gerne.<\/p>",
+            "link_text": "Kontakt aufnehmen",
+            "link_url": "shopify:\/\/pages\/kontakt",
+            "link_style": "solid"
+          }
+        },
+        "image_with_text_UgFdrL": {
+          "type": "image_with_text",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Individuelle_Loesung.png",
+            "subheading": "",
+            "title": "<strong>Individuelle Lösungen<\/strong>",
+            "content": "<p>Mit unserem modularen System finden wir für jede Situation eine geeignete Lösung. Wir unterstützen dich dabei selbstverständlich kostenfrei.<\/p>",
+            "link_text": "Kontakt aufnehmen",
+            "link_url": "shopify:\/\/pages\/kontakt",
+            "link_style": "solid"
+          }
+        },
+        "image_with_text_LFJJpe": {
+          "type": "image_with_text",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Logistik.png",
+            "subheading": "",
+            "title": "<strong>Optimierte Logistik<\/strong>",
+            "content": "<p>Mit unserem Logistikzentrum sind wir in der Lage auch große Auftragsvolumen innerhalb kürzester Zeit abzuwickeln.<\/p>",
+            "link_text": "Kontakt aufnehmen",
+            "link_url": "shopify:\/\/pages\/kontakt",
+            "link_style": "solid"
+          }
+        }
+      },
+      "block_order": [
+        "image_with_text_8y9HrP",
+        "image_with_text_rz4dBk",
+        "image_with_text_UgFdrL",
+        "image_with_text_LFJJpe"
+      ],
+      "settings": {
+        "color_scheme": "scheme-2",
+        "image_position": "start",
+        "text_alignment": "center",
+        "heading_tag": "h3",
+        "overlay_color": "#000000",
+        "overlay_opacity": 0
+      }
+    },
+    "faq_RffVqX": {
+      "type": "faq",
+      "blocks": {
+        "category_nHWKPz": {
+          "type": "category",
+          "settings": {
+            "title": "Preiskonditionen",
+            "icon": "none",
+            "icon_width": 16
+          }
+        },
+        "question_XmR4Qb": {
+          "type": "question",
+          "settings": {
+            "question": "Wie werde ich Geschäftskunde?",
+            "answer": "<p>Um bei uns erstmalig als Geschäftskunde aufgenommen zu werden schicke uns gerne eine Anfrage über unser <a href=\"\/pages\/kontakt\" title=\"KONTAKT\">Kontaktformular<\/a>.<\/p>"
+          }
+        },
+        "question_mKyLr6": {
+          "type": "question",
+          "settings": {
+            "question": "Was ist die Mindestbestellmenge?",
+            "answer": "<p>Für Geschäftskunden Konditionen ist eine Mindestbestellmenge von net. 1000€ notwendig. Kontaktiere uns hierfür gerne über das <a href=\"\/pages\/kontakt\" title=\"KONTAKT\">Kontaktformular<\/a>.<\/p>"
+          }
+        },
+        "question_FhGhzV": {
+          "type": "question",
+          "settings": {
+            "question": "Sind sonstige Shop Rabatte mit Geschäftskundenbestellungen anwendbar?",
+            "answer": "<p>Nein, Rabatte sowie Gutscheine sind bei Bestellungen als Geschäftskunden ausgeschlossen.<\/p>"
+          }
+        },
+        "question_4jbRHb": {
+          "type": "question",
+          "settings": {
+            "question": "Bietet Ihr auch Maßgeschneiderte Lösungen an?",
+            "answer": "<p>Selbstverständlich. Ganz unabhängig von unseren fertigen Kleiderstangen können wir auch ganz andere Projekte mit unseren <a href=\"\/collections\/diy\" title=\"DIY\">Einzelteilen<\/a> umsetzen.<\/p>"
+          }
+        },
+        "category_hnExaE": {
+          "type": "category",
+          "settings": {
+            "title": "Produkte",
+            "icon": "none",
+            "icon_width": 16
+          }
+        },
+        "question_pntrnt": {
+          "type": "question",
+          "settings": {
+            "question": "Habt Ihr einen Produktkatalog",
+            "answer": "<p>Da viele unserer Anfragen für Maßanfertigungen sind haben wir aktuell keinen Produktkatalog. Du kannst jedoch gerne eine Anfrage basierend auf einem fertigen Modell stellen. Schreibe uns dazu gerne eine <a href=\"\/pages\/kontakt\" title=\"KONTAKT\">Nachricht<\/a>.<\/p>"
+          }
+        },
+        "question_TkKh6q": {
+          "type": "question",
+          "settings": {
+            "question": "Kann man bestehende Produkte für andere Maße erweitern?",
+            "answer": "<p>Natürlich! Alle Produkte können in der Breite, Höhe und Tiefe angepasst werden. Frag dafür gerne an.<\/p>"
+          }
+        },
+        "question_WTnr8k": {
+          "type": "question",
+          "settings": {
+            "question": "Welche Farben habt ihr im Angebot?",
+            "answer": "<p>Aktuell bieten wir unsere Einzelteile in Schwarz (pulverbeschichtet) und Silber (verzinkt) an.<\/p>"
+          }
+        },
+        "question_B4ChLC": {
+          "type": "question",
+          "settings": {
+            "question": "Kann ich mir die Produkte irgendwo live ansehen?",
+            "answer": "<p>Leider haben wir aktuell keinen Showroom oder stationären Handel.<\/p>"
+          }
+        },
+        "category_WTgiyt": {
+          "type": "category",
+          "settings": {
+            "title": "Logistik",
+            "icon": "none",
+            "icon_width": 16
+          }
+        },
+        "question_kefYBz": {
+          "type": "question",
+          "settings": {
+            "question": "Von wo aus versendet ihr?",
+            "answer": "<p>Alle Pakete werden von unserem Fullfillment Center in Aachen versandt.<\/p>"
+          }
+        },
+        "question_QqpWff": {
+          "type": "question",
+          "settings": {
+            "question": "Wie hoch sind die Versandkosten?",
+            "answer": "<p>Die Versandkosten sind bei einer Mindestbestellmenge von 1000€ national kostenfrei. Für den Versand ins Ausland fallen individuelle Kosten an. <a href=\"\/pages\/kontakt\" title=\"KONTAKT\">Frage hierfür gerne an<\/a>.<\/p>"
+          }
+        },
+        "question_B9Q6jV": {
+          "type": "question",
+          "settings": {
+            "question": "Welche Länger beliefert ihr?",
+            "answer": "<p>Aktuell versenden wir regulär nach: Deutschland, Belgien, Bulgarien, Estland, Finnland, Frankreich, Griechenland, Dänemark, Irland, Italien, Kroatien, Lichtenstein, Litauen, Luxemburg, Niederlande, Norwegen, Österreich, Polen, Portugal, Rumänien, Schweden, Schweiz, Slowenien, Slowakei, Spanien, Tschechien, Ungarn<\/p>"
+          }
+        },
+        "question_FMR3HC": {
+          "type": "question",
+          "settings": {
+            "question": "Wie lange dauert der Versand?",
+            "answer": "<p>Für den Versand benötigen wir in der Regel einen Werktag. Dies gilt auch für große Bestellungen.<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "category_nHWKPz",
+        "question_XmR4Qb",
+        "question_mKyLr6",
+        "question_FhGhzV",
+        "question_4jbRHb",
+        "category_hnExaE",
+        "question_pntrnt",
+        "question_TkKh6q",
+        "question_WTnr8k",
+        "question_B4ChLC",
+        "category_WTgiyt",
+        "question_kefYBz",
+        "question_QqpWff",
+        "question_B9Q6jV",
+        "question_FMR3HC"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": true,
+        "show_categories": false,
+        "subheading": "",
+        "title": "Häufig gestellte Fragen (FAQ)",
+        "content": ""
+      }
+    },
+    "16771472538ece2bd8": {
+      "type": "apps",
+      "blocks": {
+        "85c6c226-90f4-42c3-97d6-7970e7353a37": {
+          "type": "shopify:\/\/apps\/klaviyo-email-marketing-sms\/blocks\/form-embed-block\/2632fe16-c075-4321-a88b-50b567f42507",
+          "disabled": true,
+          "settings": {
+            "formId": "<div class=\"klaviyo-form-RKEtRZ\"><\/div>"
+          }
+        }
+      },
+      "block_order": [
+        "85c6c226-90f4-42c3-97d6-7970e7353a37"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": true,
+        "remove_vertical_spacing": false,
+        "remove_horizontal_spacing": false
+      }
+    }
+  },
+  "order": [
+    "main",
+    "rich_text_E8JhzM",
+    "rich_text_aUiXQM",
+    "text_with_icons_wphXJR",
+    "images_with_text_scroll_n9pzdQ",
+    "faq_RffVqX",
+    "16771472538ece2bd8"
+  ]
+}

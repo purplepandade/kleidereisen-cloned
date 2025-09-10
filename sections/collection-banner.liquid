@@ -1,3 +1,5 @@
+{%- assign si = section.id -%}
+
 {%- if section.settings.show_image == false or collection.image == blank and section.settings.image == blank -%}
   {%- assign show_image = false -%}
 {%- else -%}
@@ -11,11 +13,9 @@
         <li class="breadcrumb__list-item">
           <a href="{{ routes.root_url }}" class="smallcaps {% unless show_image %}link-faded{% endunless %}">{{ 'general.breadcrumb.home' | t }}</a>
         </li>
-
         <li class="breadcrumb__list-item">
           <a href="{{ routes.all_products_collection_url }}" class="smallcaps {% unless show_image %}link-faded{% endunless %}">{{ 'general.breadcrumb.shop' | t }}</a>
         </li>
-
         <li class="breadcrumb__list-item">
           <a href="{{ collection.url }}" aria-current="page" class="smallcaps {% unless show_image %}link-faded{% endunless %}">{{ collection.title }}</a>
         </li>
@@ -26,11 +26,29 @@
 
 {%- capture collection_content -%}
   {%- if section.settings.show_collection_title -%}
-    <h1 class="h1">{{ collection.title }}</h1>
+    <div class="collection-title-wrapper--{{ si }}">
+      <h1 class="h1">{{ collection.title }}</h1>
+      {%- if section.settings.show_collection_description and collection.description != blank -%}
+        <button 
+          class="collection-description-toggle--{{ si }}" 
+          type="button" 
+          aria-expanded="false"
+          aria-controls="collection-description-{{ si }}"
+        >
+          <svg class="collection-arrow--{{ si }}" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+            <path d="M8 12l-4-4h8l-4 4z"/>
+          </svg>
+        </button>
+      {%- endif -%}
+    </div>
   {%- endif -%}
 
-  {%- if section.settings.show_collection_description -%}
-    <div class="collection-description">
+  {%- if section.settings.show_collection_description and collection.description != blank -%}
+    <div 
+      class="collection-description--{{ si }}" 
+      id="collection-description-{{ si }}"
+      style="display: none;"
+    >
       {{- collection.description -}}
     </div>
   {%- endif -%}
@@ -38,42 +56,144 @@
 
 {%- if show_image -%}
   <style>
-    #shopify-section-{{ section.id }} {
+    .section-spacing {
+      padding-block-start: {{ section.settings.padding_top }}px;
+      padding-block-end: {{ section.settings.padding_bottom }}px;
+    }
+    #shopify-section-{{ si }} {
       --content-over-media-overlay: {{ section.settings.overlay_color.rgb }} / {{ section.settings.overlay_opacity | divided_by: 100.0 }};
       --content-over-media-content-max-width: var(--container-{{ section.settings.content_width }}-max-width);
     }
+    .collection-title-wrapper--{{ si }} {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 1rem;
+    }
+    .collection-description-toggle--{{ si }} {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: inherit;
+      transition: all 0.3s ease;
+      min-width: 32px;
+      min-height: 32px;
+    }
+    .collection-arrow--{{ si }} {
+      transition: transform 0.3s ease;
+      transform: rotate(0deg);
+    }
+    .collection-arrow--{{ si }}.expanded {
+      transform: rotate(180deg);
+    }
+    .collection-description--{{ si }} {
+      margin-top: 1rem;
+      opacity: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: all 0.4s ease;
+    }
+    .collection-description--{{ si }}.show {
+      opacity: 1;
+      max-height: 500px;
+    }
   </style>
 
-  <collection-banner {% if section.settings.reveal %}reveal-on-scroll="true"{% endif %} class="collection-banner color-scheme color-scheme--{{ section.settings.color_scheme.id }}" {% if section.settings.allow_transparent_header %}allow-transparent-header{% endif %}>
+  <collection-banner
+    {% if section.settings.reveal %}
+      reveal-on-scroll="true"
+    {% endif %}
+    class="collection-banner color-scheme color-scheme--{{ section.settings.color_scheme.id }}"
+    {% if section.settings.allow_transparent_header %}
+      allow-transparent-header
+    {% endif %}
+  >
     {%- unless section.settings.allow_transparent_header -%}
       {{- collection_breadcrumb -}}
     {%- endunless -%}
 
     <div class="content-over-media content-over-media--{{ section.settings.image_size }}">
-      <picture>
-        {%- if section.settings.enable_parallax -%}
-          {%- assign is_attribute = 'image-parallax' -%}
-        {%- endif -%}
-
-        {%- if section.settings.mobile_image != blank -%}
-          <source
+      {%- capture picture_content -%}
+        <picture>
+          {%- if section.settings.mobile_image != blank -%}
+            <source
               media="(max-width: 699px)"
-              srcset="{{ section.settings.mobile_image | image_url: width: '400x' }} 400w, {{ section.settings.mobile_image | image_url: width: '600x' }} 600w, {{ section.settings.mobile_image | image_url: width: '800x' }} 800w, {{ section.settings.mobile_image | image_url: width: '1000x' }} 1000w"
+              srcset="{{ section.settings.mobile_image | image_url: width: 400 }} 400w, {{ section.settings.mobile_image | image_url: width: 600 }} 600w, {{ section.settings.mobile_image | image_url: width: 800 }} 800w, {{ section.settings.mobile_image | image_url: width: 1000 }} 1000w"
               width="{{ section.settings.mobile_image.width }}"
               height="{{ section.settings.mobile_image.height }}"
-          >
-        {%- endif -%}
+            >
+          {%- endif -%}
 
-        {%- assign image = section.settings.image | default: collection.image -%}
-        {{- image | image_url: width: image.width | image_tag: is: is_attribute, fetchpriority: 'high', widths: '300,400,500,600,700,800,900,1000,1200,1400,1600,1800,2000,2200,2400,2600,2800,3000,3200' -}}
-      </picture>
+          {%- assign image = section.settings.image | default: collection.image -%}
+          {{- image | image_url: width: image.width | image_tag: fetchpriority: 'high', widths: '300,400,500,600,700,800,900,1000,1200,1400,1600,1800,2000,2200,2400,2600,2800,3000,3200' -}}
+        </picture>
+      {%- endcapture -%}
+
+      {%- if section.settings.enable_parallax -%}
+        <image-parallax class="contents">
+          {{- picture_content -}}
+        </image-parallax>
+      {%- else -%}
+        {{- picture_content -}}
+      {%- endif -%}
 
       <div class="prose text-center">
         {{ collection_content }}
       </div>
     </div>
   </collection-banner>
+
 {%- elsif collection_content != blank -%}
+  <style>
+    .section-spacing {
+      padding-block-start: {{ section.settings.padding_top }}px;
+      padding-block-end: {{ section.settings.padding_bottom }}px;
+    }
+    .collection-title-wrapper--{{ si }} {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 1rem;
+    }
+    .collection-description-toggle--{{ si }} {
+      background: none;
+      border: none;
+      cursor: pointer;
+      border-radius: 50%;
+      transition: all 0.3s ease;
+      display: flex;
+      justify-content: center;
+      color: inherit;
+      min-width: 32px;
+      min-height: 32px;
+    }
+    .collection-arrow--{{ si }} {
+      transition: transform 0.3s ease;
+      transform: rotate(0deg);
+    }
+    .collection-arrow--{{ si }}.expanded {
+      transform: rotate(180deg);
+    }
+    .collection-description--{{ si }} {
+      margin-top: 1rem;
+      opacity: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: all 0.4s ease;
+    }
+    .collection-description--{{ si }}.show {
+      opacity: 1;
+      max-height: 500px;
+    }
+  </style>
+
   <div class="color-scheme color-scheme--{{ section.settings.color_scheme.id }}">
     <div class="relative section-spacing section-spacing--tight">
       <div class="container container--{{ section.settings.content_width }}">
@@ -86,6 +206,33 @@
     </div>
   </div>
 {%- endif -%}
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const button = document.querySelector('.collection-description-toggle--{{ si }}');
+    if (!button) return;
+
+    const arrow = button.querySelector('.collection-arrow--{{ si }}');
+    const description = document.getElementById('collection-description-{{ si }}');
+
+    button.addEventListener('click', function () {
+      const isExpanded = button.getAttribute('aria-expanded') === 'true';
+
+      if (isExpanded) {
+        description.classList.remove('show');
+        arrow.classList.remove('expanded');
+        button.setAttribute('aria-expanded', 'false');
+      } else {
+        description.style.display = 'block';
+        setTimeout(() => {
+          description.classList.add('show');
+        }, 10);
+        arrow.classList.add('expanded');
+        button.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+</script>
 
 {% schema %}
 {
@@ -116,29 +263,33 @@
       "id": "image_size",
       "label": "t:global.image.size",
       "options": [
-        {
-          "value": "auto",
-          "label": "t:global.sizes.original_image_ratio"
-        },
-        {
-          "value": "xs",
-          "label": "t:global.sizes.x_small"
-        },
-        {
-          "value": "sm",
-          "label": "t:global.sizes.small"
-        },
-        {
-          "value": "md",
-          "label": "t:global.sizes.medium"
-        },
-        {
-          "value": "lg",
-          "label": "t:global.sizes.large"
-        }
+        { "value": "auto", "label": "t:global.sizes.original_image_ratio" },
+        { "value": "xs", "label": "t:global.sizes.x_small" },
+        { "value": "sm", "label": "t:global.sizes.small" },
+        { "value": "md", "label": "t:global.sizes.medium" },
+        { "value": "lg", "label": "t:global.sizes.large" }
       ],
-      "info": "t:global.image.ratio_avoid_cropping_info",
       "default": "auto"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Abstand oben (Padding)",
+      "unit": "px",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Abstand unten (Padding)",
+      "unit": "px",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 40
     },
     {
       "type": "checkbox",
@@ -149,22 +300,24 @@
     },
     {
       "type": "checkbox",
+      "id": "show_image",
+      "label": "t:sections.collection_banner.show_image",
+      "default": true
+    },
+    {
+      "type": "checkbox",
       "id": "reveal",
       "label": "t:sections.collection_banner.reveal",
-      "default": true
+      "default": true,
+      "visible_if": "{{ section.settings.show_image }}"
     },
     {
       "type": "checkbox",
       "id": "enable_parallax",
       "label": "t:sections.collection_banner.enable_parallax",
       "info": "t:sections.collection_banner.enable_parallax_info",
-      "default": true
-    },
-    {
-      "type": "checkbox",
-      "id": "show_image",
-      "label": "t:sections.collection_banner.show_image",
-      "default": true
+      "default": true,
+      "visible_if": "{{ section.settings.show_image }}"
     },
     {
       "type": "checkbox",
@@ -189,33 +342,17 @@
       "id": "content_width",
       "label": "t:global.sizes.content_width",
       "options": [
-        {
-          "value": "xs",
-          "label": "t:global.sizes.x_small"
-        },
-        {
-          "value": "sm",
-          "label": "t:global.sizes.small"
-        },
-        {
-          "value": "md",
-          "label": "t:global.sizes.medium"
-        },
-        {
-          "value": "lg",
-          "label": "t:global.sizes.large"
-        },
-        {
-          "value": "xl",
-          "label": "t:global.sizes.x_large"
-        }
+        { "value": "xs", "label": "t:global.sizes.x_small" },
+        { "value": "sm", "label": "t:global.sizes.small" },
+        { "value": "md", "label": "t:global.sizes.medium" },
+        { "value": "lg", "label": "t:global.sizes.large" },
+        { "value": "xl", "label": "t:global.sizes.x_large" }
       ],
       "default": "xs"
     },
     {
       "type": "header",
-      "content": "t:global.colors.category",
-      "info": "t:sections.collection_banner.colors_category_info"
+      "content": "t:global.colors.category"
     },
     {
       "type": "color",

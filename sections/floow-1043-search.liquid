@@ -1,0 +1,577 @@
+{% assign ss = section.settings %}
+{% assign si = section.id %}
+
+<div class="search-{{ si }}">
+  <div class="content-{{ si }}">
+    <label class="input-{{ si }}">
+      <a
+        :href="link"
+        class="search-icon-{{ si }}"
+        :style="{ color: this.searchTerm === '' ? '{{ ss.font_color_placeholder }}' : '{{ ss.font_color_input_field }}' }"
+      >
+        <i class="fa-solid fa-magnifying-glass" style="color: {{ ss.randfarbesuchleiste }}"></i>
+      </a>
+      <input
+        type="text"
+        placeholder="{{ ss.placeholder }}"
+        v-model="searchTerm"
+        @input="search(searchTerm);"
+        @keyup.enter="handleEnterKey"
+      >
+    </label>
+    <div
+      class="close-{{ si }}"
+      onclick="document.querySelector('#shopify-section-{{ si }}').style.display = 'none'; document.querySelector('#floow-margin').style.margin = '0px'; "
+    >
+      <i class="fa-solid fa-xmark" style="color: {{ ss.randfarbesuchleiste }}"></i>
+    </div>
+  </div>
+  <div
+    :style="{ display: searchTerm !== '' && loading === false ? 'block' : 'none' }"
+    class="results-container-{{ si }}"
+  >
+    <div
+      class="results-count-{{ si }}"
+      v-html="resultsCount"
+    ></div>
+    <div v-if="loading"></div>
+    <div class="results-{{ si }}">
+      <a v-for="item in items" :href="item.url">
+        <div class="results-item-{{ si }}">
+          <img class="results-image-{{ si }}" :src="item.image + '&width=100'" loading="lazy">
+          <div class="results-text-{{ si }}">
+            <div class="results-title-{{ si }}" v-html="item.title"></div>
+            <div class="results-price-{{ si }}" v-html="formatMoney(item.price)"></div>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<style>
+  #shopify-section-{{ si }} {
+    position: sticky;
+    z-index: 10;
+  }
+
+  .search-{{ si }} {
+    width: 100%;
+    height: {{ ss.search_bar_height }}px;
+    background: {{ ss.background_search_bar }};
+    {% if ss.border_color_search_bar_top contains '#' %}
+        border-top: 1px solid {{ ss.border_color_search_bar_top }};
+    {% endif %}
+    {% if ss.border_color_search_bar_bottom contains '#' %}
+        border-bottom: 1px solid {{ ss.border_color_search_bar_bottom }};
+    {% endif %}
+    display: grid;
+    place-items: center;
+    padding: 0px {{ ss.input_field_margin }}px;
+    position: relative;
+    box-shadow: 0px 4px 4px 0px {{ ss.shadow_search_bar |  color_modify: 'alpha', ss.alpha_search_bar }};
+
+    & a {
+        border-color: none;
+        color: none;
+    }
+  }
+
+  .content-{{ si }} {
+    max-width: {{ ss.input_field_width }}px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .input-{{ si }} {
+    width: 100%;
+    height: {{ ss.input_field_height }}px;
+    position: relative;
+    margin: 0px;
+
+    & input {
+        width: 100%;
+        height: 100%;
+        border: 1px solid {{ ss.border_color_input_field }};
+        background: {{ ss.background_input_field }};
+        border-radius: {{ ss.radius_input_field }}px;
+        {% if ss.font_color_input_field contains '#' %}
+            color: {{ ss.font_color_input_field }};
+        {% endif %}
+        padding: 0px {{ ss.input_field_height }}px 0px {{ ss.input_field_height | divided_by: 2 }}px;
+
+        &::placeholder {
+            color: {{ ss.font_color_placeholder }};
+        }
+    }
+  }
+
+
+  .results-container-{{si}} {
+    width: 100%;
+    background: {{ ss.background_results_container }};
+    border: 1px solid {{ss.border_color_results_container}};
+    border-radius: 0px 0px {{ss.radius_results_container}}px {{ ss.radius_results_container }}px;
+    padding: 32px;
+    @media (max-width: 768px) {
+        padding: 16px;
+      }
+    position: absolute;
+    transform: translateX(0px);
+    top: {{ ss.search_bar_height }}px;
+    left: 0;
+    overflow: auto;
+
+    & a {
+        color: {{ ss.font_color_results_container }};
+    }
+  }
+
+  .results-count-{{si}} {
+    color: {{ss.schriftfarbeergebnisanzeige}};
+    margin-bottom: 24px;
+  }
+
+    .input-{{si}}:focus, & input {
+      box-shadow: none !important;
+      outline: none !important;
+    }
+
+    .input-{{si}}::placeholder {
+      color: {{ ss.font_color_placeholder }};
+    }
+
+
+    @media (min-width: 600px) {
+        .results-{{ si }} {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+
+    .results-{{si}} {
+        display: grid;
+        grid-gap: 16px;
+
+        & a {
+            text-decoration: none;
+        }
+
+        & hr {
+            margin: 0;
+        }
+    }
+
+    .results-image-{{si}} {
+      width: 60px;
+      aspect-ratio: 1;
+      object-fit: contain;
+      {% if ss.border_color_image contains '#' %}
+      border: 1px solid {{ss.border_color_image}};
+      {% endif %}
+      border-radius: {{ss.radius_image}}px;
+    }
+
+    .results-title-{{ si }} {
+    }
+
+    .results-price-{{ si }} {
+        font-size: small;
+    }
+
+
+    .results-item-{{ si }} {
+      display: flex;
+      animation: floow-results 0.5s forwards;
+      transition: transform 0.3s ease;
+      text-align: left;
+      background: {{ ss.background_results }};
+      border-radius: {{ ss.radius_results }}px;
+      padding: 16px;
+      gap: 20px;
+      {% if ss.border_color_result contains '#' %}
+        border: 1px solid {{ ss.border_color_result }};
+    {% endif %}
+    }
+
+  @keyframes floow-results {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+    .close-{{si}} {
+      cursor: pointer;
+    }
+
+    .search-icon-{{si}} {
+      position: absolute;
+      right: {{ ss.input_field_height |  divided_by: 2 }}px;
+      top: {{ ss.input_field_height |  divided_by: 2 }}px;
+      transform: translate(50%, -50%);
+      cursor: pointer;
+      z-index: 6;
+    }
+</style>
+
+<script>
+
+let oldHeight = 0;
+
+function placeSection() {
+    const header = document.querySelector('{{ ss.header_selector }}');
+    const searchBar = document.querySelector('#shopify-section-{{ si }}');
+    
+    if (header && searchBar) {
+        const headerRect = header.getBoundingClientRect();
+        const newHeight = headerRect.bottom; // Get the current bottom position of the header
+
+        // Only update if the height has changed
+        if (newHeight !== oldHeight) {
+            searchBar.style.top = newHeight + 'px';
+            oldHeight = newHeight; // Update oldHeight to the new value
+        }
+    }
+}
+
+// Add event listeners correctly
+window.addEventListener('resize', placeSection);
+window.addEventListener('scroll', placeSection);
+
+// Call the function initially to set the position
+placeSection();
+
+  const SearchPageOptions = {
+    name: 'Search Section',
+    data() {
+      return {
+        searchTerm: '',
+        items: [],
+        loading: false,
+        link: '',
+      };
+    },
+    methods: {
+      search(term) {
+        if (term != '') {
+          this.loading = true;
+
+          fetch(
+            window.Shopify.routes.root +
+              `search/suggest.json?q=${term}&resources[type]=product&resources[options][unavailable_products]=hide&resources[options][fields]=title,product_type,variants.title`
+          )
+            .then((response) => response.json())
+            .then((suggestions) => {
+              const productSuggestions = suggestions.resources.results.products;
+
+              if (productSuggestions) {
+                this.items = productSuggestions;
+              } else {
+                this.items = null;
+              }
+              this.loading = false;
+              this.link = `/search?q=${term}&type=product`;
+            });
+        }
+      },
+      handleEnterKey() {
+        if (this.searchTerm.trim() !== '') {
+          this.search(this.searchTerm);
+          if (this.link !== '') {
+            window.location.href = this.link;
+          }
+        }
+      },
+
+      resultsContainerHeight() {
+        const targetElement = document.querySelector('.search-{{ si }}');
+        const rect = targetElement.getBoundingClientRect();
+        const maxHeight = window.innerHeight - rect.bottom;
+        document.querySelector('.results-container-{{ si }}').style.maxHeight = maxHeight + 'px';
+      },
+
+      formatMoney(price) {
+        if (price === null) return '';
+        price = price.replace('.', ',');
+        return `${price} €`;
+      },
+    },
+
+    mounted() {
+      this.resultsContainerHeight();
+    },
+
+    computed: {
+      resultsCount() {
+        let string;
+
+        if (this.items.length === 0) string = '{{ ss.no_results }}';
+        else if (this.items.length === 1) string = this.items.length + ' {{ ss.single_result }}';
+        else if (this.items.length > 1 && this.items.length < 10)
+          string = this.items.length + ' {{ ss.multiple_results }}';
+        else string = this.items.length + '+ {{ ss.multiple_results }}';
+
+        return string;
+      },
+    },
+  };
+
+  const SearchPage = Vue.createApp(SearchPageOptions).mount('.search-{{ si }}');
+
+  document.addEventListener('click', function (event) {
+    const targetElement = event.target;
+    if (!targetElement.closest('.search-{{ si }}')) {
+      document.querySelector('.results-container-{{ si }}').style.display = 'none';
+      const inputField = document.querySelector('.input-{{ si }}');
+      if (inputField) {
+        inputField.value = '';
+      }
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Floow Search",
+  "presets": [
+    {
+      "name": "Floow Search"
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "header_selector",
+      "label": "Header selector"
+    },
+    {
+      "type": "header",
+      "content": "Texts"
+    },
+    {
+      "type": "text",
+      "id": "placeholder",
+      "label": "Placeholder",
+      "default": "Wonach suchst du?"
+    },
+    {
+      "type": "text",
+      "id": "single_result",
+      "label": "Single result",
+      "default": "Ergebnis"
+    },
+    {
+      "type": "text",
+      "id": "multiple_results",
+      "label": "Multiple results",
+      "default": "Ergebnisse"
+    },
+    {
+      "type": "text",
+      "id": "no_results",
+      "label": "No results",
+      "default": "Deine Suche ergab leider keine Treffer"
+    },
+    {
+      "type": "header",
+      "content": "Sizing"
+    },
+    {
+      "type": "range",
+      "id": "search_bar_height",
+      "min": 28,
+      "max": 60,
+      "step": 4,
+      "unit": "px",
+      "label": "Search bar height",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "input_field_height",
+      "min": 20,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Input field height",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "input_field_width",
+      "min": 400,
+      "max": 1400,
+      "step": 10,
+      "unit": "px",
+      "label": "Maximum input field width",
+      "default": 500
+    },
+    {
+      "type": "range",
+      "id": "input_field_margin",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "label": "Left/Right input field margin",
+      "default": 15
+    },
+    {
+      "type": "header",
+      "content": "Font colors"
+    },
+    {
+      "type": "color",
+      "id": "font_color_input_field",
+      "label": "Input field",
+      "default": "#8b8b8b"
+    },
+    {
+      "type": "color",
+      "id": "font_color_placeholder",
+      "label": "Placeholder",
+      "default": "#dddddd"
+    },
+    {
+      "type": "color",
+      "id": "font_color_results_container",
+      "label": "Results Container",
+      "default": "#8b8b8b"
+    },
+    {
+      "type": "header",
+      "content": "Backgrounds"
+    },
+    {
+      "type": "color",
+      "id": "background_search_bar",
+      "label": "Search bar",
+      "default": "#f7f7f7"
+    },
+    {
+      "type": "color",
+      "id": "background_input_field",
+      "label": "Input field",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "background_results_container",
+      "label": "Results container",
+      "default": "#f7f7f7"
+    },
+    {
+      "type": "color",
+      "id": "background_results",
+      "label": "Results",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Border color"
+    },
+    {
+      "type": "color",
+      "id": "border_color_search_bar_top",
+      "label": "Search bar top",
+      "default": "#eeeeee"
+    },
+    {
+      "type": "color",
+      "id": "border_color_search_bar_bottom",
+      "label": "Search bar bottom",
+      "default": "#eeeeee"
+    },
+    {
+      "type": "color",
+      "id": "border_color_input_field",
+      "label": "Input field",
+      "default": "#eeeeee"
+    },
+    {
+      "type": "color",
+      "id": "border_color_results_container",
+      "label": "Results container",
+      "default": "#eeeeee"
+    },
+    {
+      "type": "color",
+      "id": "border_color_result",
+      "label": "Result",
+      "default": "#eeeeee"
+    },
+    {
+      "type": "color",
+      "id": "border_color_image",
+      "label": "Image"
+    },
+    {
+      "type": "header",
+      "content": "Shadows"
+    },
+    {
+      "type": "color",
+      "id": "shadow_search_bar",
+      "label": "Search bar",
+      "default": "#8b8b8b"
+    },
+    {
+      "type": "range",
+      "id": "alpha_search_bar",
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "label": "Shadow opacity search bar",
+      "default": 1
+    },
+    {
+      "type": "header",
+      "content": "Border radius"
+    },
+    {
+      "type": "range",
+      "id": "radius_input_field",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Input field",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "radius_results_container",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Results container",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "radius_results",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Results",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "radius_image",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Image",
+      "default": 8
+    }
+  ]
+}
+{% endschema %}

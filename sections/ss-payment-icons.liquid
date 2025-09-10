@@ -19,6 +19,7 @@
         flex-wrap:wrap;
         justify-content:center;
         padding: 0;
+        gap: {{ section.settings.icon_gap }}px;
     }
     .ss-payment-item {
         text-align: center;
@@ -32,6 +33,7 @@
         justify-content: center;
         margin-bottom: .5rem;
     }
+  
     .ss-payment-icon svg {
         max-width:{{ section.settings.icon_size }}px;
         max-height: calc({{ section.settings.icon_size }}px * 0.66);
@@ -49,6 +51,10 @@
     }
 
     @media only screen and (max-width: 450px) {
+      .ss-payment-list {
+          gap: {{ section.settings.icon_gap_mobile }}px;
+      }
+      
       .ss-payment-icon svg {
         max-width:{{ section.settings.icon_size_mobile }}px;
         max-height: calc({{ section.settings.icon_size_mobile }}px * 0.66);
@@ -94,23 +100,33 @@
 
 <template id="ss-payment-icons-template-{{ section.id }}">
     <ul 
-        id="ss-payment-list-{{ section.id }}" 
-        class="ss-payment-list"
-        aria-label="{{ section.settings.list_label }}">
-          <p class="ss-payment-text">{{ section.settings.payment_title }}</p>
-        {% for block in section.blocks %}
+      id="ss-payment-list-{{ section.id }}" 
+      class="ss-payment-list"
+      aria-label="{{ section.settings.list_label }}">
+        <p class="ss-payment-text">{{ section.settings.payment_title }}</p>
+        {% if section.settings.use_payments_store %}
+          {%- for type in shop.enabled_payment_types -%}
             <li class="ss-payment-item">
-                {% if block.settings.icon_image != blank %}
-                  <div class="ss-payment-icon">
-                    <img src="{{ block.settings.icon_image | img_url: '300x' }}" alt="Payment Icon">
-                  </div>
-                {% else %}
-                    <div class="ss-payment-icon">
-                        {{ block.settings.icon }}
-                    </div>
-                {% endif %}
+              <div class="ss-payment-icon">
+                {{ type | payment_type_svg_tag }}
+              </div>
             </li>
-        {% endfor %}
+          {%- endfor -%}
+         {% else %}
+          {% for block in section.blocks %}
+              <li class="ss-payment-item">
+                  {% if block.settings.icon_image != blank %}
+                    <div class="ss-payment-icon">
+                      <img src="{{ block.settings.icon_image | img_url: '300x' }}" alt="Payment Icon">
+                    </div>
+                  {% else %}
+                      <div class="ss-payment-icon">
+                          {{ block.settings.icon }}
+                      </div>
+                  {% endif %}
+              </li>
+          {% endfor %}
+        {% endif %}
     </ul>
 </template>
 
@@ -118,14 +134,15 @@
 {
     "name": "SS - Payment Icons",
     "settings": [
-        {
-          "type": "paragraph",
-          "content": "Att: Save settings to view updates"
+         {
+          "type": "header",
+          "content": "⚠️ Save settings to view updates",
+          "info":"Learn how to add snippet sections with [this tutorial](https://section-store.helpscoutdocs.com/article/10-adding-product-page-snippets)"
         },
         {
           "type": "header",
           "content":"Custom placement",
-          "info": "Copy this code: <div id='ss-payment-icons'></div> - Click 'Add block' -> Custom Liquid/HTML -> Paste. [30 sec tutorial](https://www.loom.com/share/63af5ecbae1c46b69c97caeabf11e9bd?sid=949a3924-12ed-46b0-80d0-0a6e681406b3)" 
+          "info": "Copy this code: <div id='ss-payment-icons'></div> - Click 'Add block' -> Custom Liquid/HTML -> Paste." 
         },
         {
           "type": "select",
@@ -160,15 +177,20 @@
           ]
         },
         {
+          "type": "checkbox",
+          "id": "use_payments_store",
+          "label": "Use payment icons from store",
+          "default":false
+        },
+        {
+          "type": "header",
+          "content": "Text",
+        },
+        {
             "type": "text",
             "id": "payment_title",
             "label": "Title",
             "default": "Safe payment on our website"
-        },
-        {
-            "type": "color",
-            "id": "bg_color",
-            "label": "Background color"
         },
         {
             "type": "color",
@@ -185,6 +207,10 @@
             "default": 16
         },
         {
+          "type": "header",
+          "content": "Icon size and gap",
+        },
+        {
             "type": "range",
             "id": "icon_size",
             "label": "Icon size",
@@ -193,7 +219,7 @@
             "step": 2,
             "default": 60
         },
-         {
+        {
             "type": "range",
             "id": "icon_size_mobile",
             "label": "Icon size mobile",
@@ -201,6 +227,28 @@
             "max": 150,
             "step": 2,
             "default": 60
+        },
+        {
+            "type": "range",
+            "id": "icon_gap",
+            "label": "Gap between icons",
+            "min": 0,
+            "max": 50,
+            "step": 2,
+            "default": 0
+        },
+        {
+            "type": "range",
+            "id": "icon_gap_mobile",
+            "label": "Gap between icons - mobile",
+            "min": 0,
+            "max": 50,
+            "step": 2,
+            "default": 0
+        },
+        {
+          "type": "header",
+          "content": "Section settings",
         },
         {
             "type": "range",
@@ -219,7 +267,12 @@
             "max": 10,
             "step": 1,
             "default": 2
-        }
+        },
+        {
+            "type": "color",
+            "id": "bg_color",
+            "label": "Section background color"
+        },
     ],
     "blocks": [
         {

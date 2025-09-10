@@ -1,0 +1,659 @@
+{% assign ss = section.settings %}
+{% assign si = section.id %}
+
+<style>
+  #shopify-section-{{ si }} {
+    padding: {{ ss.margin_top_bottom_desktop }}px 0;
+    overflow: hidden;
+  }
+
+  @media (max-width: 800px) {
+    #shopify-section-{{ si }} {
+      padding: {{ ss.margin_top_bottom_mobile }}px 0;
+    }
+  }
+
+  .heading-{{ si }} {
+    padding: 0 !important;
+    margin-bottom: {{ss.heading_margin_bottom_desktop}}px !important;
+    font-size: {{ ss.font_size_desktop }}px !important;
+    line-height: 1.4;
+    {% if ss.color_heading contains '#' %}
+    color: {{ ss.color_heading }} !important;
+    {% endif %}
+    text-align: {{ ss.heading_alignment_desktop }};
+    }
+
+    @media (max-width: 800px) {
+      .heading-{{ si }} {
+        font-size: {{ ss.font_size_mobile }}px !important;
+        text-align: {{ ss.heading_alignment_mobile }};
+        margin-bottom: {{ss.heading_margin_bottom_mobile}}px !important;
+      }
+    }
+  .sub-heading-{{ si }} {
+    padding: 0 !important;
+    margin-bottom: {{ss.sub_heading_margin_bottom_desktop}}px !important;
+    font-size: {{ ss.sub_heading_font_size_desktop }}px !important;
+    line-height: 1.4;
+    {% if ss.color_heading contains '#' %}
+    color: {{ ss.color_sub_heading }} !important;
+    {% endif %}
+    text-align: {{ ss.sub_heading_alignment_desktop }};
+    }
+
+    @media (max-width: 800px) {
+      .sub-heading-{{ si }} {
+        font-size: {{ ss.sub_heading_font_size_mobile }}px !important;
+        text-align: {{ ss.sub_heading_alignment_mobile }};
+        margin-bottom: {{ss.sub_heading_margin_bottom_mobile}}px !important;
+      }
+    }
+
+
+  .content-wrapper-{{ si }} {
+    max-width: {{ ss.section_width }}px;
+    margin: auto;
+    position: relative;
+  }
+
+  .content-{{si}} {
+    margin: 0 {{ss.section_margin}}px;
+  }
+
+
+  /* category font*/
+
+  .categorie-title-{{ si }} {
+    font-size: {{ss.category_text_font_size_mobile}}px;
+    line-height: 1;
+    color: {{ss.category_color}};
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  @media (min-width: 800px) {
+    .categorie-title-{{ si }} {
+      font-size: {{ss.category_text_font_size_desktop}}px;
+    }
+  }
+
+  .flex-{{ si }} {
+    display: none;
+  }
+
+  .flex-item-{{ si }} {
+    display: flex;
+    align-items: center;
+    gap: {{ss.category_image_spacing}}px;
+    border-radius: {{ss.border_radius}}px;
+    border: 1px solid {{ss.border_color}};
+    position: relative;
+    height: auto;
+    padding: 6px;
+  }
+  .flex-item-{{ si }} > img {
+    max-width: 100%;
+    width: 40px;
+    height: auto;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  .flex-item-{{ si }} .category-link-{{ si }}{
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: block !important;
+  }
+
+
+  .grid-{{ si }} {
+    display: grid;
+    grid-template-columns: repeat({{ ss.mobile_grid_columns }}, 1fr);
+    gap: {{ ss.category_spacing }}px;
+  }
+
+
+  @media (min-width: 800px) {
+    .flex-{{ si }} {
+      display: flex;
+      gap: {{ ss.category_spacing }}px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .slider-{{ si }} {
+      display: none;
+    }
+    .grid-{{ si }} {
+      display: none;
+    }
+  }
+</style>
+
+<div class="content-wrapper-{{ si }}">
+  <div class="content-{{ si }}">
+    {% unless ss.heading == blank %}
+      <{{ ss.heading_type }} class="heading-{{ si }} {% unless ss.heading_type == 'div' %}{{ ss.heading_type }}{% endunless %}">
+        {{- ss.heading -}}
+      </{{ ss.heading_type }}>
+    {% endunless %}
+    {% unless ss.sub_heading == blank %}
+      <{{ ss.sub_heading_type }} class="sub-heading-{{ si }} {% unless ss.heading_type == 'div' %}{{ ss.sub_heading_type }}{% endunless %}">
+        {{- ss.sub_heading -}}
+      </{{ ss.sub_heading_type }}>
+    {% endunless %}
+    <div class="flex-{{ si }}">
+      {% for block in section.blocks %}
+        {% case block.type %}
+          {% when 'category' %}
+            {% assign image = block.settings.image | default: block.settings.collection.image %}
+            <div class="flex-item-{{ si }}">
+              {% if image %}
+                {{ image | image_url: width: 200 | image_tag: loading: 'lazy' }}
+              {% endif %}
+
+              <p class="categorie-title-{{ si }}">
+                {{ block.settings.custom_collection_title | default: block.settings.collection.title }}
+              </p>
+
+              <a href="{{block.settings.collection.url}}" class="category-link-{{ si }}"></a>
+            </div>
+        {% endcase %}
+      {% endfor %}
+    </div>
+    {% if section.settings.enable_slider_mobile %}
+      <div class="slider-{{ si }}">
+        <div class="swiper-wrapper">
+          {% for block in section.blocks %}
+            {% case block.type %}
+              {% when 'category' %}
+                <div class="swiper-slide" {{ block.shopify_attributes }}>
+                  {% assign image = block.settings.image | default: block.settings.collection.image %}
+                  <div class="flex-item-{{ si }}">
+                    {% if image %}
+                      {{ image | image_url: width: 200 | image_tag: loading: 'lazy' }}
+                    {% endif %}
+                    <p class="categorie-title-{{ si }}">
+                      {{ block.settings.custom_collection_title | default: block.settings.collection.title }}
+                    </p>
+
+                    <a href="{{block.settings.collection.url}}" class="category-link-{{ si }}"></a>
+                  </div>
+                </div>
+            {% endcase %}
+          {% endfor %}
+        </div>
+      </div>
+    {% else %}
+      <div class="grid-{{ si }}">
+        {% for block in section.blocks %}
+          {% case block.type %}
+            {% when 'category' %}
+              {% assign image = block.settings.image | default: block.settings.collection.image %}
+              <div class="flex-item-{{ si }}">
+                {% if image %}
+                  {{ image | image_url: width: 200 | image_tag: loading: 'lazy' }}
+                {% endif %}
+                <p class="categorie-title-{{ si }}">
+                  {{ block.settings.custom_collection_title | default: block.settings.collection.title }}
+                </p>
+
+                <a href="{{block.settings.collection.url}}" class="category-link-{{ si }}"></a>
+              </div>
+          {% endcase %}
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+{% if section.settings.enable_slider_mobile %}
+  <script>
+    new Swiper('.slider-{{ si }}', {
+      direction: 'horizontal',
+      loop: true,
+      slidesPerView: 2,
+      spaceBetween: {{ss.category_spacing}},
+      breakpoints: {
+        600: {
+          slidesPerView: 3,
+        }
+      }
+    });
+  </script>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Floow Slide Collections",
+  "presets": [
+    {
+      "name": "Floow Slide Collections"
+    }
+  ],
+  "settings": [
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "default": "Heading",
+      "label": "Heading"
+    },
+    {
+      "type": "select",
+      "id": "heading_type",
+      "label": "Heading type",
+      "options": [
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        },
+        {
+          "value": "h5",
+          "label": "H5"
+        },
+        {
+          "value": "h6",
+          "label": "H6"
+        },
+        {
+          "value": "div",
+          "label": "div"
+        }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "range",
+      "id": "heading_margin_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Heading margin bottom desktop",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "heading_margin_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Heading margin bottom mobile",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "font_size_desktop",
+      "min": 12,
+      "max": 64,
+      "step": 2,
+      "unit": "px",
+      "label": "Heading font size desktop",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "font_size_mobile",
+      "min": 12,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Heading font size mobile",
+      "default": 18
+    },
+    {
+      "type": "color",
+      "id": "color_heading",
+      "label": "Heading"
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment_desktop",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "label": "Heading alignment desktop",
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment_mobile",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "label": "Heading alignment mobile",
+      "default": "left"
+    },
+    {
+      "type": "header",
+      "content": "Subheading"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "sub_heading",
+      "default": "Subheading",
+      "label": "Sub Heading"
+    },
+    {
+      "type": "select",
+      "id": "sub_heading_type",
+      "label": "Subheading type",
+      "options": [
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        },
+        {
+          "value": "h5",
+          "label": "H5"
+        },
+        {
+          "value": "h6",
+          "label": "H6"
+        },
+        {
+          "value": "div",
+          "label": "div"
+        }
+      ],
+      "default": "div"
+    },
+    {
+      "type": "range",
+      "id": "sub_heading_margin_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Sub Heading margin bottom desktop",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "sub_heading_margin_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Sub Heading margin bottom mobile",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "sub_heading_font_size_desktop",
+      "min": 12,
+      "max": 64,
+      "step": 2,
+      "unit": "px",
+      "label": "Sub Heading font size desktop",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "sub_heading_font_size_mobile",
+      "min": 12,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Sub Heading font size mobile",
+      "default": 18
+    },
+    {
+      "type": "color",
+      "id": "color_sub_heading",
+      "label": "Color Sub Heading"
+    },
+    {
+      "type": "select",
+      "id": "sub_heading_alignment_desktop",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "label": "Sub Heading alignment desktop",
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "sub_heading_alignment_mobile",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "label": "Sub Heading alignment mobile",
+      "default": "left"
+    },
+    {
+      "type": "header",
+      "content": "Category"
+    },
+    {
+      "type": "range",
+      "id": "category_image_spacing",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Category image spacing",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "category_text_font_size_desktop",
+      "min": 12,
+      "max": 64,
+      "step": 2,
+      "unit": "px",
+      "label": "Desktop",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "category_text_font_size_mobile",
+      "min": 8,
+      "max": 16,
+      "step": 2,
+      "unit": "px",
+      "label": "Mobile",
+      "default": 12
+    },
+    {
+      "type": "color",
+      "id": "category_color",
+      "label": "Category color",
+      "default": "#000"
+    },
+    {
+      "type": "header",
+      "content": "Border"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border color",
+      "default": "#000"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Border radius",
+      "default": 10
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "header",
+      "content": "Mobile Layout"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_slider_mobile",
+      "label": "Enable slider mobile",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "mobile_grid_columns",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "label": "Mobile grid columns",
+      "default": 2,
+      "info": "Will be work, when mobile slider is disabled"
+    },
+    {
+      "type": "range",
+      "id": "category_spacing",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Category spacing",
+      "default": 10,
+      "info": "Spacing between categories"
+    },
+    {
+      "type": "range",
+      "id": "section_width",
+      "min": 700,
+      "max": 1700,
+      "step": 10,
+      "unit": "px",
+      "label": "Maximum content width",
+      "default": 1000
+    },
+    {
+      "type": "range",
+      "id": "section_margin",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "label": "Left/Right content margin",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "margin_top_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top/Bottom Margin Desktop",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "margin_top_bottom_mobile",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "unit": "px",
+      "label": "Top/Bottom Margin Mobile",
+      "default": 36
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "If no image is selected, the collection image will be used"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "text",
+          "id": "custom_collection_title",
+          "label": "Custom Collection Title",
+          "info": "Define a custom collection title (if none is defined, the default title will be used)"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

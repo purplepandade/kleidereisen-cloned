@@ -1,0 +1,45 @@
+<div class="floow-variant-picker-wrapper" product-id="{{ product.id }}">
+  <div class="floow-variant-picker-image-content">
+    <img class="floow-variant-picker-image" src="{{ product.selected_or_first_available_variant.image | default: product.featured_image | image_url: width: 800 }}" alt="{{ product.selected_or_first_available_variant.image.alt | default: product.featured_image.alt }}">
+    <div class="floow-variant-picker-content">
+      <div class="floow-variant-picker-title">{{ product.title }}</div>
+      <div class="floow-variant-picker-price-wrapper">
+        <div class="floow-variant-picker-price">{{ product.selected_or_first_available_variant.price | money_without_currency | append: ' ' | append: cart.currency.symbol }}</div>
+        {% if product.selected_or_first_available_variant.compare_at_price > product.selected_or_first_available_variant.price %}
+          <div class="floow-variant-picker-compare-at-price">{{ product.selected_or_first_available_variant.compare_at_price | money_without_currency | append: ' ' | append: cart.currency.symbol }}</div>
+        {% endif %}
+      </div>
+      <div class="floow-variant-picker-options-wrapper">
+        {% for option in product.options_with_values %}
+          <div class="floow-variant-picker-option-title">{{ option.name }}</div>
+          <div class="floow-variant-picker-options">
+            {% for value in option.values %}
+              <label class="floow-variant-picker-option {% if value.available == false %}floow-variant-picker-disabled{% endif %}">
+                {{ value }}
+              <input
+                  class="floow-variant-radio-{{ option.name }} floow-variant-picker-value"
+                  type="radio"
+                  name="options[{{ option.name }}]"
+                  option="{{ option.name }}"
+                  variant-id="{{ value.variant.id }}"
+                  value-id="{{ value.id }}"
+                  value="{{ value }}"
+                  onchange="floowChangeVariant('{{ product.handle }}', '{{ product.id }}', '{{ section_id }}', event)"
+                  {% if value.selected %}
+                    checked
+                  {% endif %}
+                >
+              </label>
+            {% endfor %}
+          </div>
+        {% endfor %}
+      </div>
+      <div 
+        class="floow-variant-picker-atc {{ button_selector | replace: '.', ' ' }} {% unless product.selected_or_first_available_variant.available %}floow-variant-picker-disabled{% endunless %}"
+        onclick="floowAddToCart({{ product.selected_or_first_available_variant.id }}, 1, event.target); floowCloseModal(); floowOpenCart();"
+        >    
+        {% if product.selected_or_first_available_variant.available %}{{ button_text }}{% else %}{{ button_text_sold_out }}{% endif %}
+      </div>
+    </div>
+  </div>
+</div>

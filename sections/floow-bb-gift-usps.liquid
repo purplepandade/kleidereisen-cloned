@@ -1,0 +1,427 @@
+{%- assign ss = section.settings -%}
+{%- assign si = section.id -%}
+
+<div class="content-wrapper-{{ si }}">
+  <div class="present-wrapper-{{ si }}">
+    <img
+      class="image-{{ si }}"
+      src="{{ ss.selected_product.featured_image | image_url }}"
+      width="auto"
+      height="{{ ss.image_size }}px"
+      loading="lazy"
+    >
+    <div class="text-container-{{ si }}">
+      <p class="heading-text-{{ si }}"></p>
+      <p class="product-name-text-{{ si }}">{{ ss.selected_product.title }}</p>
+      <p class="lower-text-{{ si }}"></p>
+    </div>
+  </div>
+  <div class="progress-bar-container-{{ si }}">
+    <div class="progress-bar-{{ si }}">
+      <div class="progress-bar-fill-{{ si }}"></div>
+    </div>
+    <p class="progress-bar-text-{{ si }}"></p>
+  </div>
+  <p class="usp-heading-{{ si }}">{{ ss.usp_heading }}</p>
+  <div class="usp-list-container-{{ si }}"><!-- content generated in js --></div>
+</div>
+
+<style>
+  #shopify-section-{{ si }} {
+      display: none;
+   }
+   .content-wrapper-{{ si }} {
+    background-color: {{ ss.bg_color }};
+    padding: {{ ss.padding_size }}px;
+    border-radius: {{ ss.block_border_radius }}px;
+     display: flex;
+     flex-direction: column;
+     gap: {{ ss.gap_size }}px;
+   }
+    .present-wrapper-{{ si }} {
+      display: flex;
+      gap: {{ ss.image_margin_right }}px;
+      align-items: center;
+    }
+   .image-{{ si }} {
+    height: {{ ss.image_size }}px;
+    @media (max-width: 768px) {
+      height: {{ ss.image_size | times: 0.8 }}px;
+    }
+    border-radius: {{ ss.image_border_radius }}px;
+    background-color: white;
+    padding: 10px;
+   }
+   .text-container-{{ si }} {
+    p {
+      margin: 0;
+      color: {{ ss.font_color }};
+    }
+   }
+   .heading-text-{{ si }} {
+    font-size: {{ ss.heading_font_size }}px;
+    @media (max-width: 768px) {
+      font-size: 16px;
+    }
+   }
+   .product-name-text-{{ si }} {
+    font-size: {{ ss.product_font_size }}px;
+    @media (max-width: 768px) {
+      font-size: 13px;
+    }
+   }
+   .lower-text-{{ si }} {
+    font-size: {{ ss.lower_font_size }}px;
+    @media (max-width: 768px) {
+      font-size: 13px;
+    }
+   }
+   .progress-bar-container-{{ si }} {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+     width: 100%;
+   }
+   .progress-bar-text-{{ si }} {
+    color: {{ ss.font_color }};
+    font-size: {{ ss.progress_bar_font_size }}px;
+    @media (max-width: 768px) {
+      font-size: 12px;
+    }
+    margin: 0;
+    text-align: center;
+    white-space: nowrap;
+   }
+   .progress-bar-{{ si }} {
+    flex-grow: 1; /* this allows the progress bar to take up all available space */
+    width: 100%;
+    height: {{ ss.progress_bar_height }}px;
+    @media (max-width: 768px) {
+      max-height: 15px;
+    }
+    background-color: {{ ss.progress_bar_bg_color }};
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+    margin-right: 10px; /* adds a gap between the progress bar and the text */
+   }
+   .progress-bar-fill-{{ si }} {
+    height: 100%;
+    background-color: {{ ss.progress_bar_color }};
+    width: 0%;  /* this will be dynamically updated */
+    border-radius: 10px;
+    transition: width 0.4s ease;
+    display: block !important;
+   }
+  .usp-grid-{{ si }} {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .usp-item-{{ si }} {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .usp-heading-{{ si }} {
+    font-size: 1em;
+  }
+  .checked-icon-{{ si }} {
+    width: {{ ss.checked_icon_size }}px;
+    height: {{ ss.checked_icon_size }}px;
+  }
+</style>
+
+<script>
+
+  function formatMoney(cents) {
+    if (cents === null) return "";
+    let euros = (cents / 100).toFixed(2);
+    euros = euros.replace('.', ',');
+    return `${euros} {{ shop.currency }}`; 
+  }
+
+  function setTexts() {
+    const presentPrice = '{{ ss.present_price | money_with_currency }}';
+
+    //set heading text
+    const headingParagraph = document.querySelector('.heading-text-{{ si }}');
+    const headingText = '{{ ss.heading_text }}';
+
+    headingParagraph.innerHTML = headingText.replace(/price/i, presentPrice);
+
+    //set lower text
+    const lowerParagraph = document.querySelector('.lower-text-{{ si }}');
+    const lowerText = '{{ ss.lower_text }}';
+
+    lowerParagraph.innerHTML = lowerText.replace(/price/i, presentPrice);
+  }
+
+  function setUSPs() {
+    const uspContainer = document.querySelector('.usp-list-container-{{ si }}');
+  
+    // Prüfen, ob das Container-Element existiert
+    if (!uspContainer) return;
+  
+    // USP-String in ein Array umwandeln
+    const uspString = "{{ ss.usps }}";
+    const uspList = uspString.split(',');
+  
+    // HTML in das Container-Element einfügen
+    uspContainer.innerHTML = `
+      <div class="usp-grid-{{ si }}">
+        ${uspList.map(usp => `
+        <div class="usp-item-{{ si }}">
+        <img class="checked-icon-{{ si }}" src="{{ ss.checked_icon | image_url }}" width="auto" height="auto" loading="lazy">
+        <p>${usp.trim()}</p>
+        </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  //this method must be called when the cart is updated
+  function updateProgressBar(cartPrice) {
+    const threshold = {{ ss.present_price }};
+
+    const progress = Math.min((cartPrice / threshold) * 100, 100);
+
+    const progressFill = document.querySelector('.progress-bar-fill-{{ si }}');
+    progressFill.style.width = progress + '%';
+
+    const progressText = document.querySelector('.progress-bar-text-{{ si }}');
+    if (cartPrice >= threshold) {
+      progressText.innerHTML = '{{ ss.price_reached_text }}';
+    } else {
+      const progressTextContent = '{{ ss.progress_bar_text }}';
+      progressText.innerHTML = progressTextContent.replace(/remaining/i, formatMoney(threshold - cartPrice));
+    }
+  }
+
+
+  document.addEventListener('DOMContentLoaded', function () {
+    const section = document.querySelector('#shopify-section-{{ si }}').innerHTML;
+    const block = document.querySelector('#floow-gift-usps');
+    if (block) {
+      block.innerHTML = section;
+    }
+    setTexts();
+    updateProgressBar({{ cart.total_price }});
+    setUSPs();
+
+    document.addEventListener('shopify:section:load', function () {
+    const updatedSection = document.querySelector('#shopify-section-{{ si }}').innerHTML;
+    if (block && updatedSection) {
+      block.innerHTML = updatedSection;
+    }
+  });
+});
+</script>
+
+{% schema %}
+{
+  "name": "Floow Gift + USPs",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "product",
+      "id": "selected_product",
+      "label": "Product to be gifted"
+    },
+    {
+      "type": "image_picker",
+      "id": "checked_icon",
+      "label": "Checked Icon"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "color",
+      "id": "progress_bar_bg_color",
+      "label": "Progress Bar Background Color"
+    },
+    {
+      "type": "color",
+      "id": "progress_bar_color",
+      "label": "Progress Bar Color"
+    },
+    {
+      "type": "color",
+      "id": "font_color",
+      "label": "Font Color"
+    },
+    {
+      "type": "number",
+      "id": "present_price",
+      "label": "Price for Present in Cent"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading_text",
+      "label": "Heading Text",
+      "default": "Geschenk ab price sichern",
+      "info": "Type price to display the price of the present"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "lower_text",
+      "label": "Lower Text",
+      "default": "<strong>Gratis</strong> ab price Bestellwert",
+      "info": "Type price to display the price of the present"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "progress_bar_text",
+      "label": "Progress Bar Text",
+      "default": "noch remaining",
+      "info": "Type remaining to display the remaining price to reach the present"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "price_reached_text",
+      "label": "Price Reached Text",
+      "info": "Text to display when the order value has been achieved",
+      "default": "Ziel erreicht"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "usp_heading",
+      "label": "USP Heading",
+      "default": "Du bekommst:"
+    },
+    {
+      "type": "text",
+      "id": "usps",
+      "label": "USPs as Comma Seperated List"
+    },
+    {
+      "type": "range",
+      "id": "image_size",
+      "label": "Image",
+      "min": 10,
+      "max": 150,
+      "step": 2,
+      "unit": "px",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "checked_icon_size",
+      "label": "Checked Icon",
+      "min": 5,
+      "max": 70,
+      "step": 1,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "image_border_radius",
+      "label": "Image Border Radius",
+      "min": 0,
+      "max": 40,
+      "step": 0.5,
+      "unit": "px",
+      "default": 5
+    },
+    {
+      "type": "range",
+      "id": "padding_size",
+      "label": "Padding Size",
+      "min": 0,
+      "max": 70,
+      "step": 1,
+      "unit": "px",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "gap_size",
+      "label": "Gap Size",
+      "min": 0,
+      "max": 70,
+      "step": 1,
+      "unit": "px",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "image_margin_right",
+      "label": "Image Margin Right",
+      "min": 0,
+      "max": 70,
+      "step": 1,
+      "unit": "px",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "block_border_radius",
+      "label": "Block Border Radius",
+      "min": 0,
+      "max": 50,
+      "step": 0.5,
+      "unit": "px",
+      "default": 5
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size",
+      "label": "Heading Font Size (first text)",
+      "min": 8,
+      "max": 40,
+      "step": 0.5,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "product_font_size",
+      "label": "Product Name Font Size (second text)",
+      "min": 8,
+      "max": 40,
+      "step": 0.5,
+      "unit": "px",
+      "default": 13
+    },
+    {
+      "type": "range",
+      "id": "lower_font_size",
+      "label": "Lower Text Font Size (third text)",
+      "min": 8,
+      "max": 40,
+      "step": 0.5,
+      "unit": "px",
+      "default": 13
+    },
+    {
+      "type": "range",
+      "id": "progress_bar_font_size",
+      "label": "Progress Bar Text Font Size",
+      "min": 8,
+      "max": 40,
+      "step": 0.5,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "progress_bar_height",
+      "label": "Progress Bar Height",
+      "min": 3,
+      "max": 50,
+      "step": 0.5,
+      "unit": "px",
+      "default": 10
+    }
+  ],
+  "presets": [
+    {
+      "name": "Floow Gift + USPs"
+    }
+  ]
+}
+{% endschema %}

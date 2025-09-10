@@ -1,131 +1,185 @@
 /*
-* ------------------------------------------------------------
-* IMPORTANT: The contents of this file are auto-generated.
-*
-* This file may be updated by the Shopify admin theme editor
-* or related systems. Please exercise caution as any changes
-* made to this file may be overwritten.
-* ------------------------------------------------------------
-*/
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "type": "header",
   "name": "Header group",
   "sections": {
-    "bcbfde39-9047-448b-8335-3d0b80661cce": {
+    "countdown_condensed_CxiDPQ": {
       "type": "countdown-condensed",
-      "disabled": true,
       "settings": {
-        "color_scheme": "scheme-7d3480f1-61df-472e-840b-88de0ecacdbd",
-        "content": "<strong>End of Summer Sale: Bis zu 20% auf ausgewählte Produke</strong>",
-        "link_text": "",
-        "link_url": "",
-        "expiration_date": "2024-10-06 23:59",
-        "expiration_behavior": "leave",
+        "color_scheme": "scheme-4a6fee9d-5334-48b0-842f-ed96cbde1cbd",
+        "content": "End of Summer Sale - <strong>spare bis zu 25%</strong>",
+        "link_text": "Zum Sale",
+        "link_url": "shopify://collections/kleiderstange",
+        "expiration_date": "2025-09-14 23:59",
+        "expiration_behavior": "hide",
         "desktop_justification": "center"
       }
     },
     "announcement-bar": {
       "type": "announcement-bar",
       "blocks": {
-        "1194fff1-c5a2-4b47-b346-7cea6902584c": {
-          "type": "message",
-          "disabled": true,
-          "settings": {
-            "text": "END OF SUMMER SALE - Bis zu 20% auf ausgewählte Produkte -NUR BIS HEUTE"
-          }
-        },
         "message-1": {
           "type": "message",
           "settings": {
-            "text": "Kostenloser Versand ab 59€"
+            "text": "Kostenloser Versand ab 69€ und 100 Tage Rückgaberecht"
           }
         },
-        "02f2a1a6-80fd-4f4c-9bbe-9f76a6344a9b": {
-          "type": "message",
-          "settings": {
-            "text": "100 Tage testen"
-          }
-        },
-        "5b953c92-7f9d-4398-bca8-b8777907d704": {
+        "message_Db38qf": {
           "type": "message",
           "disabled": true,
           "settings": {
-            "text": "Garantierte Lieferung vor Weihnachten bei Bestellungen bis zum 19.12"
+            "text": "100 Tage Rückgaberecht"
           }
         },
-        "message_R8GadT": {
+        "message_XQyDKc": {
+          "type": "message",
+          "settings": {
+            "text": "Ausgezeichnet als <strong>\"Unternehmen der Zukunft\"</strong>- vom Deutschen Innovations Institut"
+          }
+        },
+        "message_rz4mJp": {
           "type": "message",
           "disabled": true,
           "settings": {
-            "text": "NEU IM SHOP: KLEIDERSTANGEN MIT HOLZ - 12% LAUNCH RABATT AUF ALLES"
+            "text": "Kleiderstange selbst designen - <a href=\"/pages/kleiderstange-selber-bauen-diy\" title=\"Kleiderstange selber bauen - DIY\">Hier klicken</a>"
+          }
+        },
+        "message_EiqQit": {
+          "type": "message",
+          "settings": {
+            "text": "Deutsches Startup aus München"
           }
         }
       },
       "block_order": [
-        "1194fff1-c5a2-4b47-b346-7cea6902584c",
         "message-1",
-        "02f2a1a6-80fd-4f4c-9bbe-9f76a6344a9b",
-        "5b953c92-7f9d-4398-bca8-b8777907d704",
-        "message_R8GadT"
-      ],
-      "custom_css": [
-
+        "message_Db38qf",
+        "message_XQyDKc",
+        "message_rz4mJp",
+        "message_EiqQit"
       ],
       "settings": {
-        "color_scheme": "scheme-6111d6c1-b24b-49b7-a57d-5595d6aa0767",
+        "color_scheme": "scheme-3",
         "enable_sticky": false,
         "autoplay": true,
-        "cycle_speed": 5,
-        "desktop_font_size": 11,
+        "cycle_speed": 4,
+        "desktop_font_size": 12,
         "mobile_font_size": 10
       }
     },
     "header": {
       "type": "header",
+      "blocks": {
+        "mega_menu_UhhkqM": {
+          "type": "mega_menu",
+          "settings": {
+            "menu_item": "Produkte",
+            "images_position": "right",
+            "image_1": "shopify://shop_images/KasparDoubleSchwarzTitelbild_9e593ffb-d9f1-44df-bb1c-4907c6064d9d.png",
+            "image_1_heading": "<strong>KASPAR Double</strong>",
+            "image_1_text": "Kleiderstange",
+            "image_1_link": "shopify://products/kaspar-double-schwarz",
+            "image_2_heading": "",
+            "image_2_text": "",
+            "image_2_link": "",
+            "products_heading": "<a href=\"/collections/all\" title=\"Alle Produkte\"><strong>Alle Produkte ansehen</strong></a>",
+            "products": [
+              "kleiderstange-lasse-iii-schwarz",
+              "kleiderstange-frieda-schwarz",
+              "kleiderstange-karl-schwarz"
+            ]
+          }
+        },
+        "mega_menu_YxpfhU": {
+          "type": "mega_menu",
+          "settings": {
+            "menu_item": "Zubehör",
+            "images_position": "right",
+            "image_1": "shopify://shop_images/1_11zon.webp",
+            "image_1_heading": "<strong>S-Haken 5er Set</strong>",
+            "image_1_text": "Aus Aluminium",
+            "image_1_link": "shopify://products/s-haken",
+            "image_2_heading": "",
+            "image_2_text": "",
+            "image_2_link": "shopify://collections/zubehoer",
+            "products_heading": "<a href=\"/collections/zubehoer\" title=\"ZUBEHÖR\"><strong>Alle Zubehör Produkte</strong></a>",
+            "products": [
+              "pin-erweiterung",
+              "regal-halterung",
+              "kleiderbuegel-schwarz"
+            ]
+          }
+        },
+        "mega_menu_XzFyfC": {
+          "type": "mega_menu",
+          "settings": {
+            "menu_item": "Inspiration",
+            "images_position": "right",
+            "image_1": "shopify://shop_images/5_11zon_3.webp",
+            "image_1_heading": "Kleiderstange Elias",
+            "image_1_text": "Jetzt ansehen",
+            "image_1_link": "shopify://products/kleiderstange-elisa-iii-schwarz",
+            "image_2_heading": "",
+            "image_2_text": "",
+            "image_2_link": "",
+            "products_heading": "<a href=\"/pages/inspiration-raume-kleidereisen\" title=\"INSPIRATION\"><strong>Lasse dich Inspirieren</strong></a>",
+            "products": [
+              "kleiderstange-elisa-iii-schwarz",
+              "schuhregal-amy-schwarz",
+              "kleiderstange-jack-schwarz"
+            ]
+          }
+        }
+      },
+      "block_order": [
+        "mega_menu_UhhkqM",
+        "mega_menu_YxpfhU",
+        "mega_menu_XzFyfC"
+      ],
       "custom_css": [
         ".block {font-weight: bold; font-size: 15px;}",
         ".h6 {font-weight: bold; font-size: 15px;}"
       ],
       "settings": {
-        "color_scheme": "",
-        "enable_sticky": true,
+        "color_scheme": "scheme-1",
+        "enable_sticky": false,
         "hide_on_scroll": false,
-        "show_separation_border": true,
+        "show_separation_border": false,
         "reduce_padding": false,
-        "logo": "shopify://shop_images/kleidereisen-font-logo22.png",
-        "logo_max_width": 95,
-        "logo_mobile_max_width": 100,
-        "menu": "website-design-2-0",
-        "sidebar_menu": "mobile-1-0",
+        "logo": "{{ shop.brand.logo }}",
+        "logo_max_width": 130,
+        "logo_mobile_max_width": 125,
+        "menu": "desktop-r-ume-befestigungsart-startseite",
+        "sidebar_menu": "mobile-live",
         "menu_open_trigger": "hover",
+        "menu_text_font": "heading",
         "enable_search": true,
-        "sidebar_color_scheme": "scheme-14f5bd78-93ad-4f23-b43c-2ed46920dc38",
+        "sidebar_color_scheme": "",
         "sidebar_text_font": "heading",
         "sidebar_show_dividers": true,
+        "sidebar_open_second_level_menus": false,
         "layout": "logo_left_navigation_center",
         "show_icons": true,
         "show_country_selector": false,
         "show_country_name": false,
         "show_country_flag": true,
         "show_locale_selector": false,
-        "transparent_header_text_color": "#1c1c1c",
-        "transparent_logo": "shopify://shop_images/kleidereisen-font-logo2.png"
-      }
-    },
-    "17039407902e9620da": {
-      "type": "apps",
-      "settings": {
-        "color_scheme": "",
-        "separate_section_with_border": true,
-        "remove_vertical_spacing": false,
-        "remove_horizontal_spacing": false
+        "transparent_header_text_color": "#000000",
+        "transparent_logo": "{{ shop.brand.logo }}"
       }
     }
   },
   "order": [
-    "bcbfde39-9047-448b-8335-3d0b80661cce",
+    "countdown_condensed_CxiDPQ",
     "announcement-bar",
-    "header",
-    "17039407902e9620da"
+    "header"
   ]
 }

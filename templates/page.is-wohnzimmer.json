@@ -1,0 +1,222 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "rich_text_6HwQcQ": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_EaPRqi": {
+          "type": "heading",
+          "settings": {
+            "text": "{{ page.title }}",
+            "heading_tag": "h1"
+          }
+        },
+        "richtext_aiq783": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>Mehr Stauraum in deinem Wohnzimmer. Egal ob mit Regalbrett oder als Tischunterbau. Mit unseren Stangen kannst Du viele Projekte umsetzen.<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_EaPRqi",
+        "richtext_aiq783"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": true,
+        "content_width": "sm",
+        "text_position": "center",
+        "remove_vertical_spacing": false
+      }
+    },
+    "media_grid_hjVfb8": {
+      "type": "media-grid",
+      "blocks": {
+        "image_QHP89F": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "",
+            "image": "shopify:\/\/shop_images\/1_11zon_3.webp",
+            "column_count": "6",
+            "row_count": 2,
+            "title": "",
+            "heading_tag": "h4",
+            "content": "",
+            "link_text": "Zum Produkt",
+            "link_url": "https:\/\/kleidereisen.de\/products\/kleiderstange-noah-schwarz",
+            "link_style": "solid",
+            "text_position": "place-self-end-center text-center",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        },
+        "image_ayhUgG": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "",
+            "image": "shopify:\/\/shop_images\/2_11zon_3.webp",
+            "column_count": "6",
+            "row_count": 2,
+            "title": "",
+            "heading_tag": "h4",
+            "content": "",
+            "link_text": "Zum Produkt",
+            "link_url": "https:\/\/kleidereisen.de\/products\/kleiderstange-noah-schwarz?variant=50890377658632",
+            "link_style": "solid",
+            "text_position": "place-self-end-center text-center",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        }
+      },
+      "block_order": [
+        "image_QHP89F",
+        "image_ayhUgG"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": true,
+        "desktop_row_height": 290,
+        "mobile_row_height": 180,
+        "section_width": "lg",
+        "spacing": "md",
+        "subheading": "",
+        "title": "",
+        "content": ""
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "",
+        "show_title": true,
+        "page_width": "xs"
+      }
+    },
+    "featured_product_HYNVUi": {
+      "type": "featured-product",
+      "blocks": {
+        "vendor_cDajJk": {
+          "type": "vendor",
+          "settings": {}
+        },
+        "title_V4PRRC": {
+          "type": "title",
+          "settings": {
+            "heading_tag": "h3"
+          }
+        },
+        "badges_xxjjRy": {
+          "type": "badges",
+          "settings": {}
+        },
+        "price_FkHph7": {
+          "type": "price",
+          "settings": {
+            "show_taxes_notice": false
+          }
+        },
+        "payment_terms_thb3UF": {
+          "type": "payment_terms",
+          "settings": {}
+        },
+        "separator_tNUrcL": {
+          "type": "separator",
+          "settings": {}
+        },
+        "variant_picker_VFc3ax": {
+          "type": "variant_picker",
+          "settings": {
+            "hide_sold_out_variants": false,
+            "selector_style": "block",
+            "swatch_selector_style": "swatch",
+            "variant_image_options": "",
+            "size_chart_page": ""
+          }
+        },
+        "quantity_selector_P6TNhR": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "button_TrHYrX": {
+          "type": "button",
+          "settings": {
+            "link": "shopify:\/\/products\/kleiderstange-noah-schwarz",
+            "text": "Zum Produkt",
+            "stretch": false,
+            "background": "",
+            "text_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "vendor_cDajJk",
+        "title_V4PRRC",
+        "badges_xxjjRy",
+        "price_FkHph7",
+        "payment_terms_thb3UF",
+        "separator_tNUrcL",
+        "variant_picker_VFc3ax",
+        "quantity_selector_P6TNhR",
+        "button_TrHYrX"
+      ],
+      "name": "t:sections.featured_product.presets.featured_product.name",
+      "settings": {
+        "color_scheme": "",
+        "product": "kleiderstange-noah-schwarz",
+        "separate_section_with_border": true,
+        "container_size": "lg",
+        "product_info_size": 45,
+        "center_basic_info": false,
+        "desktop_media_layout": "carousel_thumbnails_bottom",
+        "desktop_media_grid_gap": 30,
+        "mobile_controls": "dots",
+        "enable_media_autoplay": false,
+        "enable_video_looping": true,
+        "enable_image_zoom": false,
+        "max_image_zoom_level": 3,
+        "subheading": "",
+        "title": "Passendes Produkt:",
+        "content": ""
+      }
+    },
+    "16771472538ece2bd8": {
+      "type": "apps",
+      "blocks": {
+        "85c6c226-90f4-42c3-97d6-7970e7353a37": {
+          "type": "shopify:\/\/apps\/klaviyo-email-marketing-sms\/blocks\/form-embed-block\/2632fe16-c075-4321-a88b-50b567f42507",
+          "disabled": true,
+          "settings": {
+            "formId": "<div class=\"klaviyo-form-RKEtRZ\"><\/div>"
+          }
+        }
+      },
+      "block_order": [
+        "85c6c226-90f4-42c3-97d6-7970e7353a37"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": true,
+        "remove_vertical_spacing": false,
+        "remove_horizontal_spacing": false
+      }
+    }
+  },
+  "order": [
+    "rich_text_6HwQcQ",
+    "media_grid_hjVfb8",
+    "main",
+    "featured_product_HYNVUi",
+    "16771472538ece2bd8"
+  ]
+}

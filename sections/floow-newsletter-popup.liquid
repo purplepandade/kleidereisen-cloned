@@ -1,0 +1,527 @@
+{% assign ss = section.settings %}
+{% assign si = section.id %}
+
+<div class="content-{{ si }} floow-modal-hidden-content">
+
+  <div class="image-form-{{ si }}">
+    <img class="image-{{ si }}" src="{{ ss.image | image_url: width: 1000 }}" alt="{{ ss.image.alt }}" loading="lazy">
+    <div class="form-container-{{ si }}">
+      {% for block in section.blocks %}
+        {% assign bs = block.settings %}
+        {% case block.type %}
+    {% when 'newsletter' %}
+
+      <div class="newsletter-heading-{{ si }}">
+        {{ bs.heading }}
+      </div>
+      {% form 'customer' %}
+        <div class="form-{{ si }}">
+          <div class="email-{{ si }} field">
+            <input class="{{ bs.input_selector | replace: '.', ' ' }}" type="email" name="contact[email]">
+            <label for="contact[email]" class="field__label">Email</label>
+          </div>
+    
+          <div class="submit-{{ si }}">
+            <input class="{{ bs.button_selector | replace: '.', ' ' }}" type="submit" value="Sign up" />
+          </div>
+        </div>
+      {% endform %}
+      <div class="subscribed-{{ si }}">
+        <svg class="subscribed-icon-{{ si }}" xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><title>check_circle_line</title><g id="check_circle_line" fill='none'><path d='M24 0v24H0V0zM12.593 23.258l-.011.002-.071.035-.02.004-.014-.004-.071-.035c-.01-.004-.019-.001-.024.005l-.004.01-.017.428.005.02.01.013.104.074.015.004.012-.004.104-.074.012-.016.004-.017-.017-.427c-.002-.01-.009-.017-.017-.018m.265-.113-.013.002-.185.093-.01.01-.003.011.018.43.005.012.008.007.201.093c.012.004.023 0 .029-.008l.004-.014-.034-.614c-.003-.012-.01-.02-.02-.022m-.715.002a.023.023 0 0 0-.027.006l-.006.014-.034.614c0 .012.007.02.017.024l.015-.002.201-.093.01-.008.004-.011.017-.43-.003-.012-.01-.01z'/><path fill='{{ bs.color_subscribed | default: '#4CC86B' }}' d='M12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2m0 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16m3.535 4.381a1 1 0 0 1 1.498 1.32l-.083.094-5.586 5.587a1.1 1.1 0 0 1-1.46.085l-.096-.085-2.758-2.758a1 1 0 0 1 1.32-1.498l.094.084 2.122 2.121 4.95-4.95Z'/></g></svg>
+        <div class="subscribed-text-{{ si }}">{{ bs.subscribed_text }}</div>
+      </div>
+    {% when 'discount_code' %}
+  
+      {% capture value %}
+        <div class="value-{{ si }}">{{ bs.value }}</div>
+      {% endcapture %}
+          
+          {% unless bs.heading == blank %}
+        <div class="discount-code-heading-{{ si }}">
+          {{ bs.heading | replace: 'value', value }}
+        </div>
+      {% endunless %}
+          <div class="code-copy-{{ si }}" onclick="floowCopiedToClipboard('{{ bs.code }}', document.querySelector('.copied-successful-{{ si }}'))">
+            <div class="code-{{ si }}">{{ bs.code }}</div>
+            <svg class="copy-icon-{{ si }}" xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><title>copy_2_line</title><g id="copy_2_line" fill='none' fill-rule='evenodd'><path d='M24 0v24H0V0zM12.593 23.258l-.011.002-.071.035-.02.004-.014-.004-.071-.035c-.01-.004-.019-.001-.024.005l-.004.01-.017.428.005.02.01.013.104.074.015.004.012-.004.104-.074.012-.016.004-.017-.017-.427c-.002-.01-.009-.017-.017-.018m.265-.113-.013.002-.185.093-.01.01-.003.011.018.43.005.012.008.007.201.093c.012.004.023 0 .029-.008l.004-.014-.034-.614c-.003-.012-.01-.02-.02-.022m-.715.002a.023.023 0 0 0-.027.006l-.006.014-.034.614c0 .012.007.02.017.024l.015-.002.201-.093.01-.008.004-.011.017-.43-.003-.012-.01-.01z'/><path fill='{{ bs.color_code | default: '#000000' }}' d='M9 2a2 2 0 0 0-2 2v2h2V4h11v11h-2v2h2a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM4 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2zm0 2h11v11H4z'/></g></svg>
+          </div>
+          <div class="copied-successful-{{ si }}">
+            <svg class="copied-successful-icon-{{ si }}" xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><title>check_circle_line</title><g id="check_circle_line" fill='none'><path d='M24 0v24H0V0zM12.593 23.258l-.011.002-.071.035-.02.004-.014-.004-.071-.035c-.01-.004-.019-.001-.024.005l-.004.01-.017.428.005.02.01.013.104.074.015.004.012-.004.104-.074.012-.016.004-.017-.017-.427c-.002-.01-.009-.017-.017-.018m.265-.113-.013.002-.185.093-.01.01-.003.011.018.43.005.012.008.007.201.093c.012.004.023 0 .029-.008l.004-.014-.034-.614c-.003-.012-.01-.02-.02-.022m-.715.002a.023.023 0 0 0-.027.006l-.006.014-.034.614c0 .012.007.02.017.024l.015-.002.201-.093.01-.008.004-.011.017-.43-.003-.012-.01-.01z'/><path fill='{{ bs.color_copied_successful | default: '#4CC86B' }}' d='M12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2m0 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16m3.535 4.381a1 1 0 0 1 1.498 1.32l-.083.094-5.586 5.587a1.1 1.1 0 0 1-1.46.085l-.096-.085-2.758-2.758a1 1 0 0 1 1.32-1.498l.094.084 2.122 2.121 4.95-4.95Z'/></g></svg>
+            <div class="copied-successful-text-{{ si }}">{{ bs.copied_to_clipboard_text }}</div>
+          </div>
+        {% endcase %}
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  if (localStorage.getItem("floowNewsletterPopupShown") != true) {
+  floowOpenModal(document.querySelector('.content-{{ si }}'));
+}
+
+  const urlParams = new URLSearchParams(window.location.search);
+    const customerPosted = urlParams.get("customer_posted");
+
+    if (customerPosted === "true") {
+      document.querySelector(".subscribed-{{ si }}").classList.add("show-subscribed-{{ si }}")
+    }
+})
+
+function floowCopiedToClipboard(code, container) {
+  navigator.clipboard.writeText(code);
+  container.classList.add("show-copied-successful-{{ si }}");
+}
+
+</script>
+
+<style>
+
+  .image-form-{{ si }} {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 24px;
+    max-width: 880px;
+
+    @media(max-width: 700px) {
+       grid-template-columns: 1fr;
+    }
+  }
+
+  .image-{{ si }} {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: {{ bs.radius_image }}px;
+
+    @media(max-width: 700px) {
+      max-height: 30vh;
+    }
+  }
+
+  {% for block in section.blocks %}
+    {% assign bs = block.settings %}
+    {% case block.type %}
+    {% when 'newsletter' %}
+
+  .newsletter-heading-{{ si }} {
+    {% if bs.color_heading contains '#' %}
+      color: {{ bs.color_heading }};
+    {% endif %}
+    margin-bottom: 20px;
+    font-size: {{ bs.font_size_heading }}px;
+    line-height: 1.3;
+    max-width: 400px;
+
+    @media(max-width: 700px) {
+      font-size: {{ bs.font_size_heading_mobile }}px;
+    }
+  }
+
+  .email-{{ si }} {
+    max-width: 200px;
+  }
+  
+  .subscribed-{{ si }} {
+    {% if bs.color_subscribed contains '#' %}
+        color: {{ bs.color_subscribed }};
+      {% endif %}
+      gap: 4px;
+      align-items: center;
+      width: fit-content;
+      max-width: max(50%, 400px);
+      font-size: small;
+      display: none;
+      margin-top: 8px;
+  }
+
+  .subscribed-icon-{{ si }} {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+
+  .subscribed-text-{{ si }} {
+    
+  }
+
+  .show-subscribed-{{ si }} {
+    display: flex;
+  }
+
+  .form-{{ si }} {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-right: auto;
+
+    @media(max-width: 700px) {
+      flex-wrap: wrap;
+    }
+  }
+  
+    {% when 'discount_code' %}
+
+    .discount-code-heading-{{ si }} {
+    {% if bs.color_heading contains '#' %}
+      color: {{ bs.color_heading }};
+    {% endif %}
+    margin-bottom: 20px;
+  }
+
+  .value-{{ si }} {
+    font-size: {{ bs.value_font_size }}px;
+    {% if bs.color_value contains '#' %}
+      color: {{ bs.color_value }};
+    {% endif %}
+    line-height: normal;
+    
+    @media(max-width: 700px) {
+      font-size: {{ bs.value_font_size_mobile }}px;
+    }
+  }
+  
+    .code-copy-{{ si }} {
+      display: flex;
+      gap: 8px;
+      padding: 8px 16px;
+      align-items: center;
+      {% if bs.color_code contains '#' %}
+        color: {{ bs.color_code }};
+      {% endif %}
+      background: {{ bs.background_code }};
+      border-radius: {{ bs.radius_code }}px;
+      font-weight: bold;
+      width: fit-content;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 2px solid {{ bs.border_code }};
+
+      &:hover {
+        background: {{ bs.background_code | color_darken: 5 }};
+        {% if bs.color_code contains '#' %}
+          color: {{ bs.color_code | color_darken: 5 }};
+        {% endif %}
+        border: 2px solid {{ bs.border_code_hover }};
+      }
+    }
+
+    .code-{{ si }} {
+      
+    }
+
+    .copy-icon-{{ si }} {
+      height: 20px;
+      width: 20px;
+    }
+
+    .copied-successful-{{ si }} {
+      {% if bs.color_copied_successful contains '#' %}
+        color: {{ bs.color_copied_successful }};
+      {% endif %}
+      gap: 4px;
+      align-items: center;
+      width: fit-content;
+      max-width: max(50%, 400px);
+      font-size: small;
+      display: none;
+      margin-top: 8px;
+    }
+
+    .copied-successful-icon-{{ si }} {
+      width: 20px;
+      height: 20px;
+    }
+
+    .copied-successful-text-{{ si }} {
+      
+    }
+
+  .show-copied-successful-{{ si }} {
+    display: flex;
+  }
+      {% endcase %}
+  {% endfor %}
+
+  
+  {% if ss.show_only_in_editor %}
+    #shopify-section-{{ si }} {
+      display: none;
+    }
+    {% if request.design_mode %}
+      #shopify-section-{{ si }} {
+        display: block;
+      }
+    {% endif %}
+  {% endif %}
+</style>
+
+{% schema %}
+{
+  "name": "Floow Newsletter Popup",
+  "presets": [
+    {
+      "name": "Floow Newsletter Popup"
+    }
+  ],
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_only_in_editor",
+      "label": "Show Section only in Editor",
+      "info": "If checked, the section is only visible in the editor"
+    },
+    {
+  "type": "image_picker",
+  "id": "image",
+  "label": "Image"
+}   
+  ],
+  "blocks": [
+    {
+      "type": "newsletter",
+      "name": "Newsletter",
+      "limit": 1,
+      "settings": [
+        {
+  "type": "inline_richtext",
+  "id": "heading",
+  "label": "Heading",
+  "default": "Willkommen bei ... Melde dich",
+  "info": "Type 'value' to display the savings in big font"
+},
+        {
+      "type": "range",
+      "id": "font_size_heading",
+      "min": 12,
+      "max": 52,
+      "step": 2,
+      "unit": "px",
+      "label": "Font size desktop",
+      "default": 32
+        },
+
+    {
+      "type": "range",
+      "id": "font_size_heading_mobile",
+      "min": 12,
+      "max": 44,
+      "step": 2,
+      "unit": "px",
+      "label": "Font size mobile",
+      "default": 24
+    },
+        {
+          "type": "inline_richtext",
+          "id": "submit_text",
+          "label": "Submit text",
+          "default": "Anmelden"
+        },
+         {
+          "type": "inline_richtext",
+          "id": "subscribed_text",
+          "label": "Subscribed to newsletter text",
+          "default": "Vielen Dank für Dein Interesse! Bitte überprüfe dein E-Mail Postfach und bestätige Deine Anmeldung."
+        },
+        {
+          "type": "text",
+          "id": "button_selector",
+          "label": "Button selector",
+          "default": ".button"
+        },
+        {
+          "type": "text",
+          "id": "input_selector",
+          "label": "input selector",
+          "default": ".field__input"
+        },
+        {
+          "type": "header",
+          "content": "Backgrounds"
+        },
+        {
+  "type": "color",
+  "id": "background_code",
+  "label": "Code",
+  "default": "#f9f9f9"
+},
+        {
+          "type": "header",
+          "content": "Font colors"
+        },
+        {
+  "type": "color",
+  "id": "color_heading",
+  "label": "Heading",
+},
+        {
+  "type": "color",
+  "id": "color_subscribed",
+  "label": "Subscribed",
+  "default": "#4CC86B"
+},
+        {
+          "type": "header",
+          "content": "Border radius"
+        },
+        {
+  "type": "range",
+  "id": "radius_image",
+  "min": 0,
+  "max": 20,
+  "step": 2,
+  "unit": "px",
+  "label": "Image",
+  "default": 8
+},
+        {
+  "type": "range",
+  "id": "radius_newsletter_input",
+  "min": 0,
+  "max": 20,
+  "step": 2,
+  "unit": "px",
+  "label": "Input",
+  "default": 8
+}
+      ]
+    },
+    {
+      "type": "discount_code",
+      "name": "Discount code",
+      "limit": 1,
+      "settings": [
+         {
+  "type": "text",
+  "id": "value",
+  "label": "Value",
+  "default": "10%"
+},
+        {
+      "type": "range",
+      "id": "value_font_size",
+      "min": 12,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "label": "Desktop",
+      "default": 32
+        },
+
+    {
+      "type": "range",
+      "id": "value_font_size_mobile",
+      "min": 12,
+      "max": 64,
+      "step": 2,
+      "unit": "px",
+      "label": "Mobile",
+      "default": 24
+    },
+        {
+  "type": "inline_richtext",
+  "id": "heading",
+  "label": "Heading",
+  "default": "Spare bis zu value auf deinen nächsten Einkauf",
+  "info": "Type 'value' to display the savings in big font"
+},
+          {
+  "type": "text",
+  "id": "code",
+  "label": "Code",
+  "default": "SUMMER20"
+},
+        {
+  "type": "text",
+  "id": "copy_text",
+  "label": "Copy text",
+  "default": "Kopieren"
+},
+        {
+  "type": "text",
+  "id": "copied_to_clipboard_text",
+  "label": "Copied to clipboard text",
+  "default": "Dein Code wurde in die Zwischenablage kopiert"
+},
+        {
+          "type": "header",
+          "content": "Backgrounds"
+        },
+        {
+  "type": "color",
+  "id": "background_code",
+  "label": "Code",
+  "default": "#f9f9f9"
+},
+        {
+          "type": "header",
+          "content": "Font colors"
+        },
+        {
+  "type": "color",
+  "id": "color_heading",
+  "label": "Heading",
+},
+        {
+  "type": "color",
+  "id": "color_value",
+  "label": "Value",
+},
+        {
+  "type": "color",
+  "id": "color_code",
+  "label": "Code",
+},
+        {
+  "type": "color",
+  "id": "color_copied_successful",
+  "label": "Copied successful",
+  "default": "#4CC86B"
+},
+        {
+          "type": "header",
+          "content": "Border color"
+        },
+        {
+  "type": "color",
+  "id": "border_code",
+  "label": "Code",
+  "default": "#eeeeee"
+},
+        {
+  "type": "color",
+  "id": "border_code_hover",
+  "label": "Code (on hover)",
+  "default": "#cccccc"
+},
+        {
+          "type": "header",
+          "content": "Border radius"
+        },
+        {
+  "type": "range",
+  "id": "radius_image",
+  "min": 0,
+  "max": 20,
+  "step": 2,
+  "unit": "px",
+  "label": "Image",
+  "default": 8
+},
+        {
+  "type": "range",
+  "id": "radius_code",
+  "min": 0,
+  "max": 20,
+  "step": 2,
+  "unit": "px",
+  "label": "Code",
+  "default": 8
+}
+      ]
+    }
+  ]
+}
+{% endschema %}

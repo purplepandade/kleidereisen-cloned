@@ -1,45 +1,4 @@
-<style>
-  .free-shipping-bar .text-subdued span {
-    position: absolute;
-    right: 0;
-  }
-  .custom1 label {
-    cursor: inherit;
-  }
-  .custom_price .cart-drawer__button-price::before {
-    display: none;
-  }
-  .drawer::part(footer) {
-    padding-top: 0px;
-  }
-  .customclass .text-subdued {
-    color: #42b842;
-    font-weight: 700;
-    font-size: 14px;
-  }
-  ul.product-payment li {
-    display: inline-block;
-    margin: 6px 8px;
-    list-style: none;
-  }
-  .product-payment {
-    margin-left: 0;
-    text-align: center;
-    width: 100%;
-  }
-  .cart-drawer__footer .v-stack .text-subdued {
-    display: none;
-  }
-  .BarrierNotReached .text-subdued {
-    color: #939393 !important;
-  }
-</style>
-<cart-drawer
-  id="cart-drawer"
-  class="cart-drawer drawer {% if cart.empty? %}drawer--center-body{% endif %} color-scheme color-scheme--{{ section.settings.color_scheme.id }}"
-  initial-focus="false"
-  handle-editor-events
->
+<cart-drawer id="cart-drawer" class="cart-drawer drawer {% if cart.empty? %}drawer--center-body{% endif %} color-scheme color-scheme--{{ section.settings.color_scheme.id }}" initial-focus="false" handle-editor-events>
   <p class="h4" slot="header">{{ 'cart.general.title' | t }}</p>
 
   {%- if cart.empty? -%}
@@ -59,9 +18,9 @@
       assign cross_sell_products_count = 0
 
       for product in section.settings.cross_sell_products
-        assign products_in_cart = cart.items | where: 'product_id', product.id
+        assign items_for_product = cart | line_items_for: product
 
-        if products_in_cart.size == 0 and product.available
+        if items_for_product.size == 0 and product.available
           assign cross_sell_products_count = cross_sell_products_count | plus: 1
         endif
       endfor
@@ -71,10 +30,7 @@
       <div class="cart-drawer__complementary-products complementary-products">
         {%- assign carousel_id = 'complementary-products-carousel-' | append: section.id -%}
 
-        {%- if section.settings.cross_sell_title != blank
-          or section.settings.cross_sell_stack_products == false
-          and cross_sell_products_count > 1
-        -%}
+        {%- if section.settings.cross_sell_title != blank or section.settings.cross_sell_stack_products == false and cross_sell_products_count > 1 -%}
           <div class="complementary-products__header complementary-products__header--align-start">
             <p class="h6">{{ section.settings.cross_sell_title }}</p>
 
@@ -107,17 +63,14 @@
             {{- complementary_products -}}
           </div>
         {%- else -%}
-          <scroll-carousel
-            id="{{ carousel_id }}"
-            class="complementary-products__product-list complementary-products__product-list--carousel scroll-area bleed snap-x"
-          >
+          <scroll-carousel id="{{ carousel_id }}" class="complementary-products__product-list complementary-products__product-list--carousel scroll-area bleed snap-x">
             {{- complementary_products -}}
           </scroll-carousel>
         {%- endif -%}
       </div>
     {%- endif -%}
 
-    <form action="{{ routes.cart_url }}" method="POST" class="cart-drawer__footer" slot="footer">      
+    <form action="{{ routes.cart_url }}" method="POST" class="cart-drawer__footer" slot="footer">
       <input type="hidden" name="attributes[products_mobile_grid_mode]" value="">
       <input type="hidden" name="attributes[products_desktop_grid_mode]" value="">
 
@@ -125,28 +78,19 @@
         <div class="v-stack gap-0.5 justify-items-start">
           {%- if section.settings.show_cart_note -%}
             {%- assign cart_note_dialog_id = 'cart-note-' | append: section.id -%}
-            <button class="link-faded-reverse" aria-controls="{{ cart_note_dialog_id }}">
-              {{ 'cart.general.add_order_note' | t }}
-            </button>
+            <button class="link-faded-reverse" aria-controls="{{ cart_note_dialog_id }}">{{ 'cart.general.add_order_note' | t }}</button>
 
             <cart-note-dialog id="{{ cart_note_dialog_id }}" class="cart-drawer__order-note">
               <div class="form">
                 <cart-note class="form-control">
                   {%- assign order_note = 'cart.general.order_note' | t -%}
                   {%- assign placeholder = 'cart.general.note_placeholder' | t -%}
-                  {%- render 'input',
-                    name: 'note',
-                    multiline: 3,
-                    label: order_note,
-                    value: cart.note,
-                    placeholder: placeholder,
-                    show_label_as_block: true
-                  -%}
+                  {%- render 'input', name: 'note', multiline: 3, label: order_note, value: cart.note, placeholder: placeholder, show_label_as_block: true -%}
                 </cart-note>
 
-                <button type="button" class="button" is="dialog-close-button">
-                  {{ 'cart.general.save_note' | t }}
-                </button>
+                <dialog-close-button class="contents">
+                  <button type="button" class="button">{{ 'cart.general.save_note' | t }}</button>
+                </dialog-close-button>
               </div>
             </cart-note-dialog>
           {%- endif -%}
@@ -159,76 +103,12 @@
 
       {% for discount_application in cart.cart_level_discount_applications %}
         <div class="h-stack justify-start gap-4">
-          <span class="discount-badge text-xs">
-            {%- render 'icon' with 'discount', width: 12 -%}
-            {{- discount_application.title -}}
-          </span>
+          <span class="discount-badge text-xs">{%- render 'icon' with 'discount', width: 12 -%} {{- discount_application.title -}}</span>
           <span class="text-subdued">-{{ discount_application.total_allocated_amount | money }}</span>
         </div>
       {% endfor %}
 
-
-      {% capture checkmark_icon %}
-      <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" fill="#caca94" height="20px" width="20px" version="1.1" id="Capa_1" viewBox="0 0 487.9 487.9" xml:space="preserve">
-        <g>
-          <g>
-            <path d="M470.491,284.1l-1.3-2c-8.3-12.7-16.8-25.9-25.4-38.8c7.4-11.2,14.8-22.6,21.9-33.6l4.1-6.4c7.5-11.7,9.6-24.3,5.8-35.6    c-3.8-11.3-13.1-20.2-26.1-25c-8.1-3-16.4-6.1-24.3-9.1c-6.5-2.5-13.2-5-19.8-7.5c-0.5-10.3-1-20.6-1.6-30.6c-0.3-6-0.7-12-1-18    c-1.2-22.5-17-38.3-38.5-38.3c-3.9,0-7.9,0.5-11.9,1.6l-3.5,0.9c-14.3,3.8-29,7.7-43.5,11.9c-6.5-8.1-13.1-16.2-19.5-24.1    c-3.7-4.5-7.3-9-11-13.5c-8.4-10.3-19.5-16-31.3-16s-23,5.7-31.4,16.1l-4.8,5.9c-8.4,10.4-17.2,21.2-25.6,32    c-11.5-3.2-23-6.3-32.5-8.8c-3.5-0.9-6.9-1.8-9.9-2.6c-0.1,0-0.2-0.1-0.4-0.1c-5.4-1.3-10.5-1.9-15.3-1.9    c-22.5,0-37.5,14.1-39.2,36.8c-1.3,17.9-2,35.4-2.5,49.4c-15.9,6-31.3,11.9-45.9,17.7c-12.1,4.8-20.7,13.5-24.2,24.6    c-3.6,11.1-1.6,23.3,5.4,34.3c8.5,13.2,17.6,27.1,26.8,41c-9.5,14.4-18.6,28.5-27.2,42.2c-6.5,10.3-8.2,22.5-4.6,33.3    c3.6,10.9,12.3,19.7,23.8,24.2l4.3,1.7c13.8,5.3,28,10.8,42.2,16.1c0.3,4.8,0.6,9.6,0.9,14.3c0.8,10.9,1.5,21.2,1.4,31.6    c-0.1,11.1,4.2,21.9,11.8,29.5c7.3,7.4,17.1,11.4,27.6,11.4c4.5,0,9-0.7,13.5-2.1c9.8-3.1,20.1-5.8,30.1-8.4    c4.8-1.3,9.8-2.6,14.8-3.9c10.3,12.9,20.7,25.6,30.5,37.6c8.5,10.3,19.6,16,31.3,16c11.8,0,22.9-5.7,31.3-16.1    c11.3-13.9,20.9-25.8,30.3-37.8c12.3,3.4,24.8,6.7,36.9,9.9l10.3,2.7c3.9,1,7.8,1.5,11.6,1.5l0,0c21.2,0,37.5-15.9,38.6-37.9    c0.3-5.5,0.6-11,0.9-16.6c0.6-10.7,1.2-21.7,1.6-32.6c14.1-5.3,28.2-10.8,42-16.2l3.3-1.3c12.3-4.8,21.1-13.6,24.7-24.8    C479.591,307.3,477.691,295.1,470.491,284.1z M450.291,310.2c-1.1,3.4-4.2,6.2-8.8,8l-3.3,1.3c-14.7,5.7-29.9,11.6-44.9,17.3    c-9,3.4-13.8,9.8-14.1,19.1c-0.4,12-1.1,24.2-1.8,36.1c-0.3,5.6-0.6,11.1-0.9,16.7c-0.4,7.7-4.7,12.3-11.6,12.3l0,0    c-1.5,0-3-0.2-4.6-0.6l-10.3-2.7c-13.4-3.5-27.2-7.2-40.8-11c-2.1-0.6-4.1-0.9-6-0.9c-6.1,0-11.3,2.7-15.6,8    c-10.2,12.9-20.5,25.7-32.7,40.8c-3.2,4-6.9,6.1-10.3,6.1c-3.5,0-7.2-2.2-10.5-6.2c-10.6-12.9-21.9-26.7-32.9-40.6    c-5.2-6.5-11.3-7.9-15.4-7.9c-2,0-4,0.3-6.2,0.9c-6.1,1.7-12.4,3.4-18.5,5c-10.3,2.7-20.9,5.5-31.3,8.8    c-5.7,1.8-10.5,0.9-13.9-2.5c-2.6-2.6-4-6.3-4-10.3c0.1-11.4-0.7-22.7-1.4-33.7c-0.4-5.8-0.8-11.8-1.1-17.6    c-0.5-11.6-7.7-16.6-13.7-18.8c-15.2-5.6-30.6-11.5-45.6-17.3l-4.3-1.7c-4-1.5-6.8-4.2-7.9-7.5c-1.1-3.2-0.4-6.9,1.8-10.4    c9.1-14.4,18.8-29.5,28.9-44.7c5.2-7.8,5.2-16,0-23.8c-9.8-14.6-19.6-29.6-28.6-43.7c-2.6-4.1-3.5-8.1-2.4-11.4c1-3.2,4-6,8.4-7.7    c15.6-6.2,32.2-12.5,49.3-19c8.5-3.2,13.2-9.7,13.5-18.9c0.5-14.3,1.2-33.3,2.6-52.5c0.6-8.4,4-11.7,12.2-11.7    c2.6,0,5.6,0.4,8.9,1.2c3,0.8,6.3,1.7,9.8,2.6c10.6,2.8,22.6,6,34.7,9.5c2.6,0.7,4.9,1.1,7.2,1.1c6.7,0,12.4-3,17-8.9    c8.8-11.4,18.1-22.8,27-33.9l4.8-5.9c3.2-3.9,6.9-6.1,10.4-6.1s7.2,2.1,10.3,6c3.7,4.5,7.3,9,11,13.5c7.1,8.7,14.5,17.8,21.6,26.7    c4.4,5.5,9.8,8.3,16,8.3c2.1,0,4.3-0.3,6.6-1c15.5-4.5,31.4-8.7,46.8-12.8l3.5-0.9c1.7-0.5,3.4-0.7,4.9-0.7    c9.9,0,11.4,8.9,11.6,12.7c0.3,6,0.6,12,1,18.1c0.6,11.2,1.3,22.8,1.8,34.2c0.4,9.1,5.2,15.8,13.6,18.9c7.8,2.9,15.7,5.9,23.4,8.8    c8,3,16.3,6.2,24.6,9.2c5.2,1.9,8.7,4.9,9.9,8.3c1.1,3.4,0.1,7.8-2.9,12.4l-4.1,6.4c-7.7,12-15.7,24.4-23.7,36.4    c-6.6,9.9-3.7,18.4,0,23.8c9.3,13.7,18.4,27.9,27.3,41.6l1.3,2.1C450.491,302.8,451.391,306.9,450.291,310.2z"/>
-            <path d="M297.091,190.2l-78.6,78.6l-27.8-27.8c-5.3-5.3-13.8-5.3-19.1,0c-5.3,5.3-5.3,13.8,0,19.1l37.3,37.3    c0.3,0.3,0.7,0.6,1,0.9c2.5,2,5.5,3,8.5,3c3.5,0,6.9-1.3,9.5-4l88.2-88.2c5.3-5.3,5.3-13.8,0-19.1    C310.891,184.9,302.391,184.9,297.091,190.2z"/>
-          </g>
-        </g>
-        </svg>
-      {% endcapture %}
-
-
-      {% assign shipping_limit = settings.cart_free_shipping_threshold | times: 100 %}
-      {% assign shipping_price = settings.shipping_price | times: 1 %}
-      {% if cart.total_price > shipping_limit %}
-          {% assign free_shipping = true %}
-        {% else %}
-        {% assign free_shipping = false %}
-      {% endif %}
-
-
-
-      {% capture tooltip_shipping %}
-        {% if settings.tooltip_shipping != blank %}
-          <div class="tooltip text-xs">
-          {%- render 'icon' with 'picto-info', width: '1rem' -%}
-          <span class="tooltiptext">{{ settings.tooltip_shipping }}</span>
-        </div>
-        {% endif %}
-      {% endcapture %}
-
-      {% capture tooltip_returns %}
-      {% if settings.tooltip_returns != blank %}
-        <div class="tooltip text-xs">
-        {%- render 'icon' with 'picto-info', width: '1rem' -%}
-        <span class="tooltiptext">{{ settings.tooltip_returns }}</span>
-      </div>
-      {% endif %}
-    {% endcapture %}
-
-      <div class="v-stack gap-1">
-        <div class="h-stack justify-between">
-          <div class="">Zwischensumme</div>
-          <div>{{ cart.total_price | money }}</div>
-        </div>
-
-        <div class="h-stack justify-between">
-          <div class="h-stack gap-1">
-            Versandkosten DE
-            {% if tooltip_shipping != blank %}
-              {{ tooltip_shipping }}
-            {% endif %}
-          </div>
-          <div class="h-stack gap-1">{% if free_shipping %}<span class="neutral">Kostenlos</span> {{ checkmark_icon }}{% else %}<span class="">{{ shipping_price | money }}</span>{% endif %}
-        </div>
-        </div>
-
-      </div>
-
       <div class="button-group">
-
         {%- if section.settings.show_view_cart_button or section.settings.show_checkout_button == false -%}
           {%- assign view_cart = 'cart.general.view_cart' | t -%}
           {%- render 'button', href: routes.cart_url, content: view_cart, stretch: true -%}
@@ -245,78 +125,6 @@
 
           {%- render 'button', type: 'submit', content: checkout_button, name: 'checkout', stretch: true -%}
         {%- endif -%}
-
-        <ul class="product-payment">
-          <li class="HorizontalList__Item">
-            <svg
-              viewBox="0 0 38 24"
-              xmlns="http://www.w3.org/2000/svg"
-              width="38"
-              height="24"
-              role="img"
-              aria-labelledby="pi-paypal"
-            >
-              <title id="pi-paypal">PayPal</title><path opacity=".07" d="M35 0H3C1.3 0 0 1.3 0 3v18c0 1.7 1.4 3 3 3h32c1.7 0 3-1.3 3-3V3c0-1.7-1.4-3-3-3z"></path><path fill="#fff" d="M35 1c1.1 0 2 .9 2 2v18c0 1.1-.9 2-2 2H3c-1.1 0-2-.9-2-2V3c0-1.1.9-2 2-2h32"></path><path fill="#003087" d="M23.9 8.3c.2-1 0-1.7-.6-2.3-.6-.7-1.7-1-3.1-1h-4.1c-.3 0-.5.2-.6.5L14 15.6c0 .2.1.4.3.4H17l.4-3.4 1.8-2.2 4.7-2.1z"></path><path fill="#3086C8" d="M23.9 8.3l-.2.2c-.5 2.8-2.2 3.8-4.6 3.8H18c-.3 0-.5.2-.6.5l-.6 3.9-.2 1c0 .2.1.4.3.4H19c.3 0 .5-.2.5-.4v-.1l.4-2.4v-.1c0-.2.3-.4.5-.4h.3c2.1 0 3.7-.8 4.1-3.2.2-1 .1-1.8-.4-2.4-.1-.5-.3-.7-.5-.8z"></path><path fill="#012169" d="M23.3 8.1c-.1-.1-.2-.1-.3-.1-.1 0-.2 0-.3-.1-.3-.1-.7-.1-1.1-.1h-3c-.1 0-.2 0-.2.1-.2.1-.3.2-.3.4l-.7 4.4v.1c0-.3.3-.5.6-.5h1.3c2.5 0 4.1-1 4.6-3.8v-.2c-.1-.1-.3-.2-.5-.2h-.1z"></path>
-            </svg>
-          </li>
-          <li class="HorizontalList__Item">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              role="img"
-              width="38"
-              height="24"
-              viewBox="0 0 38 24"
-              aria-labelledby="pi-klarna"
-            >
-              <title id="pi-klarna">Klarna</title><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><path d="M35 0H3C1.3 0 0 1.3 0 3v18c0 1.7 1.4 3 3 3h32c1.7 0 3-1.3 3-3V3c0-1.7-1.4-3-3-3z" fill="#FFB3C7"></path><path d="M35 1c1.1 0 2 .9 2 2v18c0 1.1-.9 2-2 2H3c-1.1 0-2-.9-2-2V3c0-1.1.9-2 2-2h32" fill="#FFB3C7"></path><path d="M34.117 13.184c-.487 0-.882.4-.882.892 0 .493.395.893.882.893.488 0 .883-.4.883-.893a.888.888 0 00-.883-.892zm-2.903-.69c0-.676-.57-1.223-1.274-1.223-.704 0-1.274.547-1.274 1.222 0 .675.57 1.223 1.274 1.223.704 0 1.274-.548 1.274-1.223zm.005-2.376h1.406v4.75h-1.406v-.303a2.446 2.446 0 01-1.394.435c-1.369 0-2.478-1.122-2.478-2.507 0-1.384 1.11-2.506 2.478-2.506.517 0 .996.16 1.394.435v-.304zm-11.253.619v-.619h-1.44v4.75h1.443v-2.217c0-.749.802-1.15 1.359-1.15h.016v-1.382c-.57 0-1.096.247-1.378.618zm-3.586 1.756c0-.675-.57-1.222-1.274-1.222-.703 0-1.274.547-1.274 1.222 0 .675.57 1.223 1.274 1.223.704 0 1.274-.548 1.274-1.223zm.005-2.375h1.406v4.75h-1.406v-.303A2.446 2.446 0 0114.99 15c-1.368 0-2.478-1.122-2.478-2.507 0-1.384 1.11-2.506 2.478-2.506.517 0 .997.16 1.394.435v-.304zm8.463-.128c-.561 0-1.093.177-1.448.663v-.535H22v4.75h1.417v-2.496c0-.722.479-1.076 1.055-1.076.618 0 .973.374.973 1.066v2.507h1.405v-3.021c0-1.106-.87-1.858-2.002-1.858zM10.465 14.87h1.472V8h-1.472v6.868zM4 14.87h1.558V8H4v6.87zM9.45 8a5.497 5.497 0 01-1.593 3.9l2.154 2.97H8.086l-2.341-3.228.604-.458A3.96 3.96 0 007.926 8H9.45z" fill="#0A0B09" fill-rule="nonzero"></path></g>
-            </svg>
-          </li>
-          <li class="HorizontalList__Item">
-            <svg
-              viewBox="0 0 38 24"
-              xmlns="http://www.w3.org/2000/svg"
-              role="img"
-              width="38"
-              height="24"
-              aria-labelledby="pi-visa"
-            >
-              <title id="pi-visa">Visa</title><path opacity=".07" d="M35 0H3C1.3 0 0 1.3 0 3v18c0 1.7 1.4 3 3 3h32c1.7 0 3-1.3 3-3V3c0-1.7-1.4-3-3-3z"></path><path fill="#fff" d="M35 1c1.1 0 2 .9 2 2v18c0 1.1-.9 2-2 2H3c-1.1 0-2-.9-2-2V3c0-1.1.9-2 2-2h32"></path><path d="M28.3 10.1H28c-.4 1-.7 1.5-1 3h1.9c-.3-1.5-.3-2.2-.6-3zm2.9 5.9h-1.7c-.1 0-.1 0-.2-.1l-.2-.9-.1-.2h-2.4c-.1 0-.2 0-.2.2l-.3.9c0 .1-.1.1-.1.1h-2.1l.2-.5L27 8.7c0-.5.3-.7.8-.7h1.5c.1 0 .2 0 .2.2l1.4 6.5c.1.4.2.7.2 1.1.1.1.1.1.1.2zm-13.4-.3l.4-1.8c.1 0 .2.1.2.1.7.3 1.4.5 2.1.4.2 0 .5-.1.7-.2.5-.2.5-.7.1-1.1-.2-.2-.5-.3-.8-.5-.4-.2-.8-.4-1.1-.7-1.2-1-.8-2.4-.1-3.1.6-.4.9-.8 1.7-.8 1.2 0 2.5 0 3.1.2h.1c-.1.6-.2 1.1-.4 1.7-.5-.2-1-.4-1.5-.4-.3 0-.6 0-.9.1-.2 0-.3.1-.4.2-.2.2-.2.5 0 .7l.5.4c.4.2.8.4 1.1.6.5.3 1 .8 1.1 1.4.2.9-.1 1.7-.9 2.3-.5.4-.7.6-1.4.6-1.4 0-2.5.1-3.4-.2-.1.2-.1.2-.2.1zm-3.5.3c.1-.7.1-.7.2-1 .5-2.2 1-4.5 1.4-6.7.1-.2.1-.3.3-.3H18c-.2 1.2-.4 2.1-.7 3.2-.3 1.5-.6 3-1 4.5 0 .2-.1.2-.3.2M5 8.2c0-.1.2-.2.3-.2h3.4c.5 0 .9.3 1 .8l.9 4.4c0 .1 0 .1.1.2 0-.1.1-.1.1-.1l2.1-5.1c-.1-.1 0-.2.1-.2h2.1c0 .1 0 .1-.1.2l-3.1 7.3c-.1.2-.1.3-.2.4-.1.1-.3 0-.5 0H9.7c-.1 0-.2 0-.2-.2L7.9 9.5c-.2-.2-.5-.5-.9-.6-.6-.3-1.7-.5-1.9-.5L5 8.2z" fill="#142688"></path>
-            </svg>
-          </li>
-          <li class="HorizontalList__Item">
-            <svg
-              viewBox="0 0 38 24"
-              xmlns="http://www.w3.org/2000/svg"
-              role="img"
-              width="38"
-              height="24"
-              aria-labelledby="pi-master"
-            >
-              <title id="pi-master">Mastercard</title><path opacity=".07" d="M35 0H3C1.3 0 0 1.3 0 3v18c0 1.7 1.4 3 3 3h32c1.7 0 3-1.3 3-3V3c0-1.7-1.4-3-3-3z"></path><path fill="#fff" d="M35 1c1.1 0 2 .9 2 2v18c0 1.1-.9 2-2 2H3c-1.1 0-2-.9-2-2V3c0-1.1.9-2 2-2h32"></path><circle fill="#EB001B" cx="15" cy="12" r="7"></circle><circle fill="#F79E1B" cx="23" cy="12" r="7"></circle><path fill="#FF5F00" d="M22 12c0-2.4-1.2-4.5-3-5.7-1.8 1.3-3 3.4-3 5.7s1.2 4.5 3 5.7c1.8-1.2 3-3.3 3-5.7z"></path>
-            </svg>
-          </li>
-          <li class="HorizontalList__Item">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              role="img"
-              viewBox="0 0 38 24"
-              width="38"
-              height="24"
-              aria-labelledby="pi-amazon"
-            >
-              <title id="pi-amazon">Amazon</title><path d="M35 0H3C1.3 0 0 1.3 0 3v18c0 1.7 1.4 3 3 3h32c1.7 0 3-1.3 3-3V3c0-1.7-1.4-3-3-3z" fill="#000" fill-rule="nonzero" opacity=".07"></path><path d="M35 1c1.1 0 2 .9 2 2v18c0 1.1-.9 2-2 2H3c-1.1 0-2-.9-2-2V3c0-1.1.9-2 2-2h32" fill="#FFF" fill-rule="nonzero"></path><path d="M25.26 16.23c-1.697 1.48-4.157 2.27-6.275 2.27-2.97 0-5.644-1.3-7.666-3.463-.16-.17-.018-.402.173-.27 2.183 1.504 4.882 2.408 7.67 2.408 1.88 0 3.95-.46 5.85-1.416.288-.145.53.222.248.47v.001zm.706-.957c-.216-.328-1.434-.155-1.98-.078-.167.024-.193-.148-.043-.27.97-.81 2.562-.576 2.748-.305.187.272-.047 2.16-.96 3.063-.14.138-.272.064-.21-.12.205-.604.664-1.96.446-2.29h-.001z" fill="#F90" fill-rule="nonzero"></path><path d="M21.814 15.291c-.574-.498-.676-.73-.993-1.205-.947 1.012-1.618 1.315-2.85 1.315-1.453 0-2.587-.938-2.587-2.818 0-1.467.762-2.467 1.844-2.955.94-.433 2.25-.51 3.25-.628v-.235c0-.43.033-.94-.208-1.31-.212-.333-.616-.47-.97-.47-.66 0-1.25.353-1.392 1.085-.03.163-.144.323-.3.33l-1.677-.187c-.14-.033-.296-.153-.257-.38.386-2.125 2.223-2.766 3.867-2.766.84 0 1.94.234 2.604.9.842.82.762 1.918.762 3.11v2.818c0 .847.335 1.22.65 1.676.113.164.138.36-.003.482-.353.308-.98.88-1.326 1.2a.367.367 0 0 1-.414.038zm-1.659-2.533c.34-.626.323-1.214.323-1.918v-.392c-1.25 0-2.57.28-2.57 1.82 0 .782.386 1.31 1.05 1.31.487 0 .922-.312 1.197-.82z" fill="#221F1F"></path>
-            </svg>
-          </li>
-        </ul>
-
-        <div class="h-stack gap-2">
-        
-          {%- render 'icon' with 'picto-lock', width: '1rem' -%}
-
-          <div>Sichere Zahlung mit SSL-Verschlüsselung</div>
-
-
-        </div>
       </div>
     </form>
   {%- endif -%}
@@ -387,13 +195,15 @@
       "type": "inline_richtext",
       "id": "cross_sell_title",
       "label": "t:sections.cart_drawer.cross_sell_heading",
-      "default": "Complete with"
+      "default": "Complete with",
+      "visible_if": "{{ section.settings.cross_sell_products != blank }}"
     },
     {
       "type": "checkbox",
       "id": "cross_sell_stack_products",
       "label": "t:sections.cart_drawer.cross_sell_stack_products",
-      "default": false
+      "default": false,
+      "visible_if": "{{ section.settings.cross_sell_products != blank }}"
     }
   ]
 }

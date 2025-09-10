@@ -1,0 +1,303 @@
+{%- assign ss = section.settings -%}
+{%- assign si = section.id -%}
+
+<div class="background-{{ si }}"></div>
+<div class="content-wrapper-{{ si }}">
+  <div class="categories-{{ si }}">
+    {%- for block in section.blocks -%}
+      {%- assign bi = block.id -%}
+      {%- assign bs = block.settings -%}
+
+      <div class="categorie-container-{{ bi }} categorie-containers-{{ si }}" onclick="toggleBenefit('{{ bi }}')">
+        <h6 class="block-name-{{ bi }}">{{ bs.name }}</h6>
+      </div>
+    {%- endfor -%}
+  </div>
+
+  <div class="block-content-{{ si }}">
+    {%- for block in section.blocks -%}
+      {%- assign bi = block.id -%}
+      {%- assign bs = block.settings -%}
+
+      <div class="block-{{ bi }} all-blocks-{{ si }}">
+        {%- if bs.heading != blank -%}
+          <h7 class="block-heading-{{ bi }}">{{ bs.heading }}</h7>
+        {%- endif -%}
+
+        {%- if bs.textarea != blank -%}
+          <p>{{ bs.textarea }}</p>
+        {%- endif -%}
+
+        {%- if bs.benefit_list != blank -%}
+          <ul class="benefit-list-{{ bi }}">
+            {%- assign benefits = bs.benefit_list | split: ';' -%}
+            {%- for benefit in benefits -%}
+              <li>{{ benefit }}</li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+
+        {%- if bs.image != blank -%}
+          <img
+            class="image-{{ bi }}"
+            src="{{ bs.image | image_url }}"
+            width="{{ bs.image_width }}px"
+            height="auto"
+            loading="lazy"
+          >
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
+
+<style>
+   #shopify-section-{{ si }} {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    padding-bottom: 30px;
+
+    div:empty {
+        display: block !important;
+    }
+   }
+
+   .background-{{ si }} {
+     background-color: {{ ss.bg_color }};
+     position: absolute;
+     margin-top: {{ ss.distance_top }}px;
+     width: 100%;
+     height: -webkit-fill-available;
+   }
+
+  .content-wrapper-{{ si }} {
+    display: flex;
+    flex-direction: column;
+    width: 60%;
+    z-index: 1;
+    background-color: {{ ss.box_bg_color }};
+    border-radius: {{ ss.box_border_radius }}px;
+    box-shadow: 0px 0px 10px 5px rgba(0, 0, 0, 0.2);
+    padding: {{ ss.padding_y }}px {{ ss.padding_x }}px;
+
+    @media (max-width: 1200px) {
+        width: 80%;
+    }
+    @media (max-width: 800px) {
+        width: 90%;
+    }
+
+    p {
+       margin: 0;
+       color: {{ ss.font_color }};
+    }
+  }
+
+  .categories-{{ si }} {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5%;
+    @media (max-width: 768px) {
+        gap: 15px;
+    }
+    @media (max-width: 450px) {
+        justify-content: center;
+    }
+  }
+
+  .block-content-{{ si }} {
+    padding-top: 20px;
+  }
+
+  {%- for block in section.blocks -%}
+    {%- assign bi = block.id -%}
+    {%- assign bs = block.settings -%}
+
+    .categorie-container-{{ bi }} {
+      cursor: pointer;
+    }
+
+    .block-name-{{ bi }} {
+      font-size: 2rem;
+      font-weight: bold;
+      margin: 0;
+      padding: 0 20px 15px 20px;
+      color: {{ ss.font_color }};
+    }
+
+    .block-{{ bi }} {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .image-{{ bi }} {
+        height: auto;
+        width: {{ bs.image_width }}px;
+        @media (max-width: 800px) {
+            width: 100%;
+        }
+    }
+
+    .block-heading-{{ bi }} {
+        color: {{ ss.font_color }};
+        font-size: 2.5rem;
+        font-weight: bold;
+    }
+
+    .benefit-list-{{ bi }} {
+        color: {{ ss.font_color }};
+        margin: 0;
+    }
+  {%- endfor -%}
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const firstId = '{{ section.blocks.first.id }}';
+    toggleBenefit(firstId);
+  });
+
+  function toggleBenefit(benefitId) {
+    const categories = document.querySelectorAll('.categorie-containers-{{ si }}');
+    const selectedCategory = document.querySelector(`.categorie-container-${benefitId}`);
+    const blocks = document.querySelectorAll('.all-blocks-{{ si }}');
+    const selectedBlock = document.querySelector(`.block-${benefitId}`);
+
+    categories.forEach((category) => {
+      category.style.borderBottom = 'none';
+    });
+
+    blocks.forEach((block) => {
+      block.style.display = 'none';
+    });
+
+    selectedCategory.style.borderBottom = '.4rem solid black';
+    selectedBlock.style.display = 'flex';
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Floow About Us",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Color"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "color",
+      "id": "box_bg_color",
+      "label": "Box Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "font_color",
+      "label": "Font Color",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "Range"
+    },
+    {
+      "type": "range",
+      "id": "box_border_radius",
+      "label": "Box Border Radius",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "distance_top",
+      "label": "Distance Top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "padding_x",
+      "label": "Padding X",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "padding_y",
+      "label": "Padding Y",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 30
+    }
+  ],
+  "blocks": [
+    {
+      "type": "categorie",
+      "name": "Categorie",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Description"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading"
+        },
+        {
+          "type": "textarea",
+          "id": "textarea",
+          "label": "Text"
+        },
+        {
+          "type": "text",
+          "id": "benefit_list",
+          "label": "Benefit List",
+          "info": "seperate each benefit with a semicolon"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "range",
+          "id": "image_width",
+          "label": "Image Width",
+          "min": 0,
+          "max": 800,
+          "step": 8,
+          "unit": "px",
+          "default": 200
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Floow About Us"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,730 @@
+{% assign ss = section.settings %}
+{% assign si = section.id %}
+{% assign icons = section.blocks | where: 'type', 'icon' %}
+{% assign brands = section.blocks | where: 'type', 'brand' %}
+
+<div class="content-wrapper-{{ si }}">
+  <div class="icon-underlay-{{ si }}">
+    {% for block in icons %}
+      {% assign bs = block.settings %}
+      {% assign bi = block.id %}
+      <img
+        class="icon-{{ si }} icon-{{ bi }}"
+        src="{{ bs.icon | image_url: width: 200 }}"
+        loading="lazy"
+        {{ block.shopify_attributes }}
+      >
+    {% endfor %}
+  </div>
+  <div class="content-{{ si }}">
+    {% unless ss.heading == blank %}
+      <{{ ss.heading_type }} class="heading-{{ si }} {% unless ss.heading_type == 'div' %}{{ ss.heading_type }}{% endunless %}">{{ ss.heading }}</{{ ss.heading_type }}>
+    {% endunless %}
+    <div class="heading-text-{{ si }}">{{ ss.heading_text }}</div>
+    <div class="grid-{{ si }}">
+      {% for block in brands %}
+        {% assign bs = block.settings %}
+        {% assign bi = block.id %}
+        {% if bs.image %}
+          <div class="block-{{ si }}" {{ block.shopify_attributes }}>
+            <div class="image-container-{{ si }}">
+              <img class="image-{{ si }} image-desktop-{{ si }}" src="{{ bs.image | image_url: width: 600 }}" loading="lazy">
+              <img class="image-{{ si }} image-mobile-{{ si }}" src="{{ bs.image_mobile | image_url: width: 600 }}" loading="lazy">
+              {% if bs.logo != blank %}
+                <div class="logo-container-{{ si }}">
+                  <img class="logo-{{ si }}" src="{{ bs.logo | image_url: width: 200 }}" loading="lazy">
+                </div>
+              {% endif %}
+            </div>
+            <div class="plus-{{ si }}" onclick="triggerBrandInfo()">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                <title>add_line</title><g id="add_line" fill='none'><path d='M24 0v24H0V0zM12.593 23.258l-.011.002-.071.035-.02.004-.014-.004-.071-.035c-.01-.004-.019-.001-.024.005l-.004.01-.017.428.005.02.01.013.104.074.015.004.012-.004.104-.074.012-.016.004-.017-.017-.427c-.002-.01-.009-.017-.017-.018m.265-.113-.013.002-.185.093-.01.01-.003.011.018.43.005.012.008.007.201.093c.012.004.023 0 .029-.008l.004-.014-.034-.614c-.003-.012-.01-.02-.02-.022m-.715.002a.023.023 0 0 0-.027.006l-.006.014-.034.614c0 .012.007.02.017.024l.015-.002.201-.093.01-.008.004-.011.017-.43-.003-.012-.01-.01z'/><path fill='{{ ss.color_plus }}' d='M11 20a1 1 0 1 0 2 0v-7h7a1 1 0 1 0 0-2h-7V4a1 1 0 1 0-2 0v7H4a1 1 0 1 0 0 2h7z'/></g>
+              </svg>
+            </div>
+            <div class="text-area-{{ si }}">
+              <h3 class="small-heading-{{ si }} h3">{{ bs.heading }}</h3>
+              <div class="text-{{ si }}">{{ bs.text }}</div>
+            </div>
+            <div class="additional-text-area-{{ si }}">
+        {% if bs.video_shopify != blank %}
+          <video class="video-{{ si }}" style="height: {{ bs.video_height }}px" src="{{ bs.video_shopify.sources[1].url }}" autoplay loop muted></video>
+        {% elsif bs.video_youtube != blank %}
+           <iframe
+      class="video-{{ si }}"
+
+      style="height: {{ bs.video_height }}px"
+      src="https://www.youtube.com/embed/{{ bs.video_youtube | split: 'v=' | last }}?autoplay=1&mute=1&loop=1&playlist={{ bs.video_youtube | split: 'v=' | last }}"
+      title="YouTube video player"
+      frameborder="0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen>
+    </iframe>
+        {% endif %}
+              <div class="additional-text-{{ si }}">{{ bs.additional_text }}</div>
+            </div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<script>
+  function triggerBrandInfo() {
+    const block = event.target.closest(".block-{{ si }}");
+    block.querySelectorAll(".plus-{{ si }}, .additional-text-area-{{ si }}").forEach((selector) => {
+      selector.classList.toggle("active-{{ si }}");
+    })
+  }
+</script>
+
+<style>
+  .grid-{{ si }} {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+
+    @media(max-width: 800px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .block-{{ si }} {
+    position: relative;
+    overflow: hidden;
+    border-radius: {{ ss.radius_block }}px;
+    {% if ss.color_text contains '#' %}
+    color: {{ ss.color_text }} !important;
+    {% endif %}
+    width: 100%;
+    height: fit-content;
+    {% if ss.border_block contains '#' %}
+      border: 1px solid {{ ss.border_block }};
+    {% endif %}
+  }
+
+  .plus-{{ si }} {
+    width: 32px;
+    aspect-ratio: 1 / 1;
+    display: grid;
+    place-items: center;
+    background: {{ ss.background_plus }};
+    border-radius: 8px;
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 1;
+    cursor: pointer;
+
+    &.active-{{ si }} {
+      background: {{ ss.background_plus_active }};
+      transition: all 0.3s ease;
+
+      & svg path:is([fill='{{ ss.color_plus }}']) {
+        fill: {{ ss.color_plus_active }} !important;
+      }
+    }
+
+    & svg {
+      width: 16px;
+    }
+  }
+
+  .image-container-{{ si }} {
+    position: relative;
+    height: {{ ss.image_height }}px;
+  }
+
+  .image-{{ si }} {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .image-desktop-{{ si }} {
+    @media(max-width: 800px) {
+      display: none;
+    }
+  }
+
+  .image-mobile-{{ si }} {
+    @media(min-width: 800px) {
+      display: none;
+    }
+  }
+
+  .text-area-{{ si }} {
+    padding: 16px;
+    background: {{ ss.background_text }};
+    {% if ss.color_text contains '#' %}
+      color: {{ ss.color_text }};
+    {% endif %}
+  }
+
+  .small-heading-{{ si }} {
+    padding: 0 !important;
+    margin: 0px !important;
+    line-height: 1.4;
+  }
+
+  .text-{{ si }} {
+
+  }
+
+  .additional-text-area-{{ si }} {
+    position: absolute;
+    transform: translateY(100%);
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    max-height: 100%;
+    overflow: hidden;
+    background: {{ ss.background_additional_text }};
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 16px;
+
+    &.active-{{ si }} {
+       transform: translateY(0%);
+    }
+  }
+
+  .video-{{ si }} {
+    max-width: 100%;
+    margin-right: auto;
+    border-radius: {{ ss.radius_media }}px;
+  }
+
+  .additional-text-{{ si }} {
+   
+  }
+
+
+  .logo-container-{{ si }} {
+    border-radius: 999px;
+    width: 64px;
+    aspect-ratio: 1 / 1;
+    position: absolute;
+    bottom: 16px;
+    right: 16px;
+    {% if ss.background_logo contains '#' %}
+    background: {{ ss.background_logo | color_modify: 'alpha', ss.alpha_logo_opacity }};
+    background-filter: blur(6px);
+    {% endif %}
+    display: grid;
+    place-items: center;
+     padding: 16px;
+  }
+
+  .logo-{{ si }} {
+    {% if ss.background_logo contains '#' %}
+    width: 40px;
+    {% else %}
+    width: 64px;
+    {% endif %}
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+  }
+
+  #shopify-section-{{ si }} {
+    {% if ss.background_section != blank %}
+      background: {{ ss.background_section }};
+    {% endif %}
+    padding: {{ ss.margin_top_bottom_desktop }}px {{ ss.section_margin }}px;
+    @media (max-width: 800px) {
+      padding: {{ ss.margin_top_bottom_mobile }}px {{ ss.section_margin }}px;
+    }
+    overflow: hidden;
+  }
+
+  .heading-{{ si }} {
+    text-align: {{ss.alignment}};
+    padding: 0 !important;
+    font-size: {{ ss.font_size_desktop }}px !important;
+    line-height: 1.4;
+    {% if ss.color_heading contains '#' %}
+    color: {{ ss.color_heading }} !important;
+    {% endif %}
+
+    @media(max-width: 800px) {
+      font-size: {{ ss.font_size_mobile }}px !important;
+    }
+  }
+
+  .content-{{ si }}:has(.heading-text-{{ si }}:empty) .heading-{{ si }} {
+    margin-bottom: 48px !important;
+  }
+
+  .heading-text-{{ si }} {
+    text-align: {{ss.alignment}};
+    margin-top: 8px;
+    margin-bottom: 20px;
+  }
+
+  .heading-text-{{ si }}:empty {
+    display: none;
+  }
+
+  .content-wrapper-{{ si }} {
+    max-width: {{ ss.section_width }}px;
+    margin: auto;
+    position: relative;
+    {% if ss.shadow_content contains '#' %}
+    box-shadow: 0px 0px 15px 0px {{ss.shadow_content | color_modify: 'alpha', ss.alpha_content }};
+            {% endif %}
+  }
+
+  .content-{{ si }} {
+    position: relative;
+    {% if ss.box_layout %}
+        padding: 48px;
+        @media(max-width: 800px) {
+          padding: 24px;
+        }
+        {% if ss.shadow_content contains '#' %}
+          box-shadow: 0px 0px 15px 0px {{ss.shadow_content }};
+        {% endif %}
+        {% if ss.background_content contains '#' %}
+      background: {{ ss.background_content | color_modify: 'alpha', ss.alpha_content_opacity }};
+        backdrop-filter: blur(6px);
+      {% endif %}
+        border-radius: {{ ss.radius_content }}px;
+      {% endif %}
+    z-index: 1;
+  }
+
+   .icon-underlay-{{ si }} {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    width: 100%;
+    height: 100%;
+    border-radius: {{ ss.radius_content }}px;
+  }
+
+  .icon-{{ si }} {
+    position: absolute;
+  }
+
+  {% for block in icons %}
+        {% assign bi = block.id %}
+        {% assign bs = block.settings %}
+
+        .icon-{{ bi }} {
+          top: {{ bs.y_axis }}%;
+          left: {{ bs.x_axis }}%;
+          transform: translate(-50%, -50%);
+          height: {{ bs.image_size }}px;
+        }
+  {% endfor %}
+</style>
+
+{% schema %}
+{
+    "name": "Floow Brand Info",
+  "presets": [
+        {
+            "name": "Floow Brand Info"
+        }
+    ],
+    "settings": [
+       {
+  "type": "inline_richtext",
+  "id": "heading",
+  "default": "Heading",
+  "label": "Heading"
+},
+      {
+  "type": "select",
+  "id": "heading_type",
+  "label": "Heading type",
+  "options": [
+    {
+      "value": "h1",
+      "label": "H1"
+    },
+    {
+      "value": "h2",
+      "label": "H2"
+    },
+    {
+      "value": "h3",
+      "label": "H3"
+    },
+    {
+      "value": "h4",
+      "label": "H4"
+    },
+    {
+      "value": "h5",
+      "label": "H5"
+    },
+    {
+      "value": "h6",
+      "label": "H6"
+    },
+    {
+      "value": "div",
+      "label": "div"
+    }
+  ],
+  "default": "h2"
+},
+      {
+  "type": "inline_richtext",
+  "id": "heading_text",
+  "default": "Heading Text",
+  "label": "Heading text"
+},
+      {
+   "type": "text_alignment",
+   "id": "alignment",
+   "label": "Text alignment",
+   "default": "center"
+},
+      {
+      "type": "header",
+      "content": "Heading font size"
+    },
+      {
+  "type": "range",
+  "id": "font_size_desktop",
+  "min": 12,
+  "max": 64,
+  "step": 2,
+  "unit": "px",
+  "label": "Desktop",
+  "default": 24
+},
+              {
+  "type": "range",
+  "id": "font_size_mobile",
+  "min": 12,
+  "max": 48,
+  "step": 2,
+  "unit": "px",
+  "label": "Mobile",
+  "default": 18
+},
+       {
+      "type": "header",
+      "content": "Content"
+    },
+      {
+  "type": "range",
+  "id": "image_height",
+  "min": 200,
+  "max": 600,
+  "step": 20,
+  "unit": "px",
+  "label": "Image height",
+  "default": 400
+},
+  {
+      "type": "header",
+      "content": "Backgrounds"
+    },
+      {
+      "type": "color_background",
+      "id": "background_section",
+      "label": "Section"
+    },
+    {
+      "type": "color",
+      "id": "background_content",
+      "label": "Content"
+    },
+      {
+      "type": "range",
+      "id": "alpha_content_opacity",
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "label": "Content opacity",
+      "default": 1
+    },
+      {
+      "type": "color",
+      "id": "background_logo",
+      "label": "Logo"
+    },
+      {
+      "type": "range",
+      "id": "alpha_logo_opacity",
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "label": "Logo opacity",
+      "default": 1
+    },
+       {
+      "type": "color",
+      "id": "background_text",
+      "label": "Text"
+    },
+      {
+      "type": "color",
+      "id": "background_additional_text",
+      "label": "Additional text",
+      "default": "#f7f7f7"
+    },
+      {
+      "type": "color",
+      "id": "background_plus",
+      "label": "Plus",
+      "default": "#ffffff"
+    },
+      {
+      "type": "color",
+      "id": "background_plus_active",
+      "label": "Plus active",
+      "default": "#25D366"
+    },
+    {
+      "type": "header",
+      "content": "Font color"
+    },
+      {
+      "type": "color",
+      "id": "color_heading",
+      "label": "Heading"
+    },
+      {
+      "type": "color",
+      "id": "color_text",
+      "label": "Text"
+    },
+      {
+      "type": "color",
+      "id": "color_additional_text",
+      "label": "Additional text"
+    },
+      {
+      "type": "color",
+      "id": "color_plus",
+      "label": "Plus"
+    },
+      {
+      "type": "color",
+      "id": "color_plus_active",
+      "label": "Plus active"
+    },
+      {
+      "type": "header",
+      "content": "Border color"
+    },
+      {
+      "type": "header",
+      "content": "Shadows"
+    },
+    {
+      "type": "color",
+      "id": "shadow_content",
+      "label": "Content"
+    },
+    {
+      "type": "range",
+      "id": "alpha_content",
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "label": "Content shadow opacity",
+      "default": 1
+    },
+      {
+      "type": "header",
+      "content": "Border radius"
+    },
+    {
+      "type": "range",
+      "id": "radius_content",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Content",
+      "default": 16
+    },
+      {
+      "type": "range",
+      "id": "radius_block",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Block",
+      "default": 16
+    },
+      {
+      "type": "range",
+      "id": "radius_media",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Media",
+      "default": 8
+    },
+      {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "checkbox",
+      "id": "box_layout",
+      "label": "Box Layout",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "section_width",
+      "min": 700,
+      "max": 1700,
+      "step": 10,
+      "unit": "px",
+      "label": "Maximum content width",
+      "default": 1000
+    },
+    {
+      "type": "range",
+      "id": "section_margin",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "label": "Left/Right content margin",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "margin_top_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top/Bottom Margin Desktop",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "margin_top_bottom_mobile",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "unit": "px",
+      "label": "Top/Bottom Margin Mobile",
+      "default": 36
+    }
+    ],
+  "blocks": [
+        {
+            "type": "brand",
+            "name": "Brand",
+            "settings": [
+              {
+                "type": "image_picker",
+                "id": "image",
+                "label": "Image"
+              },
+              {
+                "type": "image_picker",
+                "id": "image_mobile",
+                "label": "Mobile image"
+              },
+              {
+                "type": "image_picker",
+                "id": "logo",
+                "label": "Logo"
+              },
+              {
+                "type": "text",
+                "id": "heading",
+                "label": "Heading",
+                "default": "Heading"
+              },
+              {
+                "type": "richtext",
+                "id": "text",
+                "default": "<p>Type your information about the brand here</p>",
+                "label": "Text"
+              },
+              {
+                "type": "richtext",
+                "id": "additional_text",
+                "default": "<p>Type your additional information about the brand here</p>",
+                "label": "Additional Text"
+              },
+              {
+  "type": "video",
+  "id": "video_shopify",
+  "label": "Video from Shopify"
+},
+      {
+  "type": "video_url",
+  "id": "video_youtube",
+  "label": "Video from YouTube",
+  "accept": [
+    "youtube"
+  ]
+},
+              {
+      "type": "range",
+      "id": "video_height",
+      "min": 160,
+      "max": 400,
+      "step": 20,
+      "unit": "px",
+      "label": "Video height",
+      "default": 200
+    }
+            ]
+        },
+        {
+            "type": "icon",
+            "name": "Icon",
+            "settings": [
+                {
+  "type": "image_picker",
+  "id": "icon",
+  "label": "Icon"
+},
+{
+  "type": "range",
+  "id": "image_size",
+  "min": 20,
+  "max": 200,
+  "step": 4,
+  "unit": "px",
+  "label": "Image size",
+  "default": 80
+},
+              {
+  "type": "range",
+  "id": "x_axis",
+  "min": 0,
+  "max": 100,
+  "step": 2,
+  "unit": "%",
+  "label": "X-Axis",
+  "default": 50
+},
+              {
+  "type": "range",
+  "id": "y_axis",
+  "min": 0,
+  "max": 100,
+  "step": 2,
+  "unit": "%",
+  "label": "Y-Axis",
+  "default": 50
+}
+            ]
+        }
+    ]
+}
+{% endschema %}

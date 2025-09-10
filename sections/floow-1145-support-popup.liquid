@@ -1,0 +1,464 @@
+{% liquid
+  assign si = section.id
+  assign ss = section.settings
+%}
+
+<div class="html-{{ si }}">
+  <div
+    class="button-{{ si }} {{ ss.button_selector | replace: '.', ' ' }}"
+    onclick="floowOpenModal(document.querySelector('#floow-support-popup .floow-modal-hidden-content'))"
+  >
+    {{ ss.button_text }}
+    <div class="button-icon-container-{{ si }}">
+      <img class="button-icon-{{ si }}" src="{{ ss.button_icon | image_url: width: 200 }}" loading="lazy">
+    </div>
+  </div>
+  <div class="floow-modal-hidden-content">
+    <div class="modal-{{ si }}">
+      <div class="modal-icon-text-{{ si }}">
+        <img class="modal-icon-{{ si }}" src="{{ ss.popup_icon | image_url: width: 100 }}" loading="lazy">
+        <div class="modal-icon-title-{{ si }}">{{ ss.popup_icon_text }}</div>
+      </div>
+
+      <div class="modal-text-{{ si }}">
+        {{ ss.popup_text }}
+
+        <form
+          id="FloowContactForm-{{ si }}"
+          class="floow-contact-form-{{ si }}"
+          action="{{ routes.contact_url }}"
+          method="post"
+          accept-charset="UTF-8"
+          data-type="contact-form"
+          data-no-cart="true"
+        >
+          <input type="hidden" name="form_type" value="contact">
+          <input type="hidden" name="utf8" value="✓">
+
+          <div class="form-group-{{ si }}">
+            <input
+              type="text"
+              id="floow-name-{{ si }}"
+              name="contact[name]"
+              placeholder="Name"
+              required
+              class="floow-input-{{ si }}"
+            >
+          </div>
+
+          <div class="form-group-{{ si }}">
+            <input
+              type="email"
+              id="floow-email-{{ si }}"
+              name="contact[email]"
+              placeholder="E-Mail"
+              required
+              class="floow-input-{{ si }}"
+            >
+          </div>
+
+          <div class="form-group-{{ si }}">
+            <textarea
+              rows="5"
+              id="floow-message-{{ si }}"
+              name="contact[message]"
+              placeholder="Nachricht"
+              required
+              class="floow-textarea-{{ si }}"
+            ></textarea>
+          </div>
+
+          <button type="submit" class="floow-contact-submit-{{ si }}" data-form-type="contact" data-no-cart="true">
+            Absenden
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const section = document.querySelector('.html-{{ si }}').innerHTML;
+    const block = document.querySelector('#floow-support-popup');
+    if (block) {
+      block.innerHTML = section;
+    }
+
+    // Aggressiv alle Event-Handler blockieren
+    function initializeContactForm() {
+      const contactForm = document.querySelector('#FloowContactForm-{{ si }}');
+      if (contactForm) {
+        // Entferne alle existierenden Event-Listener
+        const newForm = contactForm.cloneNode(true);
+        contactForm.parentNode.replaceChild(newForm, contactForm);
+
+        // Füge nur unseren eigenen Event-Listener hinzu
+        newForm.addEventListener(
+          'submit',
+          function (e) {
+            // Stoppe alle Event-Propagation
+            e.preventDefault();
+            e.stopPropagation();
+            e.stopImmediatePropagation();
+
+            // Button Status ändern
+            const submitButton = this.querySelector('.floow-contact-submit-{{ si }}');
+            if (submitButton && !submitButton.disabled) {
+              submitButton.disabled = true;
+              submitButton.textContent = 'Wird gesendet...';
+
+              // Native Form-Submit ohne Event-Trigger
+              setTimeout(() => {
+                const formData = new FormData(this);
+
+                fetch(this.action, {
+                  method: 'POST',
+                  body: formData,
+                  headers: {
+                    'X-Requested-With': 'XMLHttpRequest',
+                  },
+                })
+                  .then((response) => {
+                    if (response.ok) {
+                      // Erfolg - Seite neu laden oder Success-Message anzeigen
+                      window.location.reload();
+                    } else {
+                      // Fehler behandeln
+                      submitButton.disabled = false;
+                      submitButton.textContent = 'Absenden';
+                      alert('Ein Fehler ist aufgetreten. Bitte versuchen Sie es erneut.');
+                    }
+                  })
+                  .catch((error) => {
+                    submitButton.disabled = false;
+                    submitButton.textContent = 'Absenden';
+                    alert('Ein Fehler ist aufgetreten. Bitte versuchen Sie es erneut.');
+                  });
+              }, 100);
+            }
+
+            return false;
+          },
+          true
+        ); // useCapture = true für höchste Priorität
+
+        // Blockiere auch Click-Events auf dem Submit-Button
+        const submitButton = newForm.querySelector('.floow-contact-submit-{{ si }}');
+        if (submitButton) {
+          submitButton.addEventListener(
+            'click',
+            function (e) {
+              e.stopPropagation();
+              e.stopImmediatePropagation();
+            },
+            true
+          );
+        }
+      }
+    }
+
+    // Initial setup
+    setTimeout(initializeContactForm, 100);
+
+    document.addEventListener('shopify:section:load', function () {
+      const updatedSection = document.querySelector('.html-{{ si }}').innerHTML;
+      if (block && updatedSection) {
+        block.innerHTML = updatedSection;
+        setTimeout(initializeContactForm, 100);
+      }
+    });
+  });
+</script>
+
+<style>
+  #shopify-section-{{ si }} {
+    display: none;
+  }
+
+  .button-{{ si }} {
+    position: relative;
+    width: calc(100% - {{ ss.button_icon_height | divided_by: 2 }}px);
+    margin-left: {{ ss.button_icon_height | divided_by: 2 }}px;
+    border-top-left-radius: 4px;
+    border-bottom-left-radius: 4px;
+    text-align: center;
+
+    @media(max-width: 767px) {
+      width: calc(100% - {{ ss.button_icon_height_mobile | divided_by: 2 }}px);
+      margin-left: {{ ss.button_icon_height_mobile | divided_by: 2 }}px;
+      padding-left: {{ ss.button_icon_height_mobile | divided_by: 2 | plus: 8 }}px;
+    }
+  }
+
+  .button-icon-container-{{ si }} {
+    background: {{ ss.background_button_icon }};
+    border-radius: 999px;
+    position: absolute;
+    height: {{ ss.button_icon_height }}px;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    top: 50%;
+    left: 0;
+    transform: translate(-50%, -50%);
+    outline: 2px solid white;
+    overflow: hidden;
+
+    @media(max-width: 767px) {
+      height: {{ ss.button_icon_height_mobile }}px;
+    }
+  }
+
+  .button-icon-{{ si }} {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .modal-{{ si }} {
+    {% if ss.color_modal contains '#' %}
+      color: {{ ss.color_modal }};
+    {% endif %}
+    {% if ss.background_modal contains '#' %}
+      background: {{ ss.background_modal }};
+    {% endif %}
+    {% if ss.radius_popup %}
+      border-radius: {{ ss.radius_popup }}px;
+    {% endif %}
+    padding: 20px;
+  }
+
+  .modal-icon-text-{{ si }} {
+    display: flex;
+    align-items: end;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .modal-icon-{{ si }} {
+    height: {{ ss.popup_icon_height }}px;
+    aspect-ratio: 1 / 1;
+  }
+
+  .modal-text-{{ si }} a {
+    text-decoration: underline;
+  }
+
+  .floow-contact-form-{{ si }} {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  .form-group-{{ si }} {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .floow-input-{{ si }},
+  .floow-textarea-{{ si }} {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-family: inherit;
+  }
+
+  .floow-input-{{ si }}::placeholder,
+  .floow-textarea-{{ si }}::placeholder {
+    color: #999;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+  }
+
+  .floow-input-{{ si }}:focus::placeholder,
+  .floow-textarea-{{ si }}:focus::placeholder {
+    opacity: 0;
+  }
+
+  .floow-input-{{ si }}:focus,
+  .floow-textarea-{{ si }}:focus {
+    outline: none;
+    border-color: #1C2B39;
+    box-shadow: 0 0 0 2px rgba(28, 43, 57, 0.1);
+  }
+
+  .floow-contact-submit-{{ si }} {
+    background-color: #1C2B39;
+    color: #fff;
+    padding: 14px;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    font-size: 16px;
+    min-height: 48px;
+  }
+
+  .floow-contact-submit-{{ si }}:hover:not(:disabled) {
+    background-color: #2c3d4f;
+  }
+
+  .floow-contact-submit-{{ si }}:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+  }
+
+  .form-success-{{ si }} {
+    color: green;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    padding: 10px;
+    background-color: #f0f9f0;
+    border: 1px solid green;
+    border-radius: 6px;
+  }
+
+  .form-error-{{ si }} {
+    color: #e74c3c;
+    background-color: #fdf2f2;
+    border: 1px solid #e74c3c;
+    border-radius: 6px;
+    padding: 10px;
+    margin-bottom: 16px;
+  }
+
+  /* Responsive */
+  @media (max-width: 767px) {
+    .modal-{{ si }} {
+      padding: 16px;
+    }
+
+    .floow-contact-form-{{ si }} {
+      gap: 12px;
+    }
+
+    .floow-input-{{ si }},
+    .floow-textarea-{{ si }} {
+      padding: 10px;
+      font-size: 16px; /* Verhindert Zoom auf iOS */
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Floow Support Popup",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Button"
+    },
+    {
+      "type": "image_picker",
+      "id": "button_icon",
+      "label": "Button icon"
+    },
+    {
+      "type": "range",
+      "id": "button_icon_height",
+      "min": 20,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Button icon height",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "button_icon_height_mobile",
+      "min": 20,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Button icon height mobile",
+      "default": 40
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Lass Dich jetzt telefonisch beraten"
+    },
+    {
+      "type": "text",
+      "id": "button_selector",
+      "label": "Button selector",
+      "default": ".button"
+    },
+    {
+      "type": "color",
+      "id": "background_button_icon",
+      "label": "Background button icon",
+      "default": "#1C2B39"
+    },
+    {
+      "type": "header",
+      "content": "Popup"
+    },
+    {
+      "type": "image_picker",
+      "id": "popup_icon",
+      "label": "Popup icon"
+    },
+    {
+      "type": "range",
+      "id": "popup_icon_height",
+      "min": 20,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Popup icon height",
+      "default": 60
+    },
+    {
+      "type": "text",
+      "id": "popup_icon_text",
+      "label": "Popup text",
+      "default": "Jetzt anrufen"
+    },
+    {
+      "type": "richtext",
+      "id": "popup_text",
+      "label": "Popup text"
+    },
+    {
+      "type": "range",
+      "id": "radius_popup",
+      "min": 0,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "label": "Border radius popup",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_modal",
+      "label": "Background modal",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "color_modal",
+      "label": "Font color modal",
+      "default": "#333333"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Floow Support Popup"
+    }
+  ]
+}
+{% endschema %}

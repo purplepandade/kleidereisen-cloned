@@ -1,0 +1,212 @@
+{% assign ss = section.settings %}
+{% assign si = section.id %}
+
+<div class="accordion-wrapper-{{ si }}" {{ block.shopify_attributes }}>
+  <div class="dot-{{ si }}">
+    <div class="circle-bright-{{ si }}"></div>
+    <div class="circle-dark-{{ si }}"></div>
+  </div>
+  <div class="accordion-{{ si }}">
+    <div class="accordion-heading-{{ si }}" onclick="triggerAccordion()">
+      <svg
+        class="arrow-down-{{ si }}"
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+      >
+        <title>down_small_fill</title><g id="down_small_fill" fill='none' fill-rule='evenodd'><path  d='M24 0v24H0V0h24ZM12.594 23.258l-.012.002-.071.035-.02.004-.014-.004-.071-.035c-.01-.004-.019-.001-.024.005l-.004.01-.017.428.005.02.01.013.105.074.014.004.012-.004.104-.074.012-.016.004-.017-.017-.427c-.002-.01-.009-.017-.016-.018Zm.264-.113-.013.002-.185.093-.01.01-.003.011.018.43.005.012.008.008.201.092c.012.004.023 0 .029-.008l.004-.014-.034-.614c-.003-.012-.01-.02-.02-.022Zm-.715.002a.023.023 0 0 0-.027.006l-.006.014-.034.614c0 .012.007.02.017.024l.015-.002.201-.092.01-.009.004-.011.017-.43-.003-.012-.01-.01-.184-.092Z'/><path fill='{% if ss.color_fonts contains '#' %}{{ ss.color_fonts }}{% else %}currentColor{% endif %}' d='M12.707 14.536a1 1 0 0 1-1.414 0l-2.829-2.829A1 1 0 0 1 9.172 10h5.656a1 1 0 0 1 .708 1.707l-2.829 2.829Z'/></g>
+      </svg>
+      <span>{{ ss.heading }}:</span>
+      <span class="warning-{{ si }}">{{ ss.warning }}</span>
+    </div>
+    <div class="expander-{{ si }} expanded-{{ si }}">
+      <div class="expander-content-{{ si }}">
+        <div class="text-{{ si  }}">{{ ss.text }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function triggerAccordion() {
+    const accordion = document.querySelector('.accordion-{{ si }}');
+    accordion.querySelector('.expander-{{ si }}').classList.toggle('expanded-{{ si }}');
+    const arrow = accordion.querySelector('.arrow-down-{{ si }}');
+    if (accordion.querySelector('.expander-{{ si }}').classList.contains('expanded-{{ si }}')) {
+      arrow.style.transform = 'translateY(6px) rotate(180deg)';
+    } else {
+      arrow.style.transform = 'rotate(0deg) translateY(6px)';
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    const section = document.querySelector('#shopify-section-{{ si }}').innerHTML;
+    const block = document.querySelector('#floow-sellout-risk');
+    if (block) {
+      block.innerHTML = section;
+    }
+
+    document.addEventListener('shopify:section:load', function () {
+    const updatedSection = document.querySelector('#shopify-section-{{ si }}').innerHTML;
+    if (block && updatedSection) {
+      block.innerHTML = updatedSection;
+    }
+  });
+    
+  });
+</script>
+
+<style>
+
+  #shopify-section-{{ section.id }} {
+    display: none;
+  }
+  .accordion-wrapper-{{ si }} {
+      display: flex;
+      gap: 8px;
+      align-items: baseline;
+  }
+
+  .warning-{{ si }} {
+    color: {{ ss.color_warning }};
+  }
+
+    .dot-{{ si }} {
+        transform: translateY(6px);
+        flex: none;
+        width: 28px;
+        height: 28px;
+        position: relative;
+    }
+
+    .circle-bright-{{ si }} {
+        animation: floow-circle-animation 4s linear infinite;
+        background: {{ ss.color_warning |  color_modify: 'alpha', 0.5 }};
+        height: 28px;
+        width: 28px;
+        border-radius: 999px;
+    }
+
+    .circle-dark-{{ si }} {
+        animation: floow-dark-circle-animation 4s linear infinite;
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          width: 8px;
+          height: 8px;
+          background: {{ ss.color_warning }};
+          border-radius: 999px;
+        }
+
+        @keyframes floow-dark-circle-animation {
+        0% {
+            transform: translate(-50%, -50%) scale(1);
+        }
+        12% {
+            transform: translate(-50%, -50%) scale(1.2);
+        }
+        25% {
+            transform: translate(-50%, -50%) scale(1);
+        }
+    }
+
+    @keyframes floow-circle-animation {
+        0% {
+            scale: 0;
+        }
+        75% {
+            scale: 1;
+        }
+        100% {
+            opacity: 0;
+        }
+    }
+
+      .accordion-{{ si }} {
+        position: relative;
+        padding: 8px 0px;
+      }
+
+      .arrow-down-{{ si }} {
+        align-self: baseline;
+        transition: transform 0.5s, scale 0.3s;
+        transform: translateY(6px) rotate(180deg);
+        position: absolute;
+        right: 0px;
+        top: -4px;
+      }
+
+      .accordion-heading-{{ si }} {
+        font-weight: bold;
+        cursor: pointer;
+        margin-bottom: 4px;
+        position: relative;
+        z-index: 2;
+      }
+
+      .expander-{{ si }} {
+        display: grid;
+        grid-template-rows: 0fr;
+        overflow: hidden;
+        transition: grid-template-rows 0.5s;
+      }
+
+      .expander-content-{{ si }} {
+        min-height: 0;
+        transition: visibility 0.5s, margin-top 0.5s;
+        visibility: hidden;
+        max-width: 400px;
+        font-size: small;
+      }
+
+      .expanded-{{ si }} {
+        grid-template-rows: 1fr;
+      }
+
+      .expander-{{ si }}.expanded-{{ si }} .expander-content-{{ si }} {
+        visibility: visible;
+      }
+</style>
+
+
+{% schema %}
+  {
+    "name": "Floow Sellout Risk",
+    "presets": [
+      {
+        "name": "Floow Sellout Risk"
+      }
+    ],
+    "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading"
+        },
+        {
+          "type": "text",
+          "id": "warning",
+          "label": "Warning"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "color",
+          "id": "color_text",
+          "label": "Text color",
+          "default": "#000000"
+        },
+        {
+          "type": "color",
+          "id": "color_warning",
+          "label": "Warning color",
+          "default": "#8a0303"
+        }
+    ]
+  }
+{% endschema %}

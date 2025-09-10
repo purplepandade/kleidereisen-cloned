@@ -1,0 +1,626 @@
+{% liquid
+assign ss = section.settings
+assign si = section.id
+assign icons = section.blocks | where: 'type', 'icon'
+assign custom_subcollections = section.blocks | where: 'type', 'custom_subcollection'
+
+for link in ss.menu.links
+  if link.current
+    if link.links.size == 0
+    assign subcollections = ss.menu.links | reject: "url", link.url
+    else
+    assign subcollections = link.links
+    endif
+    break
+  endif
+  for childlink in link.links
+    if childlink.current
+      if childlink.links.size == 0
+      assign subcollections = link.links | reject: "url", childlink.url
+      else
+      assign subcollections = childlink.links
+      endif
+      break
+    endif
+    for child_childlink in childlink.links
+      if child_childlink.current
+      assign subcollections = child_childlink.links | reject: "url", child_childlink.url
+      endif
+    endfor
+  endfor
+endfor %}
+
+<div class="content-wrapper-{{ si }}">
+  <div class="icon-underlay-{{ si }}">
+    {% for block in icons %}
+      {% assign bs = block.settings %}
+      {% assign bi = block.id %}
+      <img
+        class="icon-{{ si }} icon-{{ bi }}"
+        src="{{ bs.icon | image_url: width: 200 }}"
+        loading="lazy"
+        {{ block.shopify_attributes }}
+      >
+    {% endfor %}
+  </div>
+  <div class="content-{{ si }}">
+    {% unless ss.heading == blank %}
+      <{{ ss.heading_type }} class="heading-{{ si }} {% unless ss.heading_type == 'div' %}{{ ss.heading_type }}{% endunless %}">
+        {{- ss.heading -}}
+      </{{ ss.heading_type }}>
+    {% endunless %}
+    
+    <div class="subcollections-{{ si }}">
+      {% for sublink in subcollections %}
+        {% assign subcollection = sublink.object %}
+        {% assign title = sublink.title %}
+        {% assign image = subcollection.featured_image %}
+    
+        {% liquid
+          for block in custom_subcollections
+          assign bs = block.settings
+          if bs.title == sublink.title
+            assign title = bs.custom_title | default: sublink.title
+            assign image = bs.custom_image | default: subcollection.featured_image
+            break
+          endif
+        endfor %}
+    
+        {% if ss.mode == 'button' %}
+          <a class="button-{{ si }}" href="{{ sublink.url }}">
+            {{ title }}
+          </a>
+        {% elsif ss.mode == 'banner' %}
+          <a class="banner-{{ si }}" href="{{ sublink.url }}">
+            <img class="banner-image-{{ si }}" src="{{ image | image_url: width: 400 }}" alt="{{ title }}" loading="lazy">
+            <div class="banner-text-{{ si }}">{{ title }}</div>
+          </a>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const content = document.querySelector('.content-{{ si }}');
+    const slider = document.querySelector('.subcollections-{{ si }}');
+    
+
+    // if (content.offsetWidth >= slider.scrollWidth) slider.style.justifyContent = 'center';
+
+    content.addEventListener('wheel', (event) => {
+      if (event.deltaY > 0) {
+        if (slider.scrollLeft + slider.offsetWidth > slider.scrollWidth - 10) return;
+        slider.scrollBy({
+          left: 32,
+        });
+      } else {
+        if (slider.scrollLeft === 0) return;
+        slider.scrollBy({
+          left: -32,
+        });
+      }
+      event.preventDefault();
+    });
+  });
+</script>
+
+<style>
+
+  #shopify-section-{{ si }}:has(.subcollections-{{ si }}:empty)) {
+    display: none;
+  }
+
+  .subcollections-{{ si }} {
+    display: flex;
+    align-items: center;
+    gap: {{ ss.gap }}px;
+    overflow: auto;
+    -ms-overflow-style: none;  
+    scrollbar-width: none;
+  }
+
+  .button-{{ si }} {
+    background: {{ ss.background_button_banner }};
+    {% if ss.color_button_banner contains '#' %}
+      color: {{ ss.color_button_banner }};
+    {% endif %}
+    font-size: small;
+    border-radius: {{ ss.radius_button_banner }}px;
+    text-decoration: none;
+    padding: 8px 16px;
+    white-space: nowrap;
+    transition: text-decoration 0.3s ease;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  .banner-{{ si }} {
+    border-radius: {{ ss.radius_button_banner }}px;
+    text-decoration: none;
+    transition: text-decoration 0.3s ease;
+    display: flex;
+    align-items: center;
+    position: relative;
+    width: {{ ss.banner_width }}px;
+    height: {{ ss.banner_height }}px;
+    overflow: hidden;
+    {% if ss.color_button_banner contains '#' %}
+      color: {{ ss.color_button_banner }};
+    {% endif %}
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  .banner-text-{{ si }} {
+    font-weight: bold;
+    margin-left: 16px;
+    max-width: {{ ss.banner_text_width }}%;
+  }
+
+  .banner-image-{{ si }} {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    z-index: -1;
+  }
+  
+  {% if ss.show_only_in_editor %}
+    #shopify-section-{{ si }} {
+      display: none;
+    }
+    {% if request.design_mode %}
+      #shopify-section-{{ si }} {
+        display: block;
+      }
+    {% endif %}
+  {% endif %}
+  #shopify-section-{{ si }} {
+    {% if ss.background_section != blank %}
+      background: {{ ss.background_section }};
+    {% endif %}
+    padding: {{ ss.margin_top_bottom_desktop }}px {{ ss.section_margin }}px;
+    @media (max-width: 800px) {
+      padding: {{ ss.margin_top_bottom_mobile }}px {{ ss.section_margin }}px;
+    }
+    overflow: hidden;
+  }
+
+  .heading-{{ si }} {
+    text-align: center;
+    padding: 0 !important;
+    margin: 0 !important;
+    margin-bottom: 48px !important;
+    font-size: {{ ss.font_size_desktop }}px !important;
+    line-height: 1.4;
+    {% if ss.color_heading contains '#' %}
+        color: {{ ss.color_heading }} !important;
+    {% endif %}
+
+    @media(max-width: 800px) {
+      font-size: {{ ss.font_size_mobile }}px !important;
+    }
+  }
+
+  .content-wrapper-{{ si }} {
+    {% unless ss.section_width == 1700 %}
+        max-width: {{ ss.section_width }}px;
+    {% endunless %}
+    margin: auto;
+    position: relative;
+    {% if ss.shadow_content contains '#' %}
+        box-shadow: 0px 0px 15px 0px {{ss.shadow_content | color_modify: 'alpha', ss.alpha_content }};
+    {% endif %}
+  }
+
+  .content-{{ si }} {
+    position: relative;
+    {% if ss.box_layout %}
+        padding: 48px;
+        @media(max-width: 800px) {
+          padding: 24px;
+        }
+        {% if ss.shadow_content contains '#' %}
+          box-shadow: 0px 0px 15px 0px {{ ss.shadow_content }};
+        {% endif %}
+        {% if ss.background_content contains '#' %}
+            background: {{ ss.background_content | color_modify: 'alpha', ss.alpha_content_opacity }};
+            backdrop-filter: blur(6px);
+        {% endif %}
+        border-radius: {{ ss.radius_content }}px;
+    {% endif %}
+    z-index: 1;
+  }
+
+   .icon-underlay-{{ si }} {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    width: 100%;
+    height: 100%;
+    border-radius: {{ ss.radius_content }}px;
+  }
+
+  .icon-{{ si }} {
+    position: absolute;
+  }
+
+  {% for block in icons %}
+    {% assign bi = block.id %}
+    {% assign bs = block.settings %}
+
+    .icon-{{ bi }} {
+        top: {{ bs.y_axis }}%;
+        left: {{ bs.x_axis }}%;
+        transform: translate(-50%, -50%);
+        height: {{ bs.image_size }}px;
+    }
+  {% endfor %}
+</style>
+
+{% schema %}
+{
+  "name": "Floow Subcollections",
+  "presets": [
+    {
+      "name": "Floow Subcollections"
+    }
+  ],
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_only_in_editor",
+      "label": "Show Section only in Editor",
+      "info": "If checked, the section is only visible in the editor"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "default": "Heading",
+      "label": "Heading"
+    },
+    {
+      "type": "select",
+      "id": "heading_type",
+      "label": "Heading type",
+      "options": [
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        },
+        {
+          "value": "h5",
+          "label": "H5"
+        },
+        {
+          "value": "h6",
+          "label": "H6"
+        },
+        {
+          "value": "div",
+          "label": "div"
+        }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "header",
+      "content": "Heading font size"
+    },
+    {
+      "type": "range",
+      "id": "font_size_desktop",
+      "min": 12,
+      "max": 64,
+      "step": 2,
+      "unit": "px",
+      "label": "Desktop",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "font_size_mobile",
+      "min": 12,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Mobile",
+      "default": 18
+    },
+    {
+      "type": "header",
+      "content": "General settings"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu"
+    },
+    {
+  "type": "select",
+  "id": "mode",
+  "label": "Mode",
+  "options": [
+    {
+      "value": "button",
+      "label": "Button"
+    },
+    {
+      "value": "banner",
+      "label": "Banner"
+    }
+  ],
+  "default": "button"
+},
+    {
+      "type": "range",
+      "id": "gap",
+      "min": 8,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Gap",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "banner_width",
+      "min": 100,
+      "max": 300,
+      "step": 4,
+      "unit": "px",
+      "label": "Banner width",
+      "default": 200
+    },
+    {
+      "type": "range",
+      "id": "banner_height",
+      "min": 60,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "label": "Banner height",
+      "default": 120
+    },
+    {
+      "type": "range",
+      "id": "banner_text_width",
+      "min": 30,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "label": "Max banner text width",
+      "default": 100
+    },
+    {
+      "type": "header",
+      "content": "Backgrounds"
+    },
+    {
+      "type": "color_background",
+      "id": "background_section",
+      "label": "Section"
+    },
+    {
+      "type": "color",
+      "id": "background_content",
+      "label": "Content"
+    },
+    {
+      "type": "range",
+      "id": "alpha_content_opacity",
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "label": "Content opacity",
+      "default": 1
+    },
+    {
+      "type": "color",
+      "id": "background_button_banner",
+      "label": "Button/Banner"
+    },
+    {
+      "type": "header",
+      "content": "Font color"
+    },
+    {
+      "type": "color",
+      "id": "color_heading",
+      "label": "Heading"
+    },
+    {
+      "type": "color",
+      "id": "color_text",
+      "label": "Text"
+    },
+    {
+      "type": "color",
+      "id": "color_button_banner",
+      "label": "Button/Banner"
+    },
+    {
+      "type": "header",
+      "content": "Border color"
+    },
+    {
+      "type": "header",
+      "content": "Shadows"
+    },
+    {
+      "type": "color",
+      "id": "shadow_content",
+      "label": "Content"
+    },
+    {
+      "type": "range",
+      "id": "alpha_content",
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "label": "Content shadow opacity",
+      "default": 1
+    },
+    {
+      "type": "header",
+      "content": "Border radius"
+    },
+    {
+      "type": "range",
+      "id": "radius_content",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Content",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "radius_button_banner",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Button/Banner",
+      "default": 8
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "checkbox",
+      "id": "box_layout",
+      "label": "Box Layout",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "section_width",
+      "min": 700,
+      "max": 1700,
+      "step": 10,
+      "unit": "px",
+      "label": "Maximum content width",
+      "default": 1000,
+      "info": "Set to 1700 for full width"
+    },
+    {
+      "type": "range",
+      "id": "section_margin",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "label": "Left/Right content margin",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "margin_top_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top/Bottom Margin Desktop",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "margin_top_bottom_mobile",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "unit": "px",
+      "label": "Top/Bottom Margin Mobile",
+      "default": 36
+    }
+  ],
+  "blocks": [
+    {
+      "type": "icon",
+      "name": "Icon",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "range",
+          "id": "image_size",
+          "min": 20,
+          "max": 200,
+          "step": 4,
+          "unit": "px",
+          "label": "Image size",
+          "default": 80
+        },
+        {
+          "type": "range",
+          "id": "x_axis",
+          "min": 0,
+          "max": 100,
+          "step": 2,
+          "unit": "%",
+          "label": "X-Axis",
+          "default": 50
+        },
+        {
+          "type": "range",
+          "id": "y_axis",
+          "min": 0,
+          "max": 100,
+          "step": 2,
+          "unit": "%",
+          "label": "Y-Axis",
+          "default": 50
+        }
+      ]
+    },
+    {
+      "type": "custom_subcollection",
+      "name": "Custom Subcollection",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Subcollection title",
+          "info": "Is used to itentify which subcollection should be customized"
+        },
+        {
+          "type": "text",
+          "id": "custom_title",
+          "label": "Custom title",
+        },
+        {
+          "type": "image_picker",
+          "id": "custom_image",
+          "label": "Custom image"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

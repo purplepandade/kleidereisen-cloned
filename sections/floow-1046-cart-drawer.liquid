@@ -1,0 +1,4193 @@
+{% if request.design_mode or section.settings.show_section == true %}
+  {%- liquid
+    assign si = section.id
+    assign ss = section.settings
+
+    assign order_note = section.blocks | where: 'type', 'order_note'
+    assign bar = section.blocks | where: 'type', 'free_shipping_and_gifts'
+    assign rec_products = section.blocks | where: 'type', 'rec_products'
+    assign payment_icons = section.blocks | where: 'type', 'payment_icons'
+    assign icon_text = section.blocks | where: 'type', 'icon_text'
+    assign express_shipping = section.blocks | where: 'type', 'express_shipping'
+    assign empty_cart_collections = section.blocks | where: 'type', 'empty_cart_collections'
+    assign recently_viewed = section.blocks | where: 'type', 'recently_viewed'
+    assign checkout_deals = section.blocks | where: 'type', 'checkout_deals'
+    assign positive_message = section.blocks | where: 'type', 'positive_message'
+  
+
+    for block in bar
+      assign bs = block.settings
+      if bs.mode == 'cart_value'
+        assign reward_unit = cart.total_price
+      else
+        assign reward_unit = cart.item_count
+      endif
+
+      assign number_presents_in_cart = 0
+      assign first_gift_variant_price = 0
+      assign second_gift_variant_price = 0
+
+      if bs.first_present
+        for variant in bs.first_present.variants
+          for item in cart.items
+            if item.variant_id == variant.id
+              assign first_gift_is_in_cart = true
+              assign number_presents_in_cart = number_presents_in_cart | plus: 1
+              assign first_gift_variant_price = item.final_price
+              break
+            endif
+          endfor
+        endfor
+      endif
+
+      if bs.second_present
+        for variant in bs.second_present.variants
+          for item in cart.items
+            if item.variant_id == variant.id
+              assign second_gift_is_in_cart = true
+              assign number_presents_in_cart = number_presents_in_cart | plus: 1
+              assign second_gift_variant_price = item.final_price
+              break
+            endif
+          endfor
+        endfor
+      endif
+
+      if bs.mode == 'item_count'
+        assign reward_unit_without_presents = reward_unit | minus: number_presents_in_cart
+      else
+        assign reward_unit_without_presents = reward_unit | minus: first_gift_variant_price | minus: second_gift_variant_price
+      endif
+
+      if bs.shipping_fee != blank
+        assign country = request.locale.iso_code | upcase
+        if reward_unit >= bs.free_shipping_value and bs.free_shipping_value
+          assign free_shipping = true
+        endif
+      endif
+    endfor
+
+    for block in express_shipping
+      assign bs = block.settings
+      for variant in bs.product.variants
+        for item in cart.items
+          if item.variant_id == variant.id
+            assign express_shipping_is_in_cart = true
+            break
+          endif
+        endfor
+      endfor
+    endfor
+  -%}
+
+  <div id="floow-cart-drawer" section-id="{{ si }}" style="display: none;">
+    <!-- Cart Background -->
+    <div class="cart-background-{{ si }}" onclick="floowCloseCart()"></div>
+
+    <!-- Cart Container -->
+    <div class="cart-{{ si }}">
+      <form style="height: 100%;" action="{{ routes.cart_url }}" novalidate method="post">
+        <!-- Order Note -->
+        {% for block in order_note %}
+          {% assign bs = block.settings %}
+
+          <!-- Order Note Background -->
+          <div class="order-note-background-{{ si }}" onclick="floowToggleOrderNote()"></div>
+
+          <!-- Order Note Container -->
+          <div class="order-note-{{ si }}">
+            <div class="order-note-padding-{{ si }}">
+              <label for="cart[note]" class="order-note-heading-{{ si }}">{{ bs.heading }}</label>
+              <textarea
+                class="order-note-textfield-{{ si }}"
+                id="cart[note]"
+                name="note"
+                form="cart"
+                onchange="floowUpdateNote()"
+              >{{ cart.note }}</textarea>
+              <br>
+              <div
+                style="margin-top: auto;"
+                class="{{ ss.button_class | replace: ".", " " | replace: "#", " " }}"
+                onclick="floowToggleOrderNote()"
+              >
+                {{ bs.confirm_text }}
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+
+        <!-- Cart Content -->
+        <div class="cart-content-{{ si }}">
+          <!-- Loading -->
+          <div class="loading-{{ si }}">
+            <div class="loader-{{ si }}"></div>
+          </div>
+
+          <!-- Header -->
+          <div class="cart-header-{{ si }}">
+            <div class="cart-heading-{{ si }}" floow-tab active onclick="floowChangeTabs(event)">
+              {{ ss.cart_heading }}&nbsp;
+            </div>
+            <div class="item-count-{{ si }}">{{ cart.item_count }}</div>
+            {% for block in recently_viewed %}
+              {% assign bs = block.settings %}
+              <div class="recently-viewed-heading-{{ si }}" floow-tab onclick="floowChangeTabs(event)">
+                {{ bs.heading }}
+              </div>
+            {% endfor %}
+            <svg
+              onclick="floowCloseCart()"
+              role="presentation"
+              stroke-width="2"
+              focusable="false"
+              width="24"
+              height="24"
+              class="close-{{ si }}"
+              viewBox="0 0 24 24"
+            >
+              <path d="M17.658 6.343 6.344 17.657M17.658 17.657 6.344 6.343"></path>
+            </svg>
+          </div>
+
+          {% for block in recently_viewed %}
+            <div class="recently-viewed-products-{{ si }}"></div>
+          {% endfor %}
+
+          {% unless cart.empty? %}
+            <!-- Body -->
+            <div class="cart-body-{{ si }}">
+              <!-- Bar -->
+              {% for block in bar %}
+                {% assign bs = block.settings %}
+
+                {% comment %} Determine highest Value {% endcomment %}
+                {% assign highest_value = bs.free_shipping_value %}
+                {% if bs.first_present_value > bs.free_shipping_value %}
+                  {% assign highest_value = bs.first_present_value %}
+                {% endif %}
+                {% if bs.second_present_value > bs.first_present_value %}
+                  {% assign highest_value = bs.second_present_value %}
+                {% endif %}
+
+                <div class="shipping-bar-container-{{ si }}">
+                  <div class="shipping-bar-{{ si }}">
+                    <div class="progress-bar-{{ si }}">
+                      <div
+                        class="progress-{{ si }}"
+                        old-width="{{ reward_unit_without_presents | times: 100 | divided_by: highest_value | at_most: 100 }}%"
+                        style="--floowProgress: 0%;"
+                      ></div>
+                    </div>
+
+                    <style>
+                      @keyframes floowAnimateProgress {
+                        from {
+                          width: var(--floowProgress);
+                        }
+                        to {
+                          width: {{ reward_unit_without_presents | times: 100 | divided_by: highest_value | at_most: 100 }}%;
+                        }
+                      }
+                    </style>
+
+                    {% if bs.shipping_fee != blank and bs.free_shipping_value > 0 %}
+                      <div
+                        class="bubble-{{ si }} {% if reward_unit >= bs.free_shipping_value %}reward-color-{{ si }}{% endif %}"
+                        floow-shipping
+                        style="left: {{ bs.free_shipping_value | times: 100 | divided_by: highest_value }}%;"
+                      >
+                        <img
+                          loading="lazy"
+                          style="margin: auto;"
+                          width="28"
+                          height="28"
+                          src="{{ bs.freeshipping_icon | image_url: width: 200 }}"
+                          alt="shipped"
+                        >
+                      </div>
+                    {% endif %}
+
+                    {% if bs.first_present_value > 0 %}
+                      <div
+                        class="bubble-{{ si }} {% if reward_unit_without_presents >= bs.first_present_value %}reward-color-{{ si }}{% endif %}"
+                        floow-first-gift
+                        style="left: {{ bs.first_present_value | times: 100 | divided_by: highest_value }}%;"
+                      >
+                        <img
+                          loading="lazy"
+                          style="margin: auto;"
+                          width="28"
+                          height="28"
+                          src="{% if bs.first_present_icon != blank %}{{ bs.first_present_icon | image_url: width: 200 }}{% else %}{{ bs.first_present.featured_image.src | image_url: width: 200 }}{% endif %}"
+                          alt="present 1"
+                        >
+                      </div>
+                    {% endif %}
+
+                    {% if bs.second_present_value > 0 %}
+                      <div
+                        class="bubble-{{ si }} {% if reward_unit_without_presents >= bs.second_present_value %}reward-color-{{ si }}{% endif %}"
+                        floow-second-gift
+                        style="left: {{ bs.second_present_value | times: 100 | divided_by: highest_value }}%;"
+                      >
+                        <img
+                          loading="lazy"
+                          style="margin: auto;"
+                          width="28"
+                          height="28"
+                          src="{% if bs.second_present_icon != blank %}{{ bs.second_present_icon | image_url: width: 200 }}{% else %}{{ bs.second_present.featured_image.src | image_url: width: 200 }}{% endif %}"
+                          alt="present 2"
+                        >
+                      </div>
+                    {% endif %}
+                  </div>
+                  <div class="shipping-bar-text-{{ si }}">
+                    {% if bs.free_shipping_value
+                      and reward_unit < bs.free_shipping_value
+                      and reward_unit < highest_value
+                    %}
+                      {% if bs.mode == 'cart_value' %}
+                        {% assign remaining_sum = bs.free_shipping_value
+                          | minus: reward_unit
+                          | money_without_currency
+                          | append: ' '
+                          | append: cart.currency.symbol
+                        %}
+                      {% else %}
+                        {% assign remaining_sum = bs.free_shipping_value
+                          | minus: reward_unit
+                          | append: ' '
+                          | append: bs.remaining_text_suffix
+                        %}
+                      {% endif %}
+                      {{ bs.free_shipping_not_reached | replace: 'value', remaining_sum }}
+
+                    {% elsif bs.first_present_value != blank and reward_unit < bs.first_present_value %}
+                      {% if bs.mode == 'cart_value' %}
+                        {% assign remaining_sum = bs.first_present_value
+                          | minus: reward_unit
+                          | money_without_currency
+                          | append: ' '
+                          | append: cart.currency.symbol
+                        %}
+                      {% else %}
+                        {% assign remaining_sum = bs.first_present_value
+                          | minus: reward_unit
+                          | append: ' '
+                          | append: bs.remaining_text_suffix
+                        %}
+                      {% endif %}
+                      {{ bs.first_present_not_reached | replace: 'value', remaining_sum }}
+
+                    {% elsif bs.second_present_value != blank and reward_unit < bs.second_present_value %}
+                      {% if bs.mode == 'cart_value' %}
+                        {% assign remaining_sum = bs.second_present_value
+                          | minus: reward_unit
+                          | money_without_currency
+                          | append: ' '
+                          | append: cart.currency.symbol
+                        %}
+                      {% else %}
+                        {% assign remaining_sum = bs.second_present_value
+                          | minus: reward_unit
+                          | append: ' '
+                          | append: bs.remaining_text_suffix
+                        %}
+                      {% endif %}
+                      {{ bs.second_present_not_reached | replace: 'value', remaining_sum }}
+
+                    {% else %}
+                      {{ bs.everything_reached }}
+                    {% endif %}
+                  </div>
+                </div>
+              {% endfor %}
+
+              <!-- Icon with Text -->
+              {% for block in icon_text %}
+                {% assign bs = block.settings %}
+
+                <div class="icon-text-{{ si }}" {{ block.shopify_attributes }}>
+                  <div class="icon-text-image-container-{{ si }}">
+                    <img src="{{ bs.icon | image_url: width: 200  }}" loading="lazy">
+                  </div>
+                  <div class="icon-text-text-{{ si }}">{{ bs.text }}</div>
+                </div>
+              {% endfor %}
+
+              <!-- Cart Items -->
+              <div class="cart-items-{{ si }}">
+                {% for item in cart.items %}
+                  <div
+                    class="item-container-{{ si }}"
+                    product-id="{{ item.product.id }}"
+                    item-id="{{ item.variant_id }}"
+                  >
+                    <div class="item-info-{{ si }}">
+                      <div class="image-container-{{ si }}">
+                        <img class="image-{{ si }}" src="{{ item.image | image_url: width: 200 }}">
+                      </div>
+                      <div class="info-{{ si }}">
+                        <div class="title-{{ si }}">{{ item.product.title }}</div>
+                        {% unless item.variant.title == 'Default Title' %}
+                          <div class="variant-title-{{ si }}">{{ item.variant.title }}</div>
+                        {% endunless %}
+                        <div class="properties-{{ si }}">
+                          {% for p in item.properties %}
+                            <span>
+                              {%- unless p.last == blank %}{{ p.first }}: {{ p.last }}{% endunless -%}
+                            </span>
+                          {% endfor %}
+                        </div>
+
+                        {% for block in bar %}
+                          {% assign bs = block.settings %}
+                          {% if item.product.title == bs.first_present.title
+                            or item.product.title == bs.second_present.title
+                          %}
+                            {% assign gift_badge = true %}
+                          {% else %}
+                            {% assign gift_badge = false %}
+                          {% endif %}
+                        {% endfor %}
+
+                        <div class="price-{{ si }}">
+                          {% if item.original_line_price > item.final_line_price %}
+                            <span class="crossed-price-{{ si }}">
+                              {{-
+                                item.original_line_price
+                                | money_without_currency
+                                | append: ' '
+                                | append: cart.currency.symbol
+                              -}}
+                            </span>
+                          {% endif %}
+                          {% if item.product.title == bs.first_present.title
+                            and bs.first_gift_compare_at_price != blank
+                          %}
+                            <span class="crossed-price-{{ si }}">
+                              {{-
+                                bs.first_gift_compare_at_price
+                                | money_without_currency
+                                | append: ' '
+                                | append: cart.currency.symbol
+                              -}}
+                            </span>
+                          {% endif %}
+                          {% if item.product.title == bs.second_present.title
+                            and bs.second_gift_compare_at_price != blank
+                          %}
+                            <span class="crossed-price-{{ si }}">
+                              {{-
+                                bs.second_gift_compare_at_price
+                                | money_without_currency
+                                | append: ' '
+                                | append: cart.currency.symbol
+                              -}}
+                            </span>
+                          {% endif %}
+                          <span>
+                            {{-
+                              item.final_line_price
+                              | money_without_currency
+                              | append: ' '
+                              | append: cart.currency.symbol
+                            -}}
+                          </span>
+                        </div>
+
+                        <div class="total-discount-{{ si }}">
+                          <div class="discount-badge-and-price-{{ si }}">
+                            {% for discount in item.discounts %}
+                              {% if discount.savings < 0 %}
+                                <span class="discount-price-{{ si }}">
+                                  {{-
+                                    discount.savings
+                                    | money_without_currency
+                                    | append: ' '
+                                    | append: cart.currency.symbol
+                                  -}}
+                                </span>
+                                <span class="discount-badge-{{ si }}">
+                                  <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="16px"
+                                    height="16px"
+                                    viewBox="0 0 24 24"
+                                  >
+                                    <title>tag_line</title><g id="tag_line" fill='none' fill-rule='evenodd'><path d='M24 0v24H0V0zM12.593 23.258l-.011.002-.071.035-.02.004-.014-.004-.071-.035c-.01-.004-.019-.001-.024.005l-.004.01-.017.428.005.02.01.013.104.074.015.004.012-.004.104-.074.012-.016.004-.017-.017-.427c-.002-.01-.009-.017-.017-.018m.265-.113-.013.002-.185.093-.01.01-.003.011.018.43.005.012.008.007.201.093c.012.004.023 0 .029-.008l.004-.014-.034-.614c-.003-.012-.01-.02-.02-.022m-.715.002a.023.023 0 0 0-.027.006l-.006.014-.034.614c0 .012.007.02.017.024l.015-.002.201-.093.01-.008.004-.011.017-.43-.003-.012-.01-.01z'/><path filled d='M10.537 2.164a3 3 0 0 1 2.244.727l.15.14 7.822 7.823a3 3 0 0 1 .135 4.098l-.135.144-5.657 5.657a3 3 0 0 1-4.098.135l-.144-.135L3.03 12.93a3 3 0 0 1-.878-2.188l.011-.205.472-5.185a3 3 0 0 1 2.537-2.695l.179-.021zm.308 1.989-.127.003-5.185.472a1 1 0 0 0-.888.787l-.017.118-.472 5.185a1 1 0 0 0 .206.703l.083.095 7.823 7.823a1 1 0 0 0 1.32.083l.094-.083 5.657-5.657a1 1 0 0 0 .083-1.32l-.083-.094-7.823-7.823a1 1 0 0 0-.671-.292M7.317 7.318a3 3 0 1 1 4.243 4.243 3 3 0 0 1-4.243-4.243m2.829 1.414a1 1 0 1 0-1.415 1.414 1 1 0 0 0 1.415-1.414'/></g>
+                                  </svg>
+                                  {{ discount.title }}
+                                </span>
+                              {% endif %}
+                            {% endfor %}
+                          </div>
+                        </div>
+
+                        <div
+                          class="quantity-remove-{{ si }}"
+                          {% if gift_badge == true %}
+                            style="display: none;"
+                          {% endif %}
+                        >
+                          <div class="quantity-box-{{ si }}">
+                            <div name="minus-{{ si }}" onclick="floowChangeQuantity(event, '{{ item.key }}')">-</div>
+                            <input
+                              class="quantity-{{ si }}"
+                              type="number"
+                              step="1"
+                              min="0"
+                              value="{{ item.quantity }}"
+                              current-value="{{ item.quantity }}"
+                              onchange="floowOnInputChange(event, {{ item.id }})"
+                            >
+                            <div name="plus-{{ si }}" onclick="floowChangeQuantity(event, '{{ item.key }}')">+</div>
+                          </div>
+                          <div
+                            class="remove-{{ si }}"
+                            onclick="floowUpdateItem({{ item.id }}, 0, event.target.closest('.item-container-{{ si }}'))"
+                          >
+                            {{ ss.remove_text }}
+                          </div>
+                        </div>
+                        {% if gift_badge == true %}
+                          <div class="gift-badge-remove-{{ si }}">
+                            <div class="gift-badge-{{ si }}">
+                              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                                <title>gift_line</title><g id="gift_line" fill='none' fill-rule='evenodd'><path d='M24 0v24H0V0zM12.593 23.258l-.011.002-.071.035-.02.004-.014-.004-.071-.035c-.01-.004-.019-.001-.024.005l-.004.01-.017.428.005.02.01.013.104.074.015.004.012-.004.104-.074.012-.016.004-.017-.017-.427c-.002-.01-.009-.017-.017-.018m.265-.113-.013.002-.185.093-.01.01-.003.011.018.43.005.012.008.007.201.093c.012.004.023 0 .029-.008l.004-.014-.034-.614c-.003-.012-.01-.02-.02-.022m-.715.002a.023.023 0 0 0-.027.006l-.006.014-.034.614c0 .012.007.02.017.024l.015-.002.201-.093.01-.008.004-.011.017-.43-.003-.012-.01-.01z'/><path filled d='M9 2a3.99 3.99 0 0 1 3 1.354A3.99 3.99 0 0 1 15 2h.5A1.5 1.5 0 0 1 17 3.5V4c0 .729-.195 1.412-.535 2H19a2 2 0 0 1 2 2v3a2 2 0 0 1-1 1.732V18a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-5.268A2 2 0 0 1 3 11V8a2 2 0 0 1 2-2h2.535A3.982 3.982 0 0 1 7 4v-.5A1.5 1.5 0 0 1 8.5 2zm9 11h-5v6h4l.117-.007a1 1 0 0 0 .876-.876L18 18zm-7 0H6v5a1 1 0 0 0 .883.993L7 19h4zm8-5h-6v3h6zm-8 0H5v3h6zM9 4a2 2 0 0 0 2 2 2 2 0 0 0-2-2m6 0a2 2 0 0 0-2 2 2 2 0 0 0 2-2'/></g>
+                              </svg>
+                              <span>{{ bs.gift_badge_text }}</span>
+                            </div>
+                            <div
+                              class="remove-{{ si }}"
+                              onclick="floowUpdateItem({{ item.id }}, 0, event.target.closest('.item-container-{{ si }}'))"
+                            >
+                              {{ ss.remove_text }}
+                            </div>
+                          </div>
+                        {% endif %}
+                      </div>
+                    </div>
+
+                    <div class="error-text-{{ si }}">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                        <title>warning_line</title><g id="warning_line" fill='none'><path d='M24 0v24H0V0zM12.593 23.258l-.011.002-.071.035-.02.004-.014-.004-.071-.035c-.01-.004-.019-.001-.024.005l-.004.01-.017.428.005.02.01.013.104.074.015.004.012-.004.104-.074.012-.016.004-.017-.017-.427c-.002-.01-.009-.017-.017-.018m.265-.113-.013.002-.185.093-.01.01-.003.011.018.43.005.012.008.007.201.093c.012.004.023 0 .029-.008l.004-.014-.034-.614c-.003-.012-.01-.02-.02-.022m-.715.002a.023.023 0 0 0-.027.006l-.006.014-.034.614c0 .012.007.02.017.024l.015-.002.201-.093.01-.008.004-.011.017-.43-.003-.012-.01-.01z'/><path fill='#DF2134FF' d='M12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2m0 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16m0 11a1 1 0 1 1 0 2 1 1 0 0 1 0-2m0-9a1 1 0 0 1 1 1v6a1 1 0 1 1-2 0V7a1 1 0 0 1 1-1'/></g>
+                      </svg>
+                      <div class="error-text-message-{{ si }}"></div>
+                    </div>
+
+                    <!-- Loader -->
+                    <div class="loading-{{ si }}">
+                      <div class="loader-{{ si }}"></div>
+                    </div>
+                  </div>
+                {% endfor %}
+              </div>
+
+              <!-- Recommended Products -->
+              {% for block in rec_products %}
+                {% assign bs = block.settings %}
+                {% if bs.use_recommended %}
+                  {% if recommendations.performed? and recommendations.products_count > 0 %}
+                    {% assign show_rec = true %}
+                    {% assign recommended_products = recommendations.products %}
+                  {% endif %}
+                {% else %}
+                  {% if bs.rec_products != blank %}
+                    {% assign show_rec = true %}
+                    {% assign recommended_products = bs.rec_products %}
+                  {% endif %}
+                {% endif %}
+
+                <div class="rp-{{ si }}" {{ block.shopify_attributes }}>
+                  {% if show_rec %}
+                    <div class="rp-heading-buttons-{{ si }}">
+                      <div class="rp-heading-{{ si }}">{{ bs.heading }}</div>
+                      <div class="rp-buttons-{{ si }}">
+                        <!-- Left Arrow -->
+                        <div class="arrow-{{ si }}" onclick="floowCalculateSlider(event);">
+                          <svg
+                            name="left-{{ si }}"
+                            height="32"
+                            width="32"
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24"
+                          >
+                            <g style="pointer-events: none;" data-name="Circle kiri"><circle cx="12" cy="12" r="10" style="fill:{{ bs.background_card_arrows | default: '#f7f7f7' }}"/><path d="M13 16a1 1 0 0 1-.707-.293l-3-3a1 1 0 0 1 0-1.414l3-3a1 1 0 0 1 1.414 1.414L11.414 12l2.293 2.293A1 1 0 0 1 13 16z" style="fill:{{ bs.font_card_arrows | default: '#000000' }}; pointer-events: none;"/></g>
+                          </svg>
+                        </div>
+
+                        <!-- Right Arrow -->
+                        <div class="arrow-{{ si }}" onclick="floowCalculateSlider(event);">
+                          <svg
+                            name="right-{{ si }}"
+                            height="32"
+                            width="32"
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24"
+                          >
+                            <g style="pointer-events: none;" data-name="Circle kanan"><circle cx="12" cy="12" r="10" style="fill:{{ bs.background_card_arrows | default: '#f7f7f7' }}"/><path d="M11 16a1 1 0 0 1-.707-1.707L12.586 12l-2.293-2.293a1 1 0 0 1 1.414-1.414l3 3a1 1 0 0 1 0 1.414l-3 3A1 1 0 0 1 11 16z" style="fill:{{ bs.font_card_arrows | default: '#000000' }}; pointer-events: none;"/></g>
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="rp-slider-{{ si }}">
+                      {% for product in recommended_products %}
+                        {% if product.tags contains 'hidden' %}
+                    {% continue %}
+                  {% endif %}
+                        <div class="rp-product-card-{{ si }}">
+                          <!-- Loader -->
+                          <div class="loading-{{ si }}">
+                            <div class="loader-{{ si }}"></div>
+                          </div>
+
+                          <!-- Circle Button -->
+                          <div
+                            class="rp-circle-button-{{ si }}"
+                            product-id="{{ product.first_available_variant.id }}"
+                            onclick="floowAddToCart({{ product.first_available_variant.id }}, 1, event.target.closest('.rp-product-card-{{ si }}'));floowCloseModal(); floowOpenCart();"
+                          >
+                            <svg
+                              style="pointer-events: none;"
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="16"
+                              height="16"
+                              viewBox="0 0 24 24"
+                            >
+                              <title>add_fill</title><g id="add_fill" fill='none' fill-rule='nonzero'><path d='M24 0v24H0V0h24ZM12.593 23.258l-.011.002-.071.035-.02.004-.014-.004-.071-.035c-.01-.004-.019-.001-.024.005l-.004.01-.017.428.005.02.01.013.104.074.015.004.012-.004.104-.074.012-.016.004-.017-.017-.427c-.002-.01-.009-.017-.017-.018Zm.265-.113-.013.002-.185.093-.01.01-.003.011.018.43.005.012.008.007.201.093c.012.004.023 0 .029-.008l.004-.014-.034-.614c-.003-.012-.01-.02-.02-.022Zm-.715.002a.023.023 0 0 0-.027.006l-.006.014-.034.614c0 .012.007.02.017.024l.015-.002.201-.093.01-.008.004-.011.017-.43-.003-.012-.01-.01-.184-.092Z'/><path fill d='M10.5 20a1.5 1.5 0 0 0 3 0v-6.5H20a1.5 1.5 0 0 0 0-3h-6.5V4a1.5 1.5 0 0 0-3 0v6.5H4a1.5 1.5 0 0 0 0 3h6.5V20Z'/></g>
+                            </svg>
+                          </div>
+
+                          <div class="rp-product-info-{{ si }}">
+                            <img
+                              loading="lazy"
+                              class="rp-product-image-{{ si }}"
+                              src="{{ product.featured_image.src | image_url: width: 200  }}"
+                            >
+                            <div class="rp-price-{{ si }}">
+                              <div class="rp-product-title-{{ si }}">{{ product.title }}</div>
+
+                              {% unless product.has_only_default_variant %}
+                                <div class="rp-variant-title-{{ si }}">{{ product.first_available_variant.title }}</div>
+
+                                <!-- Variant Picker -->
+                                {% assign available_variants = product.variants | where: 'available', true %}
+                                {% if available_variants.size > 1 %}
+                                  <div
+                                    class="rp-variant-picker-{{ si }}"
+                                    onclick="floowOpenModal(event.target.closest('.rp-product-card-{{ si }}').querySelector('.floow-modal-hidden-content'));"
+                                  >
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                                      <title>edit_line</title><g id="edit_line" fill='none'><path d='M24 0v24H0V0zM12.593 23.258l-.011.002-.071.035-.02.004-.014-.004-.071-.035c-.01-.004-.019-.001-.024.005l-.004.01-.017.428.005.02.01.013.104.074.015.004.012-.004.104-.074.012-.016.004-.017-.017-.427c-.002-.01-.009-.017-.017-.018m.265-.113-.013.002-.185.093-.01.01-.003.011.018.43.005.012.008.007.201.093c.012.004.023 0 .029-.008l.004-.014-.034-.614c-.003-.012-.01-.02-.02-.022m-.715.002a.023.023 0 0 0-.027.006l-.006.014-.034.614c0 .012.007.02.017.024l.015-.002.201-.093.01-.008.004-.011.017-.43-.003-.012-.01-.01z'/><path filled d='M13 3a1 1 0 0 1 .117 1.993L13 5H5v14h14v-8a1 1 0 0 1 1.993-.117L21 11v8a2 2 0 0 1-1.85 1.995L19 21H5a2 2 0 0 1-1.995-1.85L3 19V5a2 2 0 0 1 1.85-1.995L5 3zm6.243.343a1 1 0 0 1 1.497 1.32l-.083.095-9.9 9.899a1 1 0 0 1-1.497-1.32l.083-.094z'/></g>
+                                    </svg>
+                                    <span class="rp-more-variants-text-{{ si }}">{{ ss.more_variants_text }}</span>
+                                  </div>
+
+                                  <!-- Variants -->
+                                  <div class="floow-modal-hidden-content">
+                                    {% render 'floow-variant-picker',
+                                      product: product,
+                                      section_id: si,
+                                      button_selector: ss.button_class,
+                                      button_text: bs.add_to_cart_text,
+                                      button_text_sold_out: bs.add_to_cart_text_sold_out
+                                    %}
+                                  </div>
+                                {% endif %}
+                              {% endunless %}
+
+                              {% if product.first_available_variant.compare_at_price > 0 -%}
+                                <s style="opacity: 0.75; margin-right: 4px;" class="rp-compare-price-{{ si }}">
+                                  {{-
+                                    product.first_available_variant.compare_at_price
+                                    | money_without_currency
+                                    | append: ' '
+                                    | append: cart.currency.symbol
+                                  -}}
+                                </s>
+                              {%- endif %}
+                              <span class="rp-final-price-{{ si }}">
+                                {{-
+                                  product.first_available_variant.price
+                                  | money_without_currency
+                                  | append: ' '
+                                  | append: cart.currency.symbol
+                                -}}
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+              {% endfor %}
+            </div>
+
+            {% for block in express_shipping %}
+              {% assign bs = block.settings %}
+
+              {% if bs.product != blank and cart.item_count > 0 and express_shipping_is_in_cart != true %}
+                <div class="express-shipping-{{ si }}">
+                  <img class="shipping-image-{{ si }}" src="{{ bs.product.featured_image | image_url: width: 50 }}">
+                  <div>
+                    <div>{{ bs.title | default: bs.product.title }}</div>
+                    {% if bs.info != blank %}
+                      <div class="express-shipping-info-{{ si }}">{{ bs.info }}</div>
+                    {% endif %}
+                  </div>
+                  <div
+                    class="{{ ss.button_class | replace: ".", " " }} shipping-button-{{ si }}"
+                    onclick="floowAddToCart({{ bs.product.first_available_variant.id }}, 1, event.target.closest('.cart-content-{{ si }}'))"
+                  >
+                    {{ bs.product.first_available_variant.price | money | prepend: '+ ' }}
+                  </div>
+                </div>
+              {% endif %}
+            {% endfor %}
+
+            {% for block in bar %}
+              {% assign bs = block.settings %}
+
+              {% assign first_gift_variants = bs.first_present.variants | where: 'available', true %}
+              {% assign second_gift_variants = bs.second_present.variants | where: 'available', true %}
+
+              <div class="gift-bar-{{ si }}">
+                {% if reward_unit_without_presents >= bs.first_present_value
+                  and first_gift_is_in_cart != true
+                  and bs.first_present != blank
+                %}
+                  <!-- First Gift -->
+                  <div class="gift-{{ si }}" floow-first-gift-in-cart>
+                    <div class="gift-image-{{ si }}">
+                      <img
+                        loading="lazy"
+                        style="margin: auto;"
+                        width="18"
+                        height="18"
+                        src="{% if bs.first_present_icon != blank %}{{ bs.first_present_icon | image_url: width: 200 }}{% else %}{{ bs.first_present.featured_image.src | image_url: width: 200 }}{% endif %}"
+                        alt="present 1"
+                      >
+                    </div>
+                    <div class="gift-title-{{ si }}">{{ bs.first_gift_text }}&nbsp;{{ bs.first_present.title }}</div>
+
+                    {% if bs.gifts_at_checkout == false and bs.auto_add_gifts == false %}
+                      {% if first_gift_variants.size > 1 %}
+                        <div
+                          class="{{ ss.button_class | replace: ".", " " }} button-small-{{ si }}"
+                          onclick="floowToggleVariantModal(event, '.gift-{{ si }}')"
+                        >
+                          {{ bs.select_variant_text }}
+                        </div>
+                        <div class="variant-modal-{{ si }}">
+                          <!-- Variants -->
+                          {% for variant in first_gift_variants %}
+                            <div class="rp-product-card-{{ si }}">
+                              <!-- Loader -->
+                              <div class="loading-{{ si }}">
+                                <div class="loader-{{ si }}"></div>
+                              </div>
+
+                              <!-- Circle Button -->
+                              <div
+                                class="rp-circle-button-{{ si }}"
+                                product-id="{{ variant.id }}"
+                                onclick="floowAddToCart({{ variant.id }}, 1, event.target.closest('.rp-product-card-{{ si }}'))"
+                              >
+                                <svg
+                                  style="pointer-events: none;"
+                                  xmlns="http://www.w3.org/2000/svg"
+                                  width="16"
+                                  height="16"
+                                  viewBox="0 0 24 24"
+                                >
+                                  <title>add_fill</title><g id="add_fill" fill='none' fill-rule='nonzero'><path d='M24 0v24H0V0h24ZM12.593 23.258l-.011.002-.071.035-.02.004-.014-.004-.071-.035c-.01-.004-.019-.001-.024.005l-.004.01-.017.428.005.02.01.013.104.074.015.004.012-.004.104-.074.012-.016.004-.017-.017-.427c-.002-.01-.009-.017-.017-.018Zm.265-.113-.013.002-.185.093-.01.01-.003.011.018.43.005.012.008.007.201.093c.012.004.023 0 .029-.008l.004-.014-.034-.614c-.003-.012-.01-.02-.02-.022Zm-.715.002a.023.023 0 0 0-.027.006l-.006.014-.034.614c0 .012.007.02.017.024l.015-.002.201-.093.01-.008.004-.011.017-.43-.003-.012-.01-.01-.184-.092Z'/><path fill d='M10.5 20a1.5 1.5 0 0 0 3 0v-6.5H20a1.5 1.5 0 0 0 0-3h-6.5V4a1.5 1.5 0 0 0-3 0v6.5H4a1.5 1.5 0 0 0 0 3h6.5V20Z'/></g>
+                                </svg>
+                              </div>
+
+                              <div class="rp-product-info-{{ si }}">
+                                <img
+                                  loading="lazy"
+                                  class="rp-product-image-{{ si }}"
+                                  src="{{ variant.featured_image | default: bs.first_present.featured_image | image_url: width: 200 }}"
+                                >
+                                <div class="rp-price-{{ si }}">
+                                  <div class="rp-product-title-{{ si }}">{{ variant.title }}</div>
+                                  {% if variant.compare_at_price > 0 -%}
+                                    <s style="opacity: 0.75; margin-right: 4px;" class="rp-compare-price-{{ si }}">
+                                      {{-
+                                        variant.compare_at_price
+                                        | money_without_currency
+                                        | append: ' '
+                                        | append: cart.currency.symbol
+                                      -}}
+                                    </s>
+                                  {%- endif %}
+                                  <span class="rp-final-price-{{ si }}">
+                                    {{-
+                                      variant.price
+                                      | money_without_currency
+                                      | append: ' '
+                                      | append: cart.currency.symbol
+                                    -}}
+                                  </span>
+                                </div>
+                              </div>
+                            </div>
+                          {% endfor %}
+
+                          <div
+                            class="{{ ss.button_class | replace: ".", " " }}"
+                            onclick="floowToggleVariantModal(event, '.gift-{{ si }}')"
+                          >
+                            {{ bs.close_text }}
+                          </div>
+                        </div>
+                        <div
+                          class="variant-modal-background-{{ si }}"
+                          onclick="floowToggleVariantModal(event, '.gift-{{ si }}')"
+                        ></div>
+                      {% else %}
+                        <div
+                          class="{{ ss.button_class | replace: ".", " " }} button-small-{{ si }}"
+                          onclick="floowAddToCart({{ bs.first_present.first_available_variant.id }}, 1, document.querySelector('.cart-content-{{ si }}'))"
+                        >
+                          {{ bs.add_to_cart_text }}
+                        </div>
+                      {% endif %}
+                    {% endif %}
+                  </div>
+                {% endif %}
+
+                {% if reward_unit_without_presents >= bs.second_present_value
+                  and second_gift_is_in_cart != true
+                  and bs.second_present != blank
+                %}
+                  <!-- Second Gift -->
+                  <div class="gift-{{ si }}" floow-second-gift-in-cart>
+                    <div class="gift-image-{{ si }}">
+                      <img
+                        loading="lazy"
+                        style="margin: auto;"
+                        width="18"
+                        height="18"
+                        src="{% if bs.second_present_icon != blank %}{{ bs.second_present_icon | image_url: width: 200 }}{% else %}{{ bs.second_present.featured_image.src | image_url: width: 200 }}{% endif %}"
+                        alt="present 1"
+                      >
+                    </div>
+                    <div class="gift-title-{{ si }}">{{ bs.second_gift_text }}&nbsp;{{ bs.second_present.title }}</div>
+
+                    {% if bs.gifts_at_checkout == false and bs.auto_add_gifts == false %}
+                      {% if second_gift_variants.size > 1 %}
+                        <div
+                          class="{{ ss.button_class | replace: ".", " " }} button-small-{{ si }}"
+                          onclick="floowToggleVariantModal(event, '.gift-{{ si }}')"
+                        >
+                          {{ bs.select_variant_text }}
+                        </div>
+                        <div class="variant-modal-{{ si }}">
+                          <!-- Variants -->
+                          {% for variant in second_gift_variants %}
+                            <div class="rp-product-card-{{ si }}">
+                              <!-- Loader -->
+                              <div class="loading-{{ si }}">
+                                <div class="loader-{{ si }}"></div>
+                              </div>
+
+                              <!-- Circle Button -->
+                              <div
+                                class="rp-circle-button-{{ si }}"
+                                product-id="{{ variant.id }}"
+                                onclick="floowAddToCart({{ variant.id }}, 1, event.target.closest('.rp-product-card-{{ si }}'))"
+                              >
+                                <svg
+                                  style="pointer-events: none;"
+                                  xmlns="http://www.w3.org/2000/svg"
+                                  width="16"
+                                  height="16"
+                                  viewBox="0 0 24 24"
+                                >
+                                  <title>add_fill</title><g id="add_fill" fill='none' fill-rule='nonzero'><path d='M24 0v24H0V0h24ZM12.593 23.258l-.011.002-.071.035-.02.004-.014-.004-.071-.035c-.01-.004-.019-.001-.024.005l-.004.01-.017.428.005.02.01.013.104.074.015.004.012-.004.104-.074.012-.016.004-.017-.017-.427c-.002-.01-.009-.017-.017-.018Zm.265-.113-.013.002-.185.093-.01.01-.003.011.018.43.005.012.008.007.201.093c.012.004.023 0 .029-.008l.004-.014-.034-.614c-.003-.012-.01-.02-.02-.022Zm-.715.002a.023.023 0 0 0-.027.006l-.006.014-.034.614c0 .012.007.02.017.024l.015-.002.201-.093.01-.008.004-.011.017-.43-.003-.012-.01-.01-.184-.092Z'/><path fill d='M10.5 20a1.5 1.5 0 0 0 3 0v-6.5H20a1.5 1.5 0 0 0 0-3h-6.5V4a1.5 1.5 0 0 0-3 0v6.5H4a1.5 1.5 0 0 0 0 3h6.5V20Z'/></g>
+                                </svg>
+                              </div>
+
+                              <div class="rp-product-info-{{ si }}">
+                                <img
+                                  loading="lazy"
+                                  class="rp-product-image-{{ si }}"
+                                  src="{{ variant.featured_image | default: bs.second_present.featured_image | image_url: width: 200 }}"
+                                >
+                                <div class="rp-price-{{ si }}">
+                                  <div class="rp-product-title-{{ si }}">{{ variant.title }}</div>
+                                  {% if variant.compare_at_price > 0 -%}
+                                    <s style="opacity: 0.75; margin-right: 4px;" class="rp-compare-price-{{ si }}">
+                                      {{-
+                                        variant.compare_at_price
+                                        | money_without_currency
+                                        | append: ' '
+                                        | append: cart.currency.symbol
+                                      -}}
+                                    </s>
+                                  {%- endif %}
+                                  <span class="rp-final-price-{{ si }}">
+                                    {{-
+                                      variant.price
+                                      | money_without_currency
+                                      | append: ' '
+                                      | append: cart.currency.symbol
+                                    -}}
+                                  </span>
+                                </div>
+                              </div>
+                            </div>
+                          {% endfor %}
+
+                          <div
+                            class="{{ ss.button_class | replace: ".", " " }}"
+                            onclick="floowToggleVariantModal(event, '.rp-product-card-{{ si }}')"
+                          >
+                            {{ bs.close_text }}
+                          </div>
+                        </div>
+                        <div
+                          class="variant-modal-background-{{ si }}"
+                          onclick="floowToggleVariantModal(event, '.gift-{{ si }}')"
+                        ></div>
+                      {% else %}
+                        <div
+                          class="{{ ss.button_class | replace: ".", " " }} button-small-{{ si }}"
+                          onclick="floowAddToCart({{ bs.second_present.first_available_variant.id }}, 1, document.querySelector('.cart-content-{{ si }}'))"
+                        >
+                          {{ bs.add_to_cart_text }}
+                        </div>
+                      {% endif %}
+                    {% endif %}
+                  </div>
+                {% endif %}
+
+                <div class="error-text-{{ si }}">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                    <title>warning_line</title><g id="warning_line" fill='none'><path d='M24 0v24H0V0zM12.593 23.258l-.011.002-.071.035-.02.004-.014-.004-.071-.035c-.01-.004-.019-.001-.024.005l-.004.01-.017.428.005.02.01.013.104.074.015.004.012-.004.104-.074.012-.016.004-.017-.017-.427c-.002-.01-.009-.017-.017-.018m.265-.113-.013.002-.185.093-.01.01-.003.011.018.43.005.012.008.007.201.093c.012.004.023 0 .029-.008l.004-.014-.034-.614c-.003-.012-.01-.02-.02-.022m-.715.002a.023.023 0 0 0-.027.006l-.006.014-.034.614c0 .012.007.02.017.024l.015-.002.201-.093.01-.008.004-.011.017-.43-.003-.012-.01-.01z'/><path fill='#DF2134FF' d='M12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2m0 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16m0 11a1 1 0 1 1 0 2 1 1 0 0 1 0-2m0-9a1 1 0 0 1 1 1v6a1 1 0 1 1-2 0V7a1 1 0 0 1 1-1'/></g>
+                  </svg>
+                  <div class="gift-error-text-{{ si }}"></div>
+                </div>
+              </div>
+            {% endfor %}
+
+            <div class="cart-footer-{{ si }}">
+              
+              <!-- Positive Message -->
+                {% for block in positive_message %}
+                  {% assign bs = block.settings %}
+                  <div class="positive-message-{{ si }}">
+                    <svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><title>check_circle_fill</title><g id="check_circle_fill" fill='none'><path d='M24 0v24H0V0zM12.593 23.258l-.011.002-.071.035-.02.004-.014-.004-.071-.035c-.01-.004-.019-.001-.024.005l-.004.01-.017.428.005.02.01.013.104.074.015.004.012-.004.104-.074.012-.016.004-.017-.017-.427c-.002-.01-.009-.017-.017-.018m.265-.113-.013.002-.185.093-.01.01-.003.011.018.43.005.012.008.007.201.093c.012.004.023 0 .029-.008l.004-.014-.034-.614c-.003-.012-.01-.02-.02-.022m-.715.002a.023.023 0 0 0-.027.006l-.006.014-.034.614c0 .012.007.02.017.024l.015-.002.201-.093.01-.008.004-.011.017-.43-.003-.012-.01-.01z'/><path fill='{{ bs.color_icon_text | default: '#27B97E' }}' d='M12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2m3.535 6.381-4.95 4.95-2.12-2.121a1 1 0 0 0-1.415 1.414l2.758 2.758a1.1 1.1 0 0 0 1.556 0l5.586-5.586a1 1 0 0 0-1.415-1.415'/></g></svg>
+                    <div class="positive-message-text-{{ si }}">{{ bs.text }}</div>
+                  </div>
+                {% endfor %}
+            
+              <!-- Subtotal with reduced Price -->
+              <div class="subtotal-text-and-value-{{ si }}">
+                <div class="total-price-{{ si }}">
+                  <span>{{ ss.subtotal_text }}</span
+                  ><span>
+                    {{- cart.total_price | money_without_currency | append: ' ' | append: cart.currency.symbol -}}
+                  </span>
+                </div>
+                {% if cart.original_total_price > cart.total_price %}
+                  <div class="total-discount-{{ si }}">
+                    <span>{{ ss.discount_text }}</span>
+                    <div class="discount-badge-and-price-{{ si }}">
+                      <span class="discount-badge-{{ si }}">
+                        {%- for discount in cart.discount_applications %}
+                          <svg xmlns="http://www.w3.org/2000/svg" width="16px" height="16px" viewBox="0 0 24 24">
+                            <title>tag_line</title><g id="tag_line" fill='none' fill-rule='evenodd'><path d='M24 0v24H0V0zM12.593 23.258l-.011.002-.071.035-.02.004-.014-.004-.071-.035c-.01-.004-.019-.001-.024.005l-.004.01-.017.428.005.02.01.013.104.074.015.004.012-.004.104-.074.012-.016.004-.017-.017-.427c-.002-.01-.009-.017-.017-.018m.265-.113-.013.002-.185.093-.01.01-.003.011.018.43.005.012.008.007.201.093c.012.004.023 0 .029-.008l.004-.014-.034-.614c-.003-.012-.01-.02-.02-.022m-.715.002a.023.023 0 0 0-.027.006l-.006.014-.034.614c0 .012.007.02.017.024l.015-.002.201-.093.01-.008.004-.011.017-.43-.003-.012-.01-.01z'/><path filled d='M10.537 2.164a3 3 0 0 1 2.244.727l.15.14 7.822 7.823a3 3 0 0 1 .135 4.098l-.135.144-5.657 5.657a3 3 0 0 1-4.098.135l-.144-.135L3.03 12.93a3 3 0 0 1-.878-2.188l.011-.205.472-5.185a3 3 0 0 1 2.537-2.695l.179-.021zm.308 1.989-.127.003-5.185.472a1 1 0 0 0-.888.787l-.017.118-.472 5.185a1 1 0 0 0 .206.703l.083.095 7.823 7.823a1 1 0 0 0 1.32.083l.094-.083 5.657-5.657a1 1 0 0 0 .083-1.32l-.083-.094-7.823-7.823a1 1 0 0 0-.671-.292M7.317 7.318a3 3 0 1 1 4.243 4.243 3 3 0 0 1-4.243-4.243m2.829 1.414a1 1 0 1 0-1.415 1.414 1 1 0 0 0 1.415-1.414'/></g>
+                          </svg>
+                          {{ discount.title -}}
+                          {%- unless forloop.last %}, {% endunless -%}
+                        {%- endfor -%}
+                      </span>
+                      <span class="discount-footer-price-{{ si }}"
+                        >-
+                        {{-
+                          cart.total_discount
+                          | money_without_currency
+                          | append: ' '
+                          | append: cart.currency.symbol
+                        -}}
+                      </span>
+                    </div>
+                  </div>
+                {% endif %}
+              </div>
+
+              <!-- Shipping Fee -->
+              {% for block in bar %}
+                {% assign bs = block.settings %}
+                {% if bs.shipping_fee != blank %}
+                  <div class="shipping-text-and-value-{{ si }}">
+                    <div class="shipping-text-{{ si }}">{{ bs.shipping_text | replace: 'country', country }}</div>
+                    {% if free_shipping == true %}
+                      <div class="shipping-value-{{ si }} free-shipping-{{ si }}">{{ bs.shipping_free_text }}</div>
+                    {% else %}
+                      <div class="shipping-value-{{ si }}">
+                        {{ bs.shipping_fee | money_without_currency | append: ' ' | append: cart.currency.symbol }}
+                      </div>
+                    {% endif %}
+                  </div>
+                {% endif %}
+              {% endfor %}
+
+              <!-- Order Note Button -->
+              {% for block in order_note %}
+                {% assign bs = block.settings %}
+
+                <div class="order-note-button-{{ si }}">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                    <title>paper_line</title><g id="paper_line" fill='none'><path d='M24 0v24H0V0zM12.593 23.258l-.011.002-.071.035-.02.004-.014-.004-.071-.035c-.01-.004-.019-.001-.024.005l-.004.01-.017.428.005.02.01.013.104.074.015.004.012-.004.104-.074.012-.016.004-.017-.017-.427c-.002-.01-.009-.017-.017-.018m.265-.113-.013.002-.185.093-.01.01-.003.011.018.43.005.012.008.007.201.093c.012.004.023 0 .029-.008l.004-.014-.034-.614c-.003-.012-.01-.02-.02-.022m-.715.002a.023.023 0 0 0-.027.006l-.006.014-.034.614c0 .012.007.02.017.024l.015-.002.201-.093.01-.008.004-.011.017-.43-.003-.012-.01-.01z'/><path filled d='M16 3a3 3 0 0 1 2.995 2.824L19 6v10h.75c.647 0 1.18.492 1.244 1.122l.006.128V19a3 3 0 0 1-2.824 2.995L18 22H8a3 3 0 0 1-2.995-2.824L5 19V9H3.25a1.25 1.25 0 0 1-1.244-1.122L2 7.75V6a3 3 0 0 1 2.824-2.995L5 3zm0 2H7v14a1 1 0 1 0 2 0v-1.75c0-.69.56-1.25 1.25-1.25H17V6a1 1 0 0 0-1-1m3 13h-8v1c0 .35-.06.687-.17 1H18a1 1 0 0 0 1-1zm-7-6a1 1 0 1 1 0 2h-2a1 1 0 1 1 0-2zm2-4a1 1 0 1 1 0 2h-4a1 1 0 0 1 0-2zM5 5a1 1 0 0 0-.993.883L4 6v1h1z'/></g>
+                  </svg>
+                  <span class="order-note-button-text-{{ si }}" onclick="floowToggleOrderNote()">
+                    {{- bs.button_text -}}
+                  </span>
+                </div>
+              {% endfor %}
+
+              <!-- Checkout Button -->
+              {% for block in bar %}
+                {% assign bs = block.settings %}
+                {% if bs.gifts_at_checkout == true %}
+                  <button
+                    class="add-gifts-{{ si }} {{ ss.button_class | replace: ".", " " }}"
+                    onclick="event.preventDefault(); floowAddGifts()"
+                  >
+                    {{ ss.checkout_button_text }}
+                  </button>
+                {% endif %}
+              {% endfor %}
+              <button
+                type="submit"
+                name="checkout"
+                class="{{ ss.button_class | replace: ".", " " }} checkout-button-{{ si }}"
+              >
+                {{ ss.checkout_button_text }}
+              </button>
+
+              <!-- Payment Icons -->
+              {% for block in payment_icons %}
+                {% assign bs = block.settings %}
+
+                <div class="payment-icons-{{ si }}" {{ block.shopify_attributes }}>
+                  {% assign payment_icons = bs.payment_icons | split: ', ' %}
+                  {% if bs.show_all_icons == true %}
+                    {% for type in shop.enabled_payment_types %}
+                      {{ type | payment_type_svg_tag }}
+                    {% endfor %}
+                  {% else %}
+                    {% for icon in payment_icons %}
+                      {{ icon | remove: '.svg' | payment_type_svg_tag }}
+                    {% endfor %}
+                  {% endif %}
+                </div>
+              {% endfor %}
+            </div>
+
+          {% else %}
+            <!-- Empty Cart -->
+            <div class="cart-empty-{{ si }}">
+              <div class="cart-heading-{{ si }}">{{ ss.empty_cart }}</div>
+              {% unless ss.empty_cart_button == blank %}
+                <a
+                  class="{{ ss.button_class | replace: ".", " " }}"
+                  href="{% if ss.empty_cart_button_link != blank %}{{ ss.empty_cart_button_link }}{% else %}/{% endif %}"
+                >
+                  {{ ss.empty_cart_button }}
+                </a>
+              {% endunless %}
+              {% for block in empty_cart_collections %}
+                {% assign bs = block.settings %}
+                <div class="empty-cart-collections-{{ si }}">
+                  <div class="empty-cart-collections-heading-{{ si }}">{{ bs.heading }}</div>
+                  {% if bs.collections != blank %}
+                    {% for collection in bs.collections %}
+                      <a class="collection-{{ si }}" href="{{ collection.url }}">
+                        <div class="collection-title-{{ si }}">{{ collection.title }}</div>
+                        <svg
+                          class="collection-icon-{{ si }}"
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="24"
+                          height="24"
+                          viewBox="0 0 24 24"
+                        >
+                          <title>arrow_right_line</title><g id="arrow_right_line" fill='none' fill-rule='nonzero'><path d='M24 0v24H0V0h24ZM12.593 23.258l-.011.002-.071.035-.02.004-.014-.004-.071-.035c-.01-.004-.019-.001-.024.005l-.004.01-.017.428.005.02.01.013.104.074.015.004.012-.004.104-.074.012-.016.004-.017-.017-.427c-.002-.01-.009-.017-.017-.018Zm.265-.113-.013.002-.185.093-.01.01-.003.011.018.43.005.012.008.007.201.093c.012.004.023 0 .029-.008l.004-.014-.034-.614c-.003-.012-.01-.02-.02-.022Zm-.715.002a.023.023 0 0 0-.027.006l-.006.014-.034.614c0 .012.007.02.017.024l.015-.002.201-.093.01-.008.004-.011.017-.43-.003-.012-.01-.01-.184-.092Z'/><path fill='{% if bs.color_collections contains '#' %}color: {{ bs.color_collections }}{% else %}currentColor{% endif %}' d='m14.707 5.636 5.657 5.657a1 1 0 0 1 0 1.414l-5.657 5.657a1 1 0 0 1-1.414-1.414l3.95-3.95H4a1 1 0 1 1 0-2h13.243l-3.95-3.95a1 1 0 1 1 1.414-1.414Z'/></g>
+                        </svg>
+                      </a>
+                    {% endfor %}
+                  {% else %}
+                    {% for link in bs.navigation.links %}
+                      <a class="collection-{{ si }}" href="{{ link.url }}">
+                        <div class="collection-title-{{ si }}">{{ link.title }}</div>
+                        <svg
+                          class="collection-icon-{{ si }}"
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="24"
+                          height="24"
+                          viewBox="0 0 24 24"
+                        >
+                          <title>arrow_right_line</title><g id="arrow_right_line" fill='none' fill-rule='nonzero'><path d='M24 0v24H0V0h24ZM12.593 23.258l-.011.002-.071.035-.02.004-.014-.004-.071-.035c-.01-.004-.019-.001-.024.005l-.004.01-.017.428.005.02.01.013.104.074.015.004.012-.004.104-.074.012-.016.004-.017-.017-.427c-.002-.01-.009-.017-.017-.018Zm.265-.113-.013.002-.185.093-.01.01-.003.011.018.43.005.012.008.007.201.093c.012.004.023 0 .029-.008l.004-.014-.034-.614c-.003-.012-.01-.02-.02-.022Zm-.715.002a.023.023 0 0 0-.027.006l-.006.014-.034.614c0 .012.007.02.017.024l.015-.002.201-.093.01-.008.004-.011.017-.43-.003-.012-.01-.01-.184-.092Z'/><path fill='{% if bs.color_collections contains '#' %}color: {{ bs.color_collections }}{% else %}currentColor{% endif %}' d='m14.707 5.636 5.657 5.657a1 1 0 0 1 0 1.414l-5.657 5.657a1 1 0 0 1-1.414-1.414l3.95-3.95H4a1 1 0 1 1 0-2h13.243l-3.95-3.95a1 1 0 1 1 1.414-1.414Z'/></g>
+                        </svg>
+                      </a>
+                    {% endfor %}
+                  {% endif %}
+                </div>
+              {% endfor %}
+            </div>
+          {% endunless %}
+        </div>
+      </form>
+    </div>
+  </div>
+
+  {% for block in checkout_deals %}
+    {% assign bs = block.settings %}
+    <div class="checkout-deals-content-{{ si }}">
+      <div class="checkout-deals-heading-{{ si }}">{{ bs.heading }}</div>
+      <div class="checkout-deals-info-{{ si }}">{{ bs.info }}</div>
+      <div class="checkout-deals-products-{{ si }}">
+        {% for product in bs.products %}
+          {% if product.tags contains 'hidden' %}
+                    {% continue %}
+                  {% endif %}
+          <div class="rp-product-card-{{ si }}">
+            <!-- Loader -->
+            <div class="loading-{{ si }}">
+              <div class="loader-{{ si }}"></div>
+            </div>
+
+            <!-- Circle Button -->
+            <div
+              class="rp-circle-button-{{ si }}"
+              product-id="{{ product.first_available_variant.id }}"
+              onclick="floowAddToCart({{ product.first_available_variant.id }}, 1, event.target.closest('.rp-product-card-{{ si }}')); floowCloseModal(); floowOpenCart();"
+            >
+              <svg
+                style="pointer-events: none;"
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+              >
+                <title>add_fill</title><g id="add_fill" fill='none' fill-rule='nonzero'><path d='M24 0v24H0V0h24ZM12.593 23.258l-.011.002-.071.035-.02.004-.014-.004-.071-.035c-.01-.004-.019-.001-.024.005l-.004.01-.017.428.005.02.01.013.104.074.015.004.012-.004.104-.074.012-.016.004-.017-.017-.427c-.002-.01-.009-.017-.017-.018Zm.265-.113-.013.002-.185.093-.01.01-.003.011.018.43.005.012.008.007.201.093c.012.004.023 0 .029-.008l.004-.014-.034-.614c-.003-.012-.01-.02-.02-.022Zm-.715.002a.023.023 0 0 0-.027.006l-.006.014-.034.614c0 .012.007.02.017.024l.015-.002.201-.093.01-.008.004-.011.017-.43-.003-.012-.01-.01-.184-.092Z'/><path fill d='M10.5 20a1.5 1.5 0 0 0 3 0v-6.5H20a1.5 1.5 0 0 0 0-3h-6.5V4a1.5 1.5 0 0 0-3 0v6.5H4a1.5 1.5 0 0 0 0 3h6.5V20Z'/></g>
+              </svg>
+            </div>
+
+            <div class="rp-product-info-{{ si }}">
+              <img
+                loading="lazy"
+                class="rp-product-image-{{ si }}"
+                src="{{ product.featured_image.src | image_url: width: 200  }}"
+              >
+              <div class="rp-price-{{ si }}">
+                <div class="rp-product-title-{{ si }}">{{ product.title }}</div>
+
+                {% unless product.has_only_default_variant %}
+                  <div class="rp-variant-title-{{ si }}">{{ product.first_available_variant.title }}</div>
+
+                  <!-- Variant Picker -->
+                  {% assign available_variants = product.variants | where: 'available', true %}
+                  {% if available_variants.size > 1 %}
+                    <div
+                      class="rp-variant-picker-{{ si }}"
+                      onclick="floowOpenModal(event.target.closest('.rp-product-card-{{ si }}').querySelector('.floow-modal-hidden-content'));"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                        <title>edit_line</title><g id="edit_line" fill='none'><path d='M24 0v24H0V0zM12.593 23.258l-.011.002-.071.035-.02.004-.014-.004-.071-.035c-.01-.004-.019-.001-.024.005l-.004.01-.017.428.005.02.01.013.104.074.015.004.012-.004.104-.074.012-.016.004-.017-.017-.427c-.002-.01-.009-.017-.017-.018m.265-.113-.013.002-.185.093-.01.01-.003.011.018.43.005.012.008.007.201.093c.012.004.023 0 .029-.008l.004-.014-.034-.614c-.003-.012-.01-.02-.02-.022m-.715.002a.023.023 0 0 0-.027.006l-.006.014-.034.614c0 .012.007.02.017.024l.015-.002.201-.093.01-.008.004-.011.017-.43-.003-.012-.01-.01z'/><path filled d='M13 3a1 1 0 0 1 .117 1.993L13 5H5v14h14v-8a1 1 0 0 1 1.993-.117L21 11v8a2 2 0 0 1-1.85 1.995L19 21H5a2 2 0 0 1-1.995-1.85L3 19V5a2 2 0 0 1 1.85-1.995L5 3zm6.243.343a1 1 0 0 1 1.497 1.32l-.083.095-9.9 9.899a1 1 0 0 1-1.497-1.32l.083-.094z'/></g>
+                      </svg>
+                      <span class="rp-more-variants-text-{{ si }}">{{ ss.more_variants_text }}</span>
+                    </div>
+
+                    <!-- Variants -->
+                    <div class="floow-modal-hidden-content">
+                      {% render 'floow-variant-picker',
+                        product: product,
+                        section_id: si,
+                        button_selector: ss.button_class,
+                        button_text: bs.add_to_cart_text,
+                        button_text_sold_out: bs.add_to_cart_text_sold_out
+                      %}
+                    </div>
+                  {% endif %}
+                {% endunless %}
+
+                {% if product.first_available_variant.compare_at_price > 0 -%}
+                  <s style="opacity: 0.75; margin-right: 4px;" class="rp-compare-price-{{ si }}">
+                    {{-
+                      product.first_available_variant.compare_at_price
+                      | money_without_currency
+                      | append: ' '
+                      | append: cart.currency.symbol
+                    -}}
+                  </s>
+                {%- endif %}
+                <span class="rp-final-price-{{ si }}">
+                  {{-
+                    product.first_available_variant.price
+                    | money_without_currency
+                    | append: ' '
+                    | append: cart.currency.symbol
+                  -}}
+                </span>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+      <div
+        class="checkout-deals-button-{{ si }} {{ ss.button_class | replace: '.', ' ' }}"
+        onclick="floowCheckoutDeals();"
+      >
+        {{ bs.close_button_text }}
+      </div>
+    </div>
+  {% endfor %}
+
+  <script>
+
+
+// Initialize Cart
+document.addEventListener("DOMContentLoaded", floowInitializeCart);
+document.addEventListener('shopify:section:load', floowInitializeCart);
+
+{% for block in recently_viewed %}
+  let recentlyViewedProducts;
+{% endfor %}
+
+
+async function floowInitializeCart() {
+
+  // Avoid flickering on Page Load
+  document.querySelector("#floow-cart-drawer").style.display = "block";
+  
+ // Add Event Listener to Cart Icon
+  document.querySelectorAll(`{{ ss.cart_icon_class }}`).forEach(button => {      
+      button.addEventListener('click', (event) => {
+      event.preventDefault();
+      floowOpenCart();
+      })
+    });
+
+  // Add Event Listener to ATC Buttons
+
+  document.addEventListener("click", function(event) {
+  if (event.target.matches("{{ ss.add_to_cart_class }}")) {
+  // Trigger Checkout Deals Popup
+      if ({{ checkout_deals.size }} === 1) {
+        floowOpenModal(document.querySelector('.checkout-deals-content-{{ si }}')); document.querySelectorAll('.floow-modal-close, .floow-modal-background').forEach((selector) => { selector.setAttribute("onclick", "floowCheckoutDeals();") });
+        
+        const modal = document.querySelector('.floow-modal');
+
+const observer = new MutationObserver((mutations) => {
+  mutations.forEach((mutation) => {
+    if (
+      mutation.type === 'attributes' &&
+      mutation.attributeName === 'open' &&
+      !modal.hasAttribute('open')
+    ) {
+     
+      document.querySelectorAll('.floow-modal-close, .floow-modal-background').forEach((selector) => { selector.setAttribute("onclick", "floowCloseModal()") })
+      observer.disconnect();
+    }
+  });
+});
+
+observer.observe(modal, { attributes: true });
+
+      return;
+      }
+      
+      floowOpenCart();
+      floowTriggerLoading(document.querySelector(".cart-content-{{ si }}"));
+      setTimeout(async () => {
+        const section = await floowRequestSection('?section_id={{ si }}');
+        floowUpdateCart(section);
+      }, 1000);
+  }
+  })
+
+
+
+  /*
+  const updateButtons = document.querySelectorAll(`{{ ss.add_to_cart_class }}`);
+  updateButtons.forEach(button => {
+    button.addEventListener('click', async function() {
+
+      // Trigger Checkout Deals Popup
+      if ({{ checkout_deals.size }} === 1) {
+        floowOpenModal(document.querySelector('.checkout-deals-content-{{ si }}')); document.querySelectorAll('.floow-modal-close, .floow-modal-background').forEach((selector) => { selector.setAttribute("onclick", "floowCheckoutDeals();") });
+        
+        const modal = document.querySelector('.floow-modal');
+
+const observer = new MutationObserver((mutations) => {
+  mutations.forEach((mutation) => {
+    if (
+      mutation.type === 'attributes' &&
+      mutation.attributeName === 'open' &&
+      !modal.hasAttribute('open')
+    ) {
+     
+      document.querySelectorAll('.floow-modal-close, .floow-modal-background').forEach((selector) => { selector.setAttribute("onclick", "floowCloseModal()") })
+      observer.disconnect();
+    }
+  });
+});
+
+observer.observe(modal, { attributes: true });
+
+      return;
+      }
+      
+      floowOpenCart();
+      floowTriggerLoading(document.querySelector(".cart-content-{{ si }}"));
+      setTimeout(async () => {
+        const section = await floowRequestSection('?section_id={{ si }}');
+        floowUpdateCart(section);
+      }, 1000);
+    })
+  });
+
+  */
+
+  {% comment %}
+  {% for block in bar %}
+    {% assign bs = block.settings %}
+    {% if bs.gifts_at_checkout == true %}
+      {% if bs.first_present != blank or bs.second_present != blank %}
+        const section = await floowRequestSection('?section_id={{ si }}');
+        floowUpdateCart(section);
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+  {% endcomment %}
+
+  // Only run when Cart is not empty
+  if (document.querySelector(".item-count-{{ si }}").innerHTML != '0') {
+    
+    {% for block in rec_products %}
+      floowLoadRecProducts();
+    {% endfor %}
+    
+  }
+
+  {% for block in recently_viewed %}
+   await floowGetRecentlyViewedProducts();
+  {% endfor %}
+
+  // Save recently viewed products html
+  {% for block in recently_viewed %}
+    recentlyViewedProducts = document.querySelector(".recently-viewed-products-{{ si }}").innerHTML;
+  {% endfor %}
+}
+  
+
+// Open Cart
+function floowOpenCart() {
+  document.querySelector('#floow-cart-drawer').setAttribute('open', '');
+  document.body.style.overflow = "hidden !important"
+}
+
+// Close Cart
+function floowCloseCart() {
+  document.querySelector('#floow-cart-drawer').removeAttribute('open');
+  document.body.style.overflow = "auto !important"
+
+}
+
+// Request Section
+async function floowRequestSection(string) {
+  
+  const url = `${window.location.origin}/${string}`;
+  const response = await fetch(url);
+  const htmlString = await response.text();
+  const html = new DOMParser().parseFromString(htmlString, "text/html");
+  return html;
+}
+
+  
+// Update Cart
+function floowUpdateCart(section, errorText) {
+
+  if (section.querySelector(".item-count-{{ si }}").innerHTML != '0') {
+
+    // Add Animation to new Products
+ 
+  let oldItems = [];
+  document.querySelectorAll(".item-container-{{ si }}[item-id]").forEach((item) => {
+    oldItems.push(item.getAttribute("item-id"));
+  });
+  
+
+  let newItems = [];
+  section.querySelectorAll(".item-container-{{ si }}[item-id]").forEach((item) => {
+    newItems.push(item.getAttribute("item-id"));
+  });
+
+  {% for block in bar %}
+   const stop = floowRemoveGifts(section, newItems);
+   if (stop) {
+    console.log(stop);
+   }
+  {% endfor %}
+
+  
+  const animatedItems = newItems.filter(item => !oldItems.includes(item));
+
+  animatedItems.forEach((id) => {
+
+    const element = section.querySelector(`[item-id='${id}']`);
+    element?.setAttribute("floow-slide-in", "");
+
+    setTimeout(() => {
+      element?.removeAttribute("floow-slide-in");
+    }, 1000);
+    
+  });
+
+  // Animate Progress Bar
+  {% for block in bar %}
+    const oldProgress = document.querySelector(".progress-{{ si }}")?.getAttribute("old-width");
+    const progressBar = section.querySelector(".progress-{{ si }}");
+    progressBar?.style.setProperty("--floowProgress", oldProgress || "0%");
+    
+    if (errorText) section.querySelector(".gift-error-text-{{ si }}").innerText = errorText;
+  {% endfor %}
+
+    {% for block in positive_message %}
+  if (animatedItems.length > 0) {
+    section.querySelector(".positive-message-{{ si }}").classList.add("show-positive-message-{{ si }}");
+
+    setTimeout(() => {
+  document.querySelector(".positive-message-{{ si }}").classList.remove("show-positive-message-{{ si }}");
+}, "2000");
+  }
+  {% endfor %}
+  }
+
+  
+  // Replace old Cart
+  const cart = section.querySelector("#floow-cart-drawer").innerHTML;
+  document.querySelector("#floow-cart-drawer").innerHTML = cart;
+
+  // Update Cart Count Bubble
+  {% if ss.cart_count_bubble_class != blank %}
+    const bubble = document.querySelector("{{ ss.cart_count_bubble_class }}");
+    const count = document.querySelector(".item-count-{{ si }}")?.innerHTML ?? "";
+    if (bubble) bubble.innerHTML = count;
+  {% endif %}
+
+  // Insert recently viewed products html
+  {% for block in recently_viewed %}
+   document.querySelector(".recently-viewed-products-{{ si }}").innerHTML = recentlyViewedProducts;
+  {% endfor %}
+
+  // Only run when cart is not empty
+  if (document.querySelector(".item-count-{{ si }}").innerHTML != '0') {
+    {% for block in rec_products %}
+      floowLoadRecProducts();
+    {% endfor %}
+  }
+
+  {% for block in bar %}
+  {% assign bs = block.settings %}
+  {% if bs.first_present != blank %}
+    if (document.querySelector("[floow-first-gift-in-cart]") && document.querySelector("[floow-first-gift].reward-color-{{ si }}")) floowAddToCart({{ bs.first_present.first_available_variant.id }}, 1, document.querySelector('.cart-content-{{ si }}'));
+  {% endif %}
+
+  {% if bs.second_present != blank %}
+    if (document.querySelector("[floow-second-gift-in-cart]") && document.querySelector("[floow-second-gift].reward-color-{{ si }}")) floowAddToCart({{ bs.second_present.first_available_variant.id }}, 1, document.querySelector('.cart-content-{{ si }}'));
+  {% endif %}
+  {% endfor %}
+  
+  updateBundles();  
+}
+
+// Add to Cart
+async function floowAddToCart(id, quantity, query, dont_update_cart) {
+
+      floowTriggerLoading(query);
+
+      let formData = {
+       'items': [{
+        'id': id,
+        'quantity': quantity
+        }]
+      };
+      const response = await fetch(window.Shopify.routes.root + 'cart/add.js', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(formData)
+      })
+      const data = await response.json();
+      if (!dont_update_cart == true) {
+        const section = await floowRequestSection('?section_id={{ si }}');
+        floowUpdateCart(section);
+        document.querySelector(".cart-body-{{ si }}").scrollTop = 0;
+      }
+      
+    }
+
+// Change Quantity 
+  function floowChangeQuantity(event, id) {
+  
+  const quantityBox = event.target.closest('.quantity-box-{{ si }}');
+  const input = quantityBox.querySelector('.quantity-{{ si }}');
+  const itemContainer = event.target.closest(".item-container-{{ si }}");
+      
+  if (event.target.getAttribute("name") === 'plus-{{ si }}') {
+    floowUpdateItem(id, Number(input.value) + 1, itemContainer);
+  }
+  
+  if (event.target.getAttribute("name") === 'minus-{{ si }}') {
+    floowUpdateItem(id, Number(input.value) - 1, itemContainer);
+  }
+}
+  
+// Update Item
+  async function floowUpdateItem(id, quantity, query, errorText) {
+
+  if (quantity == 0) {
+     query?.setAttribute("floow-slide-out", "");
+     query?.removeAttribute("loading");
+  }
+
+  else {
+    floowTriggerLoading(query);
+  }
+    
+  try {
+    const response = await fetch(window.Shopify.routes.root + 'cart/change.js?sections={{ si }}', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        id: String(id),
+        quantity: Number(quantity),
+      }),
+    });
+
+    // Check if the response was successful
+    if (!response.ok) {
+      query.removeAttribute("loading");
+      const errorDetails = await response.json(); // Parse error details from the response
+      
+        query.querySelector(".error-text-message-{{ si }}").innerHTML = `Error: ${errorDetails.message || 'Unknown error'}`;
+       
+        setTimeout(() => {
+          query.querySelector(".error-text-message-{{ si }}").innerHTML = '';
+        }, "5000");
+
+    }
+
+    const updatedData = await response.json();
+    const section = Object.values(updatedData.sections)[0];
+    const html = new DOMParser().parseFromString(section, "text/html");
+    floowUpdateCart(html, errorText);
+
+    
+  } catch (error) {
+    // Optionally: Provide fallback behavior, such as alerting the user
+    // alert(`${error.message}`);
+    
+  }
+}
+
+// When quantity input is changed
+async function floowOnInputChange(event, id) {
+
+  const newQuantity = Number(event.target.value);
+
+  if (newQuantity >= 0) {
+    
+    const itemContainer = event.target.closest(".item-container-{{ si }}");
+    floowTriggerLoading(itemContainer);
+    const validation = await floowUpdateItem(id, newQuantity, itemContainer);
+    if (!validation) {
+      event.target.value = event.target.getAttribute("current-value");
+    }
+    
+  } else {
+    alert("Quantity cannot be negative.");
+  }
+}
+
+  // Trigger loading animation
+  function floowTriggerLoading(selector) {
+    selector?.setAttribute("loading", "");
+  }
+
+  function floowToggleVariantModal(event, selector) {
+    event.target.closest(`${selector}`).querySelector(".variant-modal-{{ si }}").toggleAttribute("modal-active")
+  }
+
+// Recommended Products
+  {% for block in rec_products %}
+
+    
+  async function floowLoadRecProducts() {
+      {% assign bs = block.settings %}
+    
+      {% if bs.use_recommended %}
+        const productId = document.querySelector(".item-container-{{ si }}").getAttribute('product-id');
+        if (productId) {
+          const products = await floowRequestSection(`{{ routes.product_recommendations_url }}?section_id={{ si }}&product_id=${productId}`);
+          const newHTML = products.querySelector(".rp-{{ si }}").innerHTML;
+          document.querySelector(".rp-{{ si }}").innerHTML = newHTML;
+        }
+      {% endif %}
+
+      const slider = document.querySelector(".rp-slider-{{ si }}");
+      floowWatchArrows(slider);
+      slider.addEventListener("scroll", () => floowWatchArrows(slider));
+      
+  }
+  
+
+  function floowWatchArrows(slider) {
+
+    const leftArrow = document.querySelector(".arrow-{{ si }}:has([name='left-{{ si }}'])");
+    const rightArrow = document.querySelector(".arrow-{{ si }}:has([name='right-{{ si }}'])");
+
+    const scrollLeft = slider.scrollLeft;
+    const maxScroll = slider.scrollWidth - slider.clientWidth;
+
+    scrollLeft <= 0 + 10 ? leftArrow?.setAttribute("inactive", "") : leftArrow?.removeAttribute("inactive");
+    scrollLeft >= maxScroll - 10 ? rightArrow?.setAttribute("inactive", "") : rightArrow?.removeAttribute("inactive");
+    
+  }
+
+// Sliding the slider on Arrow Click
+  function floowCalculateSlider(event) {
+      const scrollContainer = document.querySelector(".rp-slider-{{ si }}");
+      if (event.target.getAttribute("name") === 'right-{{ si }}') {
+        scrollContainer.scrollLeft += 300;
+      } else {
+        scrollContainer.scrollLeft -= 300;
+      }
+    }
+
+  {% endfor %}
+
+
+  // Order Note
+{% for block in order_note %}
+  
+// Open and close Order Note
+function floowToggleOrderNote() {
+  document.querySelector('#floow-cart-drawer').toggleAttribute('note-open');
+}
+
+// Update Order Note
+async function floowUpdateNote() {
+  const note = event.target.value;
+  const response = await fetch(window.Shopify.routes.root + 'cart/update.js', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({ note: note })
+  })
+}
+  
+{% endfor %} 
+
+
+{% for block in bar %}
+  {% assign bs = block.settings %}
+
+  function floowRemoveGifts(section, cartItems) {
+
+    let toRemove = [];
+
+    // Check first Gift
+    {% if bs.first_present != blank and bs.first_present_value != blank %}
+      let firstGiftVariants = [];
+    
+      {% for variant in bs.first_present.variants %}
+        firstGiftVariants.push("{{ variant.id }}");
+      {% endfor %}
+
+      toRemove = firstGiftVariants.filter(item => cartItems.includes(item));
+      let giftQuantity = {% if bs.gifts_at_checkout == true %}0{% else %}1{% endif %};
+
+      toRemove.forEach((id) => {
+        if (section.querySelector(`.item-container-{{ si }}[item-id='${id}'] input`).value > giftQuantity) floowUpdateItem(id, giftQuantity, document.querySelector(`.item-container-{{ si }}[item-id='${id}']`));
+      })
+      
+      if (!section.querySelector("[floow-first-gift].reward-color-{{ si }}")) {
+        toRemove.forEach((id) => floowUpdateItem(id, 0, document.querySelector(`.item-container-{{ si }}[item-id='${id}']`), "{{ bs.gifts_removed_text }}"));
+        if (toRemove.length > 0) return true;
+      }  
+    {% endif %}
+
+    // Check second Gift
+    {% if bs.second_present != blank and bs.second_present_value != blank %}
+      let secondGiftVariants = [];
+    
+      {% for variant in bs.second_present.variants %}
+        secondGiftVariants.push("{{ variant.id }}");
+      {% endfor %}
+
+      toRemove = secondGiftVariants.filter(item => cartItems.includes(item));
+
+      toRemove.forEach((id) => {
+        if (section.querySelector(`.item-container-{{ si }}[item-id='${id}'] input`).value > giftQuantity) floowUpdateItem(id, giftQuantity, document.querySelector(`.item-container-{{ si }}[item-id='${id}']`));
+      })
+      
+      if (!section.querySelector("[floow-second-gift].reward-color-{{ si }}")) {
+        toRemove.forEach((id) => floowUpdateItem(id, 0, document.querySelector(`.item-container-{{ si }}[item-id='${id}']`), "{{ bs.gifts_removed_text }}"));
+        if (toRemove.length > 0) return true;
+      }  
+    {% endif %}
+  }
+
+  async function floowAddGifts() {
+
+    // Add first gift if cart is qualified
+    {% if bs.first_present != blank %}
+      if (document.querySelector("[floow-first-gift].reward-color-{{ si }}")) {
+        await floowAddToCart({{ bs.first_present.first_available_variant.id }}, 1, document.querySelector('.cart-content-{{ si }}'), true);
+      }  
+    {% endif %}
+  
+    // Add second gift if cart is qualified
+    {% if bs.second_present != blank %}
+      if (document.querySelector("[floow-second-gift].reward-color-{{ si }}")) {
+        await floowAddToCart({{ bs.second_present.first_available_variant.id }}, 1, document.querySelector('.cart-content-{{ si }}'), true);
+      }  
+    {% endif %}
+
+    // Click checkout button
+    document.querySelector(".checkout-button-{{ si }}").click();
+  }
+  
+{% endfor %}
+
+{% for block in recently_viewed %}
+  {% assign bs = block.settings %}
+
+  // Change tabs between the cart and recently viewed products
+  function floowChangeTabs(event) {
+    document.querySelectorAll("[floow-tab]").forEach((tab) => tab.removeAttribute("active"));
+    event.target.setAttribute("active", "");
+  }
+
+  // Create the recently viewed product cards
+  async function floowGetRecentlyViewedProducts() {
+
+  // Get handles from local storage
+  let products = localStorage.getItem("floowRecentlyViewedProducts");
+  products = products ? JSON.parse(products) : [];
+
+  // Create a product cards array
+  let productCards = [];
+
+
+  // Fetch product information
+  for (const handle of products) {
+  const response = await fetch(`/products/${handle}.js`);
+  const product = await response.json();
+  
+
+  // Create product card
+  let productCardString = floowRenderProductCard(product);
+
+  // Convert to HTML and push to product cards array
+  let productCard = new DOMParser().parseFromString(productCardString, "text/html");
+  productCards.push(productCard.body.firstChild);    
+  }
+
+// Insert product cards into DOM
+productCards.forEach((productCard) => {
+  document.querySelector(".recently-viewed-products-{{ si }}").append(productCard);
+});
+
+// If user is on product page, a new entry is created
+{% if request.page_type == 'product' %}
+  if (!products.includes("{{ product.handle }}")) {
+    products.unshift("{{ product.handle }}");
+
+    // LIMIT: Max 10 entries, remove oldest if necessary
+    if (products.length > 10) {
+      products.pop();
+    }
+
+    localStorage.setItem("floowRecentlyViewedProducts", JSON.stringify(products));
+  }
+{% endif %}
+}
+
+  function floowRenderProductCard(product) {
+    if (product.tags.includes("hidden")) return
+    let availableVariants = product.variants.filter(variant => variant.available === true);
+    let variants = ``;
+    availableVariants.forEach((variant) => {
+      variants += `
+      <div class="rp-product-card-{{ si }}">
+
+                                  <!-- Loader -->
+                                  <div class="loading-{{ si }}">
+                                    <div class="loader-{{ si }}"></div>
+                                  </div>
+            
+                                 <!-- Circle Button -->
+                                  <div class="rp-circle-button-{{ si }}" product-id="${variant.id}" onclick="floowAddToCart(${variant.id}, 1, event.target.closest('.rp-product-card-{{ si }}'))">
+                                    <svg style="pointer-events: none;" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24">
+                                      <title>add_fill</title><g id="add_fill" fill='none' fill-rule='nonzero'><path d='M24 0v24H0V0h24ZM12.593 23.258l-.011.002-.071.035-.02.004-.014-.004-.071-.035c-.01-.004-.019-.001-.024.005l-.004.01-.017.428.005.02.01.013.104.074.015.004.012-.004.104-.074.012-.016.004-.017-.017-.427c-.002-.01-.009-.017-.017-.018Zm.265-.113-.013.002-.185.093-.01.01-.003.011.018.43.005.012.008.007.201.093c.012.004.023 0 .029-.008l.004-.014-.034-.614c-.003-.012-.01-.02-.02-.022Zm-.715.002a.023.023 0 0 0-.027.006l-.006.014-.034.614c0 .012.007.02.017.024l.015-.002.201-.093.01-.008.004-.011.017-.43-.003-.012-.01-.01-.184-.092Z'/><path fill d='M10.5 20a1.5 1.5 0 0 0 3 0v-6.5H20a1.5 1.5 0 0 0 0-3h-6.5V4a1.5 1.5 0 0 0-3 0v6.5H4a1.5 1.5 0 0 0 0 3h6.5V20Z'/></g>
+                                    </svg>
+                                  </div>
+                                
+                                  <div class="rp-product-info-{{ si }}">
+                                    <img loading="lazy" class="rp-product-image-{{ si }}" src="${variant.featured_image?.src || product.featured_image}&width=200">
+                                    <div class="rp-price-{{ si }}">
+                                      <div class="rp-product-title-{{ si }}">${variant.title}</div>
+                                      ${variant.compare_at_price > variant.price 
+                                      ? `<s class="rp-compare-price-{{ si }}">${floowFormatMoney(variant.compare_at_price)}</s>` 
+                                      : ""}
+                                      <span class="rp-final-price-{{ si }}">${floowFormatMoney(variant.price)}</span>
+                                    </div>
+                                  </div>
+               
+                                </div>
+      `  
+    })
+    let onlyOneVariant = availableVariants.length > 1 ? `
+      <div class="rp-variant-title-{{ si }}">${availableVariants[0].title}</div>
+
+                            <!-- Variant Picker -->
+                            <div class="rp-variant-picker-{{ si }}" onclick="floowToggleVariantModal(event, '.rp-product-card-{{ si }}')">
+                              <svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><title>edit_line</title><g id="edit_line" fill='none'><path d='M24 0v24H0V0zM12.593 23.258l-.011.002-.071.035-.02.004-.014-.004-.071-.035c-.01-.004-.019-.001-.024.005l-.004.01-.017.428.005.02.01.013.104.074.015.004.012-.004.104-.074.012-.016.004-.017-.017-.427c-.002-.01-.009-.017-.017-.018m.265-.113-.013.002-.185.093-.01.01-.003.011.018.43.005.012.008.007.201.093c.012.004.023 0 .029-.008l.004-.014-.034-.614c-.003-.012-.01-.02-.02-.022m-.715.002a.023.023 0 0 0-.027.006l-.006.014-.034.614c0 .012.007.02.017.024l.015-.002.201-.093.01-.008.004-.011.017-.43-.003-.012-.01-.01z'/><path filled d='M13 3a1 1 0 0 1 .117 1.993L13 5H5v14h14v-8a1 1 0 0 1 1.993-.117L21 11v8a2 2 0 0 1-1.85 1.995L19 21H5a2 2 0 0 1-1.995-1.85L3 19V5a2 2 0 0 1 1.85-1.995L5 3zm6.243.343a1 1 0 0 1 1.497 1.32l-.083.095-9.9 9.899a1 1 0 0 1-1.497-1.32l.083-.094z'/></g></svg>
+                              <span class="rp-more-variants-text-{{ si }}">{{ ss.more_variants_text }}</span>
+                            </div>
+
+                            <div class="variant-modal-{{ si }}">
+
+                              <!-- Variants -->
+                              ${variants}
+
+                              <div class="{{ ss.button_class | replace: ".", " " }}" onclick="floowToggleVariantModal(event, '.rp-product-card-{{ si }}')">{{ bs.close_text }}</div>
+                            </div>
+                            <div class="variant-modal-background-{{ si }}" onclick="floowToggleVariantModal(event, '.rp-product-card-{{ si }}')"></div>                             
+    ` : ''
+
+    
+    return `
+    <div class="rp-product-card-{{ si }}">
+
+                      <!-- Loader -->
+                      <div class="loading-{{ si }}">
+                        <div class="loader-{{ si }}"></div>
+                      </div>
+
+                     <!-- Circle Button -->
+                      <div class="rp-circle-button-{{ si }}" product-id="${availableVariants[0].id}" onclick="floowAddToCart(${availableVariants[0].id}, 1, event.target.closest('.rp-product-card-{{ si }}'))">
+                        <svg style="pointer-events: none;" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24">
+                          <title>add_fill</title><g id="add_fill" fill='none' fill-rule='nonzero'><path d='M24 0v24H0V0h24ZM12.593 23.258l-.011.002-.071.035-.02.004-.014-.004-.071-.035c-.01-.004-.019-.001-.024.005l-.004.01-.017.428.005.02.01.013.104.074.015.004.012-.004.104-.074.012-.016.004-.017-.017-.427c-.002-.01-.009-.017-.017-.018Zm.265-.113-.013.002-.185.093-.01.01-.003.011.018.43.005.012.008.007.201.093c.012.004.023 0 .029-.008l.004-.014-.034-.614c-.003-.012-.01-.02-.02-.022Zm-.715.002a.023.023 0 0 0-.027.006l-.006.014-.034.614c0 .012.007.02.017.024l.015-.002.201-.093.01-.008.004-.011.017-.43-.003-.012-.01-.01-.184-.092Z'/><path fill d='M10.5 20a1.5 1.5 0 0 0 3 0v-6.5H20a1.5 1.5 0 0 0 0-3h-6.5V4a1.5 1.5 0 0 0-3 0v6.5H4a1.5 1.5 0 0 0 0 3h6.5V20Z'/></g>
+                        </svg>
+                      </div>
+                    
+                      <div class="rp-product-info-{{ si }}">
+                        <img loading="lazy" class="rp-product-image-{{ si }}" src="${product.featured_image}&width=200">
+                        <div class="rp-price-{{ si }}">
+                          <div class="rp-product-title-{{ si }}">${product.title}</div>
+                            ${onlyOneVariant}
+                          
+                              
+                          ${availableVariants[0].compare_at_price > availableVariants[0].price 
+                          ? `<s class="rp-compare-price-{{ si }}">${floowFormatMoney(availableVariants[0].compare_at_price)}</s>` 
+                          : ""}
+                          <span class="rp-final-price-{{ si }}">${floowFormatMoney(availableVariants[0].price)}</span>
+                        </div>
+                      </div>
+   
+                    </div>
+    `
+  }
+
+  function floowFormatMoney(cents) {
+  const price = (cents / 100).toFixed(2);
+  return price.replace(".", ",") + " €";
+}
+  {% endfor %}
+
+  {% for block in checkout_deals %}
+    function floowCheckoutDeals() {
+      floowCloseModal();
+      floowOpenCart();
+      setTimeout(async () => {
+        const section = await floowRequestSection('?section_id={{ si }}');
+        floowUpdateCart(section);
+      }, 500);
+    }
+  {% endfor %}
+  </script>
+
+  <style>
+    #floow-cart-drawer {
+
+      /* Styles when Cart is opened */
+      &[open] {
+
+        & .cart-background-{{ si }} {
+          opacity: 1;
+          pointer-events: auto;
+        }
+
+        & .cart-{{ si }} {
+          width: min(100vw, {{ss.drawer_width}}px);
+          transition: width 0.3s ease;
+          @media(max-width: 500px) {
+            width: min({{ss.drawer_width_mobile}}vw, {{ss.drawer_width}}px);
+          }
+        }
+
+        & .cart-content-{{ si }} {
+          opacity: 1;
+          transition: opacity 0.3s ease 0.3s;
+        }
+      }
+    }
+
+    .cart-content-{{ si }}[loading]>.loading-{{ si }} {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .cart-{{ si }} {
+        width: 0px;
+        height: 100%;
+        max-height: 100vh;
+        background: white;
+        position: fixed;
+        top: 0;
+        right: 0;
+        z-index: 9998;
+        transition: width 0.3s ease 0.3s;
+        overflow: hidden;
+        border-top-left-radius: {{ ss.radius_cart }}px;
+        border-bottom-left-radius: {{ ss.radius_cart }}px;
+      }
+
+      .cart-empty-{{ si }} {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        gap: 20px;
+        width: 100%;
+        height: 100%;
+        position: relative;
+        padding: 16px 28px;
+
+        @media(max-width: 500px) {
+          padding: 16px 16px;
+        }
+      }
+
+      .cart-content-{{ si }} {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        position: relative;
+      }
+
+
+        .cart-body-{{ si }} {
+        overscroll-behavior-y: contain;
+        overflow-y: auto;
+        scroll-behavior: smooth;
+        padding: 16px 28px;
+        height: 100%;
+        background: {{ss.background_main}};
+        overflow-x: hidden;
+
+          @media(max-width: 500px) {
+          padding: 16px 16px;
+        }
+      }
+
+      .cart-body-{{ si }}::-webkit-scrollbar {
+        display: none !important;
+      }
+
+      .cart-body-{{ si }} {
+        -ms-overflow-style: none !important;  /* IE and Edge */
+        scrollbar-width: none !important;  /* Firefox */
+      }
+
+    /* Cart Background */
+    .cart-background-{{ si }} {
+      background: #00000080;
+      position: fixed;
+      width: 200vw !important;
+      height: 200vh;
+      top: 0;
+      left: 0;
+      z-index: 9997;
+      display: block !important;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .cart-header-{{ si }} {
+        font-size: 26px;
+        font-weight: bold;
+        position: relative;
+        display: flex;
+        align-items: center;
+        background: {{ss.background_header_footer}};
+        {% if ss.font_header_footer contains '#' %} color: {{ss.font_header_footer}};{% endif %}
+        padding: 16px 28px;
+        {% if ss.shadow_header_footer contains '#' %}
+        box-shadow: 0px 0px 15px 0px {{ss.shadow_header_footer | color_modify: 'alpha', ss.alpha_header_footer }};
+        {% endif %}
+        border-bottom-left-radius: {{ss.radius_header_footer}}px;
+        border-bottom-right-radius: {{ss.radius_header_footer}}px;
+        {% if ss.border_header_footer contains '#' %}
+        border-bottom: 1px solid {{ ss.border_header_footer }};
+        {% endif %}
+
+
+        @media(max-width: 500px) {
+          padding: 10px 16px;
+        }
+      }
+
+      .cart-header-{{ si }}:has(.recently-viewed-heading-{{ si }}) .cart-heading-{{ si }} {
+        opacity: 0.5;
+        font-size: medium;
+        cursor: pointer;
+
+        &[active] {
+          opacity: 1;
+        }
+      }
+
+      .cart-heading-{{ si }} {
+        font-size: 26px;
+        font-weight: bold;
+      }
+
+      .item-count-{{ si }} {
+        font-size: small;
+        padding: 5px;
+        background: #f7f7f7;
+        border-radius: 50px;
+        line-height: 1;
+        width: 25px;
+        height: 25px;
+        display: grid;
+        place-items: center;
+      }
+
+      .close-{{ si }} {
+        position: absolute;
+        right: 28px;
+        cursor: pointer;
+        z-index: 1;
+        background: {{ ss.background_header_footer }};
+        transition: all 0.2s;
+        @media(max-width: 500px) {
+          right: 16px;
+          top: 16px;
+        }
+
+        & path {
+          stroke: {% if ss.font_header_footer contains '#' %}{{ ss.font_header_footer }}{% else %}#000000{% endif %};
+        }
+
+        &:hover {
+          scale: 1.2;
+        }
+      }
+
+      /* Cart Items */
+
+      .cart-items-{{ si }} {
+        margin: 16px 0px;
+      }
+
+      .item-container-{{ si }} {
+        margin-bottom: 16px;
+        background: {{ss.background_product_card}};
+        {% if ss.font_product_card contains '#' %} color: {{ss.font_product_card}};{% endif %}
+        border-radius: {{ss.radius_product_card}}px;
+        {% if ss.background_product_card contains '#' %}
+          padding: 10px;
+        {% endif %}
+        {% if ss.shadow_product_card contains '#' %}
+        box-shadow: 0px 0px 15px 0px {{ss.shadow_product_card | color_modify: 'alpha', ss.alpha_product_card }};
+        border: 1px solid {{ ss.shadow_product_card}};
+        {% endif %}
+        position: relative;
+
+        &[floow-slide-in] {
+          animation: floow-slide-in 0.5s forwards;
+        }
+
+        &[floow-slide-out] {
+          animation: floow-slide-out 1s forwards;
+        }
+
+      }
+
+      .item-info-{{ si }} {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      @keyframes floow-slide-out {
+        50% {
+          opacity: 0;
+        }
+        100% {
+          transform: translateX(-100%);
+          opacity: 0;
+        }
+      }
+
+      @keyframes floow-slide-in {
+      0% {
+        transform: translateX(-100%);
+        opacity: 0;
+      }
+      50% {
+        opacity: 0;
+      }
+      100% {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+      .loading-{{ si }} {
+        opacity: 0;
+        position: absolute;
+        z-index: 1;
+        background: #ffffff80;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .item-container-{{ si }}[loading] .loading-{{ si }} {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .loader-{{ si }} {
+      border: 4px solid #dddddd;
+      border-radius: 50%;
+      border-top: 4px solid #a2a2a2;
+      width: 32px;
+      height: 32px;
+      -webkit-animation: floowSpin 2s linear infinite; /* Safari */
+      animation: floowSpin 2s linear infinite;
+      display: block !important;
+    }
+
+    /* Safari */
+      @-webkit-keyframes floowSpin {
+        0% { -webkit-transform: rotate(0deg); }
+        100% { -webkit-transform: rotate(360deg); }
+    }
+
+    @keyframes floowSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+
+      .options-{{ si }} {
+        font-size: small;
+      }
+
+      .image-container-{{ si }} {
+        width: 100px;
+        height: 100px;
+
+        @media(max-width: 800px) {
+          width: 60px;
+          height: 60px;
+        }
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .image-{{ si }} {
+        max-width: 100%;
+        max-height: 100%;
+        border-radius: {{ss.radius_product_image}}px;
+      }
+
+      .info-{{ si }} {
+        margin-right: auto;
+      }
+
+      .title-{{ si }} {
+        font-weight: bold;
+        overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2; /* Anzahl der Zeilen, nach denen der Text abgeschnitten wird */
+      -webkit-box-orient: vertical;
+        line-height: normal;
+        margin-bottom: 4px;
+
+        @media(max-width: 500px) {
+          font-size: smaller;
+        }
+      }
+
+      .variant-title-{{ si }}, .properties-{{ si }} {
+        opacity: 0.75;
+        font-size: small;
+        margin-bottom: 4px;
+      }
+
+      .price-{{ si }} {
+        font-size: small;
+        margin-bottom: 4px;
+      }
+
+      .price-{{ si }}:has(.crossed-price-{{ si }}) span:last-child {
+        color: {{ ss.font_compare_at_price }};
+      }
+
+      .crossed-price-{{ si }} {
+        text-decoration: line-through;
+      }
+
+
+      .info-{{ si }} a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      .quantity-remove-{{ si }} {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .quantity-box-{{ si }} {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        {% if ss.font_inputs contains '#' %} color: {{ss.font_inputs}};{% endif %}
+        border: 1px solid #aaaaaa;
+        border-radius: {{ss.radius_inputs}}px;
+        background: {{ss.background_inputs}};
+        width: fit-content;
+        height: fit-content;
+      }
+
+      [name="plus-{{ si }}"] {
+        border-top-right-radius: {{ss.radius_inputs | minus: 4 }}px;
+        border-bottom-right-radius: {{ss.radius_inputs | minus: 4 }}px;
+      }
+
+      [name="minus-{{ si }}"] {
+        border-top-left-radius: {{ss.radius_inputs | minus: 4 }}px;
+        border-bottom-left-radius: {{ss.radius_inputs | minus: 4 }}px;
+      }
+
+      .quantity-{{ si }} {
+        width: 20px;
+        height: fit-content;
+        text-align: center;
+        margin-bottom: 0px !important;
+        border: none;
+        background: {{ss.background_inputs}};
+        {% if ss.font_inputs contains '#' %} color: {{ss.font_inputs}};{% endif %}
+        padding: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+        background: transparent;
+        font-size: small !important;
+
+        &:focus {
+          outline: none;
+          border: none;
+        }
+      }
+
+      .quantity-{{ si }}::-webkit-outer-spin-button,
+      .quantity-{{ si }}::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+      [name="plus-{{ si }}"], [name="minus-{{ si }}"] {
+        height: 20px;
+        width: 20px;
+        line-height: normal;
+        color: #aaaaaa;
+        text-align: center;
+        cursor: pointer;
+        margin: 3px;
+        transition: all 0.2s;
+        outline: 1px solid transparent;
+
+        &:hover {
+          outline: 1px solid #aaaaaa;
+          box-shadow: inset 0px 0px 4px 0px #dddddd;
+        }
+      }
+
+      .remove-{{ si }} {
+        cursor: pointer;
+        pointer-events: auto;
+        font-size: x-small;
+        text-decoration: underline;
+      }
+
+      .error-text-{{ si }} {
+        display: flex;
+        align-items: center;
+        color: #DF2134;
+        background: rgba(223, 33, 52, 0.2);
+        padding: 4px 8px;
+        gap: 8px;
+        margin-top: 8px;
+        border-radius: 4px;
+
+        & svg {
+          height: 20px;
+          width: 20px;
+          flex-shrink: 0;
+        }
+      }
+
+      .error-text-{{ si }}:has(.error-text-message-{{ si }}:empty) {
+        display: none;
+      }
+
+      .error-text-message-{{ si }} {
+        font-size: small;
+      }
+
+      .cart-footer-{{ si }} {
+        margin-top: auto;
+        padding: 16px 28px;
+        {% if ss.shadow_header_footer contains '#' %}
+        box-shadow: 0px 0px 15px 0px {{ss.shadow_header_footer | color_modify: 'alpha', ss.alpha_header_footer }};
+        {% endif %}
+        {% if ss.border_header_footer contains '#' %}
+          border-top: 1px solid {{ ss.border_header_footer }};
+        {% endif %}
+        background: {{ ss.background_header_footer }};
+
+        @media(max-width: 500px) {
+          padding: 16px 16px;
+        }
+      }
+
+      .subtotal-text-and-value-{{ si }} {
+        text-align: end;
+      }
+
+      .total-discount-{{ si }} {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        justify-content: space-between; /*
+        border-bottom: 1px solid #f7f7f7;
+        padding-bottom: 8px; */
+        margin-bottom: 8px;
+        width: 100%;
+
+        & svg {
+          height: 16px;
+          vertical-align: text-bottom;
+
+          & path[filled] {
+          fill: white !important;
+          }
+        }
+      }
+
+      .total-discount-{{ si }}:not(:has(.discount-footer-price-{{ si }})) {
+        display: none;
+      }
+
+      .discount-badge-and-price-{{ si }} {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 8px;
+      }
+
+      .discount-price-{{ si }} {
+        color: {{ ss.font_compare_at_price }};
+        font-size: small;
+        display: none;
+      }
+
+      .discount-footer-price-{{ si }} {
+        color: {{ ss.font_compare_at_price }};
+      }
+
+      .discount-badge-{{ si }} {
+            background: #CB2B2B;
+            color: white;
+            padding: 2px 6px;
+            height: fit-content;
+            border-radius: 4px;
+            font-size: smaller;
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+
+      .total-price-{{ si }} {
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .checkout-button-{{ si }}, .add-gifts-{{ si }} {
+        width: 100%;
+        margin-top: 10px;
+      }
+
+      .shipping-text-and-value-{{ si }} {
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .free-shipping-{{ si }} {
+        color: {{ ss.font_free_shipping }};
+      }
+
+
+    /* Hide old Cart */
+    {{ss.old_cart}} {
+      display: none !important;
+    }
+
+
+    /* ---- BLOCK STYLING ---- */
+
+
+    /* Payment Icons Styling */
+    {% for block in payment_icons %}
+      .payment-icons-{{ si }} {
+        display: flex;
+        gap: 4px;
+        justify-content: space-between;
+        margin-top: 16px;
+      }
+    {% endfor %}
+
+    /* Recommended Products Styling */
+    {% for block in rec_products %}
+      {% assign bs = block.settings %}
+
+    .rp-{{ si }} {
+      margin: 16px 0px;
+    }
+
+    .rp-heading-buttons-{{ si }} {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+
+    }
+
+    .rp-heading-{{ si }} {
+
+    }
+
+    .rp-buttons-{{ si }} {
+      display: flex;
+      gap: 4px;
+    }
+
+    .arrow-{{ si }} {
+      position: relative;
+      height: 32px;
+      cursor: pointer;
+
+      & svg {
+        height: 32px;
+        width: 32px;
+      }
+
+      &[inactive]:after {
+        content: '';
+        background: #ffffff80;
+        top: 0;
+        left: 0;
+        position: absolute;
+        border-radius: 99px;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+    }
+
+    .rp-slider-{{ si }} {
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      overscroll-behavior-x: contain;
+      overflow: auto hidden;
+      grid: auto / auto-flow 100%;
+      gap: 1.25rem;
+      display: grid;
+      position: relative;
+      padding-top: 12px;
+    }
+      {% endfor %}
+
+    /* Small Product Card Styling */
+
+      .rp-product-card-{{ si }} {
+        position: relative;
+        border-radius: {{ ss.radius_product_card }}px;
+        padding: 8px;
+        background: {{ ss.background_product_card }};
+        {% if ss.font_product_card contains '#' %} color: {{ ss.font_product_card }};{% endif %}
+        margin-right: 12px;
+        font-size: small;
+        scroll-snap-align: start;
+        height: fit-content;
+        {% if ss.shadow_product_card contains '#' %}
+        box-shadow: 0px 0px 15px 0px {{ ss.shadow_product_card | color_modify: 'alpha', bs.alpha_product_card }};
+        {% endif %}
+      }
+
+      .rp-product-card-{{ si }}[loading]>.loading-{{ si }} {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .rp-product-title-{{ si }} {
+        font-weight: bold;
+        overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+
+        @media(max-width: 500px) {
+          font-size: smaller
+        }
+      }
+
+      .rp-variant-title-{{ si }} {
+        opacity: 0.75;
+      }
+
+      .rp-product-info-{{ si }} {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .rp-product-image-{{ si }} {
+        height: 80px;
+        object-fit: contain;
+        aspect-ratio: 1 / 1;
+        border-radius: {{ ss.radius_product_image }}px;
+      }
+
+      .rp-compare-price-{{ si }} {
+        
+      }
+
+      .rp-circle-button-{{ si }} {
+          position: absolute;
+          top: -10px;
+          right: -10px;
+          width: 30px;
+          height: 30px;
+          border-radius: 60px;
+          font-weight: bold;
+        background: {{ ss.background_circle_button | default: '#000000' }};
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+
+      & svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      & path[fill] {
+        fill: {{ ss.font_circle_button | default: '#ffffff' }}
+      }
+      }
+
+      .rp-variant-picker-{{ si }} {
+        opacity: 0.75;
+        width: fit-content;
+        font-size: small;
+        cursor: pointer;
+
+        & svg {
+          height: 16px;
+          width: 16px;
+          vertical-align: text-bottom;
+
+          & path[filled] {
+              fill: currentColor;
+          }
+        }
+      }
+
+      .rp-price-{{ si }}:has(.rp-compare-price-{{ si }}) .rp-final-price-{{ si }} {
+        color: {{ ss.font_compare_at_price }};
+      }
+
+      .rp-more-variants-text-{{ si }} {
+        text-decoration: underline;
+      }
+
+      .variant-modal-{{ si }} {
+        position: fixed;
+        bottom: 0;
+        right: 0;
+        width: min(100vw, {{ss.drawer_width}}px);
+        padding: 24px 28px 16px 28px;
+        @media(max-width: 500px) {
+          width: min({{ss.drawer_width_mobile}}vw, {{ss.drawer_width}}px);
+          padding: 24px 16px 16px 16px;
+        }
+        transform: translateY(100%);
+        background: white;
+        overflow: hidden auto;
+        z-index: 10000;
+        transition: transform 0.5s ease;
+        max-height: 100vh;
+
+        & .rp-product-image-{{ si }} {
+          height: 60px;
+        }
+
+        & .rp-product-card-{{ si }} {
+          margin-bottom: 16px;
+        }
+      }
+
+      .variant-modal-background-{{ si }} {
+        background: #00000080;
+        position: fixed;
+        width: 200vw !important;
+        height: 200vh !important;
+        top: 0;
+        left: 0;
+        z-index: 9999;
+        display: block !important;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.6s ease;
+    }
+
+      .variant-modal-{{ si }}:is([modal-active]), .variant-modal-{{ si }}:is([modal-active])+.variant-modal-background-{{ si }} {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0%);
+      }
+
+
+    /* Order Note Styling */
+    {% for block in order_note %}
+    {% assign bs = block.settings %}
+
+    #floow-cart-drawer[note-open] {
+
+      & .order-note-background-{{ si }}, .order-note-{{ si }} {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0%);
+      }
+    }
+
+    .order-note-footer-{{ si }} {
+        font-size: small;
+        text-decoration: underline;
+        cursor: pointer;
+        line-height: normal;
+        text-align: center;
+        min-width: 0px !important;
+        padding: 5px;
+        border-radius: {{bs.radius_order_note_button}}px;
+        border: 2px solid {{bs.order_note_button}};
+        transition: transform 0.3s ease;
+        color: {{bs.order_note_button}};
+        background: {{bs.background_order_note_button}};
+      }
+
+      .order-note-footer-{{ si }}:hover {
+        transform: scale(1.1);
+      }
+
+      .order-note-{{ si }} {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        width: min(100vw, {{ss.drawer_width}}px);
+        @media(max-width: 500px) {
+          width: min({{ss.drawer_width_mobile}}vw, {{ss.drawer_width}}px);
+        }
+        transform: translateY(100%);
+        background: {{bs.background_order_note | default: '#ffffff' }};
+        {% if bs.font_order_note contains '#'%}color: {{bs.font_order_note}};{% endif %}
+        border-top-right-radius: {{bs.radius_order_note}}px;
+        border-top-left-radius: {{bs.radius_order_note}}px;
+        border-top: 1px solid {{bs.background_order_note | default: '#ffffff' }}80;
+        overflow: hidden;
+        z-index: 10000;
+        transition: transform 0.5s ease;
+      }
+
+
+      .order-note-background-{{ si }} {
+        background: #00000080;
+        position: fixed;
+        width: 200vw !important;
+        height: 200vh !important;
+        top: 0;
+        left: 0;
+        z-index: 9999;
+        display: block !important;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.6s ease;
+      }
+
+      .order-note-padding-{{ si }} {
+        padding: 16px 28px;
+        @media(max-width: 500px) {
+          padding: 16px 16px;
+        }
+      }
+
+      .order-note-textfield-{{ si }} {
+        width: 100%;
+        height: 100px;
+        border: 1px solid {% if bs.font_inputs contains '#'%}{{bs.font_inputs}}80;{% endif %}
+        margin-bottom: 5px;
+        margin-top: 10px;
+        padding: 15px;
+        resize: none;
+        background: {{bs.background_inputs}};
+        {% if bs.font_order_note contains '#'%}color: {{bs.font_inputs}};{% endif %}
+        border-radius: {{bs.radius_inputs}}px;
+      }
+
+      .order-note-button-{{ si }} {
+        width: fit-content;
+        font-size: small;
+        cursor: pointer;
+        margin-top: 4px;
+
+        & svg {
+          height: 16px;
+          width: 16px;
+          vertical-align: middle;
+
+         & path[filled] {
+          fill: currentColor;
+        }
+        }
+      }
+
+      .order-note-button-text-{{ si }} {
+        text-decoration: underline;
+      }
+
+    {% endfor %}
+
+
+    /* Bar Styling */
+    {% for block in bar %}
+    {% assign bs = block.settings %}
+
+    {% if bs.gifts_at_checkout == true %}
+      .checkout-button-{{ si }} {
+        display: none;
+      }
+    {% endif %}
+
+    .shipping-bar-container-{{ si }} {
+        background: {{ bs.background_container }};
+        {% if bs.background_container contains '#' %}
+        padding: 30px 16px 8px 16px;
+        {% endif %}
+        border-radius: {{ bs.radius_container }}px;
+        margin-bottom: 16px;
+      }
+
+      .shipping-bar-container-{{ si }}:not(:has(.bubble-{{ si }})) {
+      display: none;
+      }
+
+      .shipping-bar-{{ si }} {
+        display: flex;
+        align-items: center;
+        position: relative;
+        margin-right: 22px;
+        margin-bottom: 22px;
+      }
+
+      .bubble-{{ si }} {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 44px;
+        aspect-ratio: 1 / 1;
+        border: 2px solid black;
+        border-radius: 100px;
+        background: white;
+        position: absolute;
+        transform: translateX(-50%);
+        overflow: hidden;
+      }
+
+      .progress-bar-{{ si }} {
+        width: 100%;
+        height: 3px;
+        position: relative;
+        background: {{ bs.background_progress_bar }};
+      }
+
+      .progress-{{ si }} {
+        height: 100%;
+        background: {{ bs.rewards_reached_color }};
+        display: block !important;
+        animation: floowAnimateProgress 1s ease forwards;
+      }
+
+      .shipping-bar-text-{{ si }} {
+        {% if bs.font_text contains '#' %}
+          color: {{ bs.font_text }};
+        {% endif %}
+        font-size: small;
+      }
+
+      .reward-color-{{ si }} {
+        border: 2px solid {{ bs.rewards_reached_color }};
+      }
+
+      .gift-badge-remove-{{ si }} {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 4px;
+      }
+
+      .gift-badge-{{ si }} {
+        background: {{ ss.font_compare_at_price }};
+        color: white;
+        padding: 2px 6px;
+        height: fit-content;
+        border-radius: 4px;
+        font-size: smaller;
+        width: fit-content;
+
+        & svg {
+          height: 16px;
+          width: 16px;
+          vertical-align: text-bottom;
+
+          & path[filled] {
+          fill: white !important;
+          }
+        }
+      }
+
+    .gift-bar-{{ si }} {
+                margin-top: auto;
+                background: white;
+                padding: 4px 28px;
+                border-top: 1px solid {{ ss.border_header_footer }};
+
+                @media(max-width: 500px) {
+                  padding: 4px 16px;
+                }
+              }
+
+      .gift-bar-{{ si }} .error-text-{{ si }} {
+        font-size: small;
+        margin-top: 0px;
+      }
+
+      .error-text-{{ si }}:has(.gift-error-text-{{ si }}:empty) {
+        display: none;
+      }
+
+      .gift-bar-{{ si }}:not(:has(.gift-{{ si }}, .gift-error-text-{{ si }}:not(:empty))) {
+        display: none;
+    }
+
+              .gift-{{ si }} {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                font-size: small;
+                margin: 4px 0px;
+                animation: floow-gift-animation 0.5s ease;
+              }
+
+              @keyframes floow-gift-animation {
+                from {
+                  opacity: 0;
+                }
+                to {
+                  opacity: 1;
+                }
+              }
+
+              .gift-image-{{ si }} {
+                height: 24px;
+                aspect-ratio: 1 / 1;
+                display: flex;
+                border-radius: 999px;
+                justify-content: center;
+                align-items: center;
+                border: 1px solid black;
+                overflow: hidden;
+                flex-shrink: 0;
+              }
+
+              .gift-title-{{ si }} {
+                overflow: hidden;
+                display: -webkit-box;
+                -webkit-line-clamp: 1;
+                -webkit-box-orient: vertical;
+              }
+
+              .button-small-{{ si }} {
+                padding: 8px 12px !important;
+                line-height: 1 !important;
+                min-width: auto !important;
+                min-height: auto !important;
+                margin-left: auto;
+                font-size: small;
+              }
+
+    {% endfor %}
+
+    /* Icon with Text Styling */
+    {% for block in icon_text %}
+      {% assign bs = block.settings %}
+
+
+      .icon-text-{{ si }} {
+          background: {{ bs.background_container }};
+          display: flex;
+          border-radius: {{ bs.radius_container }}px;
+          align-items: center;
+          gap: 8px;
+          padding: 12px;
+          margin: 16px 0px;
+          font-size: small;
+        }
+
+        .icon-text-image-container-{{ si }} {
+          width: {{ bs.icon_height | times: 1.4 }}px;
+          height: {{ bs.icon_height | times: 1.4 }}px;
+          border-radius: 999px;
+          background: {{ bs.background_icon }};
+          display: grid;
+          place-items: center;
+          flex: none;
+        }
+
+        .icon-text-{{ si }} img {
+        width: {{ bs.icon_height }}px;
+      }
+
+      .icon-text-text-{{ si }} {
+        {% if bs.font_color contains '#' %}
+          color: {{ bs.font_color }};
+        {% endif %}
+      }
+    {% endfor %}
+
+    /* Express Shipping Styling */
+      {% for block in express_shipping %}
+    {% assign bs = block.settings %}
+
+    .express-shipping-{{ si }} {
+      margin-top: auto;
+      display: flex;
+      padding: 8px 28px;
+      align-items: center;
+      width: 100%;
+      gap: 10px;
+      font-size: small;
+      {% if bs.border contains '#' %}
+        border-top: 1px solid {{ bs.border }};
+      {% endif %}
+      background: {{ bs.background }};
+      {% if bs.font_color contains '#' %}
+      color: {{ bs.font_color }};
+      {% endif %}
+
+      @media(max-width: 500px) {
+        padding: 8px 16px;
+      }
+    }
+
+    .express-shipping-info-{{ si }} {
+      opacity: 0.75;
+      font-size: x-small;
+    }
+
+    .shipping-image-{{si}} {
+      height: 32px;
+    }
+
+    .shipping-button-{{ si }} {
+      margin: 0px !important;
+      margin-left: auto !important;
+      line-height: 1rem !important;
+      padding: 8px 12px !important;
+      min-height: auto !important;
+      min-width: auto !important;
+      cursor: pointer;
+      max-height: 32px;
+    }
+      {% endfor %}
+
+    /* Empty Cart Collections Styling */
+    {% for block in empty_cart_collections %}
+      {% assign bs = block.settings %}
+
+      .empty-cart-collections-{{ si }} {
+        min-width: 75%;
+      }
+
+      .empty-cart-collections-heading-{{ si }} {
+        margin-bottom: 8px;
+        text-align: center;
+        {% if bs.font_heading contains '#' %}
+          color: {{ bs.font_heading }};
+        {% endif %}
+      }
+
+      .collection-{{ si }} {
+        padding: 8px 12px;
+        background: {{ bs.background_collections }};
+        {% if bs.font_collections contains '#' %}
+          color: {{ bs.font_collections }};
+        {% else %}
+          color: currentColor;
+        {% endif %}
+        border-radius: {{ bs.radius_collections }}px;
+        display: flex;
+        gap: 16px;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        hyphens: auto;
+      }
+
+      .collection-{{ si }}:not(:last-child) {
+        margin-bottom: 12px;
+      }
+
+      .collection-icon-{{ si }} {
+        height: 24px;
+        width: 24px;
+        margin-right: 4px;
+        transition: margin-right 0.3s ease;
+        flex-shrink: 0;
+      }
+
+      .collection-{{ si }}:hover .collection-icon-{{ si }} {
+        margin-right: 0px;
+      }
+
+    {% endfor %}
+
+      /* Recently Viewed Styling */
+
+    {% for block in recently_viewed %}
+
+    .recently-viewed-heading-{{ si }} {
+      opacity: 0.5;
+      margin-left: 16px;
+      cursor: pointer;
+      font-size: medium;
+
+      &[active] {
+        opacity: 1;
+      }
+    }
+
+    .recently-viewed-products-{{ si }} {
+      display: none;
+      padding: 16px 28px;
+      overflow: auto;
+
+      @media(max-width: 500px) {
+        padding: 16px 16px;
+      }
+    }
+
+    .recently-viewed-products-{{ si }} .rp-product-card-{{ si }}:not(:last-child) {
+      margin-bottom: 16px;
+    }
+
+    .cart-{{ si }}:has(.recently-viewed-heading-{{ si }}[active]) {
+      & .cart-body-{{ si }}, .gift-bar-{{ si }}, .cart-footer-{{ si }}, .cart-empty-{{ si }}, .express-shipping-{{ si }} {
+        height: 0px;
+        overflow: hidden;
+        margin: 0px;
+        padding: 0px;
+        opacity: 0px;
+        visibility: hidden;
+      }
+
+      & .recently-viewed-products-{{ si }} {
+        display: block;
+      }
+    }
+
+    {% endfor %}
+
+
+    /* Checkout Deals Styling */
+
+    {% for block in checkout_deals %}
+    .checkout-deals-content-{{ si }} {
+      display: none;
+    }
+
+    .checkout-deals-heading-{{ si }} {
+      font-size: x-large;
+      text-align: center;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .checkout-deals-info-{{ si }} {
+      margin-bottom: 16px;
+
+      &:empty {
+        display: none;
+      }
+    }
+
+    .checkout-deals-products-{{ si }} {
+      position: relative;
+      & .rp-product-card-{{ si }} {
+        margin-bottom: 16px;
+      }
+    }
+
+    .checkout-deals-button-{{ si }} {
+      cursor: pointer;
+      width: 100%;
+    }
+
+    {% endfor %}
+
+    /* Positive Message Styling */
+    {% for block in positive_message %}
+      {% assign bs = block.settings %}
+      .positive-message-{{ si }} {
+        display: none;
+        align-items: center;
+        {% if bs.color_icon_text contains '#' %}
+        color: {{ bs.color_icon_text }};
+        {% endif %}
+        background: {{ bs.background_box }};
+        padding: 4px 8px;
+        gap: 8px;
+        margin-bottom: 8px;
+        border-radius: {{ bs.radius_box }}px;
+        width: fit-content;
+
+        & svg {
+          height: 20px;
+          width: 20px;
+          flex-shrink: 0;
+        }
+      }
+
+      .positive-message-text-{{ si }} {
+        font-size: small;
+      }
+
+      .show-positive-message-{{ si }} {
+        display: flex;
+      }
+    {% endfor %}
+  </style>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Floow Cart Drawer",
+  "presets": [
+    {
+      "name": "Floow Cart Drawer"
+    }
+  ],
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_section",
+      "label": "Show section live",
+      "default": true,
+      "info": "If unchecked, the section is only visible in the editor"
+    },
+    {
+      "type": "header",
+      "content": "Texts"
+    },
+    {
+      "type": "text",
+      "id": "cart_heading",
+      "label": "Cart Heading",
+      "default": "Warenkorb"
+    },
+    {
+      "type": "text",
+      "id": "empty_cart",
+      "label": "Empty cart text",
+      "default": "Dein Warenkorb ist leer"
+    },
+    {
+      "type": "text",
+      "id": "empty_cart_button",
+      "label": "Empty cart button",
+      "default": "Produkte entdecken"
+    },
+    {
+      "type": "url",
+      "id": "empty_cart_button_link",
+      "label": "Empty cart button link",
+      "visible_if": "{{ section.settings.empty_cart_button != blank }}"
+    },
+    {
+      "type": "text",
+      "id": "more_variants_text",
+      "label": "More variants text",
+      "default": "Weitere Varianten"
+    },
+    {
+      "type": "text",
+      "id": "subtotal_text",
+      "label": "Subtotal",
+      "default": "Zwischensumme"
+    },
+    {
+      "type": "text",
+      "id": "discount_text",
+      "label": "Discount",
+      "default": "Rabatt"
+    },
+    {
+      "type": "text",
+      "id": "checkout_button_text",
+      "label": "Checkout button text",
+      "default": "Jetzt sicher zur Kasse"
+    },
+    {
+      "type": "text",
+      "id": "remove_text",
+      "label": "Remove Button",
+      "default": "Entfernen"
+    },
+    {
+      "type": "header",
+      "content": "CSS selectors"
+    },
+    {
+      "type": "text",
+      "id": "old_cart",
+      "label": "Old cart drawer to hide",
+      "default": "cart-drawer"
+    },
+    {
+      "type": "text",
+      "id": "button_class",
+      "label": "Button class",
+      "default": ".button"
+    },
+    {
+      "type": "text",
+      "id": "cart_icon_class",
+      "label": "Cart icon class",
+      "default": ".header__icon--cart"
+    },
+    {
+      "type": "text",
+      "id": "cart_count_bubble_class",
+      "label": "Cart count bubble class",
+      "default": ".cart-count-bubble"
+    },
+    {
+      "type": "text",
+      "id": "add_to_cart_class",
+      "label": "Add to cart class",
+      "default": ".product-form__submit"
+    },
+    {
+      "type": "header",
+      "content": "Styling"
+    },
+    {
+      "type": "range",
+      "id": "drawer_width",
+      "min": 400,
+      "max": 700,
+      "step": 10,
+      "unit": "px",
+      "label": "Max width of drawer",
+      "default": 600
+    },
+    {
+      "type": "range",
+      "id": "drawer_width_mobile",
+      "min": 75,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "label": "Max width of drawer mobile",
+      "default": 90
+    },
+    {
+      "type": "header",
+      "content": "Backgrounds"
+    },
+    {
+      "type": "color",
+      "id": "background_header_footer",
+      "label": "Header/Footer"
+    },
+    {
+      "type": "color",
+      "id": "background_main",
+      "label": "Main"
+    },
+    {
+      "type": "color",
+      "id": "background_product_card",
+      "label": "Product card",
+      "default": "#f9f9f9"
+    },
+    {
+      "type": "color",
+      "id": "background_circle_button",
+      "label": "Circle button",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "background_inputs",
+      "label": "Inputs"
+    },
+    {
+      "type": "header",
+      "content": "Fonts"
+    },
+    {
+      "type": "color",
+      "id": "font_header_footer",
+      "label": "Header/Footer"
+    },
+    {
+      "type": "color",
+      "id": "font_product_card",
+      "label": "Product card"
+    },
+    {
+      "type": "color",
+      "id": "font_circle_button",
+      "label": "Font circle button"
+    },
+    {
+      "type": "color",
+      "id": "font_compare_at_price",
+      "label": "Compare price",
+      "default": "#DE2A29"
+    },
+    {
+      "type": "color",
+      "id": "font_free_shipping",
+      "label": "Free shipping",
+      "default": "#27b97e"
+    },
+    {
+      "type": "color",
+      "id": "font_inputs",
+      "label": "Inputs"
+    },
+    {
+      "type": "header",
+      "content": "Borders"
+    },
+    {
+      "type": "color",
+      "id": "border_header_footer",
+      "label": "Header/Footer",
+      "default": "#eeeeee"
+    },
+    {
+      "type": "header",
+      "content": "Shadows"
+    },
+    {
+      "type": "color",
+      "id": "shadow_header_footer",
+      "label": "Header/Footer"
+    },
+    {
+      "type": "range",
+      "id": "alpha_header_footer",
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "label": "Header/Footer shadow opacity",
+      "default": 1,
+      "visible_if": "{{ section.settings.shadow_header_footer contains '#' }}"
+    },
+    {
+      "type": "color",
+      "id": "shadow_product_card",
+      "label": "Product card item"
+    },
+    {
+      "type": "range",
+      "id": "alpha_product_card",
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "label": "Product card item shadow opacity",
+      "default": 1,
+      "visible_if": "{{ section.settings.shadow_product_card contains '#' }}"
+    },
+    {
+      "type": "header",
+      "content": "Border radius"
+    },
+    {
+      "type": "range",
+      "id": "radius_cart",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "label": "Cart",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "radius_header_footer",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "label": "Header/Footer",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "radius_product_card",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "label": "Product card",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "radius_product_image",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "label": "Product image",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "radius_inputs",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "label": "Inputs",
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "payment_icons",
+      "name": "Payment Icons",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_all_icons",
+          "label": "Show all enabled payment icons",
+          "default": true
+        },
+        {
+          "type": "textarea",
+          "id": "payment_icons",
+          "label": "Icons",
+          "default": "amazon.svg, paypal.svg, giropay.svg, klarna-pay-later.svg, sofort.svg, maestro.svg, master.svg, apple_pay.svg, google_pay.svg",
+          "info": "Seperate icons with a comma. You can select your icons [here](https://github.com/activemerchant/payment_icons/tree/master/app/assets/images/payment_icons).",
+          "visible_if": "{{ block.settings.show_all_icons == false }}"
+        }
+      ]
+    },
+    {
+      "type": "rec_products",
+      "name": "Recommended Products",
+      "limit": 1,
+      "settings": [
+        {
+      "type": "text",
+      "id": "heading",
+      "label": "Recommendations heading",
+      "default": "Für dich vorgeschlagen"
+    },
+        {
+      "type": "text",
+      "id": "add_to_cart_text",
+      "label": "Add to cart text",
+      "default": "Hinzufügen"
+    },
+        {
+      "type": "text",
+      "id": "add_to_cart_text_sold_out",
+      "label": "Add to cart text sold out",
+      "default": "Add to cart text sold out"
+    },
+    {
+      "type": "product_list",
+      "id": "rec_products",
+      "label": "Product Recommendations",
+      "limit": 8
+    },
+    {
+      "type": "checkbox",
+      "id": "use_recommended",
+      "label": "Use Recommended Products API",
+      "default": true
+    },
+        {
+      "type": "header",
+      "content": "Styles"
+    },
+        {
+      "type": "color",
+      "id": "font_heading",
+      "label": "Slider heading"
+    },
+      {
+      "type": "color",
+      "id": "font_card_arrows",
+      "label": "Font slider cart and arrows"
+    },
+      {
+      "type": "color",
+      "id": "background_slider",
+      "label": "Background slider"
+    },
+    {
+      "type": "color",
+      "id": "background_card_arrows",
+      "label": "Background card and arrows",
+      "default": "#f9f9f9"
+    },
+    {
+      "type": "color",
+      "id": "background_button",
+      "label": "Background button"
+    },
+      {
+      "type": "color",
+      "id": "shadow_product_card",
+      "label": "Shadow product card"
+    },
+    {
+      "type": "range",
+      "id": "alpha_product_card",
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "label": "Product card shadow opacity",
+      "default": 1
+    },
+      {
+      "type": "range",
+      "id": "radius_product_card",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "label": "Border radius product card",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "radius_product_image",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "label": "Border radius product image",
+      "default": 0
+    }
+      ]
+    },
+    {
+      "type": "express_shipping",
+      "name": "Express Shipping",
+      "limit": 1,
+      "settings": [
+        {
+      "type": "product",
+      "id": "product",
+      "label": "Express shipping product"
+    },
+        {
+  "type": "inline_richtext",
+  "id": "title",
+  "default": "<b>Express Versand</b>",
+  "label": "Title",
+  "visible_if": "{{ block.settings.product != blank }}"
+},
+        {
+  "type": "inline_richtext",
+  "id": "info",
+  "default": "Deine Bestellung wird als erstes verpackt",
+  "label": "info",
+  "visible_if": "{{ block.settings.product != blank }}"
+},
+        {
+          "type": "header",
+          "content": "Styling",
+          "visible_if": "{{ block.settings.product != blank }}"
+        },
+        {
+        "type": "color",
+        "id": "background",
+        "label": "Background",
+        "default": "#ffffff",
+        "visible_if": "{{ block.settings.product != blank }}"
+      },
+        {
+        "type": "color",
+        "id": "font_color",
+        "label": "Font color",
+        "visible_if": "{{ block.settings.product != blank }}"
+        },
+        {
+        "type": "color",
+        "id": "border",
+        "label": "Border",
+        "default": "#eeeeee",
+        "visible_if": "{{ block.settings.product != blank }}"
+        }
+      ]
+    },
+    {
+      "type": "free_shipping_and_gifts",
+      "name": "Free Shipping and Gifts",
+      "limit": 1,
+      "settings": [
+        {
+  "type": "select",
+  "id": "mode",
+  "label": "Shipping and presents based on...",
+  "options": [
+    {
+      "value": "cart_value",
+      "label": "Cart value"
+    },
+    {
+      "value": "item_count",
+      "label": "Item count"
+    }
+  ],
+  "default": "cart_value"
+    },
+      {
+  "type": "checkbox",
+  "id": "gifts_at_checkout",
+  "label": "Add gifts to cart at checkout",
+  "default": false,
+  "info": "If this is enabled, it will always add the first available variant of the gift product"
+},
+        {
+  "type": "checkbox",
+  "id": "auto_add_gifts",
+  "label": "Automatically add gifts",
+  "default": true,
+  "visible_if": "{{ block.settings.gifts_at_checkout == false }}"
+},
+    {
+      "type": "header",
+      "content": "Shipping"
+    },
+        {
+      "type": "number",
+      "id": "shipping_fee",
+      "label": "Shipping fee in cents",
+      "placeholder": "399",
+    },
+        {
+      "type": "number",
+      "id": "free_shipping_value",
+      "label": "Free shipping at ... in cents",
+      "placeholder": "5000",
+      "visible_if": "{{ block.settings.free_shipping_value != blank }}"
+    },
+        {
+      "type": "text",
+      "id": "shipping_text",
+      "label": "Shipping text footer",
+      "default": "Versandkosten in country",
+      "info": "Type 'country' to display the country you are located",
+      "visible_if": "{{ block.settings.shipping_fee != blank }}"
+    },
+    {
+      "type": "text",
+      "id": "shipping_free_text",
+      "label": "Shipping is free footer",
+      "default": "Kostenlos",
+      "visible_if": "{{ block.settings.shipping_fee != blank }}"
+    },
+        {
+    "type": "image_picker",
+    "id": "freeshipping_icon",
+    "label": "Icon",
+    "visible_if": "{{ block.settings.free_shipping_value != blank }}"
+    },
+    {
+      "type": "text",
+      "id": "free_shipping_not_reached",
+      "label": "Free shipping not reached yet",
+      "default": "Nur noch value bis zum kostenlosen Versand!",
+      "info": "Type 'value' to display the remaining value to reach free shipping.",
+      "visible_if": "{{ block.settings.free_shipping_value != blank }}"
+    },
+    {
+      "type": "text",
+      "id": "free_shipping_reached",
+      "label": "Free shipping reached",
+      "default": "Deine Bestellung ist Versandkostenfrei",
+      "info": "Does not show if there are presents in the cart",
+      "visible_if": "{{ block.settings.free_shipping_value != blank }}"
+    },
+    {
+      "type": "header",
+      "content": "First Present"
+    },
+    {
+      "type": "product",
+      "id": "first_present",
+      "label": "First present"
+    },
+    {
+      "type": "image_picker",
+      "id": "first_present_icon",
+      "label": "First present icon",
+      "info": "Leave blank to use the product image",
+      "visible_if": "{{ block.settings.first_present != blank }}"
+    },
+    {
+      "type": "number",
+      "id": "first_present_value",
+      "label": "First present value in cents or as item count",
+      "placeholder": "8000",
+      "info": "Leave blank to ignore the first present",
+      "visible_if": "{{ block.settings.first_present != blank }}"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "first_present_not_reached",
+      "label": "Present 1 not reached text",
+      "default": "Nur noch value bis zu deinem ersten Geschenk",
+      "info": "Type 'value' to display the remaining value to reach the present",
+      "visible_if": "{{ block.settings.first_present != blank }}"
+    },
+     {
+      "type": "text",
+      "id": "first_gift_text",
+      "label": "First gift text",
+      "default": "Geschenk 1:",
+      "visible_if": "{{ block.settings.first_present != blank }}"
+     },
+        {
+      "type": "number",
+      "id": "first_gift_compare_at_price",
+      "label": "First gift compare price in cents",
+      "visible_if": "{{ block.settings.first_present != blank }}"
+     },
+    {
+      "type": "header",
+      "content": "Second Present"
+    },
+    {
+      "type": "product",
+      "id": "second_present",
+      "label": "Second present"
+    },
+    {
+      "type": "image_picker",
+      "id": "second_present_icon",
+      "label": "Second present icon",
+      "info": "Leave blank to use the product image",
+      "visible_if": "{{ block.settings.second_present != blank }}"
+    },
+    {
+      "type": "number",
+      "id": "second_present_value",
+      "label": "Second present value in cents or as item count",
+      "info": "Leave blank to ignore the second present",
+      "placeholder": "10000",
+      "visible_if": "{{ block.settings.second_present != blank }}"
+    },
+        {
+      "type": "inline_richtext",
+      "id": "second_present_not_reached",
+      "label": "Second present not reached text",
+      "default": "Nur noch value bis zu deinem zweiten Geschenk",
+      "info": "Type 'value' to display the remaining value to reach the present",
+      "visible_if": "{{ block.settings.second_present != blank }}"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "everything_reached",
+      "label": "Everything reached text",
+      "default": "Dein Warenkorb ist für alle Geschenke qualifiziert!"
+    },
+    {
+      "type": "text",
+      "id": "second_gift_text",
+      "label": "Second gift text",
+      "default": "Geschenk 2:",
+      "visible_if": "{{ block.settings.second_present != blank }}"
+     },
+        {
+      "type": "number",
+      "id": "second_gift_compare_at_price",
+      "label": "Second gift compare price in cents",
+      "visible_if": "{{ block.settings.second_present != blank }}"
+     },
+    {
+      "type": "header",
+      "content": "Texts"
+    },
+    {
+      "type": "text",
+      "id": "remaining_text_suffix",
+      "label": "Text for product",
+      "default": "Artikel",
+      "visible_if": "{{ block.settings.first_present != blank or block.settings.second_present != blank }}"
+      },
+        {
+      "type": "text",
+      "id": "gift_badge_text",
+      "label": "Gift badge text",
+      "default": "Geschenk",
+      "visible_if": "{{ block.settings.first_present != blank or block.settings.second_present != blank }}"
+      },
+      {
+      "type": "text",
+      "id": "select_variant_text",
+      "label": "Select variant text",
+      "default": "Auswählen"
+      },
+      {
+      "type": "text",
+      "id": "gifts_removed_text",
+      "label": "Gifts removed Text",
+      "default": "Dein Warenkorb ist leider nicht mehr für eines deiner Geschenke qualifiziert.",
+      "visible_if": "{{ block.settings.first_present != blank or block.settings.second_present != blank }}"
+      },
+      {
+      "type": "text",
+      "id": "add_to_cart_text",
+      "label": "Add to cart text",
+      "default": "Hinzufügen",
+      "visible_if": "{{ block.settings.first_present != blank or block.settings.second_present != blank }}"
+      },
+        {
+      "type": "text",
+      "id": "close_text",
+      "label": "Close Text",
+      "default": "Schließen",
+      "visible_if": "{{ block.settings.first_present != blank or block.settings.second_present != blank }}"
+      },
+    {
+      "type": "header",
+      "content": "Styling"
+    },
+    {
+      "type": "color",
+      "id": "background_container",
+      "label": "Background container",
+      "default": "#f9f9f9"
+    },
+    {
+      "type": "color",
+      "id": "background_progress_bar",
+      "label": "Background progress bar",
+      "default": "#dddddd"
+    },
+    {
+      "type": "color",
+      "id": "border_bubbles",
+      "label": "Border bubbles",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "rewards_reached_color",
+      "label": "Rewards reached color",
+      "default": "#27b97e"
+    },
+      {
+      "type": "color",
+      "id": "font_text",
+      "label": "Text color"
+      },
+      {
+      "type": "range",
+      "id": "radius_container",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "label": "Radius container",
+      "default": 0
+    },
+      ]
+    },
+    {
+      "type": "order_note",
+      "name": "Order Note",
+      "limit": 1,
+      "settings": [
+        {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Notiz hinzufügen"
+      },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Möchtest du uns noch etwas mitteilen?"
+    },
+    {
+      "type": "text",
+      "id": "confirm_text",
+      "label": "Confirm text",
+      "default": "Speichern"
+    },
+        {
+      "type": "color",
+      "id": "background",
+      "label": "Background"
+    },
+        {
+      "type": "color",
+      "id": "order_note_button",
+      "label": "Button color"
+    },
+    {
+      "type": "color",
+      "id": "font_color",
+      "label": "Font color"
+    },
+    {
+      "type": "range",
+      "id": "radius_container",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Container radius",
+      "default": 0
+    }
+      ]
+    },
+    {
+      "type": "icon_text",
+      "name": "Icon with Text",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "text",
+          "default": "Write your message here",
+          "label": "Text"
+        },
+        {
+          "type": "header",
+          "content": "Styling"
+        },
+        {
+          "type": "color",
+          "id": "background_container",
+          "label": "Background container",
+          "default": "#f9f9f9"
+        },
+        {
+          "type": "color",
+          "id": "background_icon",
+          "label": "Background icon",
+          "default": "#ffffff",
+        "visible_if": "{{ block.settings.icon != blank }}"
+        },
+        {
+          "type": "color",
+          "id": "font_color",
+          "label": "Font color"
+        },
+        {
+          "type": "range",
+          "id": "icon_height",
+          "min": 20,
+          "max": 48,
+          "step": 2,
+          "unit": "px",
+          "label": "Icon height",
+          "default": 32,
+        "visible_if": "{{ block.settings.icon != blank }}"
+        },
+        {
+          "type": "range",
+          "id": "radius_container",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "label": "Container radius",
+          "default": 0
+        }
+      ]
+    },
+    {
+      "type": "empty_cart_collections",
+      "name": "Empty Cart Collections",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "collection_list",
+          "id": "collections",
+          "label": "Collections"
+        },
+        {
+          "type": "link_list",
+          "id": "navigation",
+          "label": "Navigation"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Noch nicht sicher? Schau mal hier:",
+        "visible_if": "{{ block.settings.collections != blank or block.settings.navigation != blank }}"
+        },
+        {
+          "type": "header",
+          "content": "Styling"
+        },
+        {
+          "type": "color",
+          "id": "background_collections",
+          "label": "Background collections",
+          "default": "#f9f9f9",
+        "visible_if": "{{ block.settings.collections != blank or block.settings.navigation != blank }}"
+        },
+        {
+          "type": "color",
+          "id": "font_heading",
+          "label": "Font heading",
+        "visible_if": "{{ block.settings.heading != blank }}"
+        },
+        {
+          "type": "color",
+          "id": "font_collections",
+          "label": "Font collections",
+        "visible_if": "{{ block.settings.collections != blank or block.settings.navigation != blank }}"
+        },
+        {
+      "type": "range",
+      "id": "radius_collections",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "label": "Radius collections",
+      "default": 8,
+        "visible_if": "{{ block.settings.collections != blank }}"
+    }
+      ]
+    },
+    {
+      "type": "recently_viewed",
+      "name": "Recently Viewed",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Angesehen"
+        },
+        {
+      "type": "text",
+      "id": "close_text",
+      "label": "Close text",
+      "default": "Schließen"
+    },
+        {
+          "type": "header",
+          "content": "Styling"
+        },
+        {
+          "type": "color",
+          "id": "background_collections",
+          "label": "Background collections",
+          "default": "#f9f9f9"
+        },
+        {
+          "type": "color",
+          "id": "font_heading",
+          "label": "Font heading"
+        },
+        {
+          "type": "color",
+          "id": "font_collections",
+          "label": "Font collections"
+        },
+        {
+      "type": "range",
+      "id": "radius_collections",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "label": "Radius collections",
+      "default": 8
+    }
+      ]
+    },
+    {
+      "type": "checkout_deals",
+      "name": "Checkout deals",
+      "limit": 1,
+      "settings": [
+        {
+  "type": "inline_richtext",
+  "id": "heading",
+  "default": "Checkout Deals",
+  "label": "heading"
+},
+        {
+  "type": "inline_richtext",
+  "id": "info",
+  "default": "Sichere dir einen <b>Rabatt von 9%<b/> ab einem <b>Warenkorbwert von 120€</b> auf folgende Produkte:",
+  "label": "heading"
+},
+        {
+          "type": "product_list",
+          "id": "products",
+          "label": "Products",
+          "limit": 8
+        },
+        {
+          "type": "text",
+          "id": "add_to_cart_text",
+          "label": "Add to cart text",
+          "default": "Hinzufügen"
+        },
+        {
+          "type": "text",
+          "id": "add_to_cart_text_sold_out",
+          "label": "Add to cart text sold out",
+          "default": "Ausverkauft"
+        },
+        {
+          "type": "text",
+          "id": "close_button_text",
+          "label": "Close button text",
+          "default": "Nein Danke"
+        }
+      ]
+    },
+    {
+      "type": "positive_message",
+      "name": "Positive message",
+      "limit": 1,
+      "settings": [
+        {
+  "type": "inline_richtext",
+  "id": "text",
+  "default": "Gute Wahl",
+  "label": "Text"
+},
+        {
+  "type": "color",
+  "id": "color_icon_text",
+  "label": "Color icon and text",
+  "default": "#27B97E"
+},
+       {
+  "type": "color",
+  "id": "background_box",
+  "label": "Background box",
+  "default": "#27B97E"
+},
+        {
+      "type": "range",
+      "id": "radius_box",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "label": "Border radius box",
+      "default": 0
+    }
+      ]
+    }
+  ]
+}
+{% endschema %}

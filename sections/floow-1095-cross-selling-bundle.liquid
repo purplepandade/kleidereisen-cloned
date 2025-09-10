@@ -1,0 +1,1083 @@
+{% liquid
+  assign ss = section.settings
+  assign si = section.id
+  assign icons = section.blocks | where: 'type', 'icon'
+  assign sum = 0
+  if product.available
+    assign limit = ss.product_number | minus: 1
+  else
+    assign limit = ss.product_number
+  endif
+
+  assign rec_products = ''
+
+  if ss.product_source == 'settings'
+    assign rec_products = ss.products_settings | where: 'available', true
+  elsif ss.product_source == 'api'
+    if recommendations.performed? and recommendations.products_count > 0
+      assign rec_products = recommendations.products
+    endif
+  else
+    for metafield in product.metafields.custom
+      if metafield.first == ss.metafield
+        assign rec_products = metafield.last.value
+      endif
+    endfor
+  endif
+%}
+
+<div class="content-wrapper-{{ si }} floow-cross-selling-bundle">
+  <div class="icon-underlay-{{ si }}">
+    {% for block in icons %}
+      {% assign bs = block.settings %}
+      {% assign bi = block.id %}
+      <img
+        class="icon-{{ si }} icon-{{ bi }}"
+        src="{{ bs.icon | image_url: width: 200 }}"
+        loading="lazy"
+        {{ block.shopify_attributes }}
+      >
+    {% endfor %}
+  </div>
+  <div class="content-{{ si }}">
+    {% unless ss.heading == blank %}
+      <{{ ss.heading_type }} class="heading-{{ si }} {% unless ss.heading_type == 'div' %}{{ ss.heading_type }}{% endunless %}">
+        {{- ss.heading -}}
+      </{{ ss.heading_type }}>
+    {% endunless %}
+    {% unless ss.subheading == blank %}
+      <div class="subheading-{{ si }}">{{ ss.subheading }}</div>
+    {% endunless %}
+
+    <!-- Products -->
+    <div class="product-container-{{ si }}">
+      <!-- Render current product -->
+      {% if product.available %}
+        {% assign sum = sum | plus: product.first_available_variant.price %}
+        {% assign available_variants = product.variants | where: 'available', true %}
+        <div
+          class="product-{{ si }}"
+          id="product-{{ product.id }}"
+          data-price="{{ product.first_available_variant.price }}"
+          data-id="{{ product.first_available_variant.id }}"
+          active
+        >
+          <div
+            class="checkbox-{{ si }}"
+            onclick="event.target.closest('.product-{{ si }}').toggleAttribute('active'); floowCrosssellingBundleUpdateSum()"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+              <title>check_fill</title><g id="check_fill" fill='none' fill-rule='evenodd'><path d='M24 0v24H0V0zM12.593 23.258l-.011.002-.071.035-.02.004-.014-.004-.071-.035c-.01-.004-.019-.001-.024.005l-.004.01-.017.428.005.02.01.013.104.074.015.004.012-.004.104-.074.012-.016.004-.017-.017-.427c-.002-.01-.009-.017-.017-.018m.265-.113-.013.002-.185.093-.01.01-.003.011.018.43.005.012.008.007.201.093c.012.004.023 0 .029-.008l.004-.014-.034-.614c-.003-.012-.01-.02-.02-.022m-.715.002a.023.023 0 0 0-.027.006l-.006.014-.034.614c0 .012.007.02.017.024l.015-.002.201-.093.01-.008.004-.011.017-.43-.003-.012-.01-.01z'/><path fill='{% if ss.color_check contains '#' %}{{ ss.color_check }}{% else %}currentColor{% endif %}' d='M21.546 5.111a1.5 1.5 0 0 1 0 2.121L10.303 18.475a1.6 1.6 0 0 1-2.263 0L2.454 12.89a1.5 1.5 0 1 1 2.121-2.121l4.596 4.596L19.424 5.111a1.5 1.5 0 0 1 2.122 0'/></g>
+            </svg>
+          </div>
+          <div class="product-card-{{ si }}">
+            <div class="floow-modal-hidden-content">
+              <div class="variant-edit-modal-{{ si }}">
+                <div class="modal-heading-{{ si }}">{{ ss.variant_edit_heading }}</div>
+                <select
+                  class="select-{{ si }}"
+                  onchange="event.target.closest('.variant-edit-modal-{{ si }}').querySelector('.modal-button-{{ si }}').dataset.variant = event.target.selectedOptions[0].dataset.variant"
+                >
+                  {% for variant in available_variants %}
+                    <option data-variant="{{ variant | json | escape }}">{{ variant.title }}</option>
+                  {% endfor %}
+                </select>
+                <div
+                  class="modal-button-{{ si }} {{ ss.button_selector | replace: '.', ' ' }}"
+                  onclick="floowCrosssellingBundleChangeVariant(event, '{{ product.id }}'); floowCloseModal();"
+                  data-variant="{{ product.first_available_variant | json | escape }}"
+                  data-product="{{ product | json | escape }}"
+                >
+                  {{ ss.variant_edit_button_text }}
+                </div>
+              </div>
+            </div>
+
+            <img
+              class="product-image-{{ si }}"
+              src="{{ product.first_available_variant.featured_image | default: product.featured_image | image_url: width: 200 }}"
+              loading="lazy"
+            >
+            <div class="product-info-{{ si }}">
+              <div class="current-product-badge-{{ si }}">{{ ss.current_product_badge_text }}</div>
+              <div class="product-title-{{ si }}">{{ product.title }}</div>
+              {% unless product.has_only_default_variant %}
+                <div class="variant-title-{{ si }}">{{ product.first_available_variant.title }}</div>
+              {% endunless %}
+              {% if available_variants.size > 1 %}
+                <div
+                  class="variant-edit-{{ si }}"
+                  onclick="floowOpenModal(event.target.closest('.product-card-{{ si }}').querySelector('.floow-modal-hidden-content'))"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                    <title>edit_line</title><g id="edit_line" fill='none'><path d='M24 0v24H0V0zM12.593 23.258l-.011.002-.071.035-.02.004-.014-.004-.071-.035c-.01-.004-.019-.001-.024.005l-.004.01-.017.428.005.02.01.013.104.074.015.004.012-.004.104-.074.012-.016.004-.017-.017-.427c-.002-.01-.009-.017-.017-.018m.265-.113-.013.002-.185.093-.01.01-.003.011.018.43.005.012.008.007.201.093c.012.004.023 0 .029-.008l.004-.014-.034-.614c-.003-.012-.01-.02-.02-.022m-.715.002a.023.023 0 0 0-.027.006l-.006.014-.034.614c0 .012.007.02.017.024l.015-.002.201-.093.01-.008.004-.011.017-.43-.003-.012-.01-.01z'/><path fill="currentColor" d='M13 3a1 1 0 0 1 .117 1.993L13 5H5v14h14v-8a1 1 0 0 1 1.993-.117L21 11v8a2 2 0 0 1-1.85 1.995L19 21H5a2 2 0 0 1-1.995-1.85L3 19V5a2 2 0 0 1 1.85-1.995L5 3zm6.243.343a1 1 0 0 1 1.497 1.32l-.083.095-9.9 9.899a1 1 0 0 1-1.497-1.32l.083-.094z'/></g>
+                  </svg>
+                  <div class="variant-edit-text-{{ si }}">{{ ss.variant_edit_text }}</div>
+                </div>
+              {% endif %}
+              <div class="product-price-{{ si }}">
+                <div class="product-compare-price-{{ si }}">
+                  {% if product.first_available_variant.compare_at_price -%}
+                    {{-
+                      product.first_available_variant.compare_at_price
+                      | money_without_currency
+                      | append: ' '
+                      | append: cart.currency.symbol
+                    -}}
+                  {%- endif %}
+                </div>
+                <div class="product-regular-price-{{ si }}">
+                  {{
+                    product.first_available_variant.price
+                    | money_without_currency
+                    | append: ' '
+                    | append: cart.currency.symbol
+                  }}
+                </div>
+              </div>
+            </div>
+            <div class="product-card-overlay-{{ si }}"></div>
+          </div>
+        </div>
+      {% endif %}
+
+      <!-- Render products for product source -->
+      {% for product in rec_products limit: limit %}
+        {% if product.tags contains 'hidden' %}
+                    {% continue %}
+                  {% endif %}
+        {% assign sum = sum | plus: product.first_available_variant.price %}
+        {% assign available_variants = product.variants | where: 'available', true %}
+        <div
+          class="product-{{ si }}"
+          id="product-{{ product.id }}"
+          data-price="{{ product.first_available_variant.price }}"
+          data-id="{{ product.first_available_variant.id }}"
+          active
+        >
+          <div
+            class="checkbox-{{ si }}"
+            onclick="event.target.closest('.product-{{ si }}').toggleAttribute('active'); floowCrosssellingBundleUpdateSum()"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+              <title>check_fill</title><g id="check_fill" fill='none' fill-rule='evenodd'><path d='M24 0v24H0V0zM12.593 23.258l-.011.002-.071.035-.02.004-.014-.004-.071-.035c-.01-.004-.019-.001-.024.005l-.004.01-.017.428.005.02.01.013.104.074.015.004.012-.004.104-.074.012-.016.004-.017-.017-.427c-.002-.01-.009-.017-.017-.018m.265-.113-.013.002-.185.093-.01.01-.003.011.018.43.005.012.008.007.201.093c.012.004.023 0 .029-.008l.004-.014-.034-.614c-.003-.012-.01-.02-.02-.022m-.715.002a.023.023 0 0 0-.027.006l-.006.014-.034.614c0 .012.007.02.017.024l.015-.002.201-.093.01-.008.004-.011.017-.43-.003-.012-.01-.01z'/><path fill='{% if ss.color_check contains '#' %}{{ ss.color_check }}{% else %}currentColor{% endif %}' d='M21.546 5.111a1.5 1.5 0 0 1 0 2.121L10.303 18.475a1.6 1.6 0 0 1-2.263 0L2.454 12.89a1.5 1.5 0 1 1 2.121-2.121l4.596 4.596L19.424 5.111a1.5 1.5 0 0 1 2.122 0'/></g>
+            </svg>
+          </div>
+          <div class="product-card-{{ si }}">
+            <div class="floow-modal-hidden-content">
+              <div class="variant-edit-modal-{{ si }}">
+                <div class="modal-heading-{{ si }}">{{ ss.variant_edit_heading }}</div>
+                <select
+                  class="select-{{ si }}"
+                  onchange="event.target.closest('.variant-edit-modal-{{ si }}').querySelector('.modal-button-{{ si }}').dataset.variant = event.target.selectedOptions[0].dataset.variant"
+                >
+                  {% for variant in available_variants %}
+                    <option data-variant="{{ variant | json | escape }}">{{ variant.title }}</option>
+                  {% endfor %}
+                </select>
+                <div
+                  class="modal-button-{{ si }} {{ ss.button_selector | replace: '.', ' ' }}"
+                  onclick="floowCrosssellingBundleChangeVariant(event, '{{ product.id }}'); floowCloseModal();"
+                  data-variant="{{ product.first_available_variant | json | escape }}"
+                  data-product="{{ product | json | escape }}"
+                >
+                  {{ ss.variant_edit_button_text }}
+                </div>
+              </div>
+            </div>
+
+            <img
+              class="product-image-{{ si }}"
+              src="{{ product.first_available_variant.featured_image | default: product.featured_image | image_url: width: 200 }}"
+              loading="lazy"
+            >
+            <div class="product-info-{{ si }}">
+              <div class="product-title-{{ si }}">{{ product.title }}</div>
+              {% unless product.has_only_default_variant %}
+                <div class="variant-title-{{ si }}">{{ product.first_available_variant.title }}</div>
+              {% endunless %}
+              {% if available_variants.size > 1 %}
+                <div
+                  class="variant-edit-{{ si }}"
+                  onclick="floowOpenModal(event.target.closest('.product-card-{{ si }}').querySelector('.floow-modal-hidden-content'))"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                    <title>edit_line</title><g id="edit_line" fill='none'><path d='M24 0v24H0V0zM12.593 23.258l-.011.002-.071.035-.02.004-.014-.004-.071-.035c-.01-.004-.019-.001-.024.005l-.004.01-.017.428.005.02.01.013.104.074.015.004.012-.004.104-.074.012-.016.004-.017-.017-.427c-.002-.01-.009-.017-.017-.018m.265-.113-.013.002-.185.093-.01.01-.003.011.018.43.005.012.008.007.201.093c.012.004.023 0 .029-.008l.004-.014-.034-.614c-.003-.012-.01-.02-.02-.022m-.715.002a.023.023 0 0 0-.027.006l-.006.014-.034.614c0 .012.007.02.017.024l.015-.002.201-.093.01-.008.004-.011.017-.43-.003-.012-.01-.01z'/><path fill="currentColor" d='M13 3a1 1 0 0 1 .117 1.993L13 5H5v14h14v-8a1 1 0 0 1 1.993-.117L21 11v8a2 2 0 0 1-1.85 1.995L19 21H5a2 2 0 0 1-1.995-1.85L3 19V5a2 2 0 0 1 1.85-1.995L5 3zm6.243.343a1 1 0 0 1 1.497 1.32l-.083.095-9.9 9.899a1 1 0 0 1-1.497-1.32l.083-.094z'/></g>
+                  </svg>
+                  <div class="variant-edit-text-{{ si }}">{{ ss.variant_edit_text }}</div>
+                </div>
+              {% endif %}
+              <div class="product-price-{{ si }}">
+                <div class="product-compare-price-{{ si }}">
+                  {% if product.first_available_variant.compare_at_price -%}
+                    {{-
+                      product.first_available_variant.compare_at_price
+                      | money_without_currency
+                      | append: ' '
+                      | append: cart.currency.symbol
+                    -}}
+                  {%- endif %}
+                </div>
+                <div class="product-regular-price-{{ si }}">
+                  {{
+                    product.first_available_variant.price
+                    | money_without_currency
+                    | append: ' '
+                    | append: cart.currency.symbol
+                  }}
+                </div>
+              </div>
+            </div>
+            <div class="product-card-overlay-{{ si }}"></div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <!-- Sum -->
+    <div class="sum-container-{{ si }}">
+      <div class="sum-text-{{ si }}">{{ ss.sum_text }}</div>
+      <div class="sum-{{ si }}">{{ sum | money_without_currency | append: ' ' | append: cart.currency.symbol }}</div>
+    </div>
+
+    <!-- ATC button -->
+    <div
+      class="atc-button-{{ si }} {{ ss.button_selector | replace: '.', ' ' }} floow-cross-selling-bundle-atc-button"
+      onclick="floowCrosssellingBundleAddToCart()"
+    >
+      {{ ss.add_to_cart_button_text }}
+    </div>
+  </div>
+</div>
+
+<script>
+
+function floowCrosssellingBundleChangeVariant(event, id) {
+  const variant = JSON.parse(event.target.dataset.variant);
+  const product = JSON.parse(event.target.dataset.product)
+
+  const card = document.querySelector(`#product-${id}`);
+  card.querySelector('.product-image-{{ si }}').src = variant.featured_image ? variant.featured_image.src + '&width=300' : product.featured_image + '&width=300';
+  card.querySelector('.variant-title-{{ si }}').innerHTML = variant.title;
+  card.querySelector('.product-compare-price-{{ si }}').innerHTML = floowFormatMoney(variant.compare_at_price);
+  card.querySelector('.product-regular-price-{{ si }}').innerHTML = floowFormatMoney(variant.price);
+  card.dataset.price = variant.price;
+  card.dataset.id = variant.id;
+
+  floowCrosssellingBundleUpdateSum()
+}
+
+function floowCrosssellingBundleUpdateSum() {
+  let sum = 0;
+  document.querySelectorAll('.product-{{ si }}[active]').forEach((product) => {
+    sum += Number(product.dataset.price);
+  })
+  document.querySelector('.sum-{{ si }}').innerHTML = floowFormatMoney(sum);
+}
+
+async function floowCrosssellingBundleAddToCart() {
+  if (document.querySelector('#floow-cart-drawer')) floowOpenCart();
+  let ids = [];
+  document.querySelectorAll('.product-{{ si }}[active]').forEach((product) => {
+    ids.push(product.dataset.id);
+  })
+  let formData = { items: [] };
+  ids.forEach((id) => {
+    formData.items.push({
+      id: id,
+      quantity: 1,
+    });
+  });
+  const response = await fetch(window.Shopify.routes.root + 'cart/add.js', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(formData),
+  });
+  const data = await response.json();
+  const sectionId = document.querySelector("#floow-cart-drawer").getAttribute('section-id');
+  const section = await floowRequestSection(`?section_id=${sectionId}`);
+  floowUpdateCart(section);
+}
+
+async function floowCrosssellingBundleLoadRecProducts() {
+  const url = `${window.location.origin}/{{ routes.product_recommendations_url }}?section_id={{ si }}&product_id={{ product.id }}&limit={{ limit }}`;
+  const response = await fetch(url);
+  const htmlString = await response.text();
+  const html = new DOMParser().parseFromString(htmlString, "text/html");
+  document.querySelector('.content-{{ si }}').innerHTML = html.querySelector('.content-{{ si }}').innerHTML;
+}
+
+{% if ss.product_source == 'api' %}
+  floowCrosssellingBundleLoadRecProducts()
+{% endif %}
+</script>
+
+<style>
+
+  #shopify-section-{{ si }}:not(:has(.product-{{ si }}:nth-child(2))) {
+    display: none !important;
+  }
+
+   {% if ss.show_only_in_editor %}
+     .floow-cross-selling-bundle {
+       display: none;
+     {% if request.design_mode %}
+         display: block;
+     {% endif %}
+     }
+   {% endif %}
+
+   .subheading-{{ si }} {
+
+   }
+
+   .product-container-{{ si }} {
+
+   }
+
+   .product-{{ si }} {
+     display: flex;
+     align-items: center;
+     gap: 16px;
+     width: min({{ ss.max_width_products }}px, 100%);
+     margin: auto;
+     margin-bottom: 16px;
+
+     &[active] {
+       & .checkbox-{{ si }} {
+         background: {{ ss.background_checkbox }};
+
+         & svg {
+           opacity: 1;
+         }
+       }
+
+       /* .product-card-overlay-{{ si }} {
+         opacity: 0.5;
+         pointer-events: auto;
+       } */
+
+       & .product-card-{{ si }} {
+         opacity: 1;
+         pointer-events: auto;
+       }
+     }
+   }
+
+  .select-{{ si }} {
+  }
+
+   .checkbox-{{ si }} {
+     height: 20px;
+     aspect-ratio: 1/1;
+     padding: 1px;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     border: 1px solid {{ ss.border_checkbox }};
+     box-shadow: inset 0px 0px 2px 0px {{ ss.border_checkbox | color_modify: 'alpha', 1 }};
+     cursor: pointer;
+     border-radius: {{ ss.radius_checkbox }}px;
+
+     & svg {
+       height: 100%;
+       width: 100%;
+       opacity: 0;
+     }
+   }
+
+   .product-card-{{ si }} {
+     padding: 16px;
+     background: {{ ss.background_products }};
+     display: grid;
+     grid-template-columns: 25% auto;
+     align-items: center;
+     gap: 8px;
+     position: relative;
+     overflow: hidden;
+     width: -webkit-fill-available;
+     transition: opacity 0.3s;
+     border-radius: {{ ss.radius_products }}px;
+     pointer-events: none;
+     opacity: 0.5;
+   }
+
+  /* .product-card-overlay-{{ si }} {
+     position: absolute;
+     width: 100%;
+     height: 100%;
+     top: 0;
+     left: 0;
+     background: rgba(255,255,255,0.75);
+     display: block !important;
+     pointer-events: none;
+     opacity: 0;
+     transition: opacity 0.3s;
+   } */
+
+   .variant-edit-modal-{{ si }} {
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+     gap: 32px;
+   }
+
+   .modal-heading-{{ si }} {
+     font-size: large;
+   }
+
+   .modal-button-{{ si }} {
+
+   }
+
+   .product-image-{{ si }} {
+     max-width: 100%;
+     margin: auto;
+     height: auto;
+     max-height: 120px;
+     object-fit: contain;
+     border-radius: {{ ss.radius_product_image }}px;
+   }
+
+   .product-info-{{ si }} {
+     {% if ss.color_products contains '#' %}
+       color: {{ ss.color_products }};
+     {% endif %}
+   }
+
+   .current-product-badge-{{ si }} {
+     padding: 4px;
+     font-size: x-small;
+     background: {{ ss.background_current_product_badge }};
+     {% if ss.color_current_product_badge contains '#' %}
+       color: {{ ss.color_current_product_badge }};
+     {% endif %}
+     border-radius: {{ ss.radius_current_product_badge }}px;
+     margin-bottom: 8px;
+     width: fit-content;
+   }
+
+   .product-title-{{ si }} {
+     font-weight: bold;
+     overflow: hidden;
+     display: -webkit-box;
+     -webkit-line-clamp: 2; /* Anzahl der Zeilen, nach denen der Text abgeschnitten wird */
+     -webkit-box-orient: vertical;
+   }
+
+   .variant-title-{{ si }} {
+     opacity: 0.75;
+     font-size: small;
+   }
+
+   .variant-edit-{{ si }} {
+     opacity: 0.75;
+     cursor: pointer;
+     display: flex;
+     gap: 4px;
+     font-size: small;
+     align-items: anchor-center;
+     margin-bottom: 4px;
+
+     & svg {
+       height: 16px;
+       width: 16px;
+     }
+   }
+
+   .variant-edit-text-{{ si }} {
+     text-decoration: underline;
+   }
+
+   .product-price-{{ si }} {
+     display: flex;
+     gap: 4px;
+
+     &:has(.product-compare-price-{{ si }}:not(:empty)) .product-regular-price-{{ si }} {
+       color: {{ ss.color_compare_price }};
+     }
+   }
+
+   .product-compare-price-{{ si }} {
+     text-decoration: line-through;
+   }
+
+   .product-regular-price-{{ si }} {
+
+   }
+
+   .sum-container-{{ si }} {
+     display: flex;
+     gap: 4px;
+     text-align: center;
+     justify-content: center;
+     margin-top: 20px;
+     {% if ss.color_text contains '#' %}
+       color: {{ ss.color_text }};
+     {% endif %}
+   }
+
+   .sum-text-{{ si }} {
+   }
+
+   .sum-{{ si }} {
+     font-weight: bold;
+   }
+
+   .atc-button-{{ si }} {
+     display: flex;
+     width: fit-content;
+     margin: auto;
+     margin-top: 8px;
+     cursor: pointer;
+   }
+
+
+   #shopify-section-{{ si }} {
+     {% if ss.background_section != blank %}
+       background: {{ ss.background_section }};
+     {% endif %}
+     padding: {{ ss.margin_top_bottom_desktop }}px {{ ss.section_margin }}px;
+     @media (max-width: 800px) {
+       padding: {{ ss.margin_top_bottom_mobile }}px {{ ss.section_margin }}px;
+     }
+     overflow: hidden;
+   }
+
+   .heading-{{ si }} {
+     text-align: center;
+     padding: 0 !important;
+     margin: 0 !important;
+     margin-bottom: 48px !important;
+     font-size: {{ ss.font_size_desktop }}px !important;
+     line-height: 1.4;
+     {% if ss.color_heading contains '#' %}
+         color: {{ ss.color_heading }} !important;
+     {% endif %}
+
+     @media(max-width: 800px) {
+       font-size: {{ ss.font_size_mobile }}px !important;
+     }
+   }
+
+   .subheading-{{ si }} {
+     margin-bottom: 24px;
+     text-align: center;
+     {% if ss.color_text contains '#' %}
+       color: {{ ss.color_text }};
+     {% endif %}
+   }
+
+   .content-{{ si }}:has(.subheading-{{ si }}) .heading-{{ si }} {
+     margin-bottom: 16px !important;
+   }
+
+   .content-wrapper-{{ si }} {
+     {% unless ss.section_width == 1700 %}
+         max-width: {{ ss.section_width }}px;
+     {% endunless %}
+     margin: auto;
+     position: relative;
+     {% if ss.shadow_content contains '#' %}
+         box-shadow: 0px 0px 15px 0px {{ss.shadow_content | color_modify: 'alpha', ss.alpha_content }};
+     {% endif %}
+   }
+
+   .content-{{ si }} {
+     position: relative;
+     {% if ss.box_layout %}
+         padding: 48px;
+         @media(max-width: 800px) {
+           padding: 24px;
+         }
+         {% if ss.shadow_content contains '#' %}
+           box-shadow: 0px 0px 15px 0px {{ ss.shadow_content }};
+         {% endif %}
+         {% if ss.background_content contains '#' %}
+             background: {{ ss.background_content | color_modify: 'alpha', ss.alpha_content_opacity }};
+             backdrop-filter: blur(6px);
+         {% endif %}
+         border-radius: {{ ss.radius_content }}px;
+     {% endif %}
+     z-index: 1;
+   }
+
+    .icon-underlay-{{ si }} {
+     position: absolute;
+     left: 0px;
+     top: 0px;
+     width: 100%;
+     height: 100%;
+     border-radius: {{ ss.radius_content }}px;
+   }
+
+   .icon-{{ si }} {
+     position: absolute;
+   }
+
+   {% for block in icons %}
+     {% assign bi = block.id %}
+     {% assign bs = block.settings %}
+
+     .icon-{{ bi }} {
+         top: {{ bs.y_axis }}%;
+         left: {{ bs.x_axis }}%;
+         transform: translate(-50%, -50%);
+         height: {{ bs.image_size }}px;
+     }
+   {% endfor %}
+</style>
+
+{% schema %}
+{
+  "name": "Floow Crossselling Bundle",
+  "presets": [
+    {
+      "name": "Floow Crossselling Bundle"
+    }
+  ],
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_only_in_editor",
+      "label": "Show Section only in Editor",
+      "info": "If checked, the section is only visible in the editor"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "default": "Für dich ausgewählt",
+      "label": "Heading"
+    },
+    {
+      "type": "select",
+      "id": "heading_type",
+      "label": "Heading type",
+      "options": [
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        },
+        {
+          "value": "h5",
+          "label": "H5"
+        },
+        {
+          "value": "h6",
+          "label": "H6"
+        },
+        {
+          "value": "div",
+          "label": "div"
+        }
+      ],
+      "default": "h2",
+      "visible_if": "{{ section.settings.heading != blank }}"
+    },
+    {
+      "type": "header",
+      "content": "Heading font size",
+      "visible_if": "{{ section.settings.heading != blank }}"
+    },
+    {
+      "type": "range",
+      "id": "font_size_desktop",
+      "min": 12,
+      "max": 64,
+      "step": 2,
+      "unit": "px",
+      "label": "Desktop",
+      "default": 24,
+      "visible_if": "{{ section.settings.heading != blank }}"
+    },
+    {
+      "type": "range",
+      "id": "font_size_mobile",
+      "min": 12,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Mobile",
+      "default": 18,
+      "visible_if": "{{ section.settings.heading != blank }}"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Passend zu diesem Produkt"
+    },
+     {
+      "type": "header",
+      "content": "Product Settings"
+    },
+    {
+  "type": "select",
+  "id": "product_source",
+  "label": "Product source",
+  "options": [
+    {
+      "value": "api",
+      "label": "API"
+    },
+    {
+      "value": "settings",
+      "label": "Settings"
+    },
+    {
+      "value": "metafield",
+      "label": "Metafield"
+    },
+  ],
+  "default": "api"
+},
+    {
+      "type": "product_list",
+      "id": "products_settings",
+      "label": "Products"
+    },
+    {
+      "type": "text",
+      "id": "metafield",
+      "label": "Metafield key",
+      "info": "Create a metafield of type 'product' as an array",
+      "visible_if": "{{ section.settings.product_source == 'metafield' }}"
+    },
+    {
+      "type": "range",
+      "id": "product_number",
+      "label": "Number of products to show",
+      "min": 1,
+      "max": 6,
+      "default": 3,
+      "step": 1,
+    },
+    {
+      "type": "header",
+      "content": "Texts and selectors"
+    },
+    {
+      "type": "text",
+      "id": "variant_edit_text",
+      "label": "Variant edit text",
+      "default": "Weitere Varianten"
+    },
+    {
+      "type": "text",
+      "id": "variant_edit_heading",
+      "label": "Variant edit modal heading",
+      "default": "Wählen Sie eine Variante"
+    },
+    {
+      "type": "text",
+      "id": "variant_edit_button_text",
+      "label": "Variant edit button text",
+      "default": "Übernehmen"
+    },
+    {
+      "type": "text",
+      "id": "sum_text",
+      "label": "Sum text",
+      "default": "Gesamtsumme:"
+    },
+    {
+      "type": "text",
+      "id": "add_to_cart_button_text",
+      "label": "Add to button text",
+      "default": "In den Warenkorb"
+    },
+    {
+      "type": "text",
+      "id": "button_selector",
+      "label": "Button selector",
+      "default": ".button"
+    },
+    {
+      "type": "text",
+      "id": "current_product_badge_text",
+      "label": "Current product badge text",
+      "default": "Dieses Produkt"
+    },
+    {
+      "type": "header",
+      "content": "Backgrounds"
+    },
+    {
+      "type": "color_background",
+      "id": "background_section",
+      "label": "Section"
+    },
+    {
+      "type": "color",
+      "id": "background_content",
+      "label": "Content",
+      "visible_if": "{{ section.settings.box_layout == true }}"
+    },
+    {
+      "type": "range",
+      "id": "alpha_content_opacity",
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "label": "Content opacity",
+      "default": 1
+    },
+    {
+      "type": "color",
+      "id": "background_products",
+      "label": "Products",
+      "default": "#f9f9f9"
+    },
+    {
+      "type": "color",
+      "id": "background_checkbox",
+      "label": "Checkbox"
+    },
+    {
+      "type": "color",
+      "id": "background_current_product_badge",
+      "label": "Current product badge",
+      "default": "#f7f7f7"
+    },
+    {
+      "type": "header",
+      "content": "Font color"
+    },
+    {
+      "type": "color",
+      "id": "color_heading",
+      "label": "Heading",
+      "visible_if": "{{ section.settings.heading != blank }}"
+    },
+    {
+      "type": "color",
+      "id": "color_text",
+      "label": "Text"
+    },
+    {
+      "type": "color",
+      "id": "color_check",
+      "label": "Checkbox icon"
+    },
+    {
+      "type": "color",
+      "id": "color_products",
+      "label": "Products"
+    },
+    {
+      "type": "color",
+      "id": "color_compare_price",
+      "label": "Compare price"
+    },
+    {
+      "type": "color",
+      "id": "color_current_product_badge",
+      "label": "Current product badge"
+    },
+    {
+      "type": "header",
+      "content": "Shadows"
+    },
+    {
+      "type": "color",
+      "id": "shadow_content",
+      "label": "Content"
+    },
+    {
+      "type": "range",
+      "id": "alpha_content",
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "label": "Content shadow opacity",
+      "default": 1,
+      "visible_if": "{{ section.settings.shadow_content contains '#' }}"
+    },
+    {
+      "type": "header",
+      "content": "Border color"
+    },
+    {
+      "type": "color",
+      "id": "border_checkbox",
+      "label": "Checkbox"
+    },
+    {
+      "type": "header",
+      "content": "Border radius"
+    },
+    {
+      "type": "range",
+      "id": "radius_content",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Content",
+      "default": 16,
+      "visible_if": "{{ section.settings.box_layout == true }}"
+    },
+    {
+      "type": "range",
+      "id": "radius_products",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Products",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "radius_product_image",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Product image",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "radius_checkbox",
+      "min": 0,
+      "max": 8,
+      "step": 2,
+      "unit": "px",
+      "label": "Checkbox",
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "radius_current_product_badge",
+      "min": 0,
+      "max": 8,
+      "step": 2,
+      "unit": "px",
+      "label": "Current product badge",
+      "default": 4
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "checkbox",
+      "id": "box_layout",
+      "label": "Box Layout",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "section_width",
+      "min": 700,
+      "max": 1700,
+      "step": 10,
+      "unit": "px",
+      "label": "Maximum content width",
+      "default": 1000,
+      "info": "Set to 1700 for full width"
+    },
+    {
+      "type": "range",
+      "id": "max_width_products",
+      "min": 400,
+      "max": 1000,
+      "step": 8,
+      "unit": "px",
+      "label": "Max width of products",
+      "default": 600
+    },
+    {
+      "type": "range",
+      "id": "section_margin",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "label": "Left/Right content margin",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "margin_top_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top/Bottom Margin Desktop",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "margin_top_bottom_mobile",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "unit": "px",
+      "label": "Top/Bottom Margin Mobile",
+      "default": 36
+    }
+  ],
+  "blocks": [
+    {
+      "type": "icon",
+      "name": "Icon",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "range",
+          "id": "image_size",
+          "min": 20,
+          "max": 200,
+          "step": 4,
+          "unit": "px",
+          "label": "Image size",
+          "default": 80,
+          "visible_if": "{{ block.settings.icon != blank }}"
+        },
+        {
+          "type": "range",
+          "id": "x_axis",
+          "min": 0,
+          "max": 100,
+          "step": 2,
+          "unit": "%",
+          "label": "X-Axis",
+          "default": 50,
+          "visible_if": "{{ block.settings.icon != blank }}"
+        },
+        {
+          "type": "range",
+          "id": "y_axis",
+          "min": 0,
+          "max": 100,
+          "step": 2,
+          "unit": "%",
+          "label": "Y-Axis",
+          "default": 50,
+          "visible_if": "{{ block.settings.icon != blank }}"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

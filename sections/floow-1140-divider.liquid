@@ -1,0 +1,160 @@
+{% assign ss = section.settings %}
+{% assign si = section.id %}
+
+
+<div class="content-wrapper-{{ si }}">
+  <div class="content-{{ si }}">
+    <div class="divider-{{ si }}"></div>
+  </div>
+</div>
+
+<script>
+  
+</script>
+
+<style>
+
+  .divider-{{ si }} {
+    display: block !important;
+    height: 1px;
+    border-bottom: {{ ss.divider_thickness }}px {{ ss.divider_style }} {{ ss.divider_color }};
+  }
+
+  #shopify-section-{{ si }} {
+    {% if ss.background_section != blank %}
+      background: {{ ss.background_section }};
+    {% endif %}
+    padding: {{ ss.margin_top_bottom_desktop }}px {{ ss.section_margin }}px;
+    @media (max-width: 800px) {
+      padding: {{ ss.margin_top_bottom_mobile }}px {{ ss.section_margin }}px;
+    }
+    overflow: hidden;
+  }
+
+  .content-wrapper-{{ si }} {
+    max-width: {{ ss.section_width }}px;
+    margin: auto;
+    position: relative;
+  }
+
+  .content-{{ si }} {
+    position: relative;
+    z-index: 1;
+  }
+
+</style>
+
+
+{% schema %}
+{
+    "name": "Floow Divider",
+  "presets": [
+        {
+            "name": "Floow Divider"
+        }
+    ],
+    "settings": [
+      {
+      "type": "header",
+      "content": "Divider"
+    },
+      {
+      "type": "range",
+      "id": "divider_thickness",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "unit": "px",
+      "label": "Color",
+      "default": 1
+    },
+      {
+      "type": "color",
+      "id": "divider_color",
+      "label": "Color",
+      "default": "#eeeeee"
+    },
+      {
+  "type": "select",
+  "id": "divider_style",
+  "label": "Style",
+  "options": [
+    {
+      "value": "solid",
+      "label": "Solid"
+    },
+    {
+      "value": "dashed",
+      "label": "Dashed"
+    },
+    {
+      "value": "dotted",
+      "label": "Dotted"
+    },
+    {
+      "value": "double",
+      "label": "Double"
+    },
+    {
+      "value": "groove",
+      "label": "Groove"
+    }
+  ],
+  "default": "solid"
+},
+  {
+      "type": "header",
+      "content": "Backgrounds"
+    },
+      {
+      "type": "color_background",
+      "id": "background_section",
+      "label": "Section"
+    },
+      {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "section_width",
+      "min": 700,
+      "max": 1700,
+      "step": 10,
+      "unit": "px",
+      "label": "Maximum content width",
+      "default": 1000
+    },
+    {
+      "type": "range",
+      "id": "section_margin",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "label": "Left/Right content margin",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "margin_top_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top/Bottom Margin Desktop",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "margin_top_bottom_mobile",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "unit": "px",
+      "label": "Top/Bottom Margin Mobile",
+      "default": 36
+    }
+  ]
+}
+{% endschema %}

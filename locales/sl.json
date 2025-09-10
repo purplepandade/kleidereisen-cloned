@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "general": {
     "page": "Stran {{ page }}",
@@ -462,7 +471,7 @@
   },
   "sections": {
     "before_after": {
-      "not_enough_blocks": "Če želite prikazati primerjavo pred/potem, dodajte več vsebine v razdelek.",
+      "not_enough_blocks": "Če želite prikazati primerjavo pred\/potem, dodajte več vsebine v razdelek.",
       "percentage_shown": "Odstotek prikaza slike potem",
       "cursor_accessibility_text": "Uporabite levo in desno puščico za navigacijo med fotografijami pred in po."
     },

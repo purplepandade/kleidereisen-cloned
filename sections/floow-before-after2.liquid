@@ -1,0 +1,380 @@
+{%- assign ss = section.settings -%}
+{%- assign si = section.id -%}
+
+<div class="content-wrapper-{{ si }}">
+  <div class="text-container-{{ si }}">
+    {% unless ss.heading == blank %}
+      <{{ ss.heading_type }} class="heading-{{ si }} {% unless ss.heading_type == 'div' %}{{ ss.heading_type }}{% endunless %}">{{ ss.heading }}</{{ ss.heading_type }}>
+    {% endunless %}
+    <p class="subheading-{{ si }}">{{ ss.subheading }}</p>
+  </div>
+  <div class="block-container-{{ si }}">
+    {%- for block in section.blocks -%}
+      {%- assign bi = block.id -%}
+      {%- assign bs = block.settings -%}
+
+      <div class="container-{{ bi }}">
+        <div class="image-container-{{ bi }}">
+          <img
+            class="image-before-{{ bi }} slider-image-{{ bi }}"
+            src="{{ bs.image_before | image_url }}"
+            width="{{ ss.image_width }}px"
+            height="{{ ss.image_height }}px"
+            loading="lazy"
+          >
+          <img
+            class="image-after-{{ bi }} slider-image-{{ bi }}"
+            src="{{ bs.image_after | image_url }}"
+            width="{{ bs.image_width }}px"
+            height="{{ bs.image_height }}px"
+            loading="lazy"
+          >
+        </div>
+        <input
+          type="range"
+          step="1"
+          min="0"
+          max="100"
+          value="50"
+          class="slider-{{ bi }}"
+          aria-label="Percentage of before photo shown"
+        >
+        <div class="slider-line-{{ bi }}"></div>
+        <div class="slider-button-{{ bi }}" aria-hidden="true">
+          <img
+            class="slider-image-{{ bi }}"
+            src="{{ ss.slider_icon | image_url }}"
+            width="{{ ss.slider_size }}px"
+            height="{{ ss.slider_size }}px"
+            loading="lazy"
+          >
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
+
+<style>
+   #shopify-section-{{ si }} {
+       display: flex;
+       justify-content: center;
+       align-items: center;
+   }
+  .content-wrapper-{{ si }} {
+   display: flex;
+   flex-direction: column;
+   gap: 20px;
+   padding: {{ ss.padding }}px;
+   background-color: {{ ss.bg_color }};
+   border-radius: 1rem;
+
+   p {
+    margin: 0;
+    color: {{ ss.font_color }};
+   }
+
+   div:empty {
+    display: block !important;
+   }
+  }
+
+  .heading-{{ si }} {
+    font-size: {{ ss.font_size_heading }}px;
+  }
+
+  .subheading-{{ si }} {
+    font-size: {{ ss.font_size_subheading }}px;
+  }
+
+  .block-container-{{ si }} {
+    display: flex;
+    flex-wrap: wrap;
+    gap: {{ ss.block_gap_size }}px;
+
+    @media (max-width: {{ ss.image_width | times: 2 }}px) {
+      justify-content: center;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    img {
+        display: block;
+    }
+  }
+
+  {%- for block in section.blocks -%}
+    {%- assign bi = block.id -%}
+    {%- assign bs = block.settings -%}
+
+    .container-{{ bi }} {
+        position: relative;
+        display: grid;
+        place-content: center;
+        overflow: hidden;
+        border-radius: 1rem;
+        --position-{{ bi }}: 50%;
+    }
+
+    .image-container-{{ bi }} {
+        height: {{ ss.image_height }}px;
+        width: {{ ss.image_width }}px;
+    }
+
+    .slider-image-{{ bi }} {
+        object-fit: cover;
+        object-position: left;
+        width: 100%;
+        height: 100%;
+    }
+
+    .image-before-{{ bi }} {
+        position: absolute;
+        inset: 0;
+        width: var(--position-{{ bi }});
+    }
+
+    .slider-{{ bi }} {
+        position: absolute;
+        inset: 0;
+        cursor: pointer;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+    }
+
+    .slider-line-{{ bi }} {
+        position: absolute;
+        inset: 0;
+        width: {{ ss.slider_width }}px;
+        height: 100%;
+        background-color: {{ ss.slider_color }};
+        left: var(--position-{{ bi }});
+        transform: translateX(-50%);
+        pointer-events: none;
+    }
+
+    .slider-button-{{ bi }} {
+        position: absolute;
+        background-color: {{ ss.slider_color }};
+        border-radius: 100%;
+        padding: .5rem;
+        display: grid;
+        place-items: center;
+        top: 50%;
+        left: var(--position-{{ bi }});
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+        box-shadow: 1px 1px 1px hsl(0, 50%, 2%, .5);
+    }
+  {%- endfor -%}
+</style>
+
+<script>
+    {%  for block in section.blocks %} 
+        {%- assign bi = block.id -%}
+
+        const container{{ forloop.index }} = document.querySelector('.container-{{ bi }}');
+        document.querySelector('.slider-{{ bi }}').addEventListener('input', (e) => {
+            container{{ forloop.index }}.style.setProperty('--position-{{ bi }}', `${e.target.value}%`);
+        });
+    {% endfor %}
+</script>
+
+{% schema %}
+{
+  "name": "Floow Before After 2",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "slider_icon",
+      "label": "Slider Icon"
+    },
+    {
+      "type": "header",
+      "content": "Color"
+    },
+    {
+      "type": "color",
+      "id": "font_color",
+      "label": "Font Color"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "color",
+      "id": "slider_color",
+      "label": "Slider Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Text"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+  "type": "select",
+  "id": "heading_type",
+  "label": "Heading type",
+  "options": [
+    {
+      "value": "h1",
+      "label": "H1"
+    },
+    {
+      "value": "h2",
+      "label": "H2"
+    },
+    {
+      "value": "h3",
+      "label": "H3"
+    },
+    {
+      "value": "h4",
+      "label": "H4"
+    },
+    {
+      "value": "h5",
+      "label": "H5"
+    },
+    {
+      "value": "h6",
+      "label": "H6"
+    },
+    {
+      "value": "div",
+      "label": "div"
+    }
+  ],
+  "default": "h2"
+},
+    {
+      "type": "inline_richtext",
+      "id": "subheading",
+      "label": "Subheading"
+    },
+    {
+      "type": "header",
+      "content": "Range"
+    },
+    {
+      "type": "range",
+      "id": "padding",
+      "label": "Padding",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "font_size_heading",
+      "label": "Font Size Heading",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "font_size_subheading",
+      "label": "Font Size Subheading",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "slider_width",
+      "label": "Slider Width",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "default": 5
+    },
+    {
+      "type": "range",
+      "id": "block_gap_size",
+      "label": "Block Gap Size",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "default": 5
+    },
+    {
+      "type": "range",
+      "id": "image_width",
+      "label": "Image Width",
+      "min": 0,
+      "max": 400,
+      "step": 4,
+      "unit": "px",
+      "default": 300
+    },
+    {
+      "type": "range",
+      "id": "image_height",
+      "label": "Image Height",
+      "min": 0,
+      "max": 400,
+      "step": 4,
+      "unit": "px",
+      "default": 300
+    },
+    {
+      "type": "range",
+      "id": "slider_icon_size",
+      "label": "Slider Icon Size",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 50
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slider",
+      "name": "Slider",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image_before",
+          "label": "Image Before"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_after",
+          "label": "Image After"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Floow Before After 2"
+    }
+  ]
+}
+{% endschema %}

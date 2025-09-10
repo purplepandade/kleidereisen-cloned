@@ -1,0 +1,375 @@
+{%- assign ss = section.settings -%}
+{%- assign si = section.id -%}
+{% assign titles = product.metafields.custom.produkt_tab_titel.value %}
+{% assign texts = product.metafields.custom.produkt_tab_inhalt.value %}
+{% assign imgs = product.metafields.custom.produkt_tab_icons.value %}
+{% assign bg_imgs = product.metafields.custom.produkt_tab_hintergrundbilder.value %}
+
+<div class="content-wrapper-{{ si }}" id="floow-product-benefits">
+  <img
+    alt="Background Image"
+    class="image-{{ si }}"
+    src="{{ section.blocks.first.settings.background_image | image_url }}"
+    width="auto"
+    height="auto"
+    loading="eager"
+  >
+  <div class="block-image-wrapper-{{ si }}">
+    {%- for block in section.blocks -%}
+      {%- assign index = forloop.index0 -%}
+      {%- assign bs = block.settings -%}
+
+      <div
+        class="image-block-{{ index }} floow-benefit-item"
+        onclick="toggleBenefit({{ index }}, {% if bs.background_image != blank %}'{{ bs.background_image | image_url }}'{% else %}null{% endif %})"
+      >
+        <img
+          alt="{{ bs.name }}"
+          class="image-{{ index }}"
+          src="{{ bs.icon | image_url }}"
+          width="{{ ss.benefit_image_size }}px"
+          height="{{ ss.benefit_image_size }}px"
+          loading="eager"
+        >
+        <p class="block-name-{{ index }} block-names-{{ si }}">
+          {{ bs.title }}
+        </p>
+      </div>
+    {%- endfor -%}
+    {% for img in imgs %}
+      {% assign metafield_index = section.blocks.size | plus: forloop.index0 %}
+      {% assign outer_forloop_index = forloop.index0 %}
+
+      <div
+        class="image-block-{{ metafield_index }} image-block-{{ si }} floow-benefit-item"
+        onclick="toggleBenefit({{ metafield_index }}, {% for bg_img in bg_imgs %}{% if forloop.index0 == outer_forloop_index %}'{{ bg_img | image_url }}'{% endif %}{% endfor %})"
+      >
+        <img
+          alt="{{ titles[forloop.index0] }}"
+          class="image-{{ metafield_index }} block-image-{{ si }}"
+          src="{{ img | image_url }}"
+          width="{{ ss.benefit_image_size }}px"
+          height="{{ ss.benefit_image_size }}px"
+          loading="eager"
+        >
+        <p class="block-name-{{ metafield_index }} block-names-{{ si }}">
+          {{ titles[forloop.index0] }}
+        </p>
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="block-text-wrapper-{{ si }}">
+    {%- for block in section.blocks -%}
+      {%- assign index = forloop.index0 -%}
+      {%- assign bs = block.settings -%}
+
+      <div class="block-text-{{ index }} block-texts-{{ si }}">
+        {{ bs.richtext }}
+      </div>
+    {%- endfor -%}
+    {% for text in texts %}
+      {% assign metafield_index = section.blocks.size | plus: forloop.index0 %}
+
+      <div class="block-text-{{ metafield_index }} block-texts-{{ si }}">
+        {{ text }}
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<style>
+   #shopify-section-{{ si }} {
+    display: flex;
+    justify-content: center;
+    padding: 0 {{ ss.horizontal_section_padding }}px;
+    padding-top: {{ ss.section_padding_top }}px;
+    padding-bottom: {{ ss.section_padding_bottom }}px;
+   }
+  .content-wrapper-{{ si }} {
+    background-color: {{ ss.bg_color }};
+    display: flex;
+    flex-direction: column;
+    border-radius: {{ ss.border_radius }}px;
+    padding: {{ ss.padding }}px;
+    width: 100%;
+    {% unless ss.max_width == 1700 %}
+        max-width: {{ ss.max_width }}px;
+    {% endunless %}
+    @media (max-width: 768px) {
+      padding: {{ ss.mobile_padding }}px;
+    }
+    {% if ss.show_only_in_editor %}
+      display: none;
+        {% if request.design_mode %}
+          display: flex;
+        {% endif %}
+    {% endif %}
+
+    p {
+       margin: 0;
+       color: {{ ss.font_color }};
+    }
+    ul {
+      margin-bottom: 0;
+    }
+  }
+
+  .image-{{ si }} {
+    border-radius: {{ ss.border_radius }}px;
+    object-fit: cover;
+    max-height: {{ ss.image_max_height }}px;
+    align-self: center;
+    width: 100%;
+  }
+
+  .block-image-wrapper-{{ si }} {
+    width: 100%;
+    margin-top: -30px;
+    display: flex;
+    justify-content: space-evenly;
+    gap: 10px;
+  }
+
+  .block-text-wrapper-{{ si }} {
+    margin-top: {{ ss.gap }}px;
+  }
+
+  .block-text-wrapper-{{ si }} span {
+    font-size: unset !important;
+  }
+
+  {%- for block in section.blocks -%}
+    {%- assign index = forloop.index0 -%}
+    .image-block-{{ index }}, .image-block-{{ si }} {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+    }
+
+    .image-{{ index }}, .block-image-{{ si }} {
+      border-radius: 100%;
+      height: {{ ss.benefit_image_size }}px;
+      width: {{ ss.benefit_image_size }}px;
+      background-color: {{ ss.benefit_image_bg_color }};
+      padding: 5px;
+    }
+
+    .block-name-{{ index }}, .block-names-{{ si }} {
+      text-align: center;
+      hyphens: auto;
+      font-weight: bold;
+    }
+  {%- endfor -%}
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    toggleBenefit(0, {% if section.blocks.first.settings.background_image != blank %}'{{ section.blocks.first.settings.background_image | image_url }}'{% else %}null{% endif %});
+  });
+
+  function toggleBenefit(index, imageUrl) {
+    const backgroundImage = document.querySelector('.image-{{ si }}');
+
+    const allBenefitBlocks = document.querySelectorAll(`.block-texts-{{ si }}`);
+    const allBenefitNames = document.querySelectorAll(`.block-names-{{ si }}`);
+
+    allBenefitBlocks.forEach(block => block.style.display = 'none');
+    allBenefitNames.forEach(name => {
+      name.style.color = '{{ ss.font_color }}';
+      name.style.textDecoration = 'none';
+    });
+
+    const activeText = document.querySelector(`.block-text-${index}`);
+    const activeName = document.querySelector(`.block-name-${index}`);
+
+    if (activeText) activeText.style.display = 'block';
+    if (activeName) {
+      activeName.style.color = '{{ ss.selected_color }}';
+      activeName.style.textDecoration = 'underline';
+    }
+
+    if (backgroundImage) {
+      backgroundImage.src = imageUrl || '{{ ss.bg_image | image_url }}';
+    }
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Floow Product Benefits",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_only_in_editor",
+      "label": "Show Only In Editor",
+    },
+    {
+      "type": "header",
+      "content": "Color"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "color",
+      "id": "font_color",
+      "label": "Font Color"
+    },
+    {
+      "type": "color",
+      "id": "benefit_image_bg_color",
+      "label": "Benefit Image Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "selected_color",
+      "label": "Selected Benefit Color"
+    },
+    {
+      "type": "header",
+      "content": "Range"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "label": "Border Radius",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding",
+      "label": "Padding",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding",
+      "label": "Mobile Padding",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "horizontal_section_padding",
+      "label": "Horizontal Section Padding",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "label": "Section Padding Top",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "label": "Section Padding Bottom",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Gap",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "min": 700,
+      "max": 1700,
+      "step": 10,
+      "unit": "px",
+      "label": "Max Width",
+      "default": 1000,
+      "info": "Set to 1700 for full width"
+    },
+    {
+      "type": "range",
+      "id": "image_max_height",
+      "min": 10,
+      "max": 1000,
+      "step": 10,
+      "unit": "px",
+      "label": "Max Height Image",
+      "default": 1000,
+    },
+    {
+      "type": "range",
+      "id": "benefit_image_size",
+      "label": "Benefit Image Size",
+      "min": 5,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 50
+    }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "background_image",
+          "label": "Background Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "richtext",
+          "id": "richtext",
+          "label": "Richtext",
+        },
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Floow Product Benefits"
+    }
+  ]
+}
+{% endschema %}

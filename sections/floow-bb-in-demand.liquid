@@ -1,0 +1,116 @@
+{%- assign ss = section.settings -%}
+{%- assign si = section.id -%}
+
+<div class="content-wrapper-{{ si }}">
+  <img
+    class="image-{{ si }}"
+    src="{{ ss.image | image_url }}"
+    width="{{ ss.image_size }}px"
+    height="{{ ss.image_size }}px"
+    loading="lazy"
+  >
+  <p class="text-container-{{ si }}">
+    <strong class="highlighted-text-{{ si }}">{{ ss.highlighted_text }}</strong>
+    {{ ss.text }}
+  </p>
+</div>
+
+<style>
+  #shopify-section-{{ si }} {
+      display: none;
+   }
+  .content-wrapper-{{ si }} {
+   display: flex;
+   align-items: center;
+   padding: 10px;
+   gap: 10px;
+  }
+  .image-{{ si }} {
+   height: {{ ss.image_size }}px;
+   width: {{ ss.image_size }}px;
+   border-radius: 100%;
+   border: 2px solid {{ ss.highlighted_text_color }};
+   padding: 5px;
+  }
+  .text-container-{{ si }} {
+    margin: 0;
+    font-size: {{ ss.font_size }}px;
+  }
+  .highlighted-text-{{ si }} {
+   color: {{ ss.highlighted_text_color }};
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const section = document.querySelector('#shopify-section-{{ si }}').innerHTML;
+    const block = document.querySelector('#floow-in-demand');
+    if (block) {
+      block.innerHTML = section;
+    }
+
+    document.addEventListener('shopify:section:load', function () {
+    const updatedSection = document.querySelector('#shopify-section-{{ si }}').innerHTML;
+    if (block && updatedSection) {
+      block.innerHTML = updatedSection;
+    }
+  });
+
+    
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Floow In Demand",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image/Icon"
+    },
+    {
+      "type": "color",
+      "id": "highlighted_text_color",
+      "label": "Highlighted Text Color"
+    },
+    {
+      "type": "range",
+      "id": "image_size",
+      "label": "Image Size",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "text",
+      "id": "highlighted_text",
+      "label": "Highlighted Text",
+      "default": "Sehr gefragt!"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text",
+      "default": "Mehr als 131 Personen haben dieses Produkt kürzlich gesehen."
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "default": 15,
+      "max": 70,
+      "min": 5,
+      "step": 1,
+      "label": "Font Size"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Floow In Demand"
+    }
+  ]
+}
+{% endschema %}

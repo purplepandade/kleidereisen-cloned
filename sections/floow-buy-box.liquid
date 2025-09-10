@@ -1,0 +1,214 @@
+{% assign custom_class = section.settings.custom_class %}
+{% assign background_color = section.settings.background_color %}
+{% assign padding = section.settings.padding %}
+{% assign id = section.id %}
+{% assign shadow_dimensions = section.settings.shadow_dimensions %}
+{% assign shadow_color = section.settings.shadow_color %}
+{% assign border_radius = section.settings.border_radius %}
+{% assign border_color = section.settings.border_color %}
+{% assign border_width = section.settings.border_width %}
+
+{% assign buy_button_shadow_dimensions = section.settings.buy_button_shadow_dimensions %}
+{% assign buy_button_shadow_color = section.settings.buy_button_shadow_color %}
+{% assign buy_button_border_radius = section.settings.buy_button_border_radius %}
+{% assign buy_button_class = section.settings.buy_button_class %}
+
+{% comment %}
+  <template id="floow-buy-box-{{ id }}">
+    <div class="floow-buy-box">
+      <div class="floow-buy-box__inner">
+        <div class="floow-buy-box__content"></div>
+      </div>
+    </div>
+  </template>
+{% endcomment %}
+
+
+<script>
+  window.addEventListener('DOMContentLoaded', (event) => {
+    const productInfoClass =
+      '{% if custom_class != blank %}.{{ custom_class }}{% else %}.form__wrapper, .product__info-container, .product-single__meta {% endif %}';
+
+    const productInfo = document.querySelector(productInfoClass);
+
+    if (!productInfo) {
+      console.error(
+        'Product info not found with class: ' +
+          productInfoClass +
+          ', please provide a custom class in the section settings'
+      );
+      return;
+    }
+    productInfo.style.cssText += `
+        display:block;
+        background-color:{{background_color}};
+        padding:{{padding}}px;
+        border-radius:{{border_radius}}px;
+        border: {{border_width}}px solid {{border_color}};
+        box-shadow: {{shadow_color}} {{shadow_dimensions}};`;
+
+    const buyButtonClass =
+      '{% if buy_button_class != blank %}.{{ buy_button_class }}{% else %}.shopify-payment-button {% endif %}';
+
+    const buyButton = document.querySelector(buyButtonClass);
+
+    if (!buyButton) {
+      console.error('Buy button not found with class: ' + buyButtonClass);
+      return;
+    }
+
+    buyButton.style.cssText += `
+        box-shadow: {{buy_button_shadow_color}} {{buy_button_shadow_dimensions}} ;
+        border-radius: {{buy_button_border_radius}}px;
+        overflow: hidden;
+        `;
+
+    // const buyBoxContent = document.querySelector('#floow-buy-box-{{ id }}').content;
+    // productInfo.insertAdjacentElement('beforebegin', buyBoxContent.firstElementChild);
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Floow Buy Box",
+  "class": "section",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Schatten"
+    },
+    {
+      "type": "text",
+      "id": "shadow_dimensions",
+      "label": "Dimensionen",
+      "default": "5px 5px 25px"
+    },
+    {
+      "type": "color",
+      "id": "shadow_color",
+      "label": "Farbe",
+      "default": "#CCC"
+    },
+
+    {
+      "type": "header",
+      "content": "Border"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Radius",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "border_width",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "unit": "px",
+      "label": "Weite",
+      "default": 1
+    },
+    {
+      "type": "color",
+      "label": "Farbe",
+      "id": "border_color",
+      "default": "#e8e8e8"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding",
+      "default": 24
+    },
+
+    {
+      "type": "header",
+      "content": "Farben"
+    },
+    {
+      "type": "color",
+      "label": "Hintergrund",
+      "id": "background_color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Buy Button"
+    },
+    {
+      "type": "paragraph",
+      "content": "Die Änderungen am Button werden erst im Live Theme sichtbar"
+    },
+
+    {
+      "type": "text",
+      "id": "buy_button_shadow_dimensions",
+      "label": "Schattendimensionen",
+      "default": "5px 5px 25px"
+    },
+    {
+      "type": "color",
+      "id": "buy_button_shadow_color",
+      "label": "Schattenfarbe",
+      "default": "#333"
+    },
+    {
+      "type": "range",
+      "id": "buy_button_border_radius",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Border Radius",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "buy_button_border_width",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "unit": "px",
+      "label": "Border Weite",
+      "default": 0
+    },
+    {
+      "type": "text",
+      "id": "buy_button_class",
+      "label": "Buy Button Class",
+      "info": "Benutzerdefinierte Klasse für den Buy Button"
+    },
+
+    {
+      "type": "header",
+      "content": "Sonstiges"
+    },
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Buy Box Class",
+      "info": "Ohne '.'"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Floow Buy Box"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,358 @@
+{%- assign ss = section.settings -%}
+{%- assign si = section.id -%}
+
+
+
+<div class="content-wrapper-{{ si }}">
+  {% unless ss.heading == blank %}
+      <{{ ss.heading_type }} class="heading-{{ si }} {% unless ss.heading_type == 'div' %}{{ ss.heading_type }}{% endunless %}">{{ ss.heading }}</{{ ss.heading_type }}>
+    {% endunless %}
+
+    <div class="card-wrapper">
+      <div class="swiper" id="swiper-{{ si }}">
+        <ul class="swiper-wrapper">
+          {% for block in section.blocks %}
+            {%- assign bs = block.settings -%}
+            <li class="swiper-slide">
+              <div class="card-item">
+                {{ bs.image | image_url: width: 1000 | image_tag: class: 'card-image', loading: 'lazy' }}
+                {% unless bs.show_only_image %}
+                  {{ bs.profile_image | image_url: width: ss.profile_image_size | image_tag: class: 'profile-image', loading: 'lazy' }}
+                  <p class="influencer-name">{{ bs.name }}</p>
+                  <p class="influencer-url-text">{{ bs.url_text }}</p>
+                {% endunless %}
+                <a style="position: absolute; inset: 0; z-index: 10" href="{{ bs.url }}"></a>
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+
+        <div class="swiper-pagination"></div>
+        <div class="swiper-slide-button swiper-button-prev"></div>
+        <div class="swiper-slide-button swiper-button-next"></div>
+      </div>
+    </div>
+</div>
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+  new Swiper(`#swiper-{{ si }}`, {
+    loop: true,
+    spaceBetween: 40,
+    slidesPerView: 1,
+    navigation: {
+      nextEl: `.swiper-button-next`,
+      prevEl: `.swiper-button-prev`,
+    },
+    pagination: {
+      el: `.swiper-pagination`,
+      clickable: true,
+      dynamicBullets: true,
+    },
+    breakpoints: {
+      768: {
+        slidesPerView: 2,
+      },
+      1024: {
+        slidesPerView: 3,
+      },
+    },
+  });
+</script>
+
+<style>
+  .content-wrapper-{{ si }} {
+    background-color: {{ ss.bg_color }};
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: {{ ss.padding_top }}px {{ ss.padding_horizontal }}px {{ ss.padding_bottom }}px;
+
+    div:empty {
+        display: block !important;
+    }
+    
+    p {
+       margin: 0;
+       color: {{ ss.font_color }};
+    }
+  }
+
+  .content-wrapper-{{ si  }} .card-wrapper {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 0 30px;
+    overflow: hidden;
+  }
+
+  .content-wrapper-{{ si }} .profile-image {
+    border-radius: 100%;
+    border: 1px solid {{ ss.font_color }};
+    position: absolute;
+    left: 10%;
+    bottom: 29%;
+  }
+
+  .content-wrapper-{{ si }} .influencer-name {
+    position: absolute;
+    left: 10%;
+    bottom: 13%;
+    font-size: 18px;
+  }
+
+  .content-wrapper-{{ si }} .influencer-url-text {
+    position: absolute;
+    left: 10%;
+    bottom: 5%;
+    font-size: 15px;
+  }
+
+
+  .content-wrapper-{{ si  }} .heading-{{ si }} {
+    font-size: {{ ss.heading_font_size }}px;
+    text-align: center;
+  }
+
+  .content-wrapper-{{ si  }}  .card-item  {
+    width: 100%;
+    list-style: none;
+    user-select: none;
+    position: relative;
+    display: block;
+    border-radius: {{ ss.block_border_radius }}px;
+    text-decoration: none;
+    border: 2px solid transparent;
+    transition: 0.2s ease;
+
+    &:hover {
+      border-color: {{ ss.font_color }};
+    }
+  }
+
+  .content-wrapper-{{ si  }} .card-image {
+    object-fit: cover;
+    border-radius: {{ ss.block_border_radius }}px;
+    height: auto;
+  }
+
+
+
+  /* SWIPER */
+
+  .content-wrapper-{{ si  }} .card-wrapper .swiper-pagination-bullet {
+    height: 10px;
+    width: 10px;
+    opacity: 0.5;
+    background: {{ ss.font_color }};
+  }
+  .content-wrapper-{{ si  }} .card-wrapper .swiper-wrapper {
+    margin: 0 0 20px !important;
+  }
+  .content-wrapper-{{ si  }} .card-wrapper .swiper-slide {
+    max-width: 100% !important;
+  }
+
+  .content-wrapper-{{ si  }} .card-wrapper .swiper-pagination-bullet-active {
+    opacity: 1;
+  }
+
+  .content-wrapper-{{ si  }} .card-wrapper .swiper-slide-button {
+    margin-top: -25px;
+  }
+
+  .content-wrapper-{{ si  }} .swiper-pagination {
+    display: block;
+  }
+
+  @media (max-width: 768px) {
+    .content-wrapper-{{ si  }} .card-wrapper .swiper-slide-button {
+      display: none !important;
+    }
+      .content-wrapper-{{ si  }} .card-wrapper {
+    width: 100%;
+  }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Floow Influencer Banner",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Text Inputs"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+  "type": "select",
+  "id": "heading_type",
+  "label": "Heading type",
+  "options": [
+    {
+      "value": "h1",
+      "label": "H1"
+    },
+    {
+      "value": "h2",
+      "label": "H2"
+    },
+    {
+      "value": "h3",
+      "label": "H3"
+    },
+    {
+      "value": "h4",
+      "label": "H4"
+    },
+    {
+      "value": "h5",
+      "label": "H5"
+    },
+    {
+      "value": "h6",
+      "label": "H6"
+    },
+    {
+      "value": "div",
+      "label": "div"
+    }
+  ],
+  "default": "h2"
+},
+    {
+      "type": "header",
+      "content": "Color Inputs"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "color",
+      "id": "font_color",
+      "label": "Font Color",
+      "info": "this will also change the color of the border of the profile images"
+    },
+    {
+      "type": "header",
+      "content": "Range Inputs"
+    },
+    {
+      "type": "range",
+      "id": "block_border_radius",
+      "label": "Block Border Radius",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "padding_horizontal",
+      "label": "Padding Horizontal",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size",
+      "label": "Heading Font Size",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "profile_image_size",
+      "label": "Profile Image Size",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 25
+    }
+  ],
+  "blocks": [
+    {
+      "type": "influencer",
+      "name": "Influencer",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Url"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_only_image",
+          "label": "Show Only Image",
+          "info": "if checked, all fields beneath do not need to be filled out",
+          "default": false
+        },
+        {
+          "type": "image_picker",
+          "id": "profile_image",
+          "label": "Profile Image"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "name",
+          "label": "Name of Influencer"
+        },
+        {
+          "type": "text",
+          "id": "url_text",
+          "label": "Url Text",
+          "info": "example: @influencername"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Floow Influencer Banner"
+    }
+  ]
+}
+{% endschema %}

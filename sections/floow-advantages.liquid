@@ -1,0 +1,562 @@
+{% assign ss = section.settings %}
+{% assign si = section.id %}
+{% assign icons = section.blocks | where: "type", "icon" %}
+{% assign advantages = section.blocks | where: "type", "advantage" %}
+
+<div class="content-wrapper-{{ si }}">
+  <div class="icon-underlay-{{ si }}">
+  {% for block in icons %}
+    {% assign bs = block.settings %}
+    {% assign bi = block.id %}
+            <img class="icon-{{ si }} icon-{{ bi }}" src="{{ bs.icon | image_url: width: 200 }}" loading="lazy" {{ block.shopify_attributes }}>
+  {% endfor %}
+  </div>
+  <div class="content-{{ si }}">
+  <div class="text-container-{{ si }}">
+    {% unless ss.heading == blank %}
+      <{{ ss.heading_type }} class="heading-{{ si }} {% unless ss.heading_type == 'div' %}{{ ss.heading_type }}{% endunless %}">{{ ss.heading }}</{{ ss.heading_type }}>
+    {% endunless %}
+    <div class="text-{{ si }}">{{ ss.text }}</div>
+    <div class="advantages-{{ si }}">
+      {% for block in advantages %}
+        {% assign bi = block.id %}
+          {% assign bs = block.settings %}
+            <div class="advantage-{{ si }}" {{ block.shopify_attributes }}>
+              <div class="advantage-icon-{{ si }}">
+                <img src="{{ bs.advantage_icon | image_url: width: 200 }}" loading="lazy">
+              </div>
+              <div class="advantage-text-{{ si }}">{{ bs.text }}</div>
+            </div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="image-container-{{ si }}">
+    <img class="background-image-{{ si }}" src="{{ ss.background_image | image_url: width: 1200 }}" loading="lazy">
+  </div>
+  </div>
+</div>
+
+<style>
+
+#shopify-section-{{ si }} {
+        {% if ss.background_section contains '#' %}
+        background: {{ ss.background_section }};
+        {% endif %}
+        padding: {{ ss.margin_top_bottom_desktop }}px {{ ss.section_margin }}px;
+           @media (max-width: 800px) {
+           padding: {{ ss.margin_top_bottom_mobile }}px {{ ss.section_margin }}px;
+          }
+  overflow: hidden;
+    }
+
+    .content-wrapper-{{ si }} {
+      max-width: {{ ss.section_width }}px;
+      margin: auto;
+        {% if ss.box_layout %}
+          {% if ss.shadow_content contains '#' %}
+    box-shadow: 0px 0px 15px 0px {{ss.shadow_content | color_modify: 'alpha', ss.alpha_content }};
+            {% endif %}
+      border-radius: {{ ss.radius_content }}px;
+      {% endif %}
+      position: relative;
+    }
+
+  .content-{{ si }} {
+    {% if ss.background_content contains '#' %}
+      background: {{ ss.background_content | color_modify: 'alpha', ss.alpha_content_opacity }};
+      {% endif %}
+    position: relative;
+    z-index: 1;
+    display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 48px;
+      backdrop-filter: blur(6px);
+          padding: 48px;
+    border-radius: 16px;
+    {% if ss.border_color_content contains '#' %}
+    border: 1px solid {{ ss.border_color_content }};
+            {% endif %}
+
+    @media(max-width: 800px) {
+      padding: 24px;
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .text-container-{{ si }} {
+    
+  }
+
+  .heading-{{ si }} {
+    {% if ss.color_heading contains '#' %}
+      color: {{ss.color_heading}};
+    {% endif %}
+    margin: 0px;
+    padding: 0px;
+    margin-bottom: 24px;
+  }
+
+  .text-{{ si }} {
+    margin-bottom: 48px;
+    {% if ss.color_text contains '#' %}
+      color: {{ ss.color_text }};
+    {% endif %}
+  }
+
+  .advantages-{{ si }} {
+    
+  }
+
+  .advantage-{{ si }} {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    {% if ss.background_advantages contains '#' %}
+      padding: 8px 16px;
+      background: {{ ss.background_advantages }};
+      border-radius: {{ ss.radius_advantages }};
+    {% endif %}
+    {% if ss.color_advantages contains '#' %}
+      color: {{ ss.color_advantages }};
+    {% endif %}
+    margin-bottom: 16px;
+    {% if ss.border_color_advantages contains '#' %}
+    border: 1px solid {{ ss.border_color_advantages }};
+    {% endif %}
+    {% if ss.shadow_advantages contains '#' %}
+        box-shadow: 0px 0px 15px 0px {{ss.shadow_advantages | color_modify: 'alpha', ss.alpha_advantages }};
+    {% endif %}
+    border-radius: {{ ss.radius_advantages }}px;
+    
+
+    &:last-child {
+      margin-bottom: 0px;
+    }
+  }
+
+  .advantage-icon-{{ si }} {
+    height: {{ ss.circle_height }}px;
+    width: {{ ss.circle_height }}px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    {% if ss.background_icon contains '#' %}
+      background: {{ ss.background_icon }};
+    {% endif %}
+    border: 3px solid {{ ss.border_color_icons }};
+      border-radius: 999px;
+
+    & img {
+      height: {{ ss.icon_height }}px;
+    width: {{ ss.icon_height }}px;
+          object-fit: contain;
+    }
+  }
+
+  .image-container-{{ si }} {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    animation: moveUpDown 7s ease infinite;
+  }
+
+  .background-image-{{ si }} {
+    max-height: {{ ss.max_image_height }}px;
+    object-fit: contain;
+    max-width: 100%;
+  }
+
+  .icon-underlay-{{ si }} {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    width: 100%;
+    height: 100%;
+    border-radius: {{ ss.radius_content }}px;
+  }
+  
+  .icon-{{ si }} {
+    position: absolute;
+  }
+
+  {% for block in icons %}
+        {% assign bi = block.id %}
+        {% assign bs = block.settings %}
+
+        .icon-{{ bi }} {
+          top: {{ bs.y_axis }}%;
+          left: {{ bs.x_axis }}%;
+          transform: translate(-50%, -50%);
+          height: {{ bs.image_size }}px;
+        }
+  {% endfor %}
+
+  
+@keyframes moveUpDown {
+  0% {
+    transform: translateY(0);
+}
+
+50% {
+    transform: translateY(-20px);
+}
+100% {
+    transform: translateY(0);
+}
+}
+</style>
+
+
+{% schema %}
+{
+    "name": "Floow Advantages",
+  "presets": [
+        {
+            "name": "Floow Advantages"
+        }
+    ],
+    "settings": [
+      {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Heading"
+    },
+      {
+  "type": "select",
+  "id": "heading_type",
+  "label": "Heading type",
+  "options": [
+    {
+      "value": "h1",
+      "label": "H1"
+    },
+    {
+      "value": "h2",
+      "label": "H2"
+    },
+    {
+      "value": "h3",
+      "label": "H3"
+    },
+    {
+      "value": "h4",
+      "label": "H4"
+    },
+    {
+      "value": "h5",
+      "label": "H5"
+    },
+    {
+      "value": "h6",
+      "label": "H6"
+    },
+    {
+      "value": "div",
+      "label": "div"
+    }
+  ],
+  "default": "h2"
+},
+      {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Text"
+    },
+      {
+  "type": "image_picker",
+  "id": "background_image",
+  "label": "Background image"
+},
+    {
+      "type": "header",
+      "content": "Sizing"
+    },
+    {
+      "type": "range",
+      "id": "max_image_height",
+      "min": 200,
+      "max": 600,
+      "step": 4,
+      "unit": "px",
+      "label": "Image max height",
+      "default": 400
+    },
+      {
+      "type": "range",
+      "id": "circle_height",
+      "min": 40,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "label": "Circle height",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "icon_height",
+      "min": 40,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "label": "Icon height",
+      "default": 80
+    },
+    {
+      "type": "header",
+      "content": "Backgrounds"
+    },
+    {
+      "type": "color",
+      "id": "background_section",
+      "label": "Section"
+    },
+    {
+      "type": "color",
+      "id": "background_content",
+      "label": "Content"
+    },
+      {
+      "type": "range",
+      "id": "alpha_content_opacity",
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "label": "Content opacity",
+      "default": 1
+    },
+    {
+      "type": "color",
+      "id": "background_advantages",
+      "label": "Advantages"
+    },
+    {
+      "type": "color",
+      "id": "background_icon",
+      "label": "Icon",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Font colors"
+    },
+    {
+      "type": "color",
+      "id": "color_heading",
+      "label": "Heading"
+    },
+    {
+      "type": "color",
+      "id": "color_text",
+      "label": "Text"
+    },
+    {
+      "type": "color",
+      "id": "color_advantages",
+      "label": "Advantages"
+    },
+    {
+      "type": "header",
+      "content": "Shadows"
+    },
+    {
+      "type": "color",
+      "id": "shadow_content",
+      "label": "Content"
+    },
+    {
+      "type": "range",
+      "id": "alpha_content",
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "label": "Content shadow opacity",
+      "default": 1
+    },
+    {
+      "type": "color",
+      "id": "shadow_advantages",
+      "label": "Advantages"
+    },
+    {
+      "type": "range",
+      "id": "alpha_advantages",
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "label": "Advantages shadow opacity",
+      "default": 1
+    },
+    {
+      "type": "color",
+      "id": "shadow_icons",
+      "label": "Icons"
+    },
+    {
+      "type": "range",
+      "id": "alpha_icons",
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "label": "Icons shadow opacity",
+      "default": 1
+    },
+    {
+      "type": "header",
+      "content": "Border color"
+    },
+    {
+      "type": "color",
+      "id": "border_color_content",
+      "label": "Content"
+    },
+    {
+      "type": "color",
+      "id": "border_color_advantages",
+      "label": "Advantages"
+    },
+    {
+      "type": "color",
+      "id": "border_color_icons",
+      "label": "Icons"
+    },
+    {
+      "type": "header",
+      "content": "Border radius"
+    },
+    {
+      "type": "range",
+      "id": "radius_content",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Content",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "radius_advantages",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Advantages",
+      "default": 8
+    },
+      {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "checkbox",
+      "id": "box_layout",
+      "label": "Box Layout",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "section_width",
+      "min": 700,
+      "max": 1700,
+      "step": 10,
+      "unit": "px",
+      "label": "Maximum content width",
+      "default": 1000
+    },
+    {
+      "type": "range",
+      "id": "section_margin",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "label": "Left/Right content margin",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "margin_top_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top/Bottom Margin Desktop",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "margin_top_bottom_mobile",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "unit": "px",
+      "label": "Top/Bottom Margin Mobile",
+      "default": 36
+    }
+    ],
+  "blocks": [
+        {
+            "type": "advantage",
+            "name": "Advantage",
+            "settings": [
+                {
+  "type": "image_picker",
+  "id": "advantage_icon",
+  "label": "Icon"
+},
+              {
+  "type": "text",
+  "id": "text",
+  "label": "Text",
+  "default": "Text"
+}
+            ]
+        },
+    {
+            "type": "icon",
+            "name": "Icon",
+            "settings": [
+                {
+  "type": "image_picker",
+  "id": "icon",
+  "label": "Icon"
+},
+{
+  "type": "range",
+  "id": "image_size",
+  "min": 20,
+  "max": 200,
+  "step": 4,
+  "unit": "px",
+  "label": "Image size",
+  "default": 80
+},
+              {
+  "type": "range",
+  "id": "x_axis",
+  "min": 0,
+  "max": 100,
+  "step": 2,
+  "unit": "%",
+  "label": "X-Axis",
+  "default": 50
+},
+              {
+  "type": "range",
+  "id": "y_axis",
+  "min": 0,
+  "max": 100,
+  "step": 2,
+  "unit": "%",
+  "label": "Y-Axis",
+  "default": 50
+}
+            ]
+        }
+    ]
+}
+{% endschema %}

@@ -1,0 +1,273 @@
+{% assign ss = section.settings %}
+{% assign si = section.id %}
+
+<div class="floow-tabs-wrapper-{{ si }}">
+  <div class="floow-tabs" id="floow-tabs-{{ si }}">
+    <div class="tab-titles-wrapper">
+      <ul class="tab-titles" id="tab-titles-{{ si }}">
+        {% for block in section.blocks %}
+          <li class="tab-title{% if forloop.first %} active{% endif %}" data-tab="tab-{{ block.id }}">
+            {% if block.settings.logo %}
+              <img src="{{ block.settings.logo | image_url: width: 18 }}" alt="" class="tab-logo">
+            {% endif %}
+            <span class="tab-title-text">{{ block.settings.title }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="mobile-tabs-wrapper mobile-only">
+      {% for block in section.blocks %}
+        <div class="mobile-tab" data-tab="mobile-tab-{{ block.id }}">
+          {% if block.settings.logo %}
+            <img src="{{ block.settings.logo | image_url: width: 18 }}" alt="" class="tab-logo">
+          {% endif %}
+          <span>{{ block.settings.title }}</span>
+          <span class="arrow-icon"></span>
+        </div>
+        <div class="mobile-tab-content" id="mobile-tab-{{ block.id }}">
+          {{ block.settings.content }}
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="tab-contents desktop-only">
+      {% for block in section.blocks %}
+        <div class="tab-content{% if forloop.first %} active{% endif %}" id="tab-{{ block.id }}">
+          {{ block.settings.content }}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<style>
+    #shopify-section-{{ si }} {
+      visibility: hidden;
+      height: 0;
+      overflow: hidden;
+      position: absolute;
+      width: 100%;
+    }
+
+    .floow-tabs-wrapper-{{ si }} {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      padding: 10px 0;
+    }
+
+    .tab-titles-wrapper {
+      position: relative;
+      border-bottom: 1px solid #eee;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .tab-titles {
+      display: inline-flex;
+      gap: 30px;
+      margin: 0;
+      padding: 0 10px;
+      list-style: none;
+    }
+
+    .tab-title {
+      cursor: pointer;
+      padding: 12px 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #999;
+      position: relative;
+    }
+
+    .tab-title.active {
+      color: #000;
+    }
+
+    .tab-title.active::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      height: 2px;
+      width: 100%;
+      background-color: #000;
+    }
+
+    .tab-logo {
+      height: 16px;
+      width: auto;
+    }
+
+    .tab-content {
+      display: none;
+      padding: 16px 0;
+      font-size: 14px;
+      color: #333;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .tab-title-text {
+      white-space: nowrap;
+    }
+
+    .mobile-only,
+    .mobile-tab-content {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .tab-titles-wrapper,
+      .desktop-only {
+        display: none;
+      }
+
+      .mobile-only {
+        display: block;
+      }
+
+      .mobile-tab {
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 10px;
+        font-size: 16px;
+        padding: 14px 10px;
+        font-weight: 500;
+        border-bottom: 1px solid #ccc;
+        cursor: pointer;
+        background: transparent;
+        color: #000;
+      }
+
+      .mobile-tab-content {
+        display: none;
+        padding: 10px 14px 18px;
+      }
+
+      .mobile-tab-content.active {
+        display: block;
+      }
+      .arrow-icon {
+    margin-left: auto;
+    transition: transform 0.3s ease;
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-right: 2px solid #000;
+    border-bottom: 2px solid #000;
+    transform: rotate(45deg);
+  }
+
+  .mobile-tab.open .arrow-icon {
+    transform: rotate(-135deg);
+  }
+    }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const section = document.querySelector('#shopify-section-{{ si }}')?.innerHTML;
+    const block = document.querySelector('#floow-buybox-tabs');
+    if (block && section) {
+      block.innerHTML = section;
+      requestAnimationFrame(() => initTabs());
+    }
+
+    document.addEventListener('shopify:section:load', function () {
+      const updatedSection = document.querySelector('#shopify-section-{{ si }}')?.innerHTML;
+      if (block && updatedSection) {
+        block.innerHTML = updatedSection;
+        requestAnimationFrame(() => initTabs());
+      }
+    });
+
+    function initTabs() {
+      const wrapper = document.querySelector('#floow-tabs-{{ si }}');
+      if (!wrapper) return;
+
+      const titles = wrapper.querySelectorAll('.tab-title');
+      const contents = wrapper.querySelectorAll('.tab-contents .tab-content');
+
+      titles.forEach((title) => {
+        title.addEventListener('click', () => {
+          const targetId = title.getAttribute('data-tab');
+          titles.forEach((t) => t.classList.remove('active'));
+          contents.forEach((c) => c.classList.remove('active'));
+          title.classList.add('active');
+          const target = wrapper.querySelector('.tab-contents #' + targetId);
+          if (target) target.classList.add('active');
+        });
+      });
+
+      const mobileTabs = wrapper.querySelectorAll('.mobile-tab');
+      const mobileContents = wrapper.querySelectorAll('.mobile-tab-content');
+
+      mobileTabs.forEach((mobileTab) => {
+        mobileTab.addEventListener('click', () => {
+          const targetId = mobileTab.getAttribute('data-tab');
+          const content = wrapper.querySelector('#' + targetId);
+          const isOpen = mobileTab.classList.contains('open');
+
+          mobileTabs.forEach((el) => el.classList.remove('open'));
+          mobileContents.forEach((c) => c.classList.remove('active'));
+
+          if (!isOpen) {
+            mobileTab.classList.add('open');
+            if (content) content.classList.add('active');
+          }
+        });
+      });
+
+      const firstMobileTab = wrapper.querySelector('.mobile-tab');
+      const firstMobileContent = wrapper.querySelector('.mobile-tab-content');
+
+      if (firstMobileTab && firstMobileContent) {
+        firstMobileTab.classList.add('open');
+        firstMobileContent.classList.add('active');
+      }
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Floow Buybox Tabs",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Tab",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Tab title"
+        },
+        {
+          "type": "textarea",
+          "id": "content",
+          "label": "Tab content"
+        },
+        {
+          "type": "image_picker",
+          "id": "logo",
+          "label": "Tab icon (optional)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Floow Buybox Tabs",
+      "category": "Custom"
+    }
+  ],
+  "max_blocks": 4
+}
+{% endschema %}

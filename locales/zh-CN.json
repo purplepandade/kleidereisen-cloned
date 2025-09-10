@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "general": {
     "page": "第 {{ page }} 页",
@@ -438,7 +447,7 @@
   },
   "sections": {
     "before_after": {
-      "not_enough_blocks": "若要显示之前/之后的比较，请在该版块中添加更多内容。",
+      "not_enough_blocks": "若要显示之前\/之后的比较，请在该版块中添加更多内容。",
       "percentage_shown": "显示的之后照片的百分比",
       "cursor_accessibility_text": "使用左右箭头键在 before 和 after 图片之间导航。"
     },

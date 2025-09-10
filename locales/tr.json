@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "general": {
     "page": "{{ page }}. Sayfa",
@@ -448,7 +457,7 @@
   },
   "sections": {
     "before_after": {
-      "not_enough_blocks": "Önce/sonra karşılaştırmasını göstermek için lütfen bölüme daha fazla blok ekleyin.",
+      "not_enough_blocks": "Önce\/sonra karşılaştırmasını göstermek için lütfen bölüme daha fazla blok ekleyin.",
       "percentage_shown": "Gösterilen sonra fotoğrafının yüzdesi",
       "cursor_accessibility_text": "Önce ve sonra fotoğrafları arasında gezinmek için sol ve sağ ok tuşlarını kullanın."
     },

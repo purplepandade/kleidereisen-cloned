@@ -20,6 +20,9 @@
           {%- for block in section.blocks -%}
             {%- capture block_content -%}
               {%- case block.type -%}
+                {%- when '@app' -%}
+                  {%- render block -%}
+
                 {%- when 'image' -%}
                   {%- if block.settings.image != blank -%}
                     {%- capture sizes -%}{{ block.settings.image_width }}px{%- endcapture -%}
@@ -116,7 +119,7 @@
             {%- endcapture -%}
 
             {%- if block_content != blank -%}
-              <div class="footer__block footer__block--{{ block.type }}" {{ block.shopify_attributes }}>
+              <div class="footer__block footer__block--{{ block.type | remove_first: '@' }}" {{ block.shopify_attributes }}>
                 {{- block_content -}}
               </div>
             {%- endif -%}
@@ -164,11 +167,11 @@
         <p class="heading text-subdued text-xxs">© {{ 'now' | date: '%Y' }} - {{ shop.name }} {{ powered_by_link }}</p>
 
         {%- if section.settings.show_payment_icons and shop.enabled_payment_types.size > 0 -%}
-          <div class="payment-methods">
+          <ul class="payment-methods unstyled-list">
             {%- for type in shop.enabled_payment_types -%}
-              {{- type | payment_type_svg_tag -}}
+              <li>{{- type | payment_type_svg_tag -}}</li>
             {%- endfor -%}
-          </div>
+          </ul>
         {%- endif -%}
       </div>
     </div>
@@ -222,13 +225,15 @@
       "type": "checkbox",
       "id": "show_country_name",
       "label": "t:global.localization.show_country_name",
-      "default": true
+      "default": true,
+      "visible_if": "{{ section.settings.show_country_selector }}"
     },
     {
       "type": "checkbox",
       "id": "show_country_flag",
       "label": "t:global.localization.show_country_flag",
-      "default": true
+      "default": true,
+      "visible_if": "{{ section.settings.show_country_selector }}"
     },
     {
       "type": "header",
@@ -243,6 +248,9 @@
     }
   ],
   "blocks": [
+    {
+      "type": "@app"
+    },
     {
       "type": "image",
       "name": "t:sections.footer.blocks.image.name",
@@ -316,7 +324,8 @@
           "type": "inline_richtext",
           "id": "menu_title",
           "label": "t:sections.footer.blocks.links.menu_title",
-          "info": "t:sections.footer.blocks.links.menu_title_info"
+          "info": "t:sections.footer.blocks.links.menu_title_info",
+          "visible_if": "{{ block.settings.show_menu_title }}"
         }
       ]
     },

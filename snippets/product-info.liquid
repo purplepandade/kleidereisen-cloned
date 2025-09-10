@@ -1,30 +1,31 @@
 {%- comment -%}
-----------------------------------------------------------------------------------------------------------------------
-PRODUCT INFO
-----------------------------------------------------------------------------------------------------------------------
+  ----------------------------------------------------------------------------------------------------------------------
+  PRODUCT INFO
+  ----------------------------------------------------------------------------------------------------------------------
 
-This snippet renders all the blocks of a given product. It uses the blocks of the section currently in use (there is
-no need to manually pass the section as it is globally available)
+  This snippet renders all the blocks of a given product. It uses the blocks of the section currently in use (there is
+  no need to manually pass the section as it is globally available)
 
-********************************************
-Supported variables
-********************************************
+  ********************************************
+  Supported variables
+  ********************************************
 
-* product: the product on which to render the information (if blank, it renders placeholder information)
-* center_basic_info: if true, the basic information (product title, vendor, price) are centered on mobile
-* has_content_below_gallery: if true, the product has extra information show below the gallery
-* allow_blocks: a list of blocks name to include. If none is passed, assumes to show all the blocks
-* update_url: if set to true, the URL on the page is updated when the variant changes (for best experience, this should
-              be only used on the product page for the main product
+  * product: the product on which to render the information (if blank, it renders placeholder information)
+  * product_form_id: the ID of the product form
+  * center_basic_info: if true, the basic information (product title, vendor, price) are centered on mobile
+  * has_content_below_gallery: if true, the product has extra information show below the gallery
+  * context: the context of the product info. Can be "main_product", "featured_product" or "quick_buy"
 {%- endcomment -%}
-
-{%- capture product_form_id -%}product-form-{{ product.id }}-{{ section.id }}{%- endcapture -%}
 
 <safe-sticky class="product-info {% if center_basic_info %}product-info--center{% endif %}">
   <div class="product-info__block-list">
     {%- liquid
       assign inside_block_group_context = false
       assign current_block_group_name = ''
+
+      if context == 'quick_buy'
+        assign allow_blocks = '@app vendor title price quantity_selector payment_terms separator variant_picker product_variations line_item_property buy_buttons' | split: ' '
+      endif
 
       if allow_blocks != blank
         assign filtered_blocks = '' | split: ''
@@ -57,13 +58,13 @@ Supported variables
         endif
 
         comment
-        You can use your own condition to create smart grouping. When two or more blocks match the condition, they are
-        automatically grouped by a div that will take the desired class. This can even work for more than 2 elements
-        (for instance if you specify accordion follow by an accordion). The theme takes care of properly opening and
-        closing the group for proper HTML. In order to make it work, you need to create one condition explaining when
-        to enter into the group, and you need to indicate a block_group_class and block_group_name. Most of the time,
-        the two will be identical. However, the block_group_name must be unique. This means that as long as the block_group_name
-        stays the same, then another group will not be created as long as the conditions match.
+          You can use your own condition to create smart grouping. When two or more blocks match the condition, they are
+          automatically grouped by a div that will take the desired class. This can even work for more than 2 elements
+          (for instance if you specify accordion follow by an accordion). The theme takes care of properly opening and
+          closing the group for proper HTML. In order to make it work, you need to create one condition explaining when
+          to enter into the group, and you need to indicate a block_group_class and block_group_name. Most of the time,
+          the two will be identical. However, the block_group_name must be unique. This means that as long as the block_group_name
+          stays the same, then another group will not be created as long as the conditions match.
         endcomment
 
         assign allow_block_group = true
@@ -112,7 +113,215 @@ Supported variables
       {%- capture block_content -%}
         {%- case block.type -%}
           {%- when '@app' -%}
+            {% unless block.name contains 'Loox' %}
             {%- render block -%}
+            {% endunless %}
+            {% comment %}
+                  ---------------------------------------------------------------------------------------------------
+                  FLOOW BLOCKS
+                  ---------------------------------------------------------------------------------------------------
+                {% endcomment %}
+
+              {% when 'floow-single-upsell' %}
+                <div
+                  id="floow-single-upsell"
+                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
+                  {{ block.shopify_attributes }}
+                ></div>
+
+          {% when 'floow-buybox-garantie' %}
+                <div
+                  id="floow-buybox-garantie"
+                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
+                  {{ block.shopify_attributes }}
+                ></div>
+
+              {% when 'floow-support-popup' %}
+                <div
+                  id="floow-support-popup"
+                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
+                  {{ block.shopify_attributes }}
+                ></div>
+
+              {% when 'floow-alt-product' %}
+                <div
+                  id="floow-alt-product"
+                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
+                  {{ block.shopify_attributes }}
+                ></div>
+
+              {% when 'floow-paypal-text' %}
+                <div
+                  id="floow-paypal-text"
+                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
+                  {{ block.shopify_attributes }}
+                ></div>
+
+              {% when 'floow-bought-x-times' %}
+                <div
+                  id="floow-bought-x-times"
+                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
+                  {{ block.shopify_attributes }}
+                ></div>
+
+              {% when 'floow-delivery-time' %}
+                <div
+                  id="floow-delivery-time"
+                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
+                  {{ block.shopify_attributes }}
+                ></div>
+
+              {% when 'floow-buybox-reviews' %}
+                <div
+                  id="floow-buybox-reviews"
+                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
+                  {{ block.shopify_attributes }}
+                ></div>
+
+              {% when 'floow-buybox-countdown' %}
+                <div
+                  id="floow-buybox-countdown"
+                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
+                  {{ block.shopify_attributes }}
+                ></div>
+
+              {% when 'floow-buybox-tabs' %}
+                <!-- TODO muss noch für theme blocks umgecoded werden -->
+                <div
+                  id="floow-buybox-tabs"
+                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
+                  {{ block.shopify_attributes }}
+                ></div>
+
+              {% when 'floow-divider' %}
+                <div
+                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px; height: {{ block.settings.thickness }}; width: 100%; display: block !important; background: {{ block.settings.background }}"
+                  {{ block.shopify_attributes }}
+                ></div>
+
+              {% when 'floow-delivery-steps' %}
+                <div
+                  id="floow-delivery-steps"
+                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
+                  {{ block.shopify_attributes }}
+                ></div>
+
+              {% when 'floow-discount-timer' %}
+                <div
+                  id="floow-discount-timer"
+                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
+                  {{ block.shopify_attributes }}
+                ></div>
+
+              {% when 'floow-selling-quickly' %}
+                <div
+                  id="floow-selling-quickly"
+                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
+                  {{ block.shopify_attributes }}
+                ></div>
+
+              {% when 'floow-sellout-risk' %}
+                <div
+                  id="floow-sellout-risk"
+                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
+                  {{ block.shopify_attributes }}
+                ></div>
+
+              {% when 'floow-top-deal' %}
+                <div
+                  id="floow-top-deal"
+                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
+                  {{ block.shopify_attributes }}
+                ></div>
+
+              {% when 'floow-shipping-hint' %}
+                <div
+                  id="floow-shipping-hint"
+                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
+                  {{ block.shopify_attributes }}
+                ></div>
+
+              {% when 'floow-payment-methods' %}
+                <div
+                  id="floow-payment-methods"
+                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
+                  {{ block.shopify_attributes }}
+                ></div>
+
+              {% when 'floow-upselling' %}
+                <div
+                  id="floow-vue-upselling"
+                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
+                  {{ block.shopify_attributes }}
+                ></div>
+
+              {% when 'floow-influencer-trust' %}
+                <div
+                  id="floow-influencer-trust"
+                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
+                  {{ block.shopify_attributes }}
+                ></div>
+
+              {% when 'floow-inventory' %}
+                <div
+                  id="floow-inventory"
+                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px"
+                  {{ block.shopify_attributes }}
+                ></div>
+
+              {% when 'floow-icon-boxes' %}
+                <div
+                  id="floow-icon-boxes"
+                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
+                  {{ block.shopify_attributes }}
+                ></div>
+
+              {% when 'floow-accordions' %}
+                <div
+                  id="floow-accordions"
+                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
+                  {{ block.shopify_attributes }}
+                ></div>
+
+              {% when 'floow-icon-boxes' %}
+                <div
+                  id="floow-icon-boxes"
+                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
+                  {{ block.shopify_attributes }}
+                ></div>
+
+              {% when 'floow-usp-marquee' %}
+                <div
+                  id="floow-usp-marquee"
+                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
+                  {{ block.shopify_attributes }}
+                ></div>
+
+              {% when 'floow-quantity-discount' %}
+                <div
+                  id="floow-quantity-discount"
+                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
+                  {{ block.shopify_attributes }}
+                ></div>
+
+              {% when 'floow-review-slider' %}
+                <div
+                  id="floow-review-slider"
+                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
+                  {{ block.shopify_attributes }}
+                ></div>
+
+              {% when 'floow-benefits-bar' %}
+                <div
+                  id="floow-benefits-bar"
+                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
+                  {{ block.shopify_attributes }}
+                ></div>
+                {% comment %}
+                  ---------------------------------------------------------------------------------------------------
+                  End of FLOOW BLOCKS
+                  ---------------------------------------------------------------------------------------------------
+                {% endcomment %}
 
           {%- when 'vendor' -%}
             {%- if product != blank -%}
@@ -129,7 +338,7 @@ Supported variables
               {%- assign product_title = 'general.on_boarding.product_title' | t -%}
             {%- endif -%}
 
-            {%- if request.page_type == 'product' and update_url -%}
+            {%- if request.page_type == 'product' and context == 'main_product' -%}
               <h1 class="product-title {{ block.settings.heading_tag }}">
                 {{- product_title -}}
               </h1>
@@ -140,38 +349,42 @@ Supported variables
             {%- endif -%}
 
           {%- when 'sku' -%}
-            <variant-sku class="variant-sku text-sm text-subdued" form="{{ product_form_id }}" {% if product != blank and product.selected_or_first_available_variant.sku == blank %}hidden{% endif %}>
-              {{- 'product.general.sku' | t }} {% if product != blank -%}{{ product.selected_or_first_available_variant.sku -}}{%- else -%}SK-123AB{%- endif -%}
-            </variant-sku>
+            {% if product.selected_or_first_available_variant.sku != blank %}
+              <variant-sku class="variant-sku text-sm text-subdued">
+                {{- 'product.general.sku' | t }} {{ product.selected_or_first_available_variant.sku -}}
+              </variant-sku>
+            {%- endif -%}
 
           {%- when 'badges' -%}
             {%- if product != blank -%}
-              {%- render 'product-badges', product: product, variant: product.selected_or_first_available_variant, types: 'custom,discount', form_id: product_form_id -%}
+              {%- render 'product-badges', product: product, variant: product.selected_or_first_available_variant, types: 'custom,discount', context: 'product' -%}
             {%- endif -%}
 
           {%- when 'price' -%}
-            <div class="v-stack">
-              {%- render 'price-list', product: product, variant: product.selected_or_first_available_variant, context: 'product', form_id: product_form_id -%}
+            {%- if product.selected_or_first_available_variant != nil -%}
+              <div class="v-stack">
+                {%- render 'price-list', product: product, variant: product.selected_or_first_available_variant, context: 'product' -%}
 
-              {%- if block.settings.show_taxes_notice -%}
-                <p class="text-sm text-subdued">
-                  {%- if cart.taxes_included -%}
-                    {{ 'product.general.taxes_included' | t }}
-                  {%- else -%}
-                    {{ 'product.general.taxes_excluded' | t }}
-                  {%- endif -%}
+                {%- if block.settings.show_taxes_notice -%}
+                  <p class="text-sm text-subdued">
+                    {%- if cart.taxes_included -%}
+                      {{ 'product.general.taxes_included' | t }}
+                    {%- else -%}
+                      {{ 'product.general.taxes_excluded' | t }}
+                    {%- endif -%}
 
-                  {%- if shop.shipping_policy.body != blank -%}
-                    {{ 'product.general.shipping_policy_html' | t: link: shop.shipping_policy.url }}
-                  {%- endif -%}
-                </p>
-              {%- endif -%}
-            </div>
+                    {%- if shop.shipping_policy.body != blank -%}
+                      {{ 'product.general.shipping_policy_html' | t: link: shop.shipping_policy.url }}
+                    {%- endif -%}
+                  </p>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
 
           {%- when 'payment_terms' -%}
             {%- if product != blank -%}
-              <payment-terms class="payment-terms" form="{{ product_form_id }}">
-                {%- capture product_installment_form_id -%}product-installment-form-{{ section.id }}-{{ product.id }}{%- endcapture -%}
+              <payment-terms class="payment-terms">
+                {%- capture product_installment_form_id -%}{{ product_form_id }}-payment-installment{%- endcapture -%}
 
                 {%- form 'product', product, id: product_installment_form_id -%}
                   <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
@@ -213,7 +426,7 @@ Supported variables
               {%- render 'variant-picker',
                   product: product,
                   form_id: product_form_id,
-                  update_url: update_url,
+                  context: context,
                   hide_sold_out_variants: block.settings.hide_sold_out_variants,
                   selector_style: block.settings.selector_style,
                   swatch_selector_style: block.settings.swatch_selector_style,
@@ -254,7 +467,7 @@ Supported variables
                   <div class="variant-picker__option-values h-stack gap-2.5 wrap">
                     {%- liquid
                       for product_variation in block.settings.products
-                        assign value = product_variation.metafields[metafield_namespace][metafield_key].value
+                        assign label = product_variation.metafields[metafield_namespace][metafield_key].value
 
                         if product_variation == product
                           assign selected = true
@@ -264,16 +477,16 @@ Supported variables
 
                         case block.settings.selector_style
                           when 'swatch'
-                            render 'option-value', type: 'swatch', href: product_variation.url, value: value, selected: selected
+                            render 'option-value', type: 'swatch', url: product_variation.url, label: label, selected: selected
 
                           when 'variant_image'
-                            render 'option-value', type: 'thumbnail', href: product_variation.url, value: value, image: product_variation.featured_media, selected: selected
+                            render 'option-value', type: 'thumbnail', url: product_variation.url, label: label, image: product_variation.featured_media, selected: selected
 
                           when 'block'
-                            render 'option-value', type: 'block', href: product_variation.url, value: value, selected: selected
+                            render 'option-value', type: 'block', url: product_variation.url, label: label, selected: selected
 
                           when 'block_swatch'
-                            render 'option-value', type: 'block', href: product_variation.url, value: value, selected: selected, show_swatch: true
+                            render 'option-value', type: 'block', url: product_variation.url, label: label, selected: selected, show_swatch: true
                         endcase
                       endfor
                     -%}
@@ -306,20 +519,46 @@ Supported variables
 
           {%- when 'quantity_selector' -%}
             {%- if product.available -%}
-              {% render 'quantity-selector', variant: product.selected_or_first_available_variant, form: product_form_id %}
+              <div class="v-stack gap-1 justify-items-start">
+                {%- liquid
+                  assign variant = product.selected_or_first_available_variant
+                  assign quantity_rules = ''
+
+                  render 'quantity-selector', variant: variant, form: product_form_id
+
+                  if variant.quantity_rule.min > 1
+                    assign rule = 'product.quantity.minimum_of' | t: min: variant.quantity_rule.min
+                    assign quantity_rules = quantity_rules | append: ' / ' | append: rule
+                  endif
+
+                  if variant.quantity_rule.max != nil
+                    assign rule = 'product.quantity.maximum_of' | t: max: variant.quantity_rule.max
+                    assign quantity_rules = quantity_rules | append: ' / ' | append: rule
+                  endif
+
+                  if variant.quantity_rule.increment > 1
+                    assign rule = 'product.quantity.increment_of' | t: step: variant.quantity_rule.increment
+                    assign quantity_rules = quantity_rules | append: ' / ' | append: rule
+                  endif
+                -%}
+
+                {%- if quantity_rules != blank -%}
+                  <p class="text-subdued text-sm">{{ quantity_rules | remove_first: ' / ' | capitalize }}</p>
+                {%- endif -%}
+              </div>
             {%- endif -%}
+
+          {%- when 'volume_pricing' -%}
+            {%- render 'volume-pricing-table', variant: variant -%}
 
           {%- when 'inventory' -%}
             {%- render 'inventory',
-                product: product,
+                variant: product.selected_or_first_available_variant,
                 show_in_stock_quantity: block.settings.show_in_stock_quantity,
                 show_progress_bar: block.settings.show_progress_bar,
                 progress_bar_max_value: block.settings.progress_bar_max_value,
-                low_threshold: block.settings.low_inventory_threshold,
-                form_id: product_form_id
+                low_threshold: block.settings.low_inventory_threshold
             -%}
-          {%- when 'inventory_stock' -%}
-         {% render "custom_stock" %}
 
           {%- when 'buy_buttons' -%}
             {%- render 'buy-buttons',
@@ -335,7 +574,7 @@ Supported variables
 
           {%- when 'pickup_availability' -%}
             {%- if product != blank -%}
-              {%- render 'pickup-availability', product_variant: product.selected_or_first_available_variant, form_id: product_form_id -%}
+              {%- render 'pickup-availability', product_variant: product.selected_or_first_available_variant -%}
             {%- endif -%}
 
           {%- when 'offers' -%}
@@ -408,55 +647,6 @@ Supported variables
               endif
             -%}
 
-            {% when 'new-inventory' %}
-              {%render 'new-inventory', product: product, block: block %}
-
-            {%- when 'accordion_contact' -%}
-              {% capture accordion_content %}
-              {% form 'contact' %}
-                {%- if form.posted_successfully? -%}
-                  {%- assign content = 'contact.form.success_message' | t -%}
-                  {%- render 'banner', status: 'success', content: content -%}
-                {%- endif -%}
-        
-                {%- if form.errors -%}
-                  {%- capture content -%}{{ form.errors.translated_fields[form.errors.first] | capitalize }} {{ form.errors.messages[form.errors.first] }}{%- endcapture -%}
-                  {%- render 'banner', status: 'error', content: content -%}
-                {%- endif -%}
-              
-                <div class="v-stack gap-2">
-
-                  {% if block.settings.text != blank %}
-                    <div class="prose">
-                      {{ block.settings.text }}
-                    </div>
-                {% endif %}
-
-                  <div class="fieldset-row">
-                  {%- assign label  = 'contact.form.name' | t -%}
-                  {%- render 'input', type: 'text', name: 'contact[name]', label: label, value: customer.name, required: true, autocomplete: 'name' -%}
-                  </div>
-                  {%- assign label  = 'contact.form.email' | t -%}
-                  {%- render 'input', type: 'text', name: 'contact[email]', label: label, value: customer.email, required: true, autocomplete: 'email' -%}
-
-                  {%- assign label  = 'contact.form.message' | t -%}
-                  {%- render 'input', type: 'text', name: 'contact[message]', label: label, required: true, multiline: 4-%}
-
-                  <input type="hidden" name="contact[product]" value="{{ product.url }}">
-
-                </div>
-                <div class="" style="padding-top: 1rem">
-                {% render 'button', type: "submit", content: "Absenden",stretch: true  %}
-                </div>
-              {% endform %}
-              {% endcapture %}
-              {%- liquid
-                assign accordion_title = block.settings.title | default: block.settings.page.title
-                if accordion_title != blank and accordion_content != blank
-                  render 'accordion', title: accordion_title, content: accordion_content, size: 'lg', icon: block.settings.icon, custom_icon: block.settings.custom_icon, block: block
-                endif
-              -%}
-
           {%- when 'feature_with_icon' -%}
             {%- if block.settings.text != blank or block.settings.icon != 'none' or block.settings.custom_icon != blank -%}
               {%- capture feature_content -%}
@@ -464,7 +654,7 @@ Supported variables
                   {%- capture sizes -%}{{ block.settings.icon_width }}px{%- endcapture -%}
                   {%- capture widths -%}{{ block.settings.icon_width }}, {{ block.settings.icon_width | times: 2 | at_most: block.settings.custom_icon.width }}{%- endcapture -%}
                   {%- capture style -%}--image-max-width: {{ block.settings.icon_width }}px{%- endcapture -%}
-                  {{- block.settings.custom_icon | image_url: width: block.settings.custom_icon.width | image_tag: loading: 'lazy', sizes: sizes, widths: widths, class: 'constrained-image', style: style -}}
+                  {{- block.settings.custom_icon | image_url: width: block.settings.custom_icon.width | image_tag: sizes: sizes, widths: widths, class: 'constrained-image', style: style -}}
                 {%- else -%}
                   {%- render 'icon' with block.settings.icon, width: block.settings.icon_width -%}
                 {%- endif -%}
@@ -500,7 +690,7 @@ Supported variables
 
           {%- when 'modal' -%}
             {%- if block.settings.button_title != blank and block.settings.modal_content != blank -%}
-              {%- assign modal_id = 'modal-' | append: block.id -%}
+              {%- assign modal_id = product_form_id | append: block.id -%}
 
               {%- render 'button', content: block.settings.button_title, aria_controls: modal_id, style: block.settings.button_style, stretch: block.settings.stretch_button, background: block.settings.button_background, text_color: block.settings.button_text_color -%}
 
@@ -525,7 +715,7 @@ Supported variables
                 {%- capture image_style_attribute -%}width: 100%;{%- endcapture -%}
               {%- endif -%}
 
-              {{- block.settings.image | image_url: width: block.settings.image.width | image_tag: loading: 'lazy', sizes: image_sizes_attribute, widths: '200,300,400,500,600,800,1000,1200,1400', class: 'constrained-image', style: image_style_attribute -}}
+              {{- block.settings.image | image_url: width: block.settings.image.width | image_tag: sizes: image_sizes_attribute, widths: '200,300,400,500,600,800,1000,1200,1400', class: 'constrained-image', style: image_style_attribute -}}
             {%- endif -%}
 
           {%- when 'button' -%}
@@ -534,15 +724,17 @@ Supported variables
             {%- endif -%}
 
           {%- when 'share_buttons' -%}
-            <button class="share-buttons share-buttons--native link-faded" is="share-button" hidden>
-              <span class="smallcaps text-xxs">{{- 'general.social.share' | t -}}</span>
-              {%- render 'icon' with 'share' -%}
-            </button>
+            <share-button>
+              <button class="share-buttons share-buttons--native link-faded" hidden>
+                <span class="smallcaps text-xxs">{{- 'general.social.share' | t -}}</span>
+                {%- render 'icon' with 'share' -%}
+              </button>
 
-            <div class="share-buttons">
-              <span class="smallcaps text-xxs text-subdued">{{- 'general.social.share' | t -}}</span>
-              {%- render 'share-buttons', url: product.url, title: product.title, description: product.description, layout: 'list' -%}
-            </div>
+              <div class="share-buttons">
+                <span class="smallcaps text-xxs text-subdued">{{- 'general.social.share' | t -}}</span>
+                {%- render 'share-buttons', url: product.url, title: product.title, description: product.description, layout: 'list' -%}
+              </div>
+            </share-button>
 
           {%- when 'more_information' -%}
             {%- comment -%}We need at least one block compatible with below gallery information{%- endcomment -%}
@@ -555,16 +747,21 @@ Supported variables
         {%- endcase -%}
       {%- endcapture -%}
 
-      {%- if block_content != blank -%}
-        {%- if allow_block_group and inside_block_group_context == false -%}
-          {%- assign inside_block_group_context = true -%}
-          <div class="product-info__block-group {{ block_group_class }}" data-group-type="{{ block_group_name }}">
-        {%- endif -%}
-
-        <div class="product-info__block-item" data-block-type="{{ block.type | replace: '_', '-' }}" {% unless block.type == '@app' or block.type == 'accordion' %}{{ block.shopify_attributes }}{% endunless %}>
-          {{- block_content -}}
-        </div>
+      {%- if allow_block_group and inside_block_group_context == false -%}
+        {%- assign inside_block_group_context = true -%}
+        <div class="product-info__block-group {{ block_group_class }}" data-group-type="{{ block_group_name }}">
       {%- endif -%}
+
+      <div
+        class="product-info__block-item"
+        data-block-id="{{ block.id }}"
+        data-block-type="{{ block.type | replace: '_', '-' }}"
+        {% unless block.type == '@app' or block.type == 'accordion' %}
+          {{- block.shopify_attributes -}}
+        {% endunless %}
+      >
+        {{- block_content -}}
+      </div>
 
       {%- if inside_block_group_context and allow_block_group == false -%}
         {%- assign inside_block_group_context = false -%}

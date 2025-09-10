@@ -1,0 +1,600 @@
+{%- liquid
+  assign ss = section.settings
+  assign si = section.id
+
+  if ss.prod != blank
+    assign prod = all_products[ss.prod.handle]
+  else
+    if recommendations.performed? and recommendations.products_count > 0
+      assign prod = recommendations.products.first
+    endif
+  endif
+-%}
+
+{%- unless ss.show_when_sold_out and product.available -%}
+  <div class="content-wrapper-{{ si }}">
+    <p class="heading-text-{{ si }}">{{ ss.heading_text }}</p>
+    <div class="inner-block-{{ si }}">
+      <div class="product-container-{{ si }}">
+        <a href="{{ prod.url }}" class="product-link-{{ si }}">
+          <img
+            class="product-image-{{ si }}"
+            src="{{ prod.featured_image | image_url: width: 400 }}"
+            width="auto"
+            height="auto"
+            loading="lazy"
+          >
+        </a>
+        <div class="right-content-{{ si }}">
+          <p class="prod-title-{{ si }}">{{ prod.title }}</p>
+          {% if prod.variants.size > 1 %}
+            <div class="prod-var-{{ si }}" id="prod-var-alt-prod-{{ prod.id }}">
+              <img
+                class="edit-icon-{{ si }}"
+                src="{{ ss.edit_icon | image_url: width: 60 }}"
+                width="12px"
+                height="12px"
+                loading="lazy"
+                alt="Edit Icon"
+              >
+              <p class="prod-var-title-{{ si }}" id="prod-var-title-alt-prod-{{ prod.id }}">
+                {% for variant in prod.variants %}
+                  {% if variant.available %}
+                    {{ variant.title }}
+                    {% break %}
+                  {% endif %}
+                {% endfor %}
+              </p>
+            </div>
+          {% endif %}
+          <p class="prod-price-{{ si }}" id="prod-price-alt-prod-{{ prod.id }}">{{ prod.price | money }}</p>
+        </div>
+      </div>
+      <div class="button-container-{{ si }}">
+        <button class="button-{{ si }} {{ ss.button_class | replace: '.', ' ' }}" onclick="addProdToCart()">
+          {{ ss.button_text }}
+        </button>
+      </div>
+
+      {% if prod %}
+        <div id="variant-modal-selector-alt-prod-{{ prod.id }}" class="floow-modal-hidden-content">
+          <div class="variant-modal-content-{{ si }}">
+            <p class="modal-heading-{{ si }}">{{ ss.modal_heading }}</p>
+            <div class="variant-selection-{{ si }}">
+              <label for="variant-select-{{ si }}">{{ ss.variants_text }}</label>
+              <select
+                class="variant-select-{{ si }}"
+                id="variant-select-alt-prod-{{ prod.id }}"
+              >
+                {% for variant in prod.variants %}
+                  {% if variant.available %}
+                    <option value="{{ variant.id }}">{{ variant.title }} - {{ variant.price | money }}</option>
+                  {% endif %}
+                {% endfor %}
+              </select>
+            </div>
+            <button
+              class="save-button-{{ si }} {{ ss.button_class | replace: ".", " " }}"
+              onclick="saveClickedAltProd(event)"
+            >
+              {{ ss.save_text }}
+            </button>
+          </div>
+        </div>
+      {% endif %}
+
+      {% if ss.prod == blank %}
+        <!-- will be used by js -->
+        <div id="product-{{ si }}">{{ prod | json }}</div>
+      {% endif %}
+    </div>
+  </div>
+{%- endunless -%}
+
+{% style %}
+  #shopify-section-{{ si }} {
+      display: none;
+   }
+   .content-wrapper-{{ si }} {
+    background-color: {{ ss.bg_color }};
+    padding: {{ ss.padding }}px;
+    border-radius: {{ ss.section_border_radius }}px;
+    display: flex;
+    flex-direction: column;
+    gap: {{ ss.heading_gap_size }}px;
+    p {
+      margin: 0 !important;
+      color: {{ ss.font_color }};
+    }
+   }
+   .inner-block-{{ si }} {
+    padding: {{ ss.inner_block_padding }}px;
+    width: 100%;
+    background-color: {{ ss.inner_bg_color }};
+    border-radius: {{ ss.inner_block_border_radius }}px;
+    display: flex;
+    flex-direction: column;
+    gap: {{ ss.button_gap_size }}px;
+   }
+   .product-container-{{ si }} {
+    display: flex;
+    align-items: center;
+    gap: {{ ss.image_gap_size }}px;
+    padding: {{ ss.product_container_padding }}px;
+    background-color: {{ ss.product_container_bg_color }};
+    border-radius: {{ ss.product_container_border_radius }}px;
+   }
+   .product-image-{{ si }} {
+    height: {{ ss.image_height }}px;
+    border-radius: {{ ss.product_image_border_radius }}px;
+    width: auto;
+   }
+   .right-content-{{ si }} {
+    width: 100%;
+    align-self: stretch;
+   }
+   .prod-title-{{ si }}, .prod-price-{{ si }} {
+      font-weight: bold;
+      font-size: 1em !important;
+      display: -webkit-box;
+      overflow: hidden;
+      -webkit-line-clamp: 2; /* Anzahl der Zeilen, nach denen der Text abgeschnitten wird */
+      -webkit-box-orient: vertical;
+    }
+    .prod-var-{{ si }} {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+    }
+    .prod-var-title-{{ si }} {
+      text-decoration: underline;
+      font-size: 0.8em;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+   .button-container-{{ si }} {
+    display: flex;
+    justify-content: {{ ss.button_align }};
+   }
+   .modal-heading-{{ si }} {
+      text-align: center;
+      margin: 0;
+      font-size: x-large;
+      color: {{ ss.font_color }};
+    }
+    .variant-modal-content-{{ si }} {
+      width: 350px;
+      height: 250px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      border-radius: {{ ss.border_radius_modals }}px;
+      background-color: {{ ss.modal_bg_color }};
+      @media screen and (max-width: 500px) {
+        width: 300px;
+      }
+    }
+    .variant-selection-{{ si }} {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      font-weight: bold;
+      color: {{ ss.font_color }};
+    }
+    .variant-select-{{ si }} {
+      {% if ss.variant_select_padding != 0 %}
+        padding: {{ ss.variant_select_padding }}px;
+      {% endif %}
+      width: 100%;
+      font-size: 1em;
+      border: 2px solid #ccc;
+      border-radius: 5px;
+      background-color: #f8f8f8;
+      transition: border-color 0.3s ease, background-color 0.3s ease;
+      outline: none;
+      cursor: pointer;
+    }
+    .product-link-{{ si }} {
+      display: inline-flex;
+    }
+   #product-{{ si }} {
+    display: none;
+   }
+{% endstyle %}
+
+<script>
+  let product;
+
+  {% if ss.prod != blank %}
+    product = {{ prod | json }};
+    initProduct(product);
+  {% else %}
+    //fetch the html for the recommended product
+    async function getRecHTMLAltProd() {
+      const result = await requestSection('{{ routes.product_recommendations_url }}?section_id={{ si }}&product_id={{ product.id }}&limit=1');
+      const newHTML = result.querySelector('.inner-block-{{ si }}').innerHTML;
+      document.querySelector('.inner-block-{{ si }}').innerHTML = newHTML;
+      return newHTML;
+    }
+
+    getRecHTMLAltProd().then(() => {
+      product = JSON.parse(document.getElementById('product-{{ si }}').textContent);
+      initProduct(product);
+    });
+  {% endif %}
+
+  //initializes the product and configures event listeners
+  function initProduct(product) {
+    //first available variant
+    product.selected_variant = product.variants.find(variant => variant.available);
+
+    const prodVarAltProd = document.getElementById('prod-var-alt-prod-' + product.id);
+    if (prodVarAltProd) {
+      prodVarAltProd.addEventListener('click', function () {
+        const modal = document.getElementById('variant-modal-selector-alt-prod-' + product.id);
+        floowOpenModal(modal);
+      });
+    }
+  }
+
+  //executes a request using the string
+  async function requestSection(string) {
+    const url = `${window.location.origin}/${string}`;
+    const response = await fetch(url);
+    const htmlString = await response.text();
+    const html = new DOMParser().parseFromString(htmlString, "text/html");
+    return html;
+  }
+
+  //saves the selected variant and updates the price and title in the product block
+  function saveClickedAltProd(event) {
+    const select = document.getElementById(`variant-select-alt-prod-${product.id}`);
+    product.selected_variant = product.variants.find((variant) => variant.id == select.value);
+
+    updateProdPriceAltProd();
+    updateProdVarTitleAltProd();
+
+    floowCloseModal();
+  }
+
+  //adds the selected variant with the given id to the cart
+  async function addToCartAltProd(id) {
+    let formData = { items: [] };
+    formData.items.push({
+      id: id,
+      quantity: 1,
+    });
+    const response = await fetch(window.Shopify.routes.root + 'cart/add.js', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(formData),
+    });
+    const data = await response.json();
+  }
+
+  //formats money using the provided cents and shopify information
+  function formatMoney(cents) {
+    const formatted = new Intl.NumberFormat('{{ request.locale.iso_code }}', {
+      style: 'currency',
+      currency: '{{ shop.currency }}',
+    }).format(cents / 100);
+    return formatted;
+  }
+
+  //update price in product block
+  function updateProdPriceAltProd() {
+    const priceParagraph = document.getElementById('prod-price-alt-prod-' + product.id);
+    priceParagraph.innerHTML = formatMoney(product.selected_variant.price);
+  }
+
+  //update variant title in product block
+  function updateProdVarTitleAltProd() {
+    const prodVarTitle = document.getElementById('prod-var-title-alt-prod-' + product.id);
+    if (prodVarTitle) {
+      prodVarTitle.innerHTML = product.selected_variant.title;
+    }
+  }
+
+  //add selected product to cart
+  function addProdToCart() {
+    (async () => {
+      await addToCartAltProd(product.selected_variant.id);
+      const cartSectionId = document.querySelector("#floow-cart-drawer").getAttribute("section-id");
+      //.then ensures that the section is completely loaded before executing floowUpdateCart
+      requestSection(`?section_id=${cartSectionId}`).then((section) => {
+        floowUpdateCart(section);
+        floowOpenCart();
+      })
+    })();
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    const section = document.querySelector('#shopify-section-{{ si }}').innerHTML;
+    const block = document.querySelector('#floow-alt-product');
+    if (block) {
+        block.innerHTML = section;
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Floow Alt Product",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Product"
+    },
+    {
+      "type": "product",
+      "id": "prod",
+      "label": "Product",
+      "info": "Leave blank to use the recommended products api"
+    },
+    {
+      "type": "header",
+      "content": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "edit_icon",
+      "label": "Edit Icon"
+    },
+    {
+      "type": "header",
+      "content": "Color"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background"
+    },
+    {
+      "type": "color",
+      "id": "inner_bg_color",
+      "label": "Inner Block Background",
+      "default": "#f7f7f7"
+    },
+    {
+      "type": "color",
+      "id": "product_container_bg_color",
+      "label": "Product Container Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "font_color",
+      "label": "Font"
+    },
+    {
+      "type": "color",
+      "id": "modal_bg_color",
+      "label": "Modal Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Selection"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_when_sold_out",
+      "label": "Show only when sold out?"
+    },
+    {
+      "type": "select",
+      "id": "button_align",
+      "label": "Button Align",
+      "default": "flex-start",
+      "options": [
+        { "value": "flex-start", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "flex-end", "label": "Right" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Text"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading_text",
+      "label": "Heading Text",
+      "default": "Wie wäre es alternativ hiermit:"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "In den Warenkorb"
+    },
+    {
+      "type": "header",
+      "content": "Modal Text"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "modal_heading",
+      "label": "Modal Heading",
+      "default": "Wählen Sie eine Variante"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "variants_text",
+      "label": "Variants Text",
+      "default": "Varianten:"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "save_text",
+      "label": "Save Text",
+      "default": "Übernehmen"
+    },
+    {
+      "type": "header",
+      "content": "CSS Selectors"
+    },
+    {
+      "type": "text",
+      "id": "button_class",
+      "label": "Button Class",
+      "default": ".button"
+    },
+    {
+      "type": "header",
+      "content": "Border Radius"
+    },
+    {
+      "type": "range",
+      "id": "section_border_radius",
+      "min": 0,
+      "max": 50,
+      "unit": "px",
+      "default": 0,
+      "step": 0.5,
+      "label": "Section"
+    },
+    {
+      "type": "range",
+      "id": "inner_block_border_radius",
+      "min": 0,
+      "max": 50,
+      "unit": "px",
+      "default": 15,
+      "step": 0.5,
+      "label": "Inner Block"
+    },
+    {
+      "type": "range",
+      "id": "product_container_border_radius",
+      "min": 0,
+      "max": 50,
+      "unit": "px",
+      "default": 10,
+      "step": 0.5,
+      "label": "Product Container"
+    },
+    {
+      "type": "range",
+      "id": "product_image_border_radius",
+      "min": 0,
+      "max": 50,
+      "unit": "px",
+      "default": 10,
+      "step": 0.5,
+      "label": "Product Image"
+    },
+    {
+      "type": "range",
+      "id": "border_radius_modals",
+      "label": "Modals",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Sizing"
+    },
+    {
+      "type": "range",
+      "id": "padding",
+      "min": 0,
+      "max": 100,
+      "unit": "px",
+      "default": 20,
+      "step": 1,
+      "label": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "inner_block_padding",
+      "min": 0,
+      "max": 100,
+      "unit": "px",
+      "default": 20,
+      "step": 1,
+      "label": "Inner Block Padding"
+    },
+    {
+      "type": "range",
+      "id": "product_container_padding",
+      "min": 0,
+      "max": 100,
+      "unit": "px",
+      "default": 5,
+      "step": 1,
+      "label": "Product Container Padding"
+    },
+    {
+      "type": "range",
+      "id": "variant_select_padding",
+      "label": "Variant Select Padding",
+      "min": 0,
+      "max": 25,
+      "step": 1,
+      "default": 10,
+      "unit": "px",
+      "info": "set to 0 to use the default theme padding"
+    },
+    {
+      "type": "range",
+      "id": "image_height",
+      "min": 0,
+      "max": 300,
+      "unit": "px",
+      "default": 100,
+      "step": 5,
+      "label": "Image Height"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "heading_gap_size",
+      "min": 0,
+      "max": 30,
+      "unit": "px",
+      "default": 10,
+      "step": 0.5,
+      "label": "Heading Gap Size"
+    },
+    {
+      "type": "range",
+      "id": "image_gap_size",
+      "min": 0,
+      "max": 30,
+      "unit": "px",
+      "default": 10,
+      "step": 0.5,
+      "label": "Image Gap Size"
+    },
+    {
+      "type": "range",
+      "id": "button_gap_size",
+      "min": 0,
+      "max": 30,
+      "unit": "px",
+      "default": 20,
+      "step": 0.5,
+      "label": "Button Gap Size"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Floow Alt Product"
+    }
+  ]
+}
+{% endschema %}

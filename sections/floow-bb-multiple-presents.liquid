@@ -1,0 +1,359 @@
+{%- assign ss = section.settings -%}
+{%- assign si = section.id -%}
+
+<div class="content-wrapper-{{ si }}">
+  {% unless ss.heading == blank %}
+      <{{ ss.heading_type }} class="heading-{{ si }} {% unless ss.heading_type == 'div' %}{{ ss.heading_type }}{% endunless %}">{{ ss.heading }}</{{ ss.heading_type }}>
+    {% endunless %}
+  <p class="subheading-{{ si }}"></p>
+
+  <div class="progress-bar-container-{{ si }}">
+    {% for block in section.blocks %}
+      {%- assign bi = block.id -%}
+      {%- assign bs = block.settings -%}
+
+      <div class="block-container-{{ bi }}" {{ block.shopify_attributes }}>
+        <div class="progress-bar-wrapper-{{ bi }}">
+          <div class="progress-bar-{{ bi }}">
+            <div class="progress-bar-fill-{{ bi }}"></div>
+          </div>
+          <img
+            class="image-{{ bi }}"
+            src="{{ bs.image | image_url }}"
+            width="{{ ss.image_size }}px"
+            height="{{ ss.image_size }}px"
+            loading="lazy"
+          >
+        </div>
+        <div class="price-container-{{ bi }}">
+          <p>{{ bs.present_price | money }}</p>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<style>
+   #shopify-section-{{ si }} {
+    display: none;
+   }
+   p {
+    margin: 0;
+    color: {{ ss.font_color }};
+    font-size: {{ ss.font_size }}px;
+   }
+  .content-wrapper-{{ si }} {
+    background-color: {{ ss.bg_color }};
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: {{ ss.section_border_radius }}px;
+    padding: {{ ss.padding }}px;
+
+    div:empty {
+        display: block !important;
+    }
+  }
+
+  .progress-bar-container-{{ si }} {
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    width: 100%;
+   }
+
+   {%- for block in section.blocks -%}
+    {%- assign bi = block.id -%}
+    {%- assign bs = block.settings -%}
+
+    .block-container-{{ bi }} {
+        display: flex;
+        flex-direction: column;
+        width: {{ 100 |  divided_by: section.blocks.size }}%;
+    }
+    .progress-bar-wrapper-{{ bi }} {
+        display: flex;
+        align-items: center;
+        position: relative;
+    }
+    .progress-bar-{{ bi }} {
+        height: {{ ss.progress_bar_size }}px;
+        background-color: {{ ss.progress_bar_bg_color }};
+        position: relative;
+        flex-grow: 1;
+    }
+    .progress-bar-fill-{{ bi }} {
+        height: 100%;
+        background-color: {{ ss.progress_bar_color }};
+        width: 0%;  /* this will be dynamically updated */
+        transition: width {{ ss.animation_duration }}s ease;
+        transition-delay: {{ forloop.index0 | times: 2 | times: ss.animation_duration }}s;
+    }
+    .image-{{ bi }} {
+        height: {{ ss.image_size }}px;
+        width: {{ ss.image_size }}px;
+        border-radius: 100%;
+        padding: {{ ss.image_padding }}px;
+        background-color: {{ ss.progress_bar_bg_color }};
+        border: {{ ss.progress_bar_size }}px solid {{ ss.progress_bar_bg_color }};
+        transition: border-color {{ ss.animation_duration }}s ease;
+        transition-delay: {{ forloop.index0 | times: 2 | times: ss.animation_duration | plus: 1 }}s;
+    }
+    .price-container-{{ bi }} {
+        width: 100%;
+        display: flex;
+        justify-content: end;
+
+        p {
+            width: {{ ss.image_size }}px;
+            font-size: {{ ss.price_font_size }}px;
+            text-align: center;
+        }
+    }
+   {%- endfor -%}
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const section = document.querySelector('#shopify-section-{{ si }}').innerHTML;
+    const block = document.querySelector('#floow-multiple-presents');
+    if (block) {
+      block.innerHTML = section;
+      updateMultipleProgressBar({{ cart.total_price}});
+    }
+
+    document.addEventListener('shopify:section:load', function () {
+    const updatedSection = document.querySelector('#shopify-section-{{ si }}').innerHTML;
+    if (block && updatedSection) {
+      block.innerHTML = updatedSection;
+      updateMultipleProgressBar({{ cart.total_price}});
+    }
+  });
+
+    
+  });
+
+  function updateMultipleProgressBar(cartTotal) {
+    let numberOfPresentsReached = 0;
+    let previousPresentPrice = 0;
+    let presentPrice;
+
+    {% for block in section.blocks %}
+        {%- assign bi = block.id %}
+        {%- assign bs = block.settings %}
+
+        presentPrice = {{ block.settings.present_price }};
+
+        //update progress bar
+        document.querySelector('.progress-bar-fill-{{ bi }}').style.width 
+            = `${Math.min(((cartTotal-previousPresentPrice) / (presentPrice-previousPresentPrice)) * 100, 100)}%`;
+
+        if (cartTotal >= presentPrice) {
+            numberOfPresentsReached++;
+            //update image border
+            document.querySelector('.image-{{ bi }}').style.borderColor = '{{ ss.progress_bar_color }}';
+        }
+
+        previousPresentPrice = presentPrice;
+    {% endfor %}
+
+    //update text
+    const subheading = document.querySelector('.subheading-{{ si }}');
+    subheading.innerHTML = '{{ ss.subheading }}'.replace(/number/i, numberOfPresentsReached);
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Floow Multiple Presents",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Text"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Geschenke freischalten"
+    },
+    {
+  "type": "select",
+  "id": "heading_type",
+  "label": "Heading type",
+  "options": [
+    {
+      "value": "h1",
+      "label": "H1"
+    },
+    {
+      "value": "h2",
+      "label": "H2"
+    },
+    {
+      "value": "h3",
+      "label": "H3"
+    },
+    {
+      "value": "h4",
+      "label": "H4"
+    },
+    {
+      "value": "h5",
+      "label": "H5"
+    },
+    {
+      "value": "h6",
+      "label": "H6"
+    },
+    {
+      "value": "div",
+      "label": "div"
+    }
+  ],
+  "default": "h2"
+},
+    {
+      "type": "inline_richtext",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Du bekommst number Geschenke gratis",
+      "info": "Type number to display the number of presents reached"
+    },
+    {
+      "type": "header",
+      "content": "Color"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "color",
+      "id": "progress_bar_color",
+      "label": "Progress Bar Color"
+    },
+    {
+      "type": "color",
+      "id": "progress_bar_bg_color",
+      "label": "Progress Bar Background Color"
+    },
+    {
+      "type": "color",
+      "id": "font_color",
+      "label": "Font Color"
+    },
+    {
+      "type": "header",
+      "content": "Range"
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "label": "Font Size",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "price_font_size",
+      "label": "Price Font Size",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "progress_bar_size",
+      "label": "Progress Bar Size",
+      "min": 0,
+      "max": 30,
+      "step": 0.5,
+      "unit": "px",
+      "default": 5
+    },
+    {
+      "type": "range",
+      "id": "image_size",
+      "label": "Image Size",
+      "min": 0,
+      "max": 70,
+      "step": 1,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding",
+      "label": "Padding",
+      "min": 0,
+      "max": 70,
+      "step": 1,
+      "unit": "px",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "image_padding",
+      "label": "Image Padding",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "default": 5
+    },
+    {
+      "type": "range",
+      "id": "animation_duration",
+      "label": "Animation Duration",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "unit": "s",
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "section_border_radius",
+      "label": "Section Border Radius",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "present",
+      "name": "Present",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Present Image"
+        },
+        {
+          "type": "number",
+          "id": "present_price",
+          "label": "Price for Present in Cent"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Floow Multiple Presents"
+    }
+  ]
+}
+{% endschema %}

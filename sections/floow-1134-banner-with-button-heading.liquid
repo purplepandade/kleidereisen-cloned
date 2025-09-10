@@ -1,0 +1,530 @@
+{% assign ss = section.settings %}
+{% assign si = section.id %}
+{% assign icons = section.blocks | where: 'type', 'icon' %}
+{% assign desktop_image_class = 'image-desktop-' | append: si | append: ' image-' | append: si %}
+{% assign mobile_image_class = 'image-mobile-' | append: si | append: ' image-' | append: si %}
+
+{% assign mobile_image = ss.mobile_image | default: ss.desktop_image %}
+
+{% assign background_link = ss.background_link | default: ss.button_link %}
+
+<style>
+  #shopify-section-{{ si }} {
+    {% if ss.background_section != blank %}
+      background: {{ ss.background_section }};
+    {% endif %}
+    padding: {{ ss.margin_top_bottom_desktop }}px 0;
+      @media (max-width: 800px) {
+        padding: {{ ss.margin_top_bottom_mobile }}px 0;
+      }
+    overflow: hidden;
+  }
+
+  .heading-{{ si }} {
+    padding: 0 !important;
+    margin: 0 !important;
+    font-size: {{ ss.font_size_desktop }}px !important;
+    line-height: 1 !important;
+    {% if ss.color_heading contains '#' %}
+    color: {{ ss.color_heading }} !important;
+    {% endif %}
+    }
+    @media (max-width: 800px) {
+      .heading-{{ si }} {
+        font-size: {{ ss.font_size_mobile }}px !important;
+      }
+    }
+
+
+  .content-wrapper-{{ si }} {
+    {% unless ss.section_width >= 1700 %}
+      max-width: {{ ss.section_width }}px;
+    {% endunless %}
+    margin: auto;
+    position: relative;
+    padding: 0 {{ ss.section_margin_mobile }}px;
+    @media (min-width: 1000px) {
+      padding: 0 {{ ss.section_margin_desktop }}px;
+    }
+  }
+
+  .content-{{ si }} {
+    position: relative;
+    z-index: 1;
+  }
+
+  .icon-underlay-{{ si }} {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    width: 100%;
+    height: 100%;
+    border-radius: {{ ss.radius_content }}px;
+  }
+
+  .icon-{{ si }} {
+    position: absolute;
+  }
+
+  /* Image */
+  .image-{{ si }} {
+    width: 100%;
+    height: auto !important;
+    object-fit: cover;
+    {% if ss.shadow_content contains '#' %}
+    box-shadow: 0px 0px 15px 0px {{ss.shadow_content | color_modify: 'alpha', ss.alpha_content }};
+            {% endif %}
+    border-radius: {{ ss.radius_content_mobile }}px;
+
+    @media (min-width: 1000px) {
+      border-radius: {{ ss.radius_content_desktop }}px;
+    }
+  }
+
+  @media (max-width: 800px) {
+    .image-desktop-{{ si }} {
+      display: none;
+    }
+  }
+  @media (min-width: 800px) {
+    .image-mobile-{{ si }} {
+      display: none;
+    }
+  }
+
+  /* Text */
+  .text-wrapper-{{ si }} {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: grid;
+    align-items: {{ ss.mobile_alignment }};
+    justify-content: center;
+    border-radius: {{ ss.radius_content_mobile }}px;
+    @media (min-width: 1000px) {
+      border-radius: {{ ss.radius_content_desktop }}px;
+    }
+  }
+
+  .body-text-{{ si }} {
+    {% if ss.color_body_text contains '#' %}
+      color: {{ ss.color_body_text }} !important;
+    {% endif %}
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .flex-container-{{ si }} {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: {{ ss.mobile_gap }}px;
+    padding: 24px 0;
+    max-width: 300px;
+  }
+
+  @media (min-width: 800px) {
+    .text-wrapper-{{ si }} {
+      align-items: center;
+      justify-content: {{ ss.desktop_alignment }};
+      gap: {{ ss.desktop_gap }}px;
+    }
+    .flex-container-{{ si }} {
+      gap: {{ ss.desktop_gap }}px;
+      padding: 0 24px;
+    }
+  }
+
+
+  /* Background link */
+  .background-link-{{ si }} {
+    display: block !important;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  /* Button */
+  .button-{{ si }} {
+      {% if ss.button_border_radius > 0 %}
+      border-radius: {{ ss.button_border_radius }}px !important;
+      {% endif %}
+      position: relative !important;
+      z-index: 2 !important;
+    }
+
+
+  {% for block in icons %}
+        {% assign bi = block.id %}
+        {% assign bs = block.settings %}
+
+        .icon-{{ bi }} {
+          top: {{ bs.y_axis }}%;
+          left: {{ bs.x_axis }}%;
+          transform: translate(-50%, -50%);
+          height: {{ bs.image_size }}px;
+        }
+  {% endfor %}
+</style>
+
+<div class="content-wrapper-{{ si }}">
+  <div class="icon-underlay-{{ si }}">
+    {% for block in icons %}
+      {% assign bs = block.settings %}
+      {% assign bi = block.id %}
+      <img
+        class="icon-{{ si }} icon-{{ bi }}"
+        src="{{ bs.icon | image_url: width: 200 }}"
+        loading="lazy"
+        {{ block.shopify_attributes }}
+      >
+    {% endfor %}
+  </div>
+  <div class="content-{{ si }}">
+    {% if ss.desktop_image != blank %}
+      {{ ss.desktop_image | image_url: width: 2000 | image_tag: class: desktop_image_class, loading: 'lazy' }}
+    {% endif %}
+    {% if mobile_image != blank %}
+      {{ mobile_image | image_url: width: 800 | image_tag: class: mobile_image_class, loading: 'lazy' }}
+    {% endif %}
+
+    <div class="text-wrapper-{{ si }}">
+      <div class="flex-container-{{ si }}">
+        {% unless ss.heading == blank %}
+          <{{ ss.heading_type }} class="heading-{{ si }} {% unless ss.heading_type == 'div' %}{{ ss.heading_type }}{% endunless %}">
+            {{- ss.heading -}}
+          </{{ ss.heading_type }}>
+        {% endunless %}
+        <p class="body-text-{{ si }}">{{ ss.body_text }}</p>
+        {% if ss.button_link != blank %}
+          <a href="{{ ss.button_link }}" class="button-{{ si }} {{ ss.button_style_selector | remove: '.' }}">
+            {{- ss.button_text -}}
+          </a>
+        {% endif %}
+      </div>
+    </div>
+
+    {% if background_link != blank %}
+      <a href="{{ background_link }}" class="background-link-{{ si }}"></a>
+    {% endif %}
+  </div>
+</div>
+
+<script></script>
+
+{% schema %}
+{
+  "name": "Floow banner button",
+  "presets": [
+    {
+      "name": "Floow banner button"
+    }
+  ],
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content alignment settings"
+    },
+    {
+      "type": "range",
+      "id": "desktop_gap",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "label": "Desktop gap",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "mobile_gap",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "label": "Mobile gap",
+      "default": 10
+    },
+    {
+      "type": "select",
+      "id": "desktop_alignment",
+      "label": "Desktop alignment",
+      "options": [
+        {
+          "value": "start",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "end",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "mobile_alignment",
+      "label": "Mobile alignment",
+      "options": [
+        {
+          "value": "start",
+          "label": "Top"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "end",
+          "label": "Bottom"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Content items"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "default": "Heading",
+      "label": "Heading"
+    },
+    {
+      "type": "select",
+      "id": "heading_type",
+      "label": "Heading type",
+      "options": [
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        },
+        {
+          "value": "h5",
+          "label": "H5"
+        },
+        {
+          "value": "h6",
+          "label": "H6"
+        },
+        {
+          "value": "div",
+          "label": "div"
+        }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "body_text",
+      "default": "Body text",
+      "label": "Body text"
+    },
+    {
+      "type": "image_picker",
+      "id": "desktop_image",
+      "label": "Desktop image"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Mobile image"
+    },
+    {
+      "type": "url",
+      "id": "background_link",
+      "label": "Background link",
+      "info": "if not set, Button link will be applied"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "button_text",
+      "default": "Button text",
+      "label": "Button text"
+    },
+    {
+      "type": "header",
+      "content": "Font settings"
+    },
+    {
+      "type": "range",
+      "id": "font_size_desktop",
+      "min": 12,
+      "max": 64,
+      "step": 2,
+      "unit": "px",
+      "label": "Desktop",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "font_size_mobile",
+      "min": 12,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Mobile",
+      "default": 18
+    },
+    {
+      "type": "color",
+      "id": "color_heading",
+      "label": "Heading"
+    },
+    {
+      "type": "color",
+      "id": "color_body_text",
+      "label": "Body text"
+    },
+    {
+      "type": "header",
+      "content": "Backgrounds"
+    },
+    {
+      "type": "color_background",
+      "id": "background_section",
+      "label": "Section"
+    },
+    {
+      "type": "header",
+      "content": "Shadows"
+    },
+    {
+      "type": "color",
+      "id": "shadow_content",
+      "label": "Content"
+    },
+    {
+      "type": "range",
+      "id": "alpha_content",
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "label": "Content shadow opacity",
+      "default": 1
+    },
+    {
+      "type": "header",
+      "content": "Border radius"
+    },
+    {
+      "type": "range",
+      "id": "radius_content_desktop",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Content radius desktop",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "radius_content_mobile",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Content radius mobile",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Button settings"
+    },
+    {
+      "type": "text",
+      "id": "button_style_selector",
+      "label": "Button style selector",
+      "default": ".button"
+    },
+    {
+      "type": "range",
+      "id": "button_border_radius",
+      "label": "Button border radius",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "section_width",
+      "min": 700,
+      "max": 1700,
+      "step": 10,
+      "unit": "px",
+      "label": "Maximum content width",
+      "default": 1000
+    },
+    {
+      "type": "range",
+      "id": "section_margin_desktop",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "label": "Left/Right content margin desktop",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "section_margin_mobile",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "label": "Left/Right content margin mobile",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "margin_top_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top/Bottom Margin Desktop",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "margin_top_bottom_mobile",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "unit": "px",
+      "label": "Top/Bottom Margin Mobile",
+      "default": 36
+    }
+  ]
+}
+{% endschema %}

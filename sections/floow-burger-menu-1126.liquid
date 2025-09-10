@@ -1,0 +1,249 @@
+{%- assign ss = section.settings -%}
+{%- assign si = section.id -%}
+
+<div class="content-wrapper-{{ si }}">
+  <div class="floow-divider-{{ si }}"></div>
+  <div class="img-wrapper-{{ si }}">
+    <h5 class="heading-{{ si }}">{{ ss.heading }}</h5>
+    {% for block in section.blocks %}
+      {% assign bs = block.settings %}
+      {% assign bi = block.id %}
+      <div class="item-wrapper-{{ bi }}">
+        <a href="{{ bs.url }}" class="collection-anchor-{{ bi }}" id="floow-menu-item">
+          <img class="image-{{ bi }}" loading="eager" src="{{ bs.image | image_url }}" width="auto" height="auto">
+          <div class="text-container-{{ bi }}">
+            <p class="heading-{{ bi }}">{{ bs.heading }}</p>
+            <p class="text-{{ bi }}">{{ bs.text }}</p>
+          </div>
+        </a>
+      </div>
+    {% endfor %}
+  </div>
+  <div class="floow-divider-{{ si }}"></div>
+</div>
+
+<style>
+  #floow-menu-product {
+    display: none;
+  }
+  {% if request.design_mode %}
+    #floow-menu-product {
+      display: block;
+    }
+    .menu-drawer__inner-container {
+      display: none;
+    }
+  {% endif %}
+  .floow-divider-{{ si }} {
+    display: block !important;
+    height: 1px;
+    background: {{ ss.divider_color }};
+  }
+  #shopify-section-{{ si }} {
+    display: none;
+  }
+  .content-wrapper-{{ si }} {
+    position: relative;
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    padding: {{ ss.padding }}px;
+    gap: 15px;
+    }
+   .img-wrapper-{{ si }} {
+    display: grid;
+    gap: 10px;
+     margin-bottom: 10px;
+  }
+  .heading-{{ si }} {
+    font-size: larger;
+    text-align: center;
+    color: {{ ss.font_color }};
+    margin: 0;
+  }
+
+  {% for block in section.blocks %}
+    {% assign bs = block.settings %}
+    {% assign bi = block.id %}
+
+    .item-wrapper-{{ bi }} {
+      position: relative;
+      padding: {{ bs.padding }}px;
+      background-color: {{ ss.item_bg }};
+      border-radius: {{ bs.item_border_radius }}px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .image-{{ bi }} {
+      object-fit: cover;
+      border-radius: {{ bs.image_border_radius }}px;
+      height: {{ ss.image_height }}px;
+    }
+    .heading-{{ bi }} {
+      color: {{ ss.font_color }};
+      margin: 0;
+      font-size: {{ ss.heading_font_size }}px;
+    }
+    .text-{{ bi }} {
+      margin: 0;
+      font-size: {{ ss.text_font_size }}px;
+      color: {{ ss.font_color }};
+    }
+    .text-container-{{ bi }} {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+      width: 100%;
+    }
+    .collection-anchor-{{ bi }} {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      text-decoration: none;
+    }
+  {% endfor %}
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const section = document.querySelector('#shopify-section-{{ si }}').innerHTML;
+    const block = document.querySelector('#floow-menu-product');
+    if (block) {
+      block.innerHTML = section;
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Floow Burger Menu",
+  "settings": [
+      {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading"
+    },
+            {
+          "type": "range",
+          "id": "image_height",
+          "label": "Image Height",
+          "min": 50,
+          "max": 500,
+          "step": 10,
+          "default": 80
+        },
+                {
+          "type": "range",
+          "id": "padding",
+          "label": "Padding",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 10
+        },
+    {
+      "type": "color",
+      "id": "item_bg",
+      "label": "Item Background"
+    },
+        {
+          "type": "color",
+          "id": "font_color",
+          "label": "Font Color",
+          "default": "#000000"
+        },
+    {
+      "type": "color",
+      "id": "divider_color",
+      "label": "Divider Color",
+      "default": "#d3d3d3"
+    },
+        {
+          "type": "range",
+          "id": "heading_font_size",
+          "label": "Heading Font Size",
+          "min": 0,
+          "max": 40,
+          "step": 1,
+          "unit": "px",
+          "default": 15
+        },
+            {
+          "type": "range",
+          "id": "text_font_size",
+          "label": "Text Font Size",
+          "min": 0,
+          "max": 30,
+          "step": 1,
+          "unit": "px",
+          "default": 12
+        },
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Url"
+        },
+        {
+          "type": "range",
+          "id": "image_border_radius",
+          "label": "Image Border Radius",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "default": 5
+        },
+        {
+          "type": "range",
+          "id": "item_border_radius",
+          "label": "Item Border Radius",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "default": 5
+        },
+        {
+          "type": "range",
+          "id": "padding",
+          "label": "Padding",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "default": 7
+        },
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "label": "Heading"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Floow Burger Menu"
+    }
+  ]
+}
+{% endschema %}
