@@ -14,6 +14,7 @@
       "blocks": {
         "image_NCcq9K": {
           "type": "image",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/End_of_summer_sale_1944_x_873_px.jpg",
             "mobile_image": "shopify://shop_images/END_OF_SUMMER_SALE_430_x_542_px.jpg",
