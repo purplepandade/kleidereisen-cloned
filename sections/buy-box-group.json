@@ -152,7 +152,7 @@
         "popup_icon": "shopify://shop_images/phone_line_2.svg",
         "popup_icon_height": 32,
         "popup_icon_text": "ANDERE GRÖSSE BENÖTIGT?",
-        "popup_text": "<p>Du brauchst andere Maße oder Hilfe bei einem ganz anderen Modell? Schreibe uns gerne eine Nachricht und wir helfen gerne weiter. Völlig unverbindlich und kostenlos!</p>",
+        "popup_text": "<p>Du brauchst andere Maße oder Hilfe bei einem ganz anderen Modell? Schreibe uns gerne eine Nachricht und wir helfen gerne weiter. Völlig unverbindlich und kostenlos!</p><p>Gerne kannst du uns auch unter 089 244110400 (Mo.-Fr. 10-16 Uhr) anrufen.</p>",
         "radius_popup": 16,
         "background_modal": "rgba(0,0,0,0)",
         "color_modal": ""
