@@ -146,6 +146,13 @@
             "answer": "<p>Durch unsere schnellen Versandzeiten können Bestellungen leider nicht immer rechtzeitig storniert werden. Das einfachste ist es die Bestellung einfach anzulehnen. Dann wird dieses an uns zurückgesandt und Du erhältst deine Rückerstattung.</p>"
           }
         },
+        "question_XADwH4": {
+          "type": "question",
+          "settings": {
+            "question": "<strong>Wie bestelle ich an eine Packstation?</strong>",
+            "answer": "<p>Du kannst die normale Adresseingabe für eine Bestellung an eine Packstation nutzen. In dem Feld Straße gibst du \"Packstation\" ein und im Feld \"Hausnummer\" trägst du die Nummer der gewünschten Packstation ein.</p><p>Zusätzlich gibst du deine persönliche Postnummer im Feld \"Adresszusatz\" ein und natürlich noch den Ort und die Postleitzahl der Packstation.</p><p>Adresse: \"Packstation\"<br/>Hausnummer: \"Nummer der Packstation\"<br/>Adresszusatz: \"persönliche Postnummer\"<br/>PLZ: \"PLZ der Packstation\"<br/>Ort: \"Ort der Packstation\"</p>"
+          }
+        },
         "f8734d73-505b-4557-b219-935b6220578b": {
           "type": "category",
           "settings": {
@@ -238,6 +245,7 @@
         "9dde1238-5881-47d4-964a-1c372343cbdd",
         "85ad61a1-8d45-41ef-a693-3c597873b4fa",
         "question_waGdr4",
+        "question_XADwH4",
         "f8734d73-505b-4557-b219-935b6220578b",
         "d7c0df71-cb62-484e-9271-a6c92104827a",
         "88b7473e-bb9b-4aca-a0e8-0e5f6e624d6d",
