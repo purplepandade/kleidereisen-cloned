@@ -36,19 +36,20 @@
         },
         "richtext_UkhGr7": {
           "type": "richtext",
-          "disabled": true,
           "settings": {
             "content": "<p>Du bist auf der Suche nach einem <strong>Kleidereisen Rabattcode?</strong> Den Besten Deal findest Du immer hier bei uns. Egal ob als <strong>Neukunde </strong>oder als begeisterter Vertreter des industrial Designs, in unserem Newsletter erhältst Du immer den Preis und bleibst auf dem Laufenden.</p>"
           }
         },
         "richtext_RAGFJj": {
           "type": "richtext",
+          "disabled": true,
           "settings": {
             "content": "<p>Aktuell erhältst Du <strong>bis zu 25% Rabatt</strong> in unserem großen <strong>End of Summer Sale. </strong>Finde deine Lieblings Kleiderstange ganz einfach bei dem Link unten.</p>"
           }
         },
         "button_h9KPR4": {
           "type": "button",
+          "disabled": true,
           "settings": {
             "style": "solid",
             "text": "Bis zu 25% sparen",
