@@ -124,6 +124,13 @@
           "type": "floow-single-upsell",
           "settings": {
             "margin_top": 0,
+            "margin_bottom": 0
+          }
+        },
+        "floow_delivery_time_kDR7nM": {
+          "type": "floow-delivery-time",
+          "settings": {
+            "margin_top": 10,
             "margin_bottom": -10
           }
         },
@@ -136,13 +143,6 @@
             "atc_button_text_color": "",
             "payment_button_background": "",
             "payment_button_text_color": ""
-          }
-        },
-        "floow_delivery_time_kDR7nM": {
-          "type": "floow-delivery-time",
-          "settings": {
-            "margin_top": -15,
-            "margin_bottom": 0
           }
         },
         "floow_payment_methods_8d3Lwk": {
@@ -199,8 +199,8 @@
         "variant_picker",
         "quantity_selector",
         "floow_single_upsell_pNnK7f",
-        "buy_buttons",
         "floow_delivery_time_kDR7nM",
+        "buy_buttons",
         "floow_payment_methods_8d3Lwk",
         "floow_support_popup_dKBPzm",
         "floow_buybox_garantie_XQWrAK",
