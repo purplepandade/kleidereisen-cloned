@@ -9,63 +9,6 @@
  */
 {
   "sections": {
-    "image_with_text_overlay_n8Xrah": {
-      "type": "image-with-text-overlay",
-      "blocks": {
-        "heading_QBCGpi": {
-          "type": "heading",
-          "settings": {
-            "text": "{{ article.title }}",
-            "heading_tag": "h1"
-          }
-        },
-        "richtext_pwLzwr": {
-          "type": "richtext",
-          "settings": {
-            "content": "<p>{{ article.metafields.custom.dominik_einleitung_text | metafield_tag }}</p>"
-          }
-        }
-      },
-      "block_order": [
-        "heading_QBCGpi",
-        "richtext_pwLzwr"
-      ],
-      "settings": {
-        "color_scheme": "scheme-3",
-        "image_size": "lg",
-        "image": "{{ article.metafields.custom.dominik_herobanner_desktop.value }}",
-        "mobile_image": "{{ article.metafields.custom.vorlage_herobanner_bild_mobile.value }}",
-        "allow_transparent_header": false,
-        "reveal_on_scroll": false,
-        "remove_vertical_spacing": true,
-        "content_width": "md",
-        "mobile_text_position": "place-self-center text-center",
-        "desktop_text_position": "sm:place-self-center sm:text-center",
-        "overlay_color": "#000000",
-        "overlay_opacity": 30
-      }
-    },
-    "rich_text_TnQWkq": {
-      "type": "rich-text",
-      "blocks": {
-        "richtext_MQgKVR": {
-          "type": "richtext",
-          "settings": {
-            "content": "{{ article.metafields.custom.vorlage_text_block_1 | metafield_tag }}"
-          }
-        }
-      },
-      "block_order": [
-        "richtext_MQgKVR"
-      ],
-      "settings": {
-        "color_scheme": "",
-        "separate_section_with_border": true,
-        "content_width": "lg",
-        "text_position": "start",
-        "remove_vertical_spacing": false
-      }
-    },
     "main": {
       "type": "main-article",
       "disabled": true,
@@ -83,269 +26,6 @@
         "toolbar_color_scheme": "scheme-14f5bd78-93ad-4f23-b43c-2ed46920dc38"
       }
     },
-    "featured_collections_QGattH": {
-      "type": "featured-collections",
-      "blocks": {
-        "collection_XE4X66": {
-          "type": "collection",
-          "settings": {
-            "collection": "{{ article.metafields.custom.vorlage_kollektion_1.value }}",
-            "products_count": 8,
-            "title": "{{ article.metafields.custom.vorlage_kategorie_1_berschrift.value }}",
-            "link_url": "{{ article.metafields.custom.vorlage_kollektion_1_button_url.value }}",
-            "link_text": "{{ article.metafields.custom.vorlage_kollektion_button_1_text.value }}"
-          }
-        }
-      },
-      "block_order": [
-        "collection_XE4X66"
-      ],
-      "settings": {
-        "color_scheme": "",
-        "separate_section_with_border": true,
-        "hide_product_information": false,
-        "stack_products": false,
-        "products_per_row_mobile": "2",
-        "products_per_row_desktop": 4,
-        "horizontal_spacing_factor": 1,
-        "vertical_spacing_factor": 1,
-        "subheading": ""
-      }
-    },
-    "rich_text_pdTtgj": {
-      "type": "rich-text",
-      "blocks": {
-        "richtext_6MX97L": {
-          "type": "richtext",
-          "settings": {
-            "content": "{{ article.metafields.custom.vorlage_text_block_2 | metafield_tag }}"
-          }
-        }
-      },
-      "block_order": [
-        "richtext_6MX97L"
-      ],
-      "settings": {
-        "color_scheme": "",
-        "separate_section_with_border": true,
-        "content_width": "lg",
-        "text_position": "start",
-        "remove_vertical_spacing": false
-      }
-    },
-    "text_with_icons_8H89Vb": {
-      "type": "text-with-icons",
-      "blocks": {
-        "item_Tb7Vc8": {
-          "type": "item",
-          "settings": {
-            "icon": "picto-delivery-truck",
-            "custom_icon": "{{ article.metafields.custom.vorlage_icon_1_bild_format_128x128.value }}",
-            "icon_width": 40,
-            "mobile_icon_width": 28,
-            "title": "{{ article.metafields.custom.vorlage_icon_1_berschrift.value }}",
-            "content": "<p>{{ article.metafields.custom.vorlage_icon_1_text | metafield_tag }}</p>"
-          }
-        },
-        "item_pDUJan": {
-          "type": "item",
-          "settings": {
-            "icon": "picto-customer-support",
-            "custom_icon": "{{ article.metafields.custom.vorlage_icon_2_bild_format_128x128.value }}",
-            "icon_width": 40,
-            "mobile_icon_width": 28,
-            "title": "{{ article.metafields.custom.vorlage_icon_2_berschrift.value }}",
-            "content": "<p>{{ article.metafields.custom.vorlage_icon_2_text | metafield_tag }}</p>"
-          }
-        },
-        "item_wYMzCX": {
-          "type": "item",
-          "settings": {
-            "icon": "picto-shield",
-            "custom_icon": "{{ article.metafields.custom.vorlage_icon_3_bild_format_128x128.value }}",
-            "icon_width": 40,
-            "mobile_icon_width": 28,
-            "title": "{{ article.metafields.custom.vorlage_icon_3_berschrift.value }}",
-            "content": "<p>{{ article.metafields.custom.vorlage_icon_3_text | metafield_tag }}</p>"
-          }
-        }
-      },
-      "block_order": [
-        "item_Tb7Vc8",
-        "item_pDUJan",
-        "item_wYMzCX"
-      ],
-      "settings": {
-        "color_scheme": "",
-        "separate_section_with_border": true,
-        "stack_on_mobile": false,
-        "icon_color": "",
-        "text_color": "",
-        "text_alignment": "center"
-      }
-    },
-    "rich_text_TaHVnQ": {
-      "type": "rich-text",
-      "blocks": {
-        "richtext_jAy6cQ": {
-          "type": "richtext",
-          "settings": {
-            "content": "{{ article.metafields.custom.vorlage_text_block_3 | metafield_tag }}"
-          }
-        }
-      },
-      "block_order": [
-        "richtext_jAy6cQ"
-      ],
-      "settings": {
-        "color_scheme": "",
-        "separate_section_with_border": true,
-        "content_width": "lg",
-        "text_position": "start",
-        "remove_vertical_spacing": false
-      }
-    },
-    "featured_collections_MVt8HK": {
-      "type": "featured-collections",
-      "blocks": {
-        "collection_TnTPJA": {
-          "type": "collection",
-          "settings": {
-            "collection": "{{ article.metafields.custom.vorlage_kollektion_2.value }}",
-            "products_count": 8,
-            "title": "{{ article.metafields.custom.vorlage_kollektion_2_berschrift.value }}",
-            "link_url": "{{ article.metafields.custom.vorlage_kollektion_2_button_link.value }}",
-            "link_text": "{{ article.metafields.custom.vorlage_kollektion_2_button_text.value }}"
-          }
-        }
-      },
-      "block_order": [
-        "collection_TnTPJA"
-      ],
-      "settings": {
-        "color_scheme": "",
-        "separate_section_with_border": true,
-        "hide_product_information": false,
-        "stack_products": false,
-        "products_per_row_mobile": "2",
-        "products_per_row_desktop": 4,
-        "horizontal_spacing_factor": 1,
-        "vertical_spacing_factor": 1,
-        "subheading": ""
-      }
-    },
-    "faq_G3UXb6": {
-      "type": "faq",
-      "blocks": {
-        "question_6BMwLM": {
-          "type": "question",
-          "settings": {
-            "question": "{{ article.metafields.custom.vorlage_faq_frage_1.value }}",
-            "answer": "{{ article.metafields.custom.vorlage_faq_1_antwort | metafield_tag }}"
-          }
-        },
-        "question_EzGNei": {
-          "type": "question",
-          "settings": {
-            "question": "{{ article.metafields.custom.vorlage_faq_2_frage.value }}",
-            "answer": "{{ article.metafields.custom.vorlage_faq_2_antwort | metafield_tag }}"
-          }
-        },
-        "question_HzHgDq": {
-          "type": "question",
-          "settings": {
-            "question": "{{ article.metafields.custom.vorlage_faq_3_frage.value }}",
-            "answer": "{{ article.metafields.custom.vorlage_faq_3_antwort | metafield_tag }}"
-          }
-        }
-      },
-      "block_order": [
-        "question_6BMwLM",
-        "question_EzGNei",
-        "question_HzHgDq"
-      ],
-      "settings": {
-        "color_scheme": "",
-        "separate_section_with_border": true,
-        "show_categories": false,
-        "subheading": "",
-        "title": "{{ article.metafields.custom.vorlage_faq_titel.value }}",
-        "content": ""
-      }
-    },
-    "slideshow_UgeYg4": {
-      "type": "slideshow",
-      "blocks": {
-        "image_cyHz8d": {
-          "type": "image",
-          "settings": {
-            "image": "{{ article.metafields.custom.vorlage_slideshow_1_desktop_format_3200x1200.value }}",
-            "mobile_image": "{{ article.metafields.custom.vorlage_slideshow_1_mobile_format_1200x1600.value }}",
-            "subheading": "",
-            "title": "",
-            "mobile_text_position": "place-self-center text-center",
-            "desktop_text_position": "sm:place-self-center sm:text-center",
-            "content_max_width": 780,
-            "button_1_text": "",
-            "button_1_link": "",
-            "button_1_style": "solid",
-            "button_1_background": "#ffffff",
-            "button_1_text_color": "#000000",
-            "button_2_text": "",
-            "button_2_link": "",
-            "button_2_style": "outline",
-            "button_2_background": "#ffffff",
-            "button_2_text_color": "#000000",
-            "background": "",
-            "background_opacity": 50,
-            "text_color": "#ffffff",
-            "border_color": "",
-            "gradient_overlay": "linear-gradient(180deg, rgba(54, 54, 54, 0.2), rgba(4, 4, 4, 0.65) 100%)"
-          }
-        },
-        "image_3nDD3P": {
-          "type": "image",
-          "settings": {
-            "subheading": "Tell your story",
-            "title": "Slide 2",
-            "mobile_text_position": "place-self-center text-center",
-            "desktop_text_position": "sm:place-self-center sm:text-center",
-            "content_max_width": 780,
-            "button_1_text": "",
-            "button_1_link": "",
-            "button_1_style": "solid",
-            "button_1_background": "#ffffff",
-            "button_1_text_color": "#000000",
-            "button_2_text": "",
-            "button_2_link": "",
-            "button_2_style": "outline",
-            "button_2_background": "#ffffff",
-            "button_2_text_color": "#000000",
-            "background": "",
-            "background_opacity": 50,
-            "text_color": "#ffffff",
-            "border_color": "",
-            "gradient_overlay": "linear-gradient(180deg, rgba(54, 54, 54, 0.2), rgba(4, 4, 4, 0.65) 100%)"
-          }
-        }
-      },
-      "block_order": [
-        "image_cyHz8d",
-        "image_3nDD3P"
-      ],
-      "disabled": true,
-      "settings": {
-        "allow_transparent_header": true,
-        "show_next_section_button": true,
-        "media_size": "auto",
-        "show_initial_transition": false,
-        "autoplay": true,
-        "autoplay_pause_on_video": true,
-        "cycle_speed": 5,
-        "background": "#000000",
-        "controls_color": "#ffffff"
-      }
-    },
     "prev-next-blog-posts": {
       "type": "prev-next-blog-posts",
       "disabled": true,
@@ -358,19 +38,226 @@
         "show_excerpt": true,
         "show_read_more": true
       }
+    },
+    "image_with_text_overlay_w8QRqR": {
+      "type": "image-with-text-overlay",
+      "blocks": {
+        "heading_QnQR3K": {
+          "type": "heading",
+          "settings": {
+            "text": "<strong>{{ article.title }}</strong>",
+            "heading_tag": "h1"
+          }
+        }
+      },
+      "block_order": [
+        "heading_QnQR3K"
+      ],
+      "name": "t:sections.image_with_text_overlay.presets.image_with_text_overlay.name",
+      "settings": {
+        "color_scheme": "scheme-3",
+        "image_size": "auto",
+        "image": "shopify://shop_images/Untitled_design_15.webp",
+        "mobile_image": "shopify://shop_images/Untitled_design_15.webp",
+        "allow_transparent_header": false,
+        "reveal_on_scroll": true,
+        "remove_vertical_spacing": true,
+        "content_width": "md",
+        "mobile_text_position": "place-self-center text-center",
+        "desktop_text_position": "sm:place-self-center sm:text-center",
+        "overlay_color": "#000000",
+        "overlay_opacity": 30
+      }
+    },
+    "rich_text_zibq4i": {
+      "type": "rich-text",
+      "blocks": {
+        "richtext_EYr7kY": {
+          "type": "richtext",
+          "settings": {
+            "content": "{{ article.metafields.custom.lisa_vorlage_einleitung.value.einleitungstext | metafield_tag }}"
+          }
+        }
+      },
+      "block_order": [
+        "richtext_EYr7kY"
+      ],
+      "name": "t:sections.rich_text.presets.rich_text.name",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "content_width": "sm",
+        "text_position": "center",
+        "remove_vertical_spacing": false
+      }
+    },
+    "image_with_text_WqimRz": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_fTKCdi": {
+          "type": "heading",
+          "settings": {
+            "text": "{{ article.metafields.custom.lisa_vorlage_einleitung.value.abschnitt_1_uberschrift.value }}",
+            "heading_tag": "h1"
+          }
+        },
+        "richtext_xEP4FH": {
+          "type": "richtext",
+          "settings": {
+            "content": "{{ article.metafields.custom.lisa_vorlage_einleitung.value.abschnitt_1_text | metafield_tag }}"
+          }
+        },
+        "button_rTBLNT": {
+          "type": "button",
+          "settings": {
+            "style": "solid",
+            "text": "{{ article.metafields.custom.lisa_vorlage_einleitung.value.abschnitt_1_button_text.value }}",
+            "url": "{{ article.metafields.custom.lisa_vorlage_einleitung.value.abschnitt_1_link.value }}",
+            "background": "",
+            "text_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "heading_fTKCdi",
+        "richtext_xEP4FH",
+        "button_rTBLNT"
+      ],
+      "name": "t:sections.image_with_text.presets.image_with_text.name",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "image": "{{ article.metafields.custom.lisa_vorlage_einleitung.value.abschnitt_1_bild_desktop.value }}",
+        "mobile_image": "{{ article.metafields.custom.lisa_vorlage_einleitung.value.abschnitt_1_bild_mobile.value }}",
+        "reveal_on_scroll": true,
+        "image_position": "start",
+        "content_width": "sm",
+        "remove_vertical_spacing": true
+      }
+    },
+    "image_with_text_a6YDMn": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_9QiK9G": {
+          "type": "heading",
+          "settings": {
+            "text": "{{ article.metafields.custom.lisa_vorlage_einleitung.value.abschnitt_2_uberschrift.value }}",
+            "heading_tag": "h1"
+          }
+        },
+        "richtext_RJJPR6": {
+          "type": "richtext",
+          "settings": {
+            "content": "{{ article.metafields.custom.lisa_vorlage_einleitung.value.abschnitt_2_text | metafield_tag }}"
+          }
+        },
+        "button_gH3YWA": {
+          "type": "button",
+          "settings": {
+            "style": "solid",
+            "text": "{{ article.metafields.custom.lisa_vorlage_einleitung.value.abschnitt_2_button_text.value }}",
+            "url": "{{ article.metafields.custom.lisa_vorlage_einleitung.value.abschnitt_2_link.value }}",
+            "background": "",
+            "text_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "heading_9QiK9G",
+        "richtext_RJJPR6",
+        "button_gH3YWA"
+      ],
+      "name": "t:sections.image_with_text.presets.image_with_text.name",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "image": "{{ article.metafields.custom.lisa_vorlage_einleitung.value.abschnitt_2_bild_desktop.value }}",
+        "mobile_image": "{{ article.metafields.custom.lisa_vorlage_einleitung.value.abschnitt_2_bild_mobile.value }}",
+        "reveal_on_scroll": true,
+        "image_position": "end",
+        "content_width": "sm",
+        "remove_vertical_spacing": true
+      }
+    },
+    "featured_collections_8TTXqc": {
+      "type": "featured-collections",
+      "blocks": {
+        "collection_pJLf9d": {
+          "type": "collection",
+          "settings": {
+            "collection": "{{ article.metafields.custom.lisa_vorlage_einleitung.value.collection.value }}",
+            "products_count": 8,
+            "title": "{{ article.metafields.custom.lisa_vorlage_einleitung.value.kollektion_uberschrift.value }}",
+            "link_url": "{{ article.metafields.custom.lisa_vorlage_einleitung.value.link_collection_button.value }}",
+            "link_text": "{{ article.metafields.custom.lisa_vorlage_einleitung.value.text_collection_button.value }}"
+          }
+        }
+      },
+      "block_order": [
+        "collection_pJLf9d"
+      ],
+      "name": "t:sections.featured_collections.presets.featured_collections.name",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "hide_product_information": false,
+        "stack_products": false,
+        "products_per_row_mobile": "2",
+        "products_per_row_desktop": 4,
+        "horizontal_spacing_factor": 1,
+        "vertical_spacing_factor": 1,
+        "subheading": ""
+      }
+    },
+    "faq_N6yMp4": {
+      "type": "faq",
+      "blocks": {
+        "question_nnJ4Fp": {
+          "type": "question",
+          "settings": {
+            "question": "{{ article.metafields.custom.lisa_vorlage_einleitung.value.faq_frage_1.value }}",
+            "answer": "{{ article.metafields.custom.lisa_vorlage_einleitung.value.faq_antwort_1 | metafield_tag }}"
+          }
+        },
+        "question_xLiJw4": {
+          "type": "question",
+          "settings": {
+            "question": "{{ article.metafields.custom.lisa_vorlage_einleitung.value.faq_frage_2.value }}",
+            "answer": "{{ article.metafields.custom.lisa_vorlage_einleitung.value.faq_antwort_2 | metafield_tag }}"
+          }
+        },
+        "question_FiaRXk": {
+          "type": "question",
+          "settings": {
+            "question": "{{ article.metafields.custom.lisa_vorlage_einleitung.value.faq_frage_3.value }}",
+            "answer": "{{ article.metafields.custom.lisa_vorlage_einleitung.value.faq_antwort_3 | metafield_tag }}"
+          }
+        }
+      },
+      "block_order": [
+        "question_nnJ4Fp",
+        "question_xLiJw4",
+        "question_FiaRXk"
+      ],
+      "name": "t:sections.faq.presets.faq.name",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "show_categories": false,
+        "subheading": "",
+        "title": "{{ article.metafields.custom.lisa_vorlage_einleitung.value.faq_uberschrift.value }}",
+        "content": ""
+      }
     }
   },
   "order": [
-    "image_with_text_overlay_n8Xrah",
-    "rich_text_TnQWkq",
     "main",
-    "featured_collections_QGattH",
-    "rich_text_pdTtgj",
-    "text_with_icons_8H89Vb",
-    "rich_text_TaHVnQ",
-    "featured_collections_MVt8HK",
-    "faq_G3UXb6",
-    "slideshow_UgeYg4",
-    "prev-next-blog-posts"
+    "prev-next-blog-posts",
+    "image_with_text_overlay_w8QRqR",
+    "rich_text_zibq4i",
+    "image_with_text_WqimRz",
+    "image_with_text_a6YDMn",
+    "featured_collections_8TTXqc",
+    "faq_N6yMp4"
   ]
 }
