@@ -179,6 +179,28 @@
         "remove_vertical_spacing": true
       }
     },
+    "rich_text_hUayPw": {
+      "type": "rich-text",
+      "blocks": {
+        "richtext_Cy93tk": {
+          "type": "richtext",
+          "settings": {
+            "content": "{{ article.metafields.custom.lisa_vorlage_einleitung.value.abschnitt_3_nur_text | metafield_tag }}"
+          }
+        }
+      },
+      "block_order": [
+        "richtext_Cy93tk"
+      ],
+      "name": "t:sections.rich_text.presets.rich_text.name",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "content_width": "sm",
+        "text_position": "center",
+        "remove_vertical_spacing": false
+      }
+    },
     "featured_collections_8TTXqc": {
       "type": "featured-collections",
       "blocks": {
@@ -257,6 +279,7 @@
     "rich_text_zibq4i",
     "image_with_text_WqimRz",
     "image_with_text_a6YDMn",
+    "rich_text_hUayPw",
     "featured_collections_8TTXqc",
     "faq_N6yMp4"
   ]
