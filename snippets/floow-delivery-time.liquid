@@ -334,11 +334,11 @@
       if (variant && isSoldOutAndOversellAllowed(variant.id)) {
         color = oversoldColor;
         newText = oversoldText;
+      } else if (variant && !variant.available) {
+        newText = getSoldOutText(variant.id);
       } else if (variant && (getInventoryQuantityForVariantId(variant.id) < inventoryThreshold && getInventoryQuantityForVariantId(variant.id) > 0)) {
         color = lowInventoryColor;
         newText = lowInventoryText;
-      } else if (variant && !variant.available) {
-        newText = getSoldOutText(variant.id);
       } else {
         color = normalColor;
         newText = originalText;
