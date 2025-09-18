@@ -184,7 +184,7 @@
         "low_inventory_color": "#ff6b00",
         "low_inventory_text": "Lieferung am <strong>delivery_date</strong>, wenn Bestellung innerhalb remaining_time. Nur noch wenige Produkte von der ausgewählten Variante verfügbar!",
         "oversold_color": "#ff0000",
-        "oversold_text": "Lieferungg am <strong>delivery_date</strong>, wenn Bestellung innerhalb remaining_time. Nur noch wenige Produkte von der ausgewählten Variante verfügbar!",
+        "oversold_text": "Lieferung am <strong>delivery_date</strong>, wenn Bestellung innerhalb remaining_time. Nur noch wenige Produkte von der ausgewählten Variante verfügbar!",
         "allow_saturday_delivery": true,
         "least_days": "2",
         "least_days_metafield": "least_days_to_deliver",
