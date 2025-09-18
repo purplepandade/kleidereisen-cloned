@@ -334,7 +334,7 @@
       if (variant && isSoldOutAndOversellAllowed(variant.id)) {
         color = oversoldColor;
         // newText = oversoldText;
-        textEl.innerHMTL = '{{ product.metafields.custom.lieferdatum }}';
+        textEl.innerHTML = '{{ product.metafields.custom.lieferdatum }}';
         return
       } else if (variant && !variant.available) {
         newText = getSoldOutText(variant.id);
