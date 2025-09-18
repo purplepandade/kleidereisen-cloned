@@ -333,7 +333,9 @@
       let newText;
       if (variant && isSoldOutAndOversellAllowed(variant.id)) {
         color = oversoldColor;
-        newText = oversoldText;
+        // newText = oversoldText;
+        textEl.innerHMTL = '{{ product.metafields.custom.lieferdatum }}';
+        return
       } else if (variant && !variant.available) {
         newText = getSoldOutText(variant.id);
       } else if (variant && (getInventoryQuantityForVariantId(variant.id) < inventoryThreshold && getInventoryQuantityForVariantId(variant.id) > 0)) {
@@ -343,7 +345,6 @@
         color = normalColor;
         newText = originalText;
       }
-      console.log(newText)
       const remainingTimeHTML = `<span style="color: ${color}">${remainingHours} Stdn. ${remainingMinutes} Min.</span>`;
       const timeString = `${hours}:${String(mins).padStart(2, '0')}`;
   
