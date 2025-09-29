@@ -333,7 +333,7 @@
       "city": "Ort",
       "zip": "PLZ",
       "country": "Land",
-      "province": "Bundesland\/Kanton",
+      "province": "Bundesland/Kanton",
       "set_default": "Als Standardadresse festlegen"
     }
   },
@@ -345,9 +345,9 @@
       "weight": "Gewicht",
       "subtotal": "Zwischensumme",
       "total": "Gesamtbetrag",
-      "taxes_and_shipping_policy_at_checkout_html": "Steuern und <a href=\"{{ link }}\" class=\"link\">Versand<\/a> werden beim Checkout berechnet",
+      "taxes_and_shipping_policy_at_checkout_html": "Steuern und <a href=\"{{ link }}\" class=\"link\">Versand</a> werden beim Checkout berechnet",
       "taxes_included_but_shipping_at_checkout": "Inklusive Steuern, Versand wird beim Checkout berechnet",
-      "taxes_included_and_shipping_policy_html": "Inklusive Steuern. <a href=\"{{ link }}\" class=\"link\">Versand <\/a> wird beim Checkout berechnet",
+      "taxes_included_and_shipping_policy_html": "Inklusive Steuern. <a href=\"{{ link }}\" class=\"link\">Versand </a> wird beim Checkout berechnet",
       "taxes_and_shipping_at_checkout": "Steuern und Versand werden beim Checkout berechnet",
       "add_order_note": "Bestellhinweis hinzufügen",
       "edit_order_note": "Bestellhinweis bearbeiten",
@@ -367,13 +367,13 @@
       "remove": "X"
     },
     "free_shipping_bar": {
-      "limit_unreached_html": "Nur noch <strong>{{ amount }}<\/strong> bis zum kostenlosen Versand :",
+      "limit_unreached_html": "Nur noch <strong>{{ amount }}</strong> bis zum kostenlosen Versand :",
       "limit_reached_html": "Super Auswahl! Hier sind deine Produkte:"
     },
     "shipping_estimator": {
       "estimate_shipping": "Versandkosten berechnen",
       "country": "Land",
-      "province": "Bundesland\/Kanton",
+      "province": "Bundesland/Kanton",
       "zip": "PLZ",
       "estimate": "Berechnen",
       "no_results": "Tut uns leid, aber wir verschicken leider nicht an deine Adresse.",
@@ -454,7 +454,7 @@
   },
   "sections": {
     "before_after": {
-      "not_enough_blocks": "Um den Vorher-\/Nachher-Vergleich anzuzeigen, fügen Sie bitte weitere Blöcke im Abschnitt hinzu.",
+      "not_enough_blocks": "Um den Vorher-/Nachher-Vergleich anzuzeigen, fügen Sie bitte weitere Blöcke im Abschnitt hinzu.",
       "percentage_shown": "Prozentsatz des angezeigten Nachher-Fotos",
       "cursor_accessibility_text": "Verwenden Sie die Pfeiltasten links und rechts, um zwischen Vorher- und Nachher-Fotos zu navigieren."
     },
@@ -487,7 +487,8 @@
       },
       "order_summary": {
         "apply_discount_button_label": "Einlösen",
-        "shopping_cart_label": "Dein Warenkorb"
+        "shopping_cart_label": "Dein Warenkorb",
+        "cart_does_not_meet_discount_requirements_notice": "Der Rabattcode <strong style=\"text-transform:uppercase\">{{ code }}</strong> ist für die Artikel (z.B. Sale Artikel) im Warenkorb nicht gültig"
       },
       "shipping": {
         "delivery_title": "Deine Lieferadresse:"
