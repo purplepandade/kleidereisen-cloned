@@ -1466,7 +1466,7 @@ async function floowAddToCart(id, quantity, query, dont_update_cart) {
   }
     
   try {
-    const response = await fetch(window.Shopify.routes.root + 'cart/change.js?sections={{ si }}', {
+    const response = await fetch(window.Shopify.routes.root + 'cart/change.js?sections=floow-1046-cart-drawer', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
