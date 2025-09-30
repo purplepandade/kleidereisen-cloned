@@ -5,9 +5,7 @@
       <div class="floow-variant-picker-title">{{ product.title }}</div>
       <div class="floow-variant-picker-price-wrapper">
         <div class="floow-variant-picker-price">{{ product.selected_or_first_available_variant.price | money_without_currency | append: ' ' | append: cart.currency.symbol }}</div>
-        {% if product.selected_or_first_available_variant.compare_at_price > product.selected_or_first_available_variant.price %}
-          <div class="floow-variant-picker-compare-at-price">{{ product.selected_or_first_available_variant.compare_at_price | money_without_currency | append: ' ' | append: cart.currency.symbol }}</div>
-        {% endif %}
+          <div class="floow-variant-picker-compare-at-price">{% if product.selected_or_first_available_variant.compare_at_price > product.selected_or_first_available_variant.price %}{{ product.selected_or_first_available_variant.compare_at_price | money_without_currency | append: ' ' | append: cart.currency.symbol }}{% endif %}</div>
       </div>
       <div class="floow-variant-picker-options-wrapper">
         {% for option in product.options_with_values %}
@@ -17,14 +15,14 @@
               <label class="floow-variant-picker-option {% if value.available == false %}floow-variant-picker-disabled{% endif %}">
                 {{ value }}
               <input
-                  class="floow-variant-radio-{{ option.name }} floow-variant-picker-value"
+                  class="floow-variant-radio-{{ option.position }} floow-variant-picker-value"
                   type="radio"
                   name="options[{{ option.name }}]"
                   option="{{ option.name }}"
                   variant-id="{{ value.variant.id }}"
                   value-id="{{ value.id }}"
                   value="{{ value }}"
-                  onchange="floowChangeVariant('{{ product.handle }}', '{{ product.id }}', '{{ section_id }}', event)"
+                  onchange="floowChangeVariant('{{ product.id }}', event, '{{ button_text }}', '{{ button_text_sold_out }}')"
                   {% if value.selected %}
                     checked
                   {% endif %}
@@ -43,3 +41,7 @@
     </div>
   </div>
 </div>
+
+<script type="application/json" id="product-data-{{ product.id }}">
+  {{ product | json }}
+</script>
