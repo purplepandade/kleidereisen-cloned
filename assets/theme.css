@@ -8166,8 +8166,5 @@ buy-buttons button {
 
   .header-search {
     z-index: 0;
-  }
-
-  [part="overlay"] {
-    z-index: -1;
+    top: 0;
   }
