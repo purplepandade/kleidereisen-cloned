@@ -36,7 +36,6 @@
 }
 
 .floow-modal-content-container {
-  width: 600px;
   position: relative;
   padding: 48px;
   display: block !important;
@@ -123,10 +122,6 @@ body:has(.floow-modal[open]), html:has(.floow-modal[open]) {
       visibility: hidden;
       font-size: small;
       opacity: 0;
-
-      & a {
-        text-decoration: underline;
-      }
 
       & iframe, video, img {
         max-width: 100%;
@@ -246,7 +241,7 @@ body:has(.floow-modal[open]), html:has(.floow-modal[open]) {
   gap: 8px;
   margin-bottom: 16px;
 
-  &:has(.floow-variant-picker-compare-at-price) .floow-variant-picker-price {
+  &:has(.floow-variant-picker-compare-at-price:not(:empty)) .floow-variant-picker-price {
     color: red;
   }
 }
@@ -294,3 +289,207 @@ body:has(.floow-modal[open]), html:has(.floow-modal[open]) {
     opacity: 0.7;
   }
 }
+
+/* Custom CSS by FLOOW Media */
+.product-single__meta {
+  box-shadow: 5px 5px 25px #e8e8e8;
+  padding: 16px !important;
+  overflow: hidden;
+  height: fit-content;
+  background: white;
+  container-type: inline-size;
+
+  @media (max-width: 700px) {
+    padding: 8px !important;
+  }
+}
+
+.floow-info-bar-content {
+  margin-top: 0px;
+  position: relative;
+  z-index: 1;
+}
+
+.floow-info-bar-banner {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  background: #EDEDED;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+.floow-info-bar-banner-heading {
+  font-weight: bold;
+  font-size: small;
+}
+
+.floow-info-bar-more-info {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: x-small;
+  white-space: nowrap;
+
+  & svg {
+    height: 16px;
+    width: 16px;
+  }
+}
+
+.floow-info-bar-tool-tip {
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #f7f7f7;
+  border-radius: 8px;
+  font-size: small;
+  padding: 8px;
+  width: max-content;
+  max-width: 80%;
+
+  & svg {
+    width: 12px;
+  }
+}
+
+.floow-info-bar-banner[open] .floow-info-bar-tool-tip {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+
+.product-block--price {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+#floow-buybox-reviews {
+  margin-left: auto;
+}
+
+@container (width < 500px) {
+  #floow-buybox-reviews {
+    margin-left: 0px;
+  }
+}
+
+.floow-quick-shop {
+  position: absolute;
+  right: 0px;
+  bottom: -8px;
+  z-index: 2;
+}
+
+.floow-quick-shop-container {
+  width: min(400px, 90vw);
+  max-width: 100%;
+}
+
+.floow-quick-shop-heading {
+  font-size: large;
+  font-weight: bold;
+}
+
+.floow-quick-shop-button {
+  height: 28px;
+  width: 28px;
+  cursor: pointer;
+  background: #A3B6A0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: x-large;
+  line-height: normal;
+}
+
+.floow-quick-shop-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+
+.grid-product__image-mask {
+  overflow: visible;
+}
+
+.grid-product__tag--custom {
+  color: white;
+  background: #A3B6A0;
+}
+
+#shopify-section-template--25175067132227__main {
+  background: #f8f8f8;
+}
+
+.custom_brand_logo {
+  max-width: 80px;
+  position: static !important;
+}
+
+.product-block--header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.product-block:has(.variant-wrapper) {
+  background: #F7F7F7;
+  padding: 8px;
+  border-radius: 8px
+}
+
+.size-chart-launcher {
+  margin-right: 8px;
+  margin-top: 8px;
+}
+
+.collection-description .enlarge-text {
+   overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 3; /* Anzahl der Zeilen, nach denen der Text abgeschnitten wird */
+      -webkit-box-orient: vertical;
+      margin-bottom: 16px;
+
+    &.floow-show-whole-text {
+      display: block;
+    }
+}
+
+.floow-show-less {
+  display: none !important;
+  width: fit-content;
+}
+
+.collection-description:has(.floow-show-whole-text) .floow-show-less {
+  display: block !important;
+}
+
+.collection-description:has(.floow-show-whole-text) .floow-show-more {
+  display: none;
+  width: fit-content;
+}
+
+fieldset[name="Color/Pattern"] label,
+    fieldset[name="Color/Pattern"] .color-swatch:before{
+     border-radius: 0px !important;
+   }
+
+
+  .collection-title {
+    color: white;
+    background: #A3B6A0;
+    padding: 16px;
+  }
+
+  .product-image-main:has(.floow-info-bar-content) .product__photo-zoom {
+    margin-bottom: 45.5px !important;
+  }
