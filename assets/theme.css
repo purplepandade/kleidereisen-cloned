@@ -8162,3 +8162,8 @@ buy-buttons button {
 
 .floow-buybox-reviews .shopify-block {
   display: block !important;
+}
+
+  .header-search {
+    z-index: 0;
+  }
