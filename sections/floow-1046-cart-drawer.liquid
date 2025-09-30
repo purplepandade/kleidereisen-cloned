@@ -1491,6 +1491,7 @@ async function floowAddToCart(id, quantity, query, dont_update_cart) {
     }
 
     const updatedData = await response.json();
+    console.log(updatedData)
     const section = Object.values(updatedData.sections)[0];
     const html = new DOMParser().parseFromString(section, "text/html");
     floowUpdateCart(html, errorText);
