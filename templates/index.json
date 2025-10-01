@@ -16,8 +16,8 @@
           "type": "image",
           "disabled": true,
           "settings": {
-            "image": "shopify://shop_images/BANNER_DESKTOP_jpg.webp",
-            "mobile_image": "shopify://shop_images/BANNER_MOBIL_jpg.webp",
+            "image": "shopify://shop_images/BANNER_DESKTOP__1__jpg.webp",
+            "mobile_image": "shopify://shop_images/BANNER_MOBIL__1__jpg.webp",
             "subheading": "",
             "title": "",
             "mobile_text_position": "place-self-end-center text-center",
