@@ -77,7 +77,7 @@ function floowInitializeSlider(settings, id) {
 
        if (activeSlide == 0) leftArrow.classList.add("floow-arrow-inactive");
     
-       document.querySelector(`.block-${id}[data-index="${activeSlide}-${id}"]`).scrollIntoView({ inline: "start", behavior: 'smooth', block: 'nearest' });
+       document.querySelector(`.block-${id}[data-index="${activeSlide}-${id}"]`).scrollLeft({ inline: "start", behavior: 'smooth', block: 'nearest' });
     }
   });
 
