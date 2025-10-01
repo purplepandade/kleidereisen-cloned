@@ -77,7 +77,7 @@ function floowInitializeSlider(settings, id) {
 
        if (activeSlide == 0) leftArrow.classList.add("floow-arrow-inactive");
     
-       document.querySelector(`.block-${id}[data-index="${activeSlide}-${id}"]`).scrollLeft({ inline: "start", behavior: 'smooth', block: 'nearest' });
+       document.querySelector(`.block-${id}[data-index="${activeSlide}-${id}"]`).scrollTo({ inline: "start", block: "nearest", behavior: "smooth" });
     }
   });
 
@@ -94,7 +94,7 @@ function floowInitializeSlider(settings, id) {
     console.log(slides.length - settings.slidesPerView)
     console.log(activeSlide)
     leftArrow.classList.remove("floow-arrow-inactive");
-    document.querySelector(`.block-${id}[data-index="${activeSlide}-${id}"]`).scrollIntoView({ inline: "start", behavior: 'smooth', block: 'nearest' });
+    document.querySelector(`.block-${id}[data-index="${activeSlide}-${id}"]`).scrollTo({ inline: "start", behavior: 'smooth', block: 'nearest' });
   });
 }
 
