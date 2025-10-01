@@ -53,50 +53,59 @@ function floowInitializeSlider(settings, id) {
   let activeSlide = 0;
 
   slides.forEach((slide, i) => {
-    slide.setAttribute("data-index", `${i}-${id}`) 
-  })
+    slide.setAttribute("data-index", `${i}-${id}`); 
+  });
 
   floowCalculateSlideWidth(slider, slides, settings, activeSlide, id);
 
   const resizeObserver = new ResizeObserver(entries => {
     for (let entry of entries) {
-      floowCalculateSlideWidth(slider, slides, settings, activeSlide, id)
+      floowCalculateSlideWidth(slider, slides, settings, activeSlide, id);
     }
   });
 
   resizeObserver.observe(slider);
 
+  function scrollToSlide(index) {
+    const targetSlide = document.querySelector(`.block-${id}[data-index="${index}-${id}"]`);
+    if (!targetSlide) return;
 
-
+    slider.scrollTo({
+      left: targetSlide.offsetLeft,
+      behavior: "smooth"
+    });
+  }
 
   // Left arrow
   leftArrow.addEventListener("click", () => {
-     if (activeSlide > 0) {
-       activeSlide -= 1;
-       rightArrow.classList.remove("floow-arrow-inactive");
+    if (activeSlide > 0) {
+      activeSlide -= 1;
+      rightArrow.classList.remove("floow-arrow-inactive");
 
-       if (activeSlide == 0) leftArrow.classList.add("floow-arrow-inactive");
-    
-       document.querySelector(`.block-${id}[data-index="${activeSlide}-${id}"]`).scrollTo({ inline: "start", block: "nearest", behavior: "smooth" });
+      if (activeSlide == 0) leftArrow.classList.add("floow-arrow-inactive");
+
+      scrollToSlide(activeSlide);
     }
   });
 
   // Right arrow
   rightArrow.addEventListener("click", () => {
     if (window.innerWidth > settings.mobile.width) {
-       if (activeSlide < slides.length - settings.slidesPerView) activeSlide += 1;
-       if (activeSlide == slides.length - settings.slidesPerView) rightArrow.classList.add("floow-arrow-inactive");
+      if (activeSlide < slides.length - settings.slidesPerView) activeSlide += 1;
+      if (activeSlide == slides.length - settings.slidesPerView) rightArrow.classList.add("floow-arrow-inactive");
     } else {
       if (activeSlide < slides.length - settings.mobile.slidesPerView) activeSlide += 1;
       if (activeSlide == slides.length - settings.mobile.slidesPerView) rightArrow.classList.add("floow-arrow-inactive");
     }
 
-    console.log(slides.length - settings.slidesPerView)
-    console.log(activeSlide)
+    console.log(slides.length - settings.slidesPerView);
+    console.log(activeSlide);
+
     leftArrow.classList.remove("floow-arrow-inactive");
-    document.querySelector(`.block-${id}[data-index="${activeSlide}-${id}"]`).scrollTo({ inline: "start", behavior: 'smooth', block: 'nearest' });
+    scrollToSlide(activeSlide);
   });
 }
+
 
 // Calculate slide width depending on viewport
 function floowCalculateSlideWidth(slider, slides, settings, activeSlide, id) {
