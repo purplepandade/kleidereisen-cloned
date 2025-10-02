@@ -110,7 +110,7 @@ function floowInitializeSlider(settings, id) {
 // Calculate slide width depending on viewport
 function floowCalculateSlideWidth(slider, slides, settings, activeSlide, id) {
   let sliderWidth = slider.getBoundingClientRect().width;
-  console.log(slider.getBoundingClientRect().width);
+  console.log(sliderWidth);
   let slideWidth;
 
   if (window.innerWidth > settings.mobile.width) {
@@ -122,8 +122,17 @@ function floowCalculateSlideWidth(slider, slides, settings, activeSlide, id) {
   slides.forEach((slide) => {
     slide.style.width = `${slideWidth}px`;
   });
-  document.querySelector(`.block-${id}[data-index="${activeSlide}-${id}"]`).scrollIntoView({ inline: "start", behavior: 'smooth', block: 'nearest' });
+
+  // horizontales Scrollen zum aktiven Slide
+  const targetSlide = document.querySelector(`.block-${id}[data-index="${activeSlide}-${id}"]`);
+  if (targetSlide) {
+    slider.scrollTo({
+      left: targetSlide.offsetLeft,
+      behavior: "smooth"
+    });
+  }
 }
+
 
 
 async function floowChangeVariant(productId, event, atcText, soldOutText) {
