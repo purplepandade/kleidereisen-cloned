@@ -66,6 +66,19 @@
             "margin_bottom": 0
           }
         },
+        "feature_with_icon_9NVKqp": {
+          "type": "feature_with_icon",
+          "disabled": true,
+          "settings": {
+            "text": "<strong>15% Rabatt</strong> - Code: <strong>HERBST15</strong>",
+            "link": "",
+            "icon": "none",
+            "icon_width": 16,
+            "background": "#5a4b3e",
+            "text_color": "#ffffff",
+            "border_color": ""
+          }
+        },
         "liquid_be8NNr": {
           "type": "liquid",
           "name": "LB - Sale Badge",
@@ -191,6 +204,7 @@
         "price",
         "loox_reviews_loox_rating_d7kah4",
         "floow_shipping_hint_jeXppk",
+        "feature_with_icon_9NVKqp",
         "liquid_be8NNr",
         "floow_divider_UdC774",
         "floow_usp_marquee_VNcagx",
@@ -207,6 +221,7 @@
         "complementary_products",
         "floow_upselling_yDXp7j"
       ],
+      "custom_css": [],
       "settings": {
         "color_scheme": "",
         "container_size": "lg",
