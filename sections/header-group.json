@@ -16,10 +16,10 @@
       "disabled": true,
       "settings": {
         "color_scheme": "scheme-4a6fee9d-5334-48b0-842f-ed96cbde1cbd",
-        "content": "End of Summer Sale - <strong>spare bis zu 25%</strong>",
+        "content": "Herbstsale <strong>15% auf alles - CODE: HERBST15</strong>",
         "link_text": "Zum Sale",
         "link_url": "shopify://collections/kleiderstange",
-        "expiration_date": "2025-09-14 23:59",
+        "expiration_date": "2025-10-19 23:59",
         "expiration_behavior": "hide",
         "desktop_justification": "center"
       }
