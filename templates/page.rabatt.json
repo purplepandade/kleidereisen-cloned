@@ -36,23 +36,22 @@
         },
         "richtext_UkhGr7": {
           "type": "richtext",
+          "disabled": true,
           "settings": {
             "content": "<p>Du bist auf der Suche nach einem <strong>Kleidereisen Rabattcode?</strong> Den Besten Deal findest Du immer hier bei uns. Egal ob als <strong>Neukunde </strong>oder als begeisterter Vertreter des industrial Designs, in unserem Newsletter erhältst Du immer den Preis und bleibst auf dem Laufenden.</p>"
           }
         },
         "richtext_RAGFJj": {
           "type": "richtext",
-          "disabled": true,
           "settings": {
-            "content": "<p>Aktuell erhältst Du <strong>bis zu 25% Rabatt</strong> in unserem großen <strong>End of Summer Sale. </strong>Finde deine Lieblings Kleiderstange ganz einfach bei dem Link unten.</p>"
+            "content": "<p>Aktuell erhältst Du <strong>15% Rabatt auf alles</strong> in unserem großen <strong>Herbst Sale. </strong>Finde deine Lieblings Kleiderstange ganz einfach bei dem Link unten.</p><p>CODE: <strong>HERBST15</strong></p>"
           }
         },
         "button_h9KPR4": {
           "type": "button",
-          "disabled": true,
           "settings": {
             "style": "solid",
-            "text": "Bis zu 25% sparen",
+            "text": "15% sparen",
             "url": "shopify://collections/kleiderstange",
             "background": "",
             "text_color": ""
@@ -80,13 +79,14 @@
         "85c6c226-90f4-42c3-97d6-7970e7353a37": {
           "type": "shopify://apps/klaviyo-email-marketing-sms/blocks/form-embed-block/2632fe16-c075-4321-a88b-50b567f42507",
           "settings": {
-            "formId": "<div class=\"klaviyo-form-XbP3uM\"></div>"
+            "formId": ""
           }
         }
       },
       "block_order": [
         "85c6c226-90f4-42c3-97d6-7970e7353a37"
       ],
+      "disabled": true,
       "settings": {
         "color_scheme": "scheme-2",
         "separate_section_with_border": true,
