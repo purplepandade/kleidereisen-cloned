@@ -179,7 +179,7 @@
       "name": "Floow Delivery Time",
       "settings": {
         "show_only_in_editor": false,
-        "sold_out_metafield": "delivery_time_sold_out_text",
+        "sold_out_metafield": "lieferdatum",
         "inventory_quantity_threshold": 70,
         "low_inventory_color": "#ff6b00",
         "low_inventory_text": "Lieferung am <strong>delivery_date</strong>, wenn Bestellung innerhalb remaining_time. Nur noch wenige Produkte von der ausgewählten Variante verfügbar!",
