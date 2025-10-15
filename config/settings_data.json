@@ -74,11 +74,6 @@
         "disabled": false,
         "settings": {}
       },
-      "17676059084223943535": {
-        "type": "shopify://apps/triplewhale/blocks/triple_pixel_snippet/483d496b-3f1a-4609-aea7-8eee3b6b7a2a",
-        "disabled": false,
-        "settings": {}
-      },
       "18112848705471008363": {
         "type": "shopify://apps/order-status-tracker/blocks/app/66c7eba3-dd2f-4580-9aa0-f17552f0b971",
         "disabled": false,
@@ -103,6 +98,11 @@
           "quiz_z_index": 100,
           "show_list": true
         }
+      },
+      "17676059084223943535": {
+        "type": "shopify://apps/triplewhale/blocks/triple_pixel_snippet/483d496b-3f1a-4609-aea7-8eee3b6b7a2a",
+        "disabled": true,
+        "settings": {}
       }
     },
     "color_schemes": {
