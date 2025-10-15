@@ -15,8 +15,8 @@
         "image_jzPNeC": {
           "type": "image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/Untitled_design_17.png",
-            "mobile_image": "shopify:\/\/shop_images\/Shopify_Karriere_Desktop_1200_x_1600_px.png",
+            "image": "shopify://shop_images/Untitled_design_17.png",
+            "mobile_image": "shopify://shop_images/Shopify_Karriere_Desktop_1200_x_1600_px.png",
             "subheading": "Kleidereisen",
             "title": "{{ page.title }}",
             "mobile_text_position": "place-self-center text-center",
@@ -75,33 +75,33 @@
           "type": "item",
           "settings": {
             "icon": "picto-happy-face",
-            "custom_icon": "shopify:\/\/shop_images\/Homeoffice_Icon_3cb147c6-c107-4563-a888-b635b289cbe8.png",
+            "custom_icon": "shopify://shop_images/house-icon.webp",
             "icon_width": 52,
             "mobile_icon_width": 40,
-            "title": "<strong>100% Homeoffice<\/strong>",
-            "content": "<p>Wir sind alle überall in Deutschland verteilt. Dementsprechend ist Home Office bei uns Standard. Wir sehen uns aber wöchentlich bei unseren Team Calls. Hier darf Spaß auch nie zu kurz kommen.<\/p>"
+            "title": "<strong>100% Homeoffice</strong>",
+            "content": "<p>Wir sind alle überall in Deutschland verteilt. Dementsprechend ist Home Office bei uns Standard. Wir sehen uns aber wöchentlich bei unseren Team Calls. Hier darf Spaß auch nie zu kurz kommen.</p>"
           }
         },
         "item_6Ng6fx": {
           "type": "item",
           "settings": {
             "icon": "picto-customer-support",
-            "custom_icon": "shopify:\/\/shop_images\/Development_Icon_cc4d3b2b-4f9d-4313-b53c-c236be994055.png",
+            "custom_icon": "shopify://shop_images/stairs-icon.webp",
             "icon_width": 52,
             "mobile_icon_width": 40,
-            "title": "<strong>Entwicklung<\/strong>",
-            "content": "<p>Wir wünschen uns natürlich dass jeder mit seinen Aufgaben wächst und das ausübt was ihn begeistert. Falls Du hier mehr Erfahrungen sammeln möchtest ist das auf jeden Fall möglich.<\/p>"
+            "title": "<strong>Entwicklung</strong>",
+            "content": "<p>Wir wünschen uns natürlich dass jeder mit seinen Aufgaben wächst und das ausübt was ihn begeistert. Falls Du hier mehr Erfahrungen sammeln möchtest ist das auf jeden Fall möglich.</p>"
           }
         },
         "item_Q3MGi9": {
           "type": "item",
           "settings": {
             "icon": "picto-shield",
-            "custom_icon": "shopify:\/\/shop_images\/Per_Du_Icon_9f6ed1dc-cf63-4491-93cc-b559087a05b1.png",
+            "custom_icon": "shopify://shop_images/Handschlag-Icon.webp",
             "icon_width": 52,
             "mobile_icon_width": 40,
-            "title": "<strong>#gerneperDu<\/strong>",
-            "content": "<p>Als junges Unternehmen unterhalten wir uns alle auf einer Augenhöhe und lernen voneinander. Das fördern wir auch aktiv. Ganz nach dem Motto: fail, learn, improve<\/p>"
+            "title": "<strong>#gerneperDu</strong>",
+            "content": "<p>Als junges Unternehmen unterhalten wir uns alle auf einer Augenhöhe und lernen voneinander. Das fördern wir auch aktiv. Ganz nach dem Motto: fail, learn, improve</p>"
           }
         }
       },
@@ -127,10 +127,10 @@
       "type": "apps",
       "blocks": {
         "85c6c226-90f4-42c3-97d6-7970e7353a37": {
-          "type": "shopify:\/\/apps\/klaviyo-email-marketing-sms\/blocks\/form-embed-block\/2632fe16-c075-4321-a88b-50b567f42507",
+          "type": "shopify://apps/klaviyo-email-marketing-sms/blocks/form-embed-block/2632fe16-c075-4321-a88b-50b567f42507",
           "disabled": true,
           "settings": {
-            "formId": "<div class=\"klaviyo-form-RKEtRZ\"><\/div>"
+            "formId": "<div class=\"klaviyo-form-RKEtRZ\"></div>"
           }
         }
       },
@@ -150,15 +150,15 @@
         "question_xh8xdh": {
           "type": "question",
           "settings": {
-            "question": "<strong>Email Marketing Manager-\/in (m\/w\/d) (Minijob)<\/strong>",
-            "answer": "<h4><strong>Deine Aufgaben:<\/strong><\/h4><ul><li><strong>Strategische Planung und Umsetzung:<\/strong> Entwicklung und Umsetzung von zielgruppenspezifischen Email-Marketing-Kampagnen.<\/li><li><strong>Personalisierung & Segmentierung:<\/strong> Erstellung von personalisierten Inhalten und Kampagnen basierend auf Kundendaten, Segmentierung und Verhaltensanalysen.<\/li><li><strong>Automatisierung:<\/strong> Aufbau und Optimierung von automatisierten Customer Journeys (Email-Flows) sowie deren kontinuierlicher Optimierung.<\/li><li><strong>Analyse und Optimierung:<\/strong> Monitoring von KPIs (z. B. Open Rate, Click-Through-Rate, Conversion) und kontinuierliche Optimierung der Kampagnen- und Flow Leistung.<\/li><li><strong>Kollaboration:<\/strong> Enge Zusammenarbeit mit dem-Marketing-Team, um konsistente Markenbotschaften zu gewährleisten.<\/li><li><strong>Compliance:<\/strong> Sicherstellung der DSGVO-Konformität und Beachtung von Best Practices im E-Mail-Marketing.<\/li><li><strong>Wachstum: <\/strong>Stetige Optimierung der Signup Formsfür einen anhalten Anstieg der Newsletter Liste. Entwicklung eigener Automatisierungsideen für weitere personalisierte Email Flows.<\/li><\/ul><h4><strong>Dein Profil:<\/strong><\/h4><ul><li>Kreativität und ein Gespür für ansprechende Texte und Designs.<\/li><li>Kenntnisse in Designprogrammen wie Lightroom und Canva sind vorteilhaft.<\/li><li>Kommunikationsfähigkeit, Eigeninitiative und eine strukturierte Arbeitsweise.<\/li><li>Interesse mit den eigenen Aufgaben zu wachsen und eigenständige Ideenfindung.<\/li><li>Ausgeprägte Analytische Fähigkeiten und ein sicherer sowie strukturierter Umgang mit Daten (z.B. A\/B Testing, Google Analytics)<\/li><li>Erfahrung im Umgang mit Email Programmen (Klaviyo, Mailchimp) sind vorteilhaft.<\/li><\/ul><h4><strong>Was wir bieten:<\/strong><\/h4><ul><li>Eine Abwechslungsreiche und verantwortungsvolle Position in einem jungen dynamischen Startup.<\/li><li>Viel eigenen Gestaltungsspielraum in der Umsetzung deiner Arbeit.<\/li><li>Flache Hierarchie und die Möglichkeit eigene Ideen und Konzepte mit einzubringen.<\/li><li>Flexible Arbeitszeiten und 100% Homeoffice.<\/li><li>Deine eigene Kleiderstange :)<\/li><\/ul>"
+            "question": "<strong>Email Marketing Manager-/in (m/w/d) (Minijob)</strong>",
+            "answer": "<h4><strong>Deine Aufgaben:</strong></h4><ul><li><strong>Strategische Planung und Umsetzung:</strong> Entwicklung und Umsetzung von zielgruppenspezifischen Email-Marketing-Kampagnen.</li><li><strong>Personalisierung & Segmentierung:</strong> Erstellung von personalisierten Inhalten und Kampagnen basierend auf Kundendaten, Segmentierung und Verhaltensanalysen.</li><li><strong>Automatisierung:</strong> Aufbau und Optimierung von automatisierten Customer Journeys (Email-Flows) sowie deren kontinuierlicher Optimierung.</li><li><strong>Analyse und Optimierung:</strong> Monitoring von KPIs (z. B. Open Rate, Click-Through-Rate, Conversion) und kontinuierliche Optimierung der Kampagnen- und Flow Leistung.</li><li><strong>Kollaboration:</strong> Enge Zusammenarbeit mit dem-Marketing-Team, um konsistente Markenbotschaften zu gewährleisten.</li><li><strong>Compliance:</strong> Sicherstellung der DSGVO-Konformität und Beachtung von Best Practices im E-Mail-Marketing.</li><li><strong>Wachstum: </strong>Stetige Optimierung der Signup Formsfür einen anhalten Anstieg der Newsletter Liste. Entwicklung eigener Automatisierungsideen für weitere personalisierte Email Flows.</li></ul><h4><strong>Dein Profil:</strong></h4><ul><li>Kreativität und ein Gespür für ansprechende Texte und Designs.</li><li>Kenntnisse in Designprogrammen wie Lightroom und Canva sind vorteilhaft.</li><li>Kommunikationsfähigkeit, Eigeninitiative und eine strukturierte Arbeitsweise.</li><li>Interesse mit den eigenen Aufgaben zu wachsen und eigenständige Ideenfindung.</li><li>Ausgeprägte Analytische Fähigkeiten und ein sicherer sowie strukturierter Umgang mit Daten (z.B. A/B Testing, Google Analytics)</li><li>Erfahrung im Umgang mit Email Programmen (Klaviyo, Mailchimp) sind vorteilhaft.</li></ul><h4><strong>Was wir bieten:</strong></h4><ul><li>Eine Abwechslungsreiche und verantwortungsvolle Position in einem jungen dynamischen Startup.</li><li>Viel eigenen Gestaltungsspielraum in der Umsetzung deiner Arbeit.</li><li>Flache Hierarchie und die Möglichkeit eigene Ideen und Konzepte mit einzubringen.</li><li>Flexible Arbeitszeiten und 100% Homeoffice.</li><li>Deine eigene Kleiderstange :)</li></ul>"
           }
         },
         "question_7d4Vne": {
           "type": "question",
           "settings": {
-            "question": "<strong>Initiativbewerbung (m\/w\/d)<\/strong>",
-            "answer": "<p>Auch wenn wir derzeit nicht deine Traumstelle anbieten nehmen wir gerne Intiativbewerbungen entgegen.<\/p><p>In deiner Bewerbung ist es wichtig, dass Du deinen gewünschten Tätigkeitsbereich genauestens beschreibst. Damit können wir schneller überprüfen ob wir in diesem Bereich Verstärkung benötigen würden. Deine Bewerbung sollte zusätzlich beinhalten warum Du eine Bereicherung für das Team und Kleidereisen wärst und welche Erfahrungen Du mitbringst.<\/p><p>Bitte hab Verständnis wenn wir bei einer Initiativbewerbung etwas länger zum Antworten benötigen. Wir freuen uns dennoch über jede Bewerbung und darauf dich besser kennenlernen zu dürfen.<\/p><p>Bitte teile uns zusätzlich dein gewünschtes Startdatum und deine Gehaltsvorstellungen für das benannte Tätigkeitsfeld mit.<\/p>"
+            "question": "<strong>Initiativbewerbung (m/w/d)</strong>",
+            "answer": "<p>Auch wenn wir derzeit nicht deine Traumstelle anbieten nehmen wir gerne Intiativbewerbungen entgegen.</p><p>In deiner Bewerbung ist es wichtig, dass Du deinen gewünschten Tätigkeitsbereich genauestens beschreibst. Damit können wir schneller überprüfen ob wir in diesem Bereich Verstärkung benötigen würden. Deine Bewerbung sollte zusätzlich beinhalten warum Du eine Bereicherung für das Team und Kleidereisen wärst und welche Erfahrungen Du mitbringst.</p><p>Bitte hab Verständnis wenn wir bei einer Initiativbewerbung etwas länger zum Antworten benötigen. Wir freuen uns dennoch über jede Bewerbung und darauf dich besser kennenlernen zu dürfen.</p><p>Bitte teile uns zusätzlich dein gewünschtes Startdatum und deine Gehaltsvorstellungen für das benannte Tätigkeitsfeld mit.</p>"
           }
         }
       },
@@ -168,11 +168,11 @@
       ],
       "settings": {
         "color_scheme": "",
-        "separate_section_with_border": true,
+        "separate_section_with_border": false,
         "show_categories": false,
         "subheading": "",
-        "title": "<strong>Unsere offenen Stellen:<\/strong>",
-        "content": "<p>Hier veröffentlichen wir regelmäßig offene Stellenangebote. Schaue gerne regelmäßig hier vorbei wenn Du Interesse daran hast bei uns im Team zu arbeiten.<\/p>"
+        "title": "<strong>Unsere offenen Stellen:</strong>",
+        "content": "<p>Hier veröffentlichen wir regelmäßig offene Stellenangebote. Schaue gerne regelmäßig hier vorbei wenn Du Interesse daran hast bei uns im Team zu arbeiten.</p>"
       }
     },
     "rich_text_ajnehM": {
@@ -188,7 +188,7 @@
         "richtext_fkt6rD": {
           "type": "richtext",
           "settings": {
-            "content": "<p>Sollte eine Stelle dabei sein, welche Dir gefällt, schicke uns gerne deine Bewerbungsunterlagen sowie deinen Lebenslauf an <strong>info@kleidereisen.de<\/strong>.<\/p><p>Wir freuen uns darauf dich kennenzulernen!<\/p>"
+            "content": "<p>Sollte eine Stelle dabei sein, welche Dir gefällt, schicke uns gerne deine Bewerbungsunterlagen sowie deinen Lebenslauf an <strong>info@kleidereisen.de</strong>.</p><p>Wir freuen uns darauf dich kennenzulernen!</p>"
           }
         }
       },
