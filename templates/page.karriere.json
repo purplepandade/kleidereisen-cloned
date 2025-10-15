@@ -147,6 +147,14 @@
     "faq_WrAbRq": {
       "type": "faq",
       "blocks": {
+        "question_EDAPbb": {
+          "type": "question",
+          "repeater": "{{ page.metafields.custom.karriere_metaobjekt.value }}",
+          "settings": {
+            "question": "<strong>{{ block.repeater.beschreibung.value }}</strong>",
+            "answer": "{{ block.repeater.job_beschreibung | metafield_tag }}"
+          }
+        },
         "question_xh8xdh": {
           "type": "question",
           "settings": {
@@ -163,6 +171,7 @@
         }
       },
       "block_order": [
+        "question_EDAPbb",
         "question_xh8xdh",
         "question_7d4Vne"
       ],
