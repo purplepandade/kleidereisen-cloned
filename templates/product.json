@@ -68,6 +68,7 @@
         },
         "feature_with_icon_9NVKqp": {
           "type": "feature_with_icon",
+          "disabled": true,
           "settings": {
             "text": "<strong>15% Rabatt</strong> - Code: <strong>HERBST15</strong>",
             "link": "",
