@@ -479,6 +479,18 @@
         "margin_top_bottom_mobile": 36
       }
     },
+    "floow_bb_paypal_text_DtBBLp": {
+      "type": "floow-bb-paypal-text",
+      "name": "Floow Paypal Text",
+      "settings": {
+        "image": "shopify://shop_images/Klarna_Payment_Badge.svg",
+        "url-text-color": "",
+        "text": "Bezahle nach 30 Tagen.",
+        "url_text": "Mehr erfahren",
+        "url": "shopify://pages/versandbedingungen",
+        "image_size": 30
+      }
+    },
     "floow_grid_LmFWNA": {
       "type": "floow-grid",
       "blocks": {
@@ -1589,6 +1601,7 @@
     "floow_1095_cross_selling_bundle_Qjhmc4",
     "related-products",
     "floow_1124_community_feedback_BcByBG",
+    "floow_bb_paypal_text_DtBBLp",
     "floow_grid_LmFWNA",
     "floow_comparison_table_bnJf7F",
     "apps_VyJNVj",

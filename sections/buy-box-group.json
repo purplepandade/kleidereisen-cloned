@@ -139,6 +139,17 @@
         "mobileNegativeMargin": 20
       }
     },
+    "floow_bb_paypal_text_kwWQAD": {
+      "type": "floow-bb-paypal-text",
+      "name": "Floow Paypal Text",
+      "settings": {
+        "url-text-color": "",
+        "text": "Bezahle nach 30 Tagen.",
+        "url_text": "Mehr erfahren",
+        "url": "",
+        "image_size": 30
+      }
+    },
     "floow_1056_icon_boxes_F67TKf": {
       "type": "floow-1056-icon-boxes",
       "blocks": {
@@ -251,6 +262,7 @@
     "floow_1026_payment_methods_LpMXwL",
     "floow_1149_single_upsell_ptYjGe",
     "floow_1037_upselling_bTgHUg",
+    "floow_bb_paypal_text_kwWQAD",
     "floow_1056_icon_boxes_F67TKf",
     "floow_1145_support_popup_cPWTUx",
     "floow_1146_buybox_garantie_A7fkTM",
