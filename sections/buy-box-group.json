@@ -143,7 +143,6 @@
       "type": "floow-bb-paypal-text",
       "name": "Floow Paypal Text",
       "settings": {
-        "image": "shopify://shop_images/Klarna_Payment_Badge.svg",
         "url-text-color": "",
         "text": "Bezahle nach 30 Tagen.",
         "url_text": "Mehr erfahren",
