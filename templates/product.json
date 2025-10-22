@@ -148,6 +148,13 @@
             "margin_bottom": -10
           }
         },
+        "floow_paypal_text_pF7NMj": {
+          "type": "floow-paypal-text",
+          "settings": {
+            "margin_top": 0,
+            "margin_bottom": 0
+          }
+        },
         "buy_buttons": {
           "type": "buy_buttons",
           "settings": {
@@ -222,6 +229,7 @@
         "quantity_selector",
         "floow_single_upsell_pNnK7f",
         "floow_delivery_time_kDR7nM",
+        "floow_paypal_text_pF7NMj",
         "buy_buttons",
         "floow_buybox_garantie_XQWrAK",
         "floow_payment_methods_8d3Lwk",
