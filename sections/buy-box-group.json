@@ -145,7 +145,7 @@
       "settings": {
         "image": "shopify://shop_images/Klarna_Payment_Badge.svg",
         "url-text-color": "",
-        "text": "Bezahle nach 30 Tagen.",
+        "text": "Bezahle nach 30 Tagen mit <b>Klarna</b>",
         "url_text": "",
         "url": "",
         "image_size": 21
