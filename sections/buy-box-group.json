@@ -82,7 +82,7 @@
       "name": "Floow Payment Methods",
       "settings": {
         "show_all": false,
-        "icons": "klarna.svg, paypal.svg, master.svg, visa.svg, american_express.svg"
+        "icons": "klarna.svg, paypal.svg, master.svg, visa.svg, american_express.svg, apple_pay.svg"
       }
     },
     "floow_1149_single_upsell_ptYjGe": {
