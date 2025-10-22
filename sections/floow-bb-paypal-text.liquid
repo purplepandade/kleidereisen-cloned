@@ -6,9 +6,13 @@
     class="image-{{ si }}"
     src="{{ ss.image | image_url: width: 200 }}"
     loading="lazy"
-  >
-  <p class="text-{{ si }}">{{ ss.text }}</p>&nbsp;
-  <a class="url-text-{{ si }}" id="open-floow-modal" {% comment %}href="{{ ss.url }}" target="_blank"{% endcomment %}>{{ ss.url_text }}</a>
+
+  >&nbsp;
+  <p class="text-{{ si }}">{{ ss.text }}</p>
+  &nbsp;
+  <a class="url-text-{{ si }}" id="open-floow-modal" {% comment %}href="{{ ss.url }}" target="_blank"{% endcomment %}>
+    {{- ss.url_text -}}
+  </a>
 </div>
 
 <style>
@@ -42,14 +46,14 @@
       block.innerHTML = section;
     }
 
-     /*the following code must be copied to whereever the modal will be opened*/
-  const openModal = document.querySelector('#open-floow-modal');
-  if (openModal) {
-    openModal.addEventListener('click', (e) => {
-      e.preventDefault();
-      openFloowModal();
-    });
-  }
+    /*the following code must be copied to whereever the modal will be opened*/
+    const openModal = document.querySelector('#open-floow-modal');
+    if (openModal) {
+      openModal.addEventListener('click', (e) => {
+        e.preventDefault();
+        openFloowModal();
+      });
+    }
   });
 </script>
 
