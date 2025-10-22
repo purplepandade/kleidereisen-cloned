@@ -166,15 +166,15 @@
             "margin_bottom": 0
           }
         },
-        "floow_support_popup_dKBPzm": {
-          "type": "floow-support-popup",
+        "floow_buybox_garantie_XQWrAK": {
+          "type": "floow-buybox-garantie",
           "settings": {
             "margin_top": 0,
             "margin_bottom": 0
           }
         },
-        "floow_buybox_garantie_XQWrAK": {
-          "type": "floow-buybox-garantie",
+        "floow_support_popup_dKBPzm": {
+          "type": "floow-support-popup",
           "settings": {
             "margin_top": 0,
             "margin_bottom": 0
@@ -217,8 +217,8 @@
         "floow_delivery_time_kDR7nM",
         "buy_buttons",
         "floow_payment_methods_8d3Lwk",
-        "floow_support_popup_dKBPzm",
         "floow_buybox_garantie_XQWrAK",
+        "floow_support_popup_dKBPzm",
         "complementary_products",
         "floow_upselling_yDXp7j"
       ],
