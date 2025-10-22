@@ -145,7 +145,7 @@
           "type": "floow-delivery-time",
           "settings": {
             "margin_top": 10,
-            "margin_bottom": -10
+            "margin_bottom": 0
           }
         },
         "floow_paypal_text_pF7NMj": {
