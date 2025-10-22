@@ -209,11 +209,11 @@
         "icon_width": 20,
         "heading": "<strong>100 Tage Rückgaberecht</strong>",
         "heading_type": "h2",
-        "heading_color": "#000000",
-        "heading_background_color": "#f9f9f9",
+        "heading_color": "#333333",
+        "heading_background_color": "#fedaa5",
         "body_text": "Deine Zufriedenheit ist das wichtigste für uns. Darum geben wir Dir 100 Tage Zeit um dich von der Qualität zu überzeugen.",
-        "body_text_color": "#000000",
-        "border_color": "#000000",
+        "body_text_color": "#515151",
+        "border_color": "#f6bc68",
         "border_width": 1
       }
     },
