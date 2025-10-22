@@ -139,6 +139,49 @@
         "mobileNegativeMargin": 20
       }
     },
+    "floow_1056_icon_boxes_F67TKf": {
+      "type": "floow-1056-icon-boxes",
+      "blocks": {
+        "box_mX9A7z": {
+          "type": "box",
+          "settings": {
+            "icon_static": "shopify://shop_images/Kratzfeste_Beschichtung.webp",
+            "icon_file_name": "check_circle_line",
+            "text_1": "Material hält Jahrzehnte",
+            "text_2": ""
+          }
+        },
+        "box_XUcqcp": {
+          "type": "box",
+          "settings": {
+            "icon_static": "shopify://shop_images/Uhr.webp",
+            "icon_file_name": "heart_line",
+            "text_1": "In 5 Min. aufgebaut, einfaches System",
+            "text_2": ""
+          }
+        }
+      },
+      "block_order": [
+        "box_mX9A7z",
+        "box_XUcqcp"
+      ],
+      "name": "Floow Icon Boxes",
+      "settings": {
+        "columns": 2,
+        "container_breakpoint": 370,
+        "icon_speed": 0.4,
+        "icon_hover": false,
+        "column_gap": 6,
+        "vertical_padding": 4,
+        "horizontal_padding": 8,
+        "font_size": 12,
+        "icon_size": 24,
+        "color_font": "",
+        "color_background": "#f7f7f7",
+        "color_border": "#e7e7e7",
+        "border_radius": 4
+      }
+    },
     "floow_1145_support_popup_cPWTUx": {
       "type": "floow-1145-support-popup",
       "name": "Floow Support Popup",
@@ -164,7 +207,7 @@
       "settings": {
         "icon": "shopify://shop_images/Kratzfeste_Beschichtung.png",
         "icon_width": 20,
-        "heading": "<strong>100 Tage risikofrei testen</strong>",
+        "heading": "<strong>100 Tage Rückgaberecht</strong>",
         "heading_type": "h2",
         "heading_color": "#000000",
         "heading_background_color": "#f9f9f9",
@@ -208,6 +251,7 @@
     "floow_1026_payment_methods_LpMXwL",
     "floow_1149_single_upsell_ptYjGe",
     "floow_1037_upselling_bTgHUg",
+    "floow_1056_icon_boxes_F67TKf",
     "floow_1145_support_popup_cPWTUx",
     "floow_1146_buybox_garantie_A7fkTM",
     "floow_bb_delivery_time_1093_7jphtU"

@@ -166,6 +166,13 @@
             "margin_bottom": 0
           }
         },
+        "floow_icon_boxes_Kj7kQb": {
+          "type": "floow-icon-boxes",
+          "settings": {
+            "margin_top": 0,
+            "margin_bottom": 0
+          }
+        },
         "floow_buybox_garantie_XQWrAK": {
           "type": "floow-buybox-garantie",
           "settings": {
@@ -217,6 +224,7 @@
         "floow_delivery_time_kDR7nM",
         "buy_buttons",
         "floow_payment_methods_8d3Lwk",
+        "floow_icon_boxes_Kj7kQb",
         "floow_buybox_garantie_XQWrAK",
         "floow_support_popup_dKBPzm",
         "complementary_products",
