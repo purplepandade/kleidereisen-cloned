@@ -261,11 +261,11 @@
       "settings": {
         "show_only_in_editor": true,
         "threshold": 10,
-        "status_color": "#E91D1D",
+        "status_color": "#e91d1d",
         "status_text": "Nur noch quantity von der ausgewählten Variante verfügbar.",
         "point_size": 8,
         "font_size": 14,
-        "margin_top": 20,
+        "margin_top": 0,
         "margin_bottom": 0
       }
     }
