@@ -241,7 +241,7 @@
         "oversold_color": "#ff0000",
         "oversold_text": "Lieferung am <strong>delivery_date</strong>, wenn Bestellung innerhalb remaining_time.",
         "allow_saturday_delivery": true,
-        "least_days": "1",
+        "least_days": "3",
         "least_days_metafield": "least_days_to_deliver",
         "most_days": "2",
         "most_days_metafield": "most_days_to_deliver",
