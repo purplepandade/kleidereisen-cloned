@@ -243,7 +243,7 @@
         "allow_saturday_delivery": true,
         "least_days": "2",
         "least_days_metafield": "least_days_to_deliver",
-        "most_days": "4",
+        "most_days": "3",
         "most_days_metafield": "most_days_to_deliver",
         "text": "Lieferung am <strong>delivery_date</strong>, wenn Bestellung innerhalb remaining_time.",
         "url": "shopify://pages/versandbedingungen",
