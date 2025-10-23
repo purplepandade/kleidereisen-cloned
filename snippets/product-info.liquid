@@ -129,6 +129,13 @@
                   {{ block.shopify_attributes }}
                 ></div>
 
+              {% when 'floow-inventory-status' %}
+                <div
+                  id="floow-inventory-status"
+                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
+                  {{ block.shopify_attributes }}
+                ></div>
+
           {% when 'floow-buybox-garantie' %}
                 <div
                   id="floow-buybox-garantie"
