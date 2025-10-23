@@ -349,6 +349,19 @@
             "background_box": "#a6cec6",
             "radius_box": 4
           }
+        },
+        "icon_text_RGiAWw": {
+          "type": "icon_text",
+          "disabled": true,
+          "settings": {
+            "icon": "shopify://shop_images/trustpilot.png",
+            "text": "4,6/5 sehr gut <strong>Trustpilot</strong>",
+            "background_container": "#f9f9f9",
+            "background_icon": "#ffffff",
+            "font_color": "",
+            "icon_height": 32,
+            "radius_container": 0
+          }
         }
       },
       "block_order": [
@@ -357,7 +370,8 @@
         "empty_cart_collections_WyTFdw",
         "recently_viewed_8D3g69",
         "payment_icons_zdykJQ",
-        "positive_message_tqh7hY"
+        "positive_message_tqh7hY",
+        "icon_text_RGiAWw"
       ],
       "name": "Floow Cart Drawer",
       "settings": {
