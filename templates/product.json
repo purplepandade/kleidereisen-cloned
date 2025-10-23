@@ -211,6 +211,28 @@
             "margin_top": 0,
             "margin_bottom": 0
           }
+        },
+        "image_QVDMmA": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Deutsches_Startup_1.png",
+            "alignment": "center",
+            "width_mode": "full_width",
+            "max_width": 300,
+            "mobile_max_width": 200
+          }
+        },
+        "text_yNfDCB": {
+          "type": "text",
+          "settings": {
+            "text": "<h4><strong>Deutsches Start-Up</strong></h4>"
+          }
+        },
+        "text_LCbnQD": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Als junges deutsches Startup streben wir danach, eine hochqualitative, stabile und flexible Alternative zu Kleiderschränken auf den Möbel Markt zu bringen. Alles in Deutschland konzipiert und designed.</p><p><strong>2025: Auszeichnung als \"Unternehmen der Zukunft\" vom Deutschen Innovationsinstitut.</strong></p>"
+          }
         }
       },
       "block_order": [
@@ -236,13 +258,16 @@
         "floow_icon_boxes_Kj7kQb",
         "floow_support_popup_dKBPzm",
         "complementary_products",
-        "floow_upselling_yDXp7j"
+        "floow_upselling_yDXp7j",
+        "image_QVDMmA",
+        "text_yNfDCB",
+        "text_LCbnQD"
       ],
       "custom_css": [],
       "settings": {
         "color_scheme": "",
         "container_size": "lg",
-        "product_info_size": 50,
+        "product_info_size": 40,
         "show_sticky_add_to_cart": true,
         "center_basic_info": false,
         "desktop_media_layout": "grid_2x",
