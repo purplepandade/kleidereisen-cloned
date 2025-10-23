@@ -13,7 +13,6 @@
     assign recently_viewed = section.blocks | where: 'type', 'recently_viewed'
     assign checkout_deals = section.blocks | where: 'type', 'checkout_deals'
     assign positive_message = section.blocks | where: 'type', 'positive_message'
-  
 
     for block in bar
       assign bs = block.settings
@@ -304,18 +303,6 @@
                 </div>
               {% endfor %}
 
-              <!-- Icon with Text -->
-              {% for block in icon_text %}
-                {% assign bs = block.settings %}
-
-                <div class="icon-text-{{ si }}" {{ block.shopify_attributes }}>
-                  <div class="icon-text-image-container-{{ si }}">
-                    <img src="{{ bs.icon | image_url: width: 200  }}" loading="lazy">
-                  </div>
-                  <div class="icon-text-text-{{ si }}">{{ bs.text }}</div>
-                </div>
-              {% endfor %}
-
               <!-- Cart Items -->
               <div class="cart-items-{{ si }}">
                 {% for item in cart.items %}
@@ -535,8 +522,8 @@
                     <div class="rp-slider-{{ si }}">
                       {% for product in recommended_products %}
                         {% if product.tags contains 'hidden' %}
-                    {% continue %}
-                  {% endif %}
+                          {% continue %}
+                        {% endif %}
                         <div class="rp-product-card-{{ si }}">
                           <!-- Loader -->
                           <div class="loading-{{ si }}">
@@ -877,16 +864,29 @@
             {% endfor %}
 
             <div class="cart-footer-{{ si }}">
-              
               <!-- Positive Message -->
-                {% for block in positive_message %}
-                  {% assign bs = block.settings %}
-                  <div class="positive-message-{{ si }}">
-                    <svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><title>check_circle_fill</title><g id="check_circle_fill" fill='none'><path d='M24 0v24H0V0zM12.593 23.258l-.011.002-.071.035-.02.004-.014-.004-.071-.035c-.01-.004-.019-.001-.024.005l-.004.01-.017.428.005.02.01.013.104.074.015.004.012-.004.104-.074.012-.016.004-.017-.017-.427c-.002-.01-.009-.017-.017-.018m.265-.113-.013.002-.185.093-.01.01-.003.011.018.43.005.012.008.007.201.093c.012.004.023 0 .029-.008l.004-.014-.034-.614c-.003-.012-.01-.02-.02-.022m-.715.002a.023.023 0 0 0-.027.006l-.006.014-.034.614c0 .012.007.02.017.024l.015-.002.201-.093.01-.008.004-.011.017-.43-.003-.012-.01-.01z'/><path fill='{{ bs.color_icon_text | default: '#27B97E' }}' d='M12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2m3.535 6.381-4.95 4.95-2.12-2.121a1 1 0 0 0-1.415 1.414l2.758 2.758a1.1 1.1 0 0 0 1.556 0l5.586-5.586a1 1 0 0 0-1.415-1.415'/></g></svg>
-                    <div class="positive-message-text-{{ si }}">{{ bs.text }}</div>
+              {% for block in positive_message %}
+                {% assign bs = block.settings %}
+                <div class="positive-message-{{ si }}">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                    <title>check_circle_fill</title><g id="check_circle_fill" fill='none'><path d='M24 0v24H0V0zM12.593 23.258l-.011.002-.071.035-.02.004-.014-.004-.071-.035c-.01-.004-.019-.001-.024.005l-.004.01-.017.428.005.02.01.013.104.074.015.004.012-.004.104-.074.012-.016.004-.017-.017-.427c-.002-.01-.009-.017-.017-.018m.265-.113-.013.002-.185.093-.01.01-.003.011.018.43.005.012.008.007.201.093c.012.004.023 0 .029-.008l.004-.014-.034-.614c-.003-.012-.01-.02-.02-.022m-.715.002a.023.023 0 0 0-.027.006l-.006.014-.034.614c0 .012.007.02.017.024l.015-.002.201-.093.01-.008.004-.011.017-.43-.003-.012-.01-.01z'/><path fill='{{ bs.color_icon_text | default: '#27B97E' }}' d='M12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2m3.535 6.381-4.95 4.95-2.12-2.121a1 1 0 0 0-1.415 1.414l2.758 2.758a1.1 1.1 0 0 0 1.556 0l5.586-5.586a1 1 0 0 0-1.415-1.415'/></g>
+                  </svg>
+                  <div class="positive-message-text-{{ si }}">{{ bs.text }}</div>
+                </div>
+              {% endfor %}
+
+              <!-- Icon with Text -->
+              {% for block in icon_text %}
+                {% assign bs = block.settings %}
+
+                <div class="icon-text-{{ si }}" {{ block.shopify_attributes }}>
+                  <div class="icon-text-image-container-{{ si }}">
+                    <img src="{{ bs.icon | image_url: width: 200  }}" loading="lazy">
                   </div>
-                {% endfor %}
-            
+                  <div class="icon-text-text-{{ si }}">{{ bs.text }}</div>
+                </div>
+              {% endfor %}
+
               <!-- Subtotal with reduced Price -->
               <div class="subtotal-text-and-value-{{ si }}">
                 <div class="total-price-{{ si }}">
@@ -1056,8 +1056,8 @@
       <div class="checkout-deals-products-{{ si }}">
         {% for product in bs.products %}
           {% if product.tags contains 'hidden' %}
-                    {% continue %}
-                  {% endif %}
+            {% continue %}
+          {% endif %}
           <div class="rp-product-card-{{ si }}">
             <!-- Loader -->
             <div class="loading-{{ si }}">
@@ -2518,7 +2518,7 @@ productCards.forEach((productCard) => {
       }
 
       .rp-compare-price-{{ si }} {
-        
+
       }
 
       .rp-circle-button-{{ si }} {
@@ -3472,99 +3472,99 @@ productCards.forEach((productCard) => {
       "limit": 1,
       "settings": [
         {
-      "type": "text",
-      "id": "heading",
-      "label": "Recommendations heading",
-      "default": "Für dich vorgeschlagen"
-    },
+          "type": "text",
+          "id": "heading",
+          "label": "Recommendations heading",
+          "default": "Für dich vorgeschlagen"
+        },
         {
-      "type": "text",
-      "id": "add_to_cart_text",
-      "label": "Add to cart text",
-      "default": "Hinzufügen"
-    },
+          "type": "text",
+          "id": "add_to_cart_text",
+          "label": "Add to cart text",
+          "default": "Hinzufügen"
+        },
         {
-      "type": "text",
-      "id": "add_to_cart_text_sold_out",
-      "label": "Add to cart text sold out",
-      "default": "Add to cart text sold out"
-    },
-    {
-      "type": "product_list",
-      "id": "rec_products",
-      "label": "Product Recommendations",
-      "limit": 8
-    },
-    {
-      "type": "checkbox",
-      "id": "use_recommended",
-      "label": "Use Recommended Products API",
-      "default": true
-    },
+          "type": "text",
+          "id": "add_to_cart_text_sold_out",
+          "label": "Add to cart text sold out",
+          "default": "Add to cart text sold out"
+        },
         {
-      "type": "header",
-      "content": "Styles"
-    },
+          "type": "product_list",
+          "id": "rec_products",
+          "label": "Product Recommendations",
+          "limit": 8
+        },
         {
-      "type": "color",
-      "id": "font_heading",
-      "label": "Slider heading"
-    },
-      {
-      "type": "color",
-      "id": "font_card_arrows",
-      "label": "Font slider cart and arrows"
-    },
-      {
-      "type": "color",
-      "id": "background_slider",
-      "label": "Background slider"
-    },
-    {
-      "type": "color",
-      "id": "background_card_arrows",
-      "label": "Background card and arrows",
-      "default": "#f9f9f9"
-    },
-    {
-      "type": "color",
-      "id": "background_button",
-      "label": "Background button"
-    },
-      {
-      "type": "color",
-      "id": "shadow_product_card",
-      "label": "Shadow product card"
-    },
-    {
-      "type": "range",
-      "id": "alpha_product_card",
-      "min": 0,
-      "max": 1,
-      "step": 0.1,
-      "label": "Product card shadow opacity",
-      "default": 1
-    },
-      {
-      "type": "range",
-      "id": "radius_product_card",
-      "min": 0,
-      "max": 20,
-      "step": 2,
-      "unit": "px",
-      "label": "Border radius product card",
-      "default": 0
-    },
-    {
-      "type": "range",
-      "id": "radius_product_image",
-      "min": 0,
-      "max": 20,
-      "step": 2,
-      "unit": "px",
-      "label": "Border radius product image",
-      "default": 0
-    }
+          "type": "checkbox",
+          "id": "use_recommended",
+          "label": "Use Recommended Products API",
+          "default": true
+        },
+        {
+          "type": "header",
+          "content": "Styles"
+        },
+        {
+          "type": "color",
+          "id": "font_heading",
+          "label": "Slider heading"
+        },
+        {
+          "type": "color",
+          "id": "font_card_arrows",
+          "label": "Font slider cart and arrows"
+        },
+        {
+          "type": "color",
+          "id": "background_slider",
+          "label": "Background slider"
+        },
+        {
+          "type": "color",
+          "id": "background_card_arrows",
+          "label": "Background card and arrows",
+          "default": "#f9f9f9"
+        },
+        {
+          "type": "color",
+          "id": "background_button",
+          "label": "Background button"
+        },
+        {
+          "type": "color",
+          "id": "shadow_product_card",
+          "label": "Shadow product card"
+        },
+        {
+          "type": "range",
+          "id": "alpha_product_card",
+          "min": 0,
+          "max": 1,
+          "step": 0.1,
+          "label": "Product card shadow opacity",
+          "default": 1
+        },
+        {
+          "type": "range",
+          "id": "radius_product_card",
+          "min": 0,
+          "max": 20,
+          "step": 2,
+          "unit": "px",
+          "label": "Border radius product card",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "radius_product_image",
+          "min": 0,
+          "max": 20,
+          "step": 2,
+          "unit": "px",
+          "label": "Border radius product image",
+          "default": 0
+        }
       ]
     },
     {
@@ -3573,48 +3573,48 @@ productCards.forEach((productCard) => {
       "limit": 1,
       "settings": [
         {
-      "type": "product",
-      "id": "product",
-      "label": "Express shipping product"
-    },
+          "type": "product",
+          "id": "product",
+          "label": "Express shipping product"
+        },
         {
-  "type": "inline_richtext",
-  "id": "title",
-  "default": "<b>Express Versand</b>",
-  "label": "Title",
-  "visible_if": "{{ block.settings.product != blank }}"
-},
+          "type": "inline_richtext",
+          "id": "title",
+          "default": "<b>Express Versand</b>",
+          "label": "Title",
+          "visible_if": "{{ block.settings.product != blank }}"
+        },
         {
-  "type": "inline_richtext",
-  "id": "info",
-  "default": "Deine Bestellung wird als erstes verpackt",
-  "label": "info",
-  "visible_if": "{{ block.settings.product != blank }}"
-},
+          "type": "inline_richtext",
+          "id": "info",
+          "default": "Deine Bestellung wird als erstes verpackt",
+          "label": "info",
+          "visible_if": "{{ block.settings.product != blank }}"
+        },
         {
           "type": "header",
           "content": "Styling",
           "visible_if": "{{ block.settings.product != blank }}"
         },
         {
-        "type": "color",
-        "id": "background",
-        "label": "Background",
-        "default": "#ffffff",
-        "visible_if": "{{ block.settings.product != blank }}"
-      },
-        {
-        "type": "color",
-        "id": "font_color",
-        "label": "Font color",
-        "visible_if": "{{ block.settings.product != blank }}"
+          "type": "color",
+          "id": "background",
+          "label": "Background",
+          "default": "#ffffff",
+          "visible_if": "{{ block.settings.product != blank }}"
         },
         {
-        "type": "color",
-        "id": "border",
-        "label": "Border",
-        "default": "#eeeeee",
-        "visible_if": "{{ block.settings.product != blank }}"
+          "type": "color",
+          "id": "font_color",
+          "label": "Font color",
+          "visible_if": "{{ block.settings.product != blank }}"
+        },
+        {
+          "type": "color",
+          "id": "border",
+          "label": "Border",
+          "default": "#eeeeee",
+          "visible_if": "{{ block.settings.product != blank }}"
         }
       ]
     },
@@ -3624,273 +3624,273 @@ productCards.forEach((productCard) => {
       "limit": 1,
       "settings": [
         {
-  "type": "select",
-  "id": "mode",
-  "label": "Shipping and presents based on...",
-  "options": [
-    {
-      "value": "cart_value",
-      "label": "Cart value"
-    },
-    {
-      "value": "item_count",
-      "label": "Item count"
-    }
-  ],
-  "default": "cart_value"
-    },
-      {
-  "type": "checkbox",
-  "id": "gifts_at_checkout",
-  "label": "Add gifts to cart at checkout",
-  "default": false,
-  "info": "If this is enabled, it will always add the first available variant of the gift product"
-},
+          "type": "select",
+          "id": "mode",
+          "label": "Shipping and presents based on...",
+          "options": [
+            {
+              "value": "cart_value",
+              "label": "Cart value"
+            },
+            {
+              "value": "item_count",
+              "label": "Item count"
+            }
+          ],
+          "default": "cart_value"
+        },
         {
-  "type": "checkbox",
-  "id": "auto_add_gifts",
-  "label": "Automatically add gifts",
-  "default": true,
-  "visible_if": "{{ block.settings.gifts_at_checkout == false }}"
-},
-    {
-      "type": "header",
-      "content": "Shipping"
-    },
+          "type": "checkbox",
+          "id": "gifts_at_checkout",
+          "label": "Add gifts to cart at checkout",
+          "default": false,
+          "info": "If this is enabled, it will always add the first available variant of the gift product"
+        },
         {
-      "type": "number",
-      "id": "shipping_fee",
-      "label": "Shipping fee in cents",
-      "placeholder": "399",
-    },
+          "type": "checkbox",
+          "id": "auto_add_gifts",
+          "label": "Automatically add gifts",
+          "default": true,
+          "visible_if": "{{ block.settings.gifts_at_checkout == false }}"
+        },
         {
-      "type": "number",
-      "id": "free_shipping_value",
-      "label": "Free shipping at ... in cents",
-      "placeholder": "5000",
-      "visible_if": "{{ block.settings.free_shipping_value != blank }}"
-    },
+          "type": "header",
+          "content": "Shipping"
+        },
         {
-      "type": "text",
-      "id": "shipping_text",
-      "label": "Shipping text footer",
-      "default": "Versandkosten in country",
-      "info": "Type 'country' to display the country you are located",
-      "visible_if": "{{ block.settings.shipping_fee != blank }}"
-    },
-    {
-      "type": "text",
-      "id": "shipping_free_text",
-      "label": "Shipping is free footer",
-      "default": "Kostenlos",
-      "visible_if": "{{ block.settings.shipping_fee != blank }}"
-    },
+          "type": "number",
+          "id": "shipping_fee",
+          "label": "Shipping fee in cents",
+          "placeholder": "399"
+        },
         {
-    "type": "image_picker",
-    "id": "freeshipping_icon",
-    "label": "Icon",
-    "visible_if": "{{ block.settings.free_shipping_value != blank }}"
-    },
-    {
-      "type": "text",
-      "id": "free_shipping_not_reached",
-      "label": "Free shipping not reached yet",
-      "default": "Nur noch value bis zum kostenlosen Versand!",
-      "info": "Type 'value' to display the remaining value to reach free shipping.",
-      "visible_if": "{{ block.settings.free_shipping_value != blank }}"
-    },
-    {
-      "type": "text",
-      "id": "free_shipping_reached",
-      "label": "Free shipping reached",
-      "default": "Deine Bestellung ist Versandkostenfrei",
-      "info": "Does not show if there are presents in the cart",
-      "visible_if": "{{ block.settings.free_shipping_value != blank }}"
-    },
-    {
-      "type": "header",
-      "content": "First Present"
-    },
-    {
-      "type": "product",
-      "id": "first_present",
-      "label": "First present"
-    },
-    {
-      "type": "image_picker",
-      "id": "first_present_icon",
-      "label": "First present icon",
-      "info": "Leave blank to use the product image",
-      "visible_if": "{{ block.settings.first_present != blank }}"
-    },
-    {
-      "type": "number",
-      "id": "first_present_value",
-      "label": "First present value in cents or as item count",
-      "placeholder": "8000",
-      "info": "Leave blank to ignore the first present",
-      "visible_if": "{{ block.settings.first_present != blank }}"
-    },
-    {
-      "type": "inline_richtext",
-      "id": "first_present_not_reached",
-      "label": "Present 1 not reached text",
-      "default": "Nur noch value bis zu deinem ersten Geschenk",
-      "info": "Type 'value' to display the remaining value to reach the present",
-      "visible_if": "{{ block.settings.first_present != blank }}"
-    },
-     {
-      "type": "text",
-      "id": "first_gift_text",
-      "label": "First gift text",
-      "default": "Geschenk 1:",
-      "visible_if": "{{ block.settings.first_present != blank }}"
-     },
+          "type": "number",
+          "id": "free_shipping_value",
+          "label": "Free shipping at ... in cents",
+          "placeholder": "5000",
+          "visible_if": "{{ block.settings.free_shipping_value != blank }}"
+        },
         {
-      "type": "number",
-      "id": "first_gift_compare_at_price",
-      "label": "First gift compare price in cents",
-      "visible_if": "{{ block.settings.first_present != blank }}"
-     },
-    {
-      "type": "header",
-      "content": "Second Present"
-    },
-    {
-      "type": "product",
-      "id": "second_present",
-      "label": "Second present"
-    },
-    {
-      "type": "image_picker",
-      "id": "second_present_icon",
-      "label": "Second present icon",
-      "info": "Leave blank to use the product image",
-      "visible_if": "{{ block.settings.second_present != blank }}"
-    },
-    {
-      "type": "number",
-      "id": "second_present_value",
-      "label": "Second present value in cents or as item count",
-      "info": "Leave blank to ignore the second present",
-      "placeholder": "10000",
-      "visible_if": "{{ block.settings.second_present != blank }}"
-    },
+          "type": "text",
+          "id": "shipping_text",
+          "label": "Shipping text footer",
+          "default": "Versandkosten in country",
+          "info": "Type 'country' to display the country you are located",
+          "visible_if": "{{ block.settings.shipping_fee != blank }}"
+        },
         {
-      "type": "inline_richtext",
-      "id": "second_present_not_reached",
-      "label": "Second present not reached text",
-      "default": "Nur noch value bis zu deinem zweiten Geschenk",
-      "info": "Type 'value' to display the remaining value to reach the present",
-      "visible_if": "{{ block.settings.second_present != blank }}"
-    },
-    {
-      "type": "inline_richtext",
-      "id": "everything_reached",
-      "label": "Everything reached text",
-      "default": "Dein Warenkorb ist für alle Geschenke qualifiziert!"
-    },
-    {
-      "type": "text",
-      "id": "second_gift_text",
-      "label": "Second gift text",
-      "default": "Geschenk 2:",
-      "visible_if": "{{ block.settings.second_present != blank }}"
-     },
+          "type": "text",
+          "id": "shipping_free_text",
+          "label": "Shipping is free footer",
+          "default": "Kostenlos",
+          "visible_if": "{{ block.settings.shipping_fee != blank }}"
+        },
         {
-      "type": "number",
-      "id": "second_gift_compare_at_price",
-      "label": "Second gift compare price in cents",
-      "visible_if": "{{ block.settings.second_present != blank }}"
-     },
-    {
-      "type": "header",
-      "content": "Texts"
-    },
-    {
-      "type": "text",
-      "id": "remaining_text_suffix",
-      "label": "Text for product",
-      "default": "Artikel",
-      "visible_if": "{{ block.settings.first_present != blank or block.settings.second_present != blank }}"
-      },
+          "type": "image_picker",
+          "id": "freeshipping_icon",
+          "label": "Icon",
+          "visible_if": "{{ block.settings.free_shipping_value != blank }}"
+        },
         {
-      "type": "text",
-      "id": "gift_badge_text",
-      "label": "Gift badge text",
-      "default": "Geschenk",
-      "visible_if": "{{ block.settings.first_present != blank or block.settings.second_present != blank }}"
-      },
-      {
-      "type": "text",
-      "id": "select_variant_text",
-      "label": "Select variant text",
-      "default": "Auswählen"
-      },
-      {
-      "type": "text",
-      "id": "gifts_removed_text",
-      "label": "Gifts removed Text",
-      "default": "Dein Warenkorb ist leider nicht mehr für eines deiner Geschenke qualifiziert.",
-      "visible_if": "{{ block.settings.first_present != blank or block.settings.second_present != blank }}"
-      },
-      {
-      "type": "text",
-      "id": "add_to_cart_text",
-      "label": "Add to cart text",
-      "default": "Hinzufügen",
-      "visible_if": "{{ block.settings.first_present != blank or block.settings.second_present != blank }}"
-      },
+          "type": "text",
+          "id": "free_shipping_not_reached",
+          "label": "Free shipping not reached yet",
+          "default": "Nur noch value bis zum kostenlosen Versand!",
+          "info": "Type 'value' to display the remaining value to reach free shipping.",
+          "visible_if": "{{ block.settings.free_shipping_value != blank }}"
+        },
         {
-      "type": "text",
-      "id": "close_text",
-      "label": "Close Text",
-      "default": "Schließen",
-      "visible_if": "{{ block.settings.first_present != blank or block.settings.second_present != blank }}"
-      },
-    {
-      "type": "header",
-      "content": "Styling"
-    },
-    {
-      "type": "color",
-      "id": "background_container",
-      "label": "Background container",
-      "default": "#f9f9f9"
-    },
-    {
-      "type": "color",
-      "id": "background_progress_bar",
-      "label": "Background progress bar",
-      "default": "#dddddd"
-    },
-    {
-      "type": "color",
-      "id": "border_bubbles",
-      "label": "Border bubbles",
-      "default": "#000000"
-    },
-    {
-      "type": "color",
-      "id": "rewards_reached_color",
-      "label": "Rewards reached color",
-      "default": "#27b97e"
-    },
-      {
-      "type": "color",
-      "id": "font_text",
-      "label": "Text color"
-      },
-      {
-      "type": "range",
-      "id": "radius_container",
-      "min": 0,
-      "max": 20,
-      "step": 2,
-      "unit": "px",
-      "label": "Radius container",
-      "default": 0
-    },
+          "type": "text",
+          "id": "free_shipping_reached",
+          "label": "Free shipping reached",
+          "default": "Deine Bestellung ist Versandkostenfrei",
+          "info": "Does not show if there are presents in the cart",
+          "visible_if": "{{ block.settings.free_shipping_value != blank }}"
+        },
+        {
+          "type": "header",
+          "content": "First Present"
+        },
+        {
+          "type": "product",
+          "id": "first_present",
+          "label": "First present"
+        },
+        {
+          "type": "image_picker",
+          "id": "first_present_icon",
+          "label": "First present icon",
+          "info": "Leave blank to use the product image",
+          "visible_if": "{{ block.settings.first_present != blank }}"
+        },
+        {
+          "type": "number",
+          "id": "first_present_value",
+          "label": "First present value in cents or as item count",
+          "placeholder": "8000",
+          "info": "Leave blank to ignore the first present",
+          "visible_if": "{{ block.settings.first_present != blank }}"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "first_present_not_reached",
+          "label": "Present 1 not reached text",
+          "default": "Nur noch value bis zu deinem ersten Geschenk",
+          "info": "Type 'value' to display the remaining value to reach the present",
+          "visible_if": "{{ block.settings.first_present != blank }}"
+        },
+        {
+          "type": "text",
+          "id": "first_gift_text",
+          "label": "First gift text",
+          "default": "Geschenk 1:",
+          "visible_if": "{{ block.settings.first_present != blank }}"
+        },
+        {
+          "type": "number",
+          "id": "first_gift_compare_at_price",
+          "label": "First gift compare price in cents",
+          "visible_if": "{{ block.settings.first_present != blank }}"
+        },
+        {
+          "type": "header",
+          "content": "Second Present"
+        },
+        {
+          "type": "product",
+          "id": "second_present",
+          "label": "Second present"
+        },
+        {
+          "type": "image_picker",
+          "id": "second_present_icon",
+          "label": "Second present icon",
+          "info": "Leave blank to use the product image",
+          "visible_if": "{{ block.settings.second_present != blank }}"
+        },
+        {
+          "type": "number",
+          "id": "second_present_value",
+          "label": "Second present value in cents or as item count",
+          "info": "Leave blank to ignore the second present",
+          "placeholder": "10000",
+          "visible_if": "{{ block.settings.second_present != blank }}"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "second_present_not_reached",
+          "label": "Second present not reached text",
+          "default": "Nur noch value bis zu deinem zweiten Geschenk",
+          "info": "Type 'value' to display the remaining value to reach the present",
+          "visible_if": "{{ block.settings.second_present != blank }}"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "everything_reached",
+          "label": "Everything reached text",
+          "default": "Dein Warenkorb ist für alle Geschenke qualifiziert!"
+        },
+        {
+          "type": "text",
+          "id": "second_gift_text",
+          "label": "Second gift text",
+          "default": "Geschenk 2:",
+          "visible_if": "{{ block.settings.second_present != blank }}"
+        },
+        {
+          "type": "number",
+          "id": "second_gift_compare_at_price",
+          "label": "Second gift compare price in cents",
+          "visible_if": "{{ block.settings.second_present != blank }}"
+        },
+        {
+          "type": "header",
+          "content": "Texts"
+        },
+        {
+          "type": "text",
+          "id": "remaining_text_suffix",
+          "label": "Text for product",
+          "default": "Artikel",
+          "visible_if": "{{ block.settings.first_present != blank or block.settings.second_present != blank }}"
+        },
+        {
+          "type": "text",
+          "id": "gift_badge_text",
+          "label": "Gift badge text",
+          "default": "Geschenk",
+          "visible_if": "{{ block.settings.first_present != blank or block.settings.second_present != blank }}"
+        },
+        {
+          "type": "text",
+          "id": "select_variant_text",
+          "label": "Select variant text",
+          "default": "Auswählen"
+        },
+        {
+          "type": "text",
+          "id": "gifts_removed_text",
+          "label": "Gifts removed Text",
+          "default": "Dein Warenkorb ist leider nicht mehr für eines deiner Geschenke qualifiziert.",
+          "visible_if": "{{ block.settings.first_present != blank or block.settings.second_present != blank }}"
+        },
+        {
+          "type": "text",
+          "id": "add_to_cart_text",
+          "label": "Add to cart text",
+          "default": "Hinzufügen",
+          "visible_if": "{{ block.settings.first_present != blank or block.settings.second_present != blank }}"
+        },
+        {
+          "type": "text",
+          "id": "close_text",
+          "label": "Close Text",
+          "default": "Schließen",
+          "visible_if": "{{ block.settings.first_present != blank or block.settings.second_present != blank }}"
+        },
+        {
+          "type": "header",
+          "content": "Styling"
+        },
+        {
+          "type": "color",
+          "id": "background_container",
+          "label": "Background container",
+          "default": "#f9f9f9"
+        },
+        {
+          "type": "color",
+          "id": "background_progress_bar",
+          "label": "Background progress bar",
+          "default": "#dddddd"
+        },
+        {
+          "type": "color",
+          "id": "border_bubbles",
+          "label": "Border bubbles",
+          "default": "#000000"
+        },
+        {
+          "type": "color",
+          "id": "rewards_reached_color",
+          "label": "Rewards reached color",
+          "default": "#27b97e"
+        },
+        {
+          "type": "color",
+          "id": "font_text",
+          "label": "Text color"
+        },
+        {
+          "type": "range",
+          "id": "radius_container",
+          "min": 0,
+          "max": 20,
+          "step": 2,
+          "unit": "px",
+          "label": "Radius container",
+          "default": 0
+        }
       ]
     },
     {
@@ -3899,48 +3899,48 @@ productCards.forEach((productCard) => {
       "limit": 1,
       "settings": [
         {
-      "type": "text",
-      "id": "button_text",
-      "label": "Button Text",
-      "default": "Notiz hinzufügen"
-      },
-    {
-      "type": "text",
-      "id": "heading",
-      "label": "Heading",
-      "default": "Möchtest du uns noch etwas mitteilen?"
-    },
-    {
-      "type": "text",
-      "id": "confirm_text",
-      "label": "Confirm text",
-      "default": "Speichern"
-    },
+          "type": "text",
+          "id": "button_text",
+          "label": "Button Text",
+          "default": "Notiz hinzufügen"
+        },
         {
-      "type": "color",
-      "id": "background",
-      "label": "Background"
-    },
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Möchtest du uns noch etwas mitteilen?"
+        },
         {
-      "type": "color",
-      "id": "order_note_button",
-      "label": "Button color"
-    },
-    {
-      "type": "color",
-      "id": "font_color",
-      "label": "Font color"
-    },
-    {
-      "type": "range",
-      "id": "radius_container",
-      "min": 0,
-      "max": 20,
-      "step": 1,
-      "unit": "px",
-      "label": "Container radius",
-      "default": 0
-    }
+          "type": "text",
+          "id": "confirm_text",
+          "label": "Confirm text",
+          "default": "Speichern"
+        },
+        {
+          "type": "color",
+          "id": "background",
+          "label": "Background"
+        },
+        {
+          "type": "color",
+          "id": "order_note_button",
+          "label": "Button color"
+        },
+        {
+          "type": "color",
+          "id": "font_color",
+          "label": "Font color"
+        },
+        {
+          "type": "range",
+          "id": "radius_container",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "label": "Container radius",
+          "default": 0
+        }
       ]
     },
     {
@@ -3974,7 +3974,7 @@ productCards.forEach((productCard) => {
           "id": "background_icon",
           "label": "Background icon",
           "default": "#ffffff",
-        "visible_if": "{{ block.settings.icon != blank }}"
+          "visible_if": "{{ block.settings.icon != blank }}"
         },
         {
           "type": "color",
@@ -3990,7 +3990,7 @@ productCards.forEach((productCard) => {
           "unit": "px",
           "label": "Icon height",
           "default": 32,
-        "visible_if": "{{ block.settings.icon != blank }}"
+          "visible_if": "{{ block.settings.icon != blank }}"
         },
         {
           "type": "range",
@@ -4024,7 +4024,7 @@ productCards.forEach((productCard) => {
           "id": "heading",
           "label": "Heading",
           "default": "Noch nicht sicher? Schau mal hier:",
-        "visible_if": "{{ block.settings.collections != blank or block.settings.navigation != blank }}"
+          "visible_if": "{{ block.settings.collections != blank or block.settings.navigation != blank }}"
         },
         {
           "type": "header",
@@ -4035,31 +4035,31 @@ productCards.forEach((productCard) => {
           "id": "background_collections",
           "label": "Background collections",
           "default": "#f9f9f9",
-        "visible_if": "{{ block.settings.collections != blank or block.settings.navigation != blank }}"
+          "visible_if": "{{ block.settings.collections != blank or block.settings.navigation != blank }}"
         },
         {
           "type": "color",
           "id": "font_heading",
           "label": "Font heading",
-        "visible_if": "{{ block.settings.heading != blank }}"
+          "visible_if": "{{ block.settings.heading != blank }}"
         },
         {
           "type": "color",
           "id": "font_collections",
           "label": "Font collections",
-        "visible_if": "{{ block.settings.collections != blank or block.settings.navigation != blank }}"
+          "visible_if": "{{ block.settings.collections != blank or block.settings.navigation != blank }}"
         },
         {
-      "type": "range",
-      "id": "radius_collections",
-      "min": 0,
-      "max": 20,
-      "step": 2,
-      "unit": "px",
-      "label": "Radius collections",
-      "default": 8,
-        "visible_if": "{{ block.settings.collections != blank }}"
-    }
+          "type": "range",
+          "id": "radius_collections",
+          "min": 0,
+          "max": 20,
+          "step": 2,
+          "unit": "px",
+          "label": "Radius collections",
+          "default": 8,
+          "visible_if": "{{ block.settings.collections != blank }}"
+        }
       ]
     },
     {
@@ -4074,11 +4074,11 @@ productCards.forEach((productCard) => {
           "default": "Angesehen"
         },
         {
-      "type": "text",
-      "id": "close_text",
-      "label": "Close text",
-      "default": "Schließen"
-    },
+          "type": "text",
+          "id": "close_text",
+          "label": "Close text",
+          "default": "Schließen"
+        },
         {
           "type": "header",
           "content": "Styling"
@@ -4100,15 +4100,15 @@ productCards.forEach((productCard) => {
           "label": "Font collections"
         },
         {
-      "type": "range",
-      "id": "radius_collections",
-      "min": 0,
-      "max": 20,
-      "step": 2,
-      "unit": "px",
-      "label": "Radius collections",
-      "default": 8
-    }
+          "type": "range",
+          "id": "radius_collections",
+          "min": 0,
+          "max": 20,
+          "step": 2,
+          "unit": "px",
+          "label": "Radius collections",
+          "default": 8
+        }
       ]
     },
     {
@@ -4117,17 +4117,17 @@ productCards.forEach((productCard) => {
       "limit": 1,
       "settings": [
         {
-  "type": "inline_richtext",
-  "id": "heading",
-  "default": "Checkout Deals",
-  "label": "heading"
-},
+          "type": "inline_richtext",
+          "id": "heading",
+          "default": "Checkout Deals",
+          "label": "heading"
+        },
         {
-  "type": "inline_richtext",
-  "id": "info",
-  "default": "Sichere dir einen <b>Rabatt von 9%<b/> ab einem <b>Warenkorbwert von 120€</b> auf folgende Produkte:",
-  "label": "heading"
-},
+          "type": "inline_richtext",
+          "id": "info",
+          "default": "Sichere dir einen <b>Rabatt von 9%<b/> ab einem <b>Warenkorbwert von 120€</b> auf folgende Produkte:",
+          "label": "heading"
+        },
         {
           "type": "product_list",
           "id": "products",
@@ -4160,33 +4160,33 @@ productCards.forEach((productCard) => {
       "limit": 1,
       "settings": [
         {
-  "type": "inline_richtext",
-  "id": "text",
-  "default": "Gute Wahl",
-  "label": "Text"
-},
+          "type": "inline_richtext",
+          "id": "text",
+          "default": "Gute Wahl",
+          "label": "Text"
+        },
         {
-  "type": "color",
-  "id": "color_icon_text",
-  "label": "Color icon and text",
-  "default": "#27B97E"
-},
-       {
-  "type": "color",
-  "id": "background_box",
-  "label": "Background box",
-  "default": "#27B97E"
-},
+          "type": "color",
+          "id": "color_icon_text",
+          "label": "Color icon and text",
+          "default": "#27B97E"
+        },
         {
-      "type": "range",
-      "id": "radius_box",
-      "min": 0,
-      "max": 20,
-      "step": 2,
-      "unit": "px",
-      "label": "Border radius box",
-      "default": 0
-    }
+          "type": "color",
+          "id": "background_box",
+          "label": "Background box",
+          "default": "#27B97E"
+        },
+        {
+          "type": "range",
+          "id": "radius_box",
+          "min": 0,
+          "max": 20,
+          "step": 2,
+          "unit": "px",
+          "label": "Border radius box",
+          "default": 0
+        }
       ]
     }
   ]
