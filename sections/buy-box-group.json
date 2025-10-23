@@ -254,6 +254,20 @@
         "url_color": "#587aa7",
         "font_size": 14
       }
+    },
+    "floow_inventory_status_xgJizL": {
+      "type": "floow-inventory-status",
+      "name": "Floow Inventory Status",
+      "settings": {
+        "show_only_in_editor": true,
+        "threshold": 10,
+        "status_color": "#E91D1D",
+        "status_text": "Nur noch quantity von der ausgewählten Variante verfügbar.",
+        "point_size": 8,
+        "font_size": 14,
+        "margin_top": 20,
+        "margin_bottom": 0
+      }
     }
   },
   "order": [
@@ -267,6 +281,7 @@
     "floow_1056_icon_boxes_F67TKf",
     "floow_1145_support_popup_cPWTUx",
     "floow_1146_buybox_garantie_A7fkTM",
-    "floow_bb_delivery_time_1093_7jphtU"
+    "floow_bb_delivery_time_1093_7jphtU",
+    "floow_inventory_status_xgJizL"
   ]
 }
