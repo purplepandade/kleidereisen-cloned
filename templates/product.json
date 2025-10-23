@@ -158,7 +158,7 @@
         "floow_paypal_text_pF7NMj": {
           "type": "floow-paypal-text",
           "settings": {
-            "margin_top": 10,
+            "margin_top": 20,
             "margin_bottom": -20
           }
         },
