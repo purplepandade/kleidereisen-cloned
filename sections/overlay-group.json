@@ -338,7 +338,7 @@
           "type": "payment_icons",
           "settings": {
             "show_all_icons": false,
-            "payment_icons": "klarna.svg, paypal.svg, master.svg, visa.svg, american_express.svg, apple_pay.svg"
+            "payment_icons": "amazon.svg, paypal.svg, giropay.svg, klarna-pay-later.svg, sofort.svg, maestro.svg, master.svg, apple_pay.svg, google_pay.svg"
           }
         },
         "positive_message_tqh7hY": {
