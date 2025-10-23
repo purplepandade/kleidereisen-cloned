@@ -259,10 +259,10 @@
       "type": "floow-inventory-status",
       "name": "Floow Inventory Status",
       "settings": {
-        "show_only_in_editor": true,
+        "show_only_in_editor": false,
         "threshold": 100,
         "status_color": "#e91d1d",
-        "status_text": "Nur noch quantity von der ausgewählten Variante verfügbar.",
+        "status_text": "Nur noch wenige von der ausgewählten Variante verfügbar.",
         "point_size": 8,
         "font_size": 14,
         "margin_top": 0,

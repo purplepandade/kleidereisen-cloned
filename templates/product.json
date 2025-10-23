@@ -133,6 +133,13 @@
           "type": "quantity_selector",
           "settings": {}
         },
+        "floow_inventory_status_JCPUL7": {
+          "type": "floow-inventory-status",
+          "settings": {
+            "margin_top": 0,
+            "margin_bottom": 0
+          }
+        },
         "floow_single_upsell_pNnK7f": {
           "type": "floow-single-upsell",
           "disabled": true,
@@ -145,20 +152,13 @@
           "type": "floow-delivery-time",
           "settings": {
             "margin_top": 10,
-            "margin_bottom": -10
-          }
-        },
-        "floow_inventory_status_JCPUL7": {
-          "type": "floow-inventory-status",
-          "settings": {
-            "margin_top": 0,
             "margin_bottom": 0
           }
         },
         "floow_paypal_text_pF7NMj": {
           "type": "floow-paypal-text",
           "settings": {
-            "margin_top": 20,
+            "margin_top": 10,
             "margin_bottom": -20
           }
         },
@@ -256,9 +256,9 @@
         "description",
         "variant_picker",
         "quantity_selector",
+        "floow_inventory_status_JCPUL7",
         "floow_single_upsell_pNnK7f",
         "floow_delivery_time_kDR7nM",
-        "floow_inventory_status_JCPUL7",
         "floow_paypal_text_pF7NMj",
         "buy_buttons",
         "floow_buybox_garantie_XQWrAK",
