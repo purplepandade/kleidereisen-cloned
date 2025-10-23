@@ -352,15 +352,14 @@
         },
         "icon_text_RGiAWw": {
           "type": "icon_text",
-          "disabled": true,
           "settings": {
             "icon": "shopify://shop_images/trustpilot.png",
-            "text": "4,6/5 sehr gut <strong>Trustpilot</strong>",
-            "background_container": "#f9f9f9",
+            "text": "4,6/5 sehr gut auf <strong>Trustpilot</strong>",
+            "background_container": "#f8f8f8",
             "background_icon": "#ffffff",
             "font_color": "",
             "icon_height": 32,
-            "radius_container": 0
+            "radius_container": 8
           }
         }
       },
