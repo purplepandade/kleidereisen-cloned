@@ -44,7 +44,7 @@
     function init() {
       const statusWrappers = document.querySelectorAll('.status-wrapper-{{ si }}');
 
-      document.addEventListener('variant:changed', (event) => {
+      document.addEventListener('variant:change', (event) => {
         const variant = event.detail.variant;
         console.log(variant);
         if (!variant) return;
