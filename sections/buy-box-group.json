@@ -260,7 +260,7 @@
       "name": "Floow Inventory Status",
       "settings": {
         "show_only_in_editor": true,
-        "threshold": 10,
+        "threshold": 100,
         "status_color": "#e91d1d",
         "status_text": "Nur noch quantity von der ausgewählten Variante verfügbar.",
         "point_size": 8,
