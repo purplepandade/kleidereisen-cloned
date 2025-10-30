@@ -15,7 +15,10 @@
 <script>
 
   document.addEventListener("custom:code:ready", () => {
-  let variant = JSON.parse('{{ product.selected_or_first_available_variant | json }}');
+  let motherProductContainer = document.querySelector("#motherProduct");
+  if(!motherProductContainer) return
+  let variant = JSON.parse(motherProductContainer.innerHTML);
+  console.log(variant);
   document.documentElement.dispatchEvent(new CustomEvent("variant:change", {
         bubbles: true,
         detail: {
@@ -27,6 +30,11 @@
   })
 
 </script>
+{% if template.name == "product" %}
+<script id="motherProduct" type="application/json">
+{{- product.selected_or_first_available_variant | json -}}
+</script>
+{% endif %}
 
 
 {% liquid

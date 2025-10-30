@@ -22,7 +22,7 @@
       "type": "apps",
       "blocks": {
         "revenuehunt_quizzes_v2_inline_quiz_mJDGb7": {
-          "type": "shopify://apps/revenuehunt-quizzes/blocks/v2-inline-quiz/672f3d48-fd3b-4227-8778-c6e58c4f8a98",
+          "type": "shopify://apps/revenuehunt-recommender-quiz/blocks/v2-inline-quiz/672f3d48-fd3b-4227-8778-c6e58c4f8a98",
           "settings": {
             "quiz_height": 700,
             "quiz_height_unit": "px",
