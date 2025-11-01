@@ -265,7 +265,6 @@ document.documentElement.addEventListener("variant:change", (e) => {
   console.log(productGalleryItems,buttonItems,thumbnails)
 
   productGalleryItems.forEach((item, index) => {
-    console.log(item);
     let item_variants = JSON.parse(item.getAttribute("data-variants"));
     if (!item_variants) {
       item.removeAttribute("hidden");
