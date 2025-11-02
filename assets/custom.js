@@ -262,7 +262,7 @@ document.documentElement.addEventListener("variant:change", (e) => {
     "product-gallery-navigation button"
   );
 
-  console.log(productGalleryItems,buttonItems,thumbnails)
+  console.log(productGalleryItems, buttonItems, thumbnails);
 
   productGalleryItems.forEach((item, index) => {
     let item_variants = JSON.parse(item.getAttribute("data-variants"));
@@ -288,37 +288,34 @@ document.documentElement.addEventListener("variant:change", (e) => {
       }
     }
 
-    let item_options = JSON.parse(item.getAttribute('data-options'));
+    let item_options = JSON.parse(item.getAttribute("data-options"));
 
-    if(item_options && item_options.length){
+    if (item_options && item_options.length) {
       let hide = true;
       let downcased_options = [...variant.options].map((option) => {
         return option.toLowerCase();
-      })
-      console.log(downcased_options)
+      });
+      console.log(downcased_options);
       item_options.forEach((option) => {
-        if(downcased_options.includes(option)){
-         hide = false;
+        if (downcased_options.includes(option)) {
+          hide = false;
         }
-      })
+      });
 
-      if(hide){
+      if (hide) {
         item.setAttribute("hidden", true);
         item.classList.add("product-gallery__item--hidden");
         buttonItems[index]?.setAttribute("hidden", true);
         thumbnails[index]?.setAttribute("hidden", true);
         mobileGalleryItems[index]?.setAttribute("hidden", true);
-
-      }else{
+      } else {
         item.removeAttribute("hidden");
         item.classList.remove("product-gallery__item--hidden");
         buttonItems[index]?.removeAttribute("hidden");
         thumbnails[index]?.removeAttribute("hidden");
         mobileGalleryItems[index]?.removeAttribute("hidden");
       }
-
     }
-
   });
 
   let firstButton = document.querySelector(
@@ -326,17 +323,18 @@ document.documentElement.addEventListener("variant:change", (e) => {
   );
   firstButton?.click();
 
-  document.dispatchEvent(new CustomEvent("custom:gallery:edited", {
-    bubbles: true,
-  }));
-
-
+  document.dispatchEvent(
+    new CustomEvent("custom:gallery:edited", {
+      bubbles: true,
+    })
+  );
 });
 
 
-
 document.addEventListener("DOMContentLoaded", () => {
-  document.dispatchEvent(new CustomEvent("custom:code:ready", {
-    bubbles: true,
-  }));
-})
+  document.dispatchEvent(
+    new CustomEvent("custom:code:ready", {
+      bubbles: true,
+    })
+  );
+});
