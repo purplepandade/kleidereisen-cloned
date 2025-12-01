@@ -47,6 +47,7 @@
         },
         "floow_shipping_hint_jeXppk": {
           "type": "floow-shipping-hint",
+          "disabled": true,
           "settings": {
             "margin_top": -16,
             "margin_bottom": 0
