@@ -232,6 +232,39 @@
             "margin_bottom": 0
           }
         },
+        "accordion_VPBtQf": {
+          "type": "accordion",
+          "settings": {
+            "show_below_gallery": true,
+            "icon": "none",
+            "title": "<strong>Produktbeschreibung</strong>",
+            "content": "{{ product.description }}",
+            "liquid": "",
+            "page": ""
+          }
+        },
+        "accordion_JPtjyi": {
+          "type": "accordion",
+          "settings": {
+            "show_below_gallery": true,
+            "icon": "none",
+            "title": "<strong>Versandbedingungen</strong>",
+            "content": "{{ product.metafields.custom.versandbedingungen_produktpage.value.versandbedingungen | metafield_tag }}",
+            "liquid": "",
+            "page": ""
+          }
+        },
+        "accordion_FMfVJe": {
+          "type": "accordion",
+          "settings": {
+            "show_below_gallery": true,
+            "icon": "none",
+            "title": "<strong>Versandbedingungen</strong>",
+            "content": "{{ product.metafields.custom.versandbedingungen_produktpage.value.versandbedingungen | metafield_tag }}",
+            "liquid": "",
+            "page": ""
+          }
+        },
         "image_QVDMmA": {
           "type": "image",
           "settings": {
@@ -281,6 +314,9 @@
         "floow_support_popup_dKBPzm",
         "complementary_products",
         "floow_upselling_yDXp7j",
+        "accordion_VPBtQf",
+        "accordion_JPtjyi",
+        "accordion_FMfVJe",
         "image_QVDMmA",
         "text_yNfDCB",
         "text_LCbnQD"
