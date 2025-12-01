@@ -159,6 +159,7 @@
         },
         "floow_paypal_text_pF7NMj": {
           "type": "floow-paypal-text",
+          "disabled": true,
           "settings": {
             "margin_top": 10,
             "margin_bottom": -20
@@ -175,8 +176,15 @@
             "payment_button_text_color": ""
           }
         },
+        "liquid_zECK7B": {
+          "type": "liquid",
+          "settings": {
+            "liquid": "<div class=\"lb-atc-benefits\">\n<div style=\"margin-right: 2%;\">\n<img src=\"https://cdn.shopify.com/s/files/1/0151/9917/4742/files/FREE_RETURNS_002_128X128_6515a840-6762-4468-b865-96ef03c298a7.png?v=1700735908\">\n<b>100 Tage Rückgaberecht</b>\n</div>\n<div>\n<img src=\"{{ product.metafields.custom.benefit_box_2_image | img_url: '100x' }}\">\n<b>{{ product.metafields.custom.benefit_box_2 }}</b>\n</div>\n\n<div style=\"margin-right: 2%; margin-top: 2%;\">\n<img src=\"https://cdn.shopify.com/s/files/1/0151/9917/4742/files/Deutschland_Icon_1.png?v=1746633003\">\n<b>Versand aus Aachen</b>\n</div>\n<div style=\"margin-top: 2%;\">\n<img src=\"https://cdn.shopify.com/s/files/1/0151/9917/4742/files/Kratzfeste_Beschichtung.png?v=1747076753\">\n<b>Material hält Jahrzehnte</b>\n</div>\n</div>\n<style>\n.lb-atc-benefits {\nmargin: -17px 0px -10px 0px!important; /* Abstand Oben Rechts Unten Links */\noverflow: hidden !important;\n}\n.lb-atc-benefits div {\nbackground: #FAF9F7 !important; /* Hintergrundfarbe */\ncolor: #000000; /* Schriftfarbe */\nborder-radius: 6px !important; /* Abrundung */\nwidth: 49% !important;\nfloat: left !important;\npadding: 9px 9px !important;\nfont-size: 12px !important;\nline-height: 14px !important;\ntext-align: left !important;\ndisplay: flex !important;\nalign-items: center !important;\njustify-content: center !important;\n}\n.lb-atc-benefits div img {\nwidth: 28px !important;\nfloat: left !important;\nmargin-right: 9px !important;\n}\n.lb-atc-benefits div p {\nmargin: 0px !important;\n}\n</style>"
+          }
+        },
         "floow_buybox_garantie_XQWrAK": {
           "type": "floow-buybox-garantie",
+          "disabled": true,
           "settings": {
             "margin_top": -20,
             "margin_bottom": 20
@@ -191,6 +199,7 @@
         },
         "floow_icon_boxes_Kj7kQb": {
           "type": "floow-icon-boxes",
+          "disabled": true,
           "settings": {
             "margin_top": 0,
             "margin_bottom": 0
@@ -198,6 +207,7 @@
         },
         "floow_support_popup_dKBPzm": {
           "type": "floow-support-popup",
+          "disabled": true,
           "settings": {
             "margin_top": 0,
             "margin_bottom": 0
@@ -216,6 +226,7 @@
         },
         "floow_upselling_yDXp7j": {
           "type": "floow-upselling",
+          "disabled": true,
           "settings": {
             "margin_top": 0,
             "margin_bottom": 0
@@ -263,6 +274,7 @@
         "floow_delivery_time_kDR7nM",
         "floow_paypal_text_pF7NMj",
         "buy_buttons",
+        "liquid_zECK7B",
         "floow_buybox_garantie_XQWrAK",
         "floow_payment_methods_8d3Lwk",
         "floow_icon_boxes_Kj7kQb",
