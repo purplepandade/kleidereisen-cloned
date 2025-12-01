@@ -1,0 +1,1661 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "floow_1092_breadcrumbs_3CrMFX": {
+      "type": "floow-1092-breadcrumbs",
+      "name": "Floow Breadcrumbs",
+      "settings": {
+        "shop_name": "Home",
+        "shop_link": "",
+        "max-width": "",
+        "bg": "#ffffff",
+        "text_color": "#000000",
+        "arrow_color": "#000000",
+        "font_size": "12"
+      }
+    },
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "floow_influencer_trust_MJTeLp": {
+          "type": "floow-influencer-trust",
+          "settings": {
+            "margin_top": 0,
+            "margin_bottom": 0
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {
+            "heading_tag": "h3"
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {
+            "show_taxes_notice": false
+          }
+        },
+        "floow_shipping_hint_jeXppk": {
+          "type": "floow-shipping-hint",
+          "settings": {
+            "margin_top": -16,
+            "margin_bottom": 0
+          }
+        },
+        "feature_with_icon_9NVKqp": {
+          "type": "feature_with_icon",
+          "disabled": true,
+          "settings": {
+            "text": "<strong>15% Rabatt</strong> - Code: <strong>HERBST15</strong>",
+            "link": "",
+            "icon": "none",
+            "icon_width": 16,
+            "background": "#5a4b3e",
+            "text_color": "#ffffff",
+            "border_color": ""
+          }
+        },
+        "loox_reviews_loox_rating_d7kah4": {
+          "type": "shopify://apps/loox-reviews/blocks/loox-rating/5c3b337f-fd14-4df5-b1d6-80ec13e6e28e",
+          "settings": {
+            "contentSize": 16,
+            "pattern": "",
+            "hideText": false,
+            "alignment": "",
+            "layout": "",
+            "textColor": "",
+            "starColor": "",
+            "showAllReviews": false,
+            "looxOpenFloatingWidget": true,
+            "emptyRatingWidget": false
+          }
+        },
+        "liquid_be8NNr": {
+          "type": "liquid",
+          "name": "LB - Sale Badge",
+          "settings": {
+            "liquid": "{% assign saving = product.selected_or_first_available_variant.compare_at_price | minus: product.selected_or_first_available_variant.price | times: 100 | divided_by: product.selected_or_first_available_variant.compare_at_price %}\n      \t{% assign percentage_saving = saving | at_least: percentage %}\n\n{% if product.selected_or_first_available_variant.compare_at_price != blank %}\n{% if percentage_saving > 0 %}\n<div class=\"lb-percentage-saving-badge\">\nDu sparst - {{ percentage_saving }}%\n</div>\n{% endif %} \n{% endif %} \n\n\n<style>\n.lb-percentage-saving-badge {\nbackground: #E8D5B3;\ncolor: black; \ndisplay: inline-block;\npadding: 3px 12px;\nborder-radius: 5px;\nfont-weight: bold;\nfont-size: 14px;\nposition: relative;\nz-index: 5;\nmargin-bottom: -12px;\n}\n</style>"
+          }
+        },
+        "floow_divider_UdC774": {
+          "type": "floow-divider",
+          "settings": {
+            "margin_top": 0,
+            "margin_bottom": -4,
+            "thickness": "1px",
+            "background": "#f2f2f2"
+          }
+        },
+        "floow_usp_marquee_VNcagx": {
+          "type": "floow-usp-marquee",
+          "settings": {
+            "margin_top": 0,
+            "margin_bottom": 0
+          }
+        },
+        "floow_divider_RJU6EG": {
+          "type": "floow-divider",
+          "settings": {
+            "margin_top": -4,
+            "margin_bottom": 0,
+            "thickness": "1px",
+            "background": "#f2f2f2"
+          }
+        },
+        "description": {
+          "type": "description",
+          "disabled": true,
+          "settings": {
+            "collapse_content": false,
+            "show_below_gallery": false
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "hide_sold_out_variants": false,
+            "selector_style": "dropdown",
+            "swatch_selector_style": "swatch",
+            "variant_image_options": "Variante",
+            "size_chart_page": ""
+          }
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "floow_inventory_status_JCPUL7": {
+          "type": "floow-inventory-status",
+          "settings": {
+            "margin_top": 0,
+            "margin_bottom": 0
+          }
+        },
+        "floow_single_upsell_pNnK7f": {
+          "type": "floow-single-upsell",
+          "disabled": true,
+          "settings": {
+            "margin_top": 0,
+            "margin_bottom": 0
+          }
+        },
+        "floow_delivery_time_kDR7nM": {
+          "type": "floow-delivery-time",
+          "settings": {
+            "margin_top": 10,
+            "margin_bottom": 0
+          }
+        },
+        "floow_paypal_text_pF7NMj": {
+          "type": "floow-paypal-text",
+          "settings": {
+            "margin_top": 10,
+            "margin_bottom": -20
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_payment_button": false,
+            "show_gift_card_recipient": true,
+            "atc_button_background": "",
+            "atc_button_text_color": "",
+            "payment_button_background": "",
+            "payment_button_text_color": ""
+          }
+        },
+        "floow_buybox_garantie_XQWrAK": {
+          "type": "floow-buybox-garantie",
+          "settings": {
+            "margin_top": -20,
+            "margin_bottom": 20
+          }
+        },
+        "floow_payment_methods_8d3Lwk": {
+          "type": "floow-payment-methods",
+          "settings": {
+            "margin_top": -10,
+            "margin_bottom": 0
+          }
+        },
+        "floow_icon_boxes_Kj7kQb": {
+          "type": "floow-icon-boxes",
+          "settings": {
+            "margin_top": 0,
+            "margin_bottom": 0
+          }
+        },
+        "floow_support_popup_dKBPzm": {
+          "type": "floow-support-popup",
+          "settings": {
+            "margin_top": 0,
+            "margin_bottom": 0
+          }
+        },
+        "complementary_products": {
+          "type": "complementary_products",
+          "disabled": true,
+          "settings": {
+            "title": "Pairs well with",
+            "products_count": 2,
+            "show_below_gallery": true,
+            "stack_products": false,
+            "show_quick_buy": true
+          }
+        },
+        "floow_upselling_yDXp7j": {
+          "type": "floow-upselling",
+          "settings": {
+            "margin_top": 0,
+            "margin_bottom": 0
+          }
+        },
+        "image_QVDMmA": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Deutsches_Startup_1.png",
+            "alignment": "center",
+            "width_mode": "full_width",
+            "max_width": 300,
+            "mobile_max_width": 200
+          }
+        },
+        "text_yNfDCB": {
+          "type": "text",
+          "settings": {
+            "text": "<h4><strong>Deutsches Start-Up</strong></h4>"
+          }
+        },
+        "text_LCbnQD": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Als junges deutsches Startup streben wir danach, eine hochqualitative, stabile und flexible Alternative zu Kleiderschränken auf den Möbel Markt zu bringen. Alles in Deutschland konzipiert und designed.</p><p><strong>2025: Auszeichnung als \"Unternehmen der Zukunft\" vom Deutschen Innovationsinstitut.</strong></p>"
+          }
+        }
+      },
+      "block_order": [
+        "floow_influencer_trust_MJTeLp",
+        "title",
+        "price",
+        "floow_shipping_hint_jeXppk",
+        "feature_with_icon_9NVKqp",
+        "loox_reviews_loox_rating_d7kah4",
+        "liquid_be8NNr",
+        "floow_divider_UdC774",
+        "floow_usp_marquee_VNcagx",
+        "floow_divider_RJU6EG",
+        "description",
+        "variant_picker",
+        "quantity_selector",
+        "floow_inventory_status_JCPUL7",
+        "floow_single_upsell_pNnK7f",
+        "floow_delivery_time_kDR7nM",
+        "floow_paypal_text_pF7NMj",
+        "buy_buttons",
+        "floow_buybox_garantie_XQWrAK",
+        "floow_payment_methods_8d3Lwk",
+        "floow_icon_boxes_Kj7kQb",
+        "floow_support_popup_dKBPzm",
+        "complementary_products",
+        "floow_upselling_yDXp7j",
+        "image_QVDMmA",
+        "text_yNfDCB",
+        "text_LCbnQD"
+      ],
+      "custom_css": [],
+      "settings": {
+        "color_scheme": "",
+        "container_size": "lg",
+        "product_info_size": 40,
+        "show_sticky_add_to_cart": true,
+        "center_basic_info": false,
+        "desktop_media_layout": "grid_2x",
+        "desktop_media_grid_gap": 28,
+        "mobile_controls": "thumbnails",
+        "enable_media_autoplay": true,
+        "enable_video_looping": true,
+        "enable_image_zoom": true,
+        "max_image_zoom_level": 3,
+        "info_bar_title_1": "{{ product.metafields.custom.info_bars.value.title_1.value }}",
+        "info_bar_text_1": "{{ product.metafields.custom.info_bars.value.text_1.value }}",
+        "info_bar_title_2": "{{ product.metafields.custom.info_bars.value.title_2.value }}",
+        "info_bar_text_2": "{{ product.metafields.custom.info_bars.value.text_2.value }}",
+        "info_bar_title_3": "{{ product.metafields.custom.info_bars.value.title_3.value }}",
+        "info_bar_text_3": "{{ product.metafields.custom.info_bars.value.text_3.value }}",
+        "info_bar_title_4": "{{ product.metafields.custom.info_bars.value.title_4.value }}",
+        "info_bar_text_4": "{{ product.metafields.custom.info_bars.value.text_4.value }}"
+      }
+    },
+    "floow_1135_tabbed_content_pdp_zmW9pU": {
+      "type": "floow-1135-tabbed-content-pdp",
+      "blocks": {
+        "accordion_item_CPdT3X": {
+          "type": "accordion_item",
+          "settings": {
+            "heading": "Produktbeschreibung",
+            "use_description": true,
+            "content": "",
+            "page": ""
+          }
+        },
+        "accordion_item_wAhThA": {
+          "type": "accordion_item",
+          "source": "{{ product.metafields.custom.versandbedingungen_produktpage.value }}",
+          "settings": {
+            "heading": "{{ product.metafields.custom.versandbedingungen_produktpage.value.titel.value }}",
+            "use_description": false,
+            "content": "{{ product.metafields.custom.versandbedingungen_produktpage.value.versandbedingungen | metafield_tag }}",
+            "page": ""
+          }
+        },
+        "accordion_item_ytfGk4": {
+          "type": "accordion_item",
+          "source": "{{ product.metafields.custom.versandbedingungen_produktpage.value }}",
+          "settings": {
+            "heading": "",
+            "use_description": false,
+            "content": "{{ product.metafields.custom.versandbedingungen_produktpage.value.versandbedingungen | metafield_tag }}",
+            "page": ""
+          }
+        },
+        "accordion_item_QkAMpm": {
+          "type": "accordion_item",
+          "repeater": "{{ product.metafields.custom.produkt_info.value }}",
+          "settings": {
+            "heading": "{{ block.repeater.titel.value }}",
+            "use_description": false,
+            "content": "{{ block.repeater.content | metafield_tag }}",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "accordion_item_CPdT3X",
+        "accordion_item_wAhThA",
+        "accordion_item_ytfGk4",
+        "accordion_item_QkAMpm"
+      ],
+      "name": "Floow tabbed content",
+      "settings": {
+        "product_image_index": 0,
+        "desktop_image": "{{ product.metafields.custom.pdp_product_info_image.value }}",
+        "mobile_image": "{{ product.metafields.custom.pdp_product_info_image.value }}",
+        "accordion_heading_font_size_desktop": 24,
+        "accordion_heading_font_size_mobile": 18,
+        "color_accordion_heading": "#000000",
+        "shadow_content": "",
+        "alpha_content": 1,
+        "accordion_heading_border_color": "#efefef",
+        "radius_content": 16,
+        "radius_image": 0,
+        "box_layout": false,
+        "section_width": 1290,
+        "section_margin": 15,
+        "margin_top_bottom_desktop": 48,
+        "margin_top_bottom_mobile": 36
+      }
+    },
+    "floow_1095_cross_selling_bundle_Qjhmc4": {
+      "type": "floow-1095-cross-selling-bundle",
+      "name": "Floow Crossselling Bundle",
+      "settings": {
+        "show_only_in_editor": false,
+        "heading": "Hol mehr raus",
+        "heading_type": "h2",
+        "font_size_desktop": 24,
+        "font_size_mobile": 18,
+        "subheading": "Passt perfekt zusammen:",
+        "product_source": "settings",
+        "products_settings": "{{ product.metafields.custom.bundles.value.produkte.value }}",
+        "metafield": "custom.bundles",
+        "product_number": 4,
+        "variant_edit_text": "Weitere Varianten",
+        "variant_edit_heading": "Wähle eine Variante aus",
+        "variant_edit_button_text": "Übernehmen",
+        "sum_text": "Gesamtsumme:",
+        "add_to_cart_button_text": "Passende Produkte hinzufügen",
+        "button_selector": ".button",
+        "current_product_badge_text": "Dieses Produkt",
+        "background_section": "",
+        "background_content": "",
+        "alpha_content_opacity": 1,
+        "background_products": "#f8f8f8",
+        "background_checkbox": "#1c2b39",
+        "background_current_product_badge": "#a6cec6",
+        "color_heading": "",
+        "color_text": "",
+        "color_check": "#ffffff",
+        "color_products": "",
+        "color_compare_price": "",
+        "color_current_product_badge": "#ffffff",
+        "shadow_content": "",
+        "alpha_content": 1,
+        "border_checkbox": "",
+        "radius_content": 0,
+        "radius_products": 8,
+        "radius_product_image": 8,
+        "radius_checkbox": 4,
+        "radius_current_product_badge": 4,
+        "box_layout": false,
+        "section_width": 1000,
+        "max_width_products": 600,
+        "section_margin": 15,
+        "margin_top_bottom_desktop": 48,
+        "margin_top_bottom_mobile": 36
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "hide_product_information": false,
+        "stack_products": false,
+        "recommendations_count": 10,
+        "products_per_row_mobile": "2",
+        "products_per_row_desktop": 4,
+        "horizontal_spacing_factor": 1,
+        "vertical_spacing_factor": 1,
+        "subheading": "",
+        "title": "Könnte dir auch gefallen",
+        "content": ""
+      }
+    },
+    "floow_1124_community_feedback_BcByBG": {
+      "type": "floow-1124-community-feedback",
+      "blocks": {
+        "bar_Y9KGCD": {
+          "type": "bar",
+          "settings": {
+            "title": "<strong>Montagefreundlichkeit</strong>",
+            "ranking": 75,
+            "labels": "Schwierig | Gut machbar | Sehr einfach"
+          }
+        },
+        "bar_FjqJRd": {
+          "type": "bar",
+          "settings": {
+            "title": "<strong>Produktqualität</strong>",
+            "ranking": 80,
+            "labels": "Mangelhaft | Gut | Überragend"
+          }
+        },
+        "bar_VkhGR8": {
+          "type": "bar",
+          "settings": {
+            "title": "<strong>Design-Stil</strong>",
+            "ranking": 90,
+            "labels": "Schlicht | Modern | Industrial Style"
+          }
+        },
+        "bar_m3BKyD": {
+          "type": "bar",
+          "settings": {
+            "title": "<strong>Preis-Leistung</strong>",
+            "ranking": 86,
+            "labels": "Zu teuer | Fair | Sehr gut"
+          }
+        },
+        "bar_FQiFKd": {
+          "type": "bar",
+          "settings": {
+            "title": "<strong>Passgenauigkeit der Maße</strong>",
+            "ranking": 95,
+            "labels": "Schlecht | okay | Perfekt"
+          }
+        },
+        "bar_bDcgpX": {
+          "type": "bar",
+          "settings": {
+            "title": "<strong>Kundenservice</strong>",
+            "ranking": 95,
+            "labels": "Schlecht | Normal | Freundlich"
+          }
+        }
+      },
+      "block_order": [
+        "bar_Y9KGCD",
+        "bar_FjqJRd",
+        "bar_VkhGR8",
+        "bar_m3BKyD",
+        "bar_FQiFKd",
+        "bar_bDcgpX"
+      ],
+      "name": "Floow Community Feedback",
+      "settings": {
+        "show_only_in_editor": false,
+        "heading": "Was unsere Kunden an uns schätzen",
+        "font_size_desktop": 24,
+        "font_size_mobile": 18,
+        "number": "4.6",
+        "rating": 4.5,
+        "rating_text": "(500+) Bewertungen",
+        "background_content": "#f8f8f8",
+        "alpha_content": 1,
+        "alpha_content_opacity": 1,
+        "background_bar": "#e6e6e6",
+        "background_dot": "#000000",
+        "color_star": "#fdc558",
+        "color_star_empty": "#f7f7f7",
+        "show_button": false,
+        "button_text": "",
+        "button_class": "",
+        "button_scroll_to": "#shopify-section-xy",
+        "button_link": "",
+        "font_color": "#1c2b39",
+        "radius_content": 16,
+        "box_layout": true,
+        "section_width": 1300,
+        "section_margin": 15,
+        "margin_top_bottom_desktop": 48,
+        "margin_top_bottom_mobile": 36
+      }
+    },
+    "floow_bb_paypal_text_DtBBLp": {
+      "type": "floow-bb-paypal-text",
+      "name": "Floow Paypal Text",
+      "settings": {
+        "image": "shopify://shop_images/Klarna_Payment_Badge.svg",
+        "url-text-color": "",
+        "text": "Bezahle nach 30 Tagen.",
+        "url_text": "Mehr erfahren",
+        "url": "shopify://pages/versandbedingungen",
+        "image_size": 30
+      }
+    },
+    "floow_grid_LmFWNA": {
+      "type": "floow-grid",
+      "blocks": {
+        "tile_ycBQ7n": {
+          "type": "tile",
+          "settings": {
+            "area": "a",
+            "placement": "jc: fe; ai: fs;",
+            "placement_mobile": "jc: fe; ai: fs;",
+            "max_content_width": 100,
+            "max_content_width_mobile": 100,
+            "text_align": "left",
+            "text_align_mobile": "left",
+            "margin_x_axis": 0,
+            "margin_x_axis_mobile": 0,
+            "heading": "",
+            "heading_type": "h2",
+            "heading_size_desktop": 24,
+            "heading_size_mobile": 18,
+            "heading_margin": 20,
+            "text": "",
+            "text_margin": 12,
+            "button_text": "",
+            "link": "",
+            "background_image": "{{ product.metafields.custom.customer_images_floow.value.image_1.value }}",
+            "background_image_mobile": "{{ product.metafields.custom.customer_images_floow.value.image_1.value }}",
+            "min_height": 0,
+            "min_height_mobile": 0,
+            "max_height": 0,
+            "max_height_mobile": 0,
+            "background": "",
+            "color": ""
+          }
+        },
+        "tile_w9ay6U": {
+          "type": "tile",
+          "settings": {
+            "area": "b",
+            "placement": "jc: fe; ai: fs;",
+            "placement_mobile": "jc: fe; ai: fs;",
+            "max_content_width": 100,
+            "max_content_width_mobile": 100,
+            "text_align": "left",
+            "text_align_mobile": "left",
+            "margin_x_axis": 0,
+            "margin_x_axis_mobile": 0,
+            "heading": "",
+            "heading_type": "h2",
+            "heading_size_desktop": 24,
+            "heading_size_mobile": 18,
+            "heading_margin": 20,
+            "text": "",
+            "text_margin": 12,
+            "button_text": "",
+            "link": "",
+            "background_image": "{{ product.metafields.custom.customer_images_floow.value.image_2.value }}",
+            "background_image_mobile": "{{ product.metafields.custom.customer_images_floow.value.image_2.value }}",
+            "min_height": 0,
+            "min_height_mobile": 0,
+            "max_height": 0,
+            "max_height_mobile": 0,
+            "background": "",
+            "color": ""
+          }
+        },
+        "tile_NPeFTb": {
+          "type": "tile",
+          "settings": {
+            "area": "c",
+            "placement": "jc: fe; ai: fs;",
+            "placement_mobile": "jc: fe; ai: fs;",
+            "max_content_width": 100,
+            "max_content_width_mobile": 100,
+            "text_align": "left",
+            "text_align_mobile": "left",
+            "margin_x_axis": 0,
+            "margin_x_axis_mobile": 0,
+            "heading": "",
+            "heading_type": "h2",
+            "heading_size_desktop": 24,
+            "heading_size_mobile": 18,
+            "heading_margin": 20,
+            "text": "",
+            "text_margin": 12,
+            "button_text": "",
+            "link": "",
+            "background_image": "{{ product.metafields.custom.customer_images_floow.value.image_3.value }}",
+            "background_image_mobile": "{{ product.metafields.custom.customer_images_floow.value.image_3.value }}",
+            "min_height": 0,
+            "min_height_mobile": 0,
+            "max_height": 0,
+            "max_height_mobile": 0,
+            "background": "",
+            "color": ""
+          }
+        },
+        "tile_UdmmQk": {
+          "type": "tile",
+          "settings": {
+            "area": "d",
+            "placement": "jc: fe; ai: fs;",
+            "placement_mobile": "jc: fe; ai: fs;",
+            "max_content_width": 100,
+            "max_content_width_mobile": 100,
+            "text_align": "left",
+            "text_align_mobile": "left",
+            "margin_x_axis": 0,
+            "margin_x_axis_mobile": 0,
+            "heading": "",
+            "heading_type": "h2",
+            "heading_size_desktop": 24,
+            "heading_size_mobile": 18,
+            "heading_margin": 20,
+            "text": "",
+            "text_margin": 12,
+            "button_text": "",
+            "link": "",
+            "background_image": "{{ product.metafields.custom.customer_images_floow.value.image_4.value }}",
+            "background_image_mobile": "{{ product.metafields.custom.customer_images_floow.value.image_4.value }}",
+            "min_height": 0,
+            "min_height_mobile": 0,
+            "max_height": 0,
+            "max_height_mobile": 0,
+            "background": "",
+            "color": ""
+          }
+        },
+        "tile_wtihEG": {
+          "type": "tile",
+          "settings": {
+            "area": "e",
+            "placement": "jc: fe; ai: fs;",
+            "placement_mobile": "jc: fe; ai: fs;",
+            "max_content_width": 100,
+            "max_content_width_mobile": 100,
+            "text_align": "left",
+            "text_align_mobile": "left",
+            "margin_x_axis": 0,
+            "margin_x_axis_mobile": 0,
+            "heading": "",
+            "heading_type": "h2",
+            "heading_size_desktop": 24,
+            "heading_size_mobile": 18,
+            "heading_margin": 20,
+            "text": "",
+            "text_margin": 12,
+            "button_text": "",
+            "link": "",
+            "background_image": "{{ product.metafields.custom.customer_images_floow.value.image_5.value }}",
+            "background_image_mobile": "{{ product.metafields.custom.customer_images_floow.value.image_5.value }}",
+            "min_height": 0,
+            "min_height_mobile": 0,
+            "max_height": 0,
+            "max_height_mobile": 0,
+            "background": "",
+            "color": ""
+          }
+        },
+        "tile_Lj6J6M": {
+          "type": "tile",
+          "settings": {
+            "area": "f",
+            "placement": "jc: fe; ai: fs;",
+            "placement_mobile": "jc: fe; ai: fs;",
+            "max_content_width": 100,
+            "max_content_width_mobile": 100,
+            "text_align": "left",
+            "text_align_mobile": "left",
+            "margin_x_axis": 0,
+            "margin_x_axis_mobile": 0,
+            "heading": "",
+            "heading_type": "h2",
+            "heading_size_desktop": 24,
+            "heading_size_mobile": 18,
+            "heading_margin": 20,
+            "text": "",
+            "text_margin": 12,
+            "button_text": "",
+            "link": "",
+            "background_image": "{{ product.metafields.custom.customer_images_floow.value.image_6.value }}",
+            "background_image_mobile": "{{ product.metafields.custom.customer_images_floow.value.image_6.value }}",
+            "min_height": 0,
+            "min_height_mobile": 0,
+            "max_height": 0,
+            "max_height_mobile": 0,
+            "background": "",
+            "color": ""
+          }
+        },
+        "tile_He78dG": {
+          "type": "tile",
+          "settings": {
+            "area": "g",
+            "placement": "jc: fe; ai: fs;",
+            "placement_mobile": "jc: fe; ai: fs;",
+            "max_content_width": 100,
+            "max_content_width_mobile": 100,
+            "text_align": "left",
+            "text_align_mobile": "left",
+            "margin_x_axis": 0,
+            "margin_x_axis_mobile": 0,
+            "heading": "",
+            "heading_type": "h2",
+            "heading_size_desktop": 24,
+            "heading_size_mobile": 18,
+            "heading_margin": 20,
+            "text": "",
+            "text_margin": 12,
+            "button_text": "",
+            "link": "",
+            "background_image": "{{ product.metafields.custom.customer_images_floow.value.image_7.value }}",
+            "background_image_mobile": "{{ product.metafields.custom.customer_images_floow.value.image_7.value }}",
+            "min_height": 0,
+            "min_height_mobile": 0,
+            "max_height": 0,
+            "max_height_mobile": 0,
+            "background": "",
+            "color": ""
+          }
+        },
+        "tile_kRpnya": {
+          "type": "tile",
+          "settings": {
+            "area": "h",
+            "placement": "jc: fe; ai: fs;",
+            "placement_mobile": "jc: fe; ai: fs;",
+            "max_content_width": 100,
+            "max_content_width_mobile": 100,
+            "text_align": "left",
+            "text_align_mobile": "left",
+            "margin_x_axis": 0,
+            "margin_x_axis_mobile": 0,
+            "heading": "",
+            "heading_type": "h2",
+            "heading_size_desktop": 24,
+            "heading_size_mobile": 18,
+            "heading_margin": 20,
+            "text": "",
+            "text_margin": 12,
+            "button_text": "",
+            "link": "",
+            "background_image": "{{ product.metafields.custom.customer_images_floow.value.image_8.value }}",
+            "background_image_mobile": "{{ product.metafields.custom.customer_images_floow.value.image_8.value }}",
+            "min_height": 0,
+            "min_height_mobile": 0,
+            "max_height": 0,
+            "max_height_mobile": 0,
+            "background": "",
+            "color": ""
+          }
+        },
+        "tile_Jtwwpp": {
+          "type": "tile",
+          "settings": {
+            "area": "i",
+            "placement": "jc: fe; ai: fs;",
+            "placement_mobile": "jc: fe; ai: fs;",
+            "max_content_width": 100,
+            "max_content_width_mobile": 100,
+            "text_align": "left",
+            "text_align_mobile": "left",
+            "margin_x_axis": 0,
+            "margin_x_axis_mobile": 0,
+            "heading": "",
+            "heading_type": "h2",
+            "heading_size_desktop": 24,
+            "heading_size_mobile": 18,
+            "heading_margin": 20,
+            "text": "",
+            "text_margin": 12,
+            "button_text": "",
+            "link": "",
+            "background_image": "{{ product.metafields.custom.customer_images_floow.value.image_9.value }}",
+            "background_image_mobile": "{{ product.metafields.custom.customer_images_floow.value.image_9.value }}",
+            "min_height": 0,
+            "min_height_mobile": 0,
+            "max_height": 0,
+            "max_height_mobile": 0,
+            "background": "",
+            "color": ""
+          }
+        },
+        "tile_L4cEhV": {
+          "type": "tile",
+          "settings": {
+            "area": "j",
+            "placement": "jc: fe; ai: fs;",
+            "placement_mobile": "jc: fe; ai: fs;",
+            "max_content_width": 100,
+            "max_content_width_mobile": 100,
+            "text_align": "left",
+            "text_align_mobile": "left",
+            "margin_x_axis": 0,
+            "margin_x_axis_mobile": 0,
+            "heading": "",
+            "heading_type": "h2",
+            "heading_size_desktop": 24,
+            "heading_size_mobile": 18,
+            "heading_margin": 20,
+            "text": "",
+            "text_margin": 12,
+            "button_text": "",
+            "link": "",
+            "background_image": "{{ product.metafields.custom.customer_images_floow.value.image_10.value }}",
+            "background_image_mobile": "{{ product.metafields.custom.customer_images_floow.value.image_10.value }}",
+            "min_height": 0,
+            "min_height_mobile": 0,
+            "max_height": 0,
+            "max_height_mobile": 0,
+            "background": "",
+            "color": ""
+          }
+        }
+      },
+      "block_order": [
+        "tile_ycBQ7n",
+        "tile_w9ay6U",
+        "tile_NPeFTb",
+        "tile_UdmmQk",
+        "tile_wtihEG",
+        "tile_Lj6J6M",
+        "tile_He78dG",
+        "tile_kRpnya",
+        "tile_Jtwwpp",
+        "tile_L4cEhV"
+      ],
+      "name": "Floow Grid",
+      "settings": {
+        "show_only_in_editor": false,
+        "heading": "{{ product.metafields.custom.customer_images_floow.value.section_titel.value }}",
+        "heading_type": "div",
+        "font_size_desktop": 24,
+        "font_size_mobile": 18,
+        "subheading": "",
+        "show_as_slider": true,
+        "slides_per_view": 4,
+        "show_as_slider_mobile": true,
+        "slides_per_view_mobile": 2,
+        "areas": "a b c d e\nf g h i j",
+        "areas_mobile": "a b\nc d\ne f\ng h\ni j",
+        "breakpoint": 800,
+        "grid_gap": 20,
+        "grid_gap_mobile": 12,
+        "button_selector": ".button",
+        "background_section": "",
+        "color_heading": "",
+        "color_subheading": "",
+        "shadow_tiles": "",
+        "alpha_tiles": 1,
+        "radius_tiles": 12,
+        "section_width": 1310,
+        "section_margin": 15,
+        "margin_top_bottom_desktop": 48,
+        "margin_top_bottom_mobile": 36
+      }
+    },
+    "floow_comparison_table_bnJf7F": {
+      "type": "floow-comparison-table",
+      "blocks": {
+        "row_XXNgkH": {
+          "type": "row",
+          "settings": {
+            "text": "Unendlich erweiterbar",
+            "yes_no_highlighted": "yes",
+            "yes_no_not_highlighted": "no"
+          }
+        },
+        "row_GHEXLb": {
+          "type": "row",
+          "settings": {
+            "text": "100 Tage testen, Geld-zurück-Garantie",
+            "yes_no_highlighted": "yes",
+            "yes_no_not_highlighted": "no"
+          }
+        },
+        "row_JQU4hc": {
+          "type": "row",
+          "settings": {
+            "text": "Einzelteile nachkaufbar",
+            "yes_no_highlighted": "yes",
+            "yes_no_not_highlighted": "no"
+          }
+        },
+        "row_e6r4rG": {
+          "type": "row",
+          "settings": {
+            "text": "Einfache DIY-Montage",
+            "yes_no_highlighted": "yes",
+            "yes_no_not_highlighted": "no"
+          }
+        },
+        "row_gjrRMP": {
+          "type": "row",
+          "settings": {
+            "text": "Unsichtbare Gewinde",
+            "yes_no_highlighted": "yes",
+            "yes_no_not_highlighted": "no"
+          }
+        },
+        "row_RPPwPF": {
+          "type": "row",
+          "settings": {
+            "text": "Hochwertige, nachhaltige Materialien",
+            "yes_no_highlighted": "yes",
+            "yes_no_not_highlighted": "no"
+          }
+        }
+      },
+      "block_order": [
+        "row_XXNgkH",
+        "row_GHEXLb",
+        "row_JQU4hc",
+        "row_e6r4rG",
+        "row_gjrRMP",
+        "row_RPPwPF"
+      ],
+      "name": "Floow Comparison Table",
+      "settings": {
+        "heading": "Kleiderstangen-Vergleich: <strong>Kleidereisen</strong> <strong>vs. andere Anbieter</strong>",
+        "heading_type": "h2",
+        "product_image_highlighted": "shopify://shop_images/transperent_logo.png",
+        "product_image_not_highlighted": "shopify://shop_images/andere_anbieter.png",
+        "yes_icon": "shopify://shop_images/tick.png",
+        "no_icon": "shopify://shop_images/cross.png",
+        "font_size_desktop": 24,
+        "font_size_mobile": 18,
+        "background_section": "",
+        "background_content": "#d1c5c5",
+        "alpha_content_opacity": 1,
+        "background_table": "#ffffff",
+        "background_row_accent": "#f8f8f8",
+        "background_highlighted_column": "#f8f8f8",
+        "color_heading": "",
+        "color_text": "",
+        "border_table": "#efefef",
+        "shadow_content": "",
+        "alpha_content": 0,
+        "shadow_table": "rgba(0,0,0,0)",
+        "alpha_table": 0,
+        "radius_content": 16,
+        "radius_table": 16,
+        "box_layout": false,
+        "section_width": 1300,
+        "section_margin": 15,
+        "margin_top_bottom_desktop": 48,
+        "margin_top_bottom_mobile": 36
+      }
+    },
+    "apps_VyJNVj": {
+      "type": "apps",
+      "blocks": {
+        "loox_reviews_loox_card_carousel_section_c6efwg": {
+          "type": "shopify://apps/loox-reviews/blocks/loox-card-carousel-section/5c3b337f-fd14-4df5-b1d6-80ec13e6e28e",
+          "settings": {
+            "maxWidth": 1420,
+            "borderRadius": 8,
+            "itemsPerView": 5,
+            "mobileItemsPerView": 2,
+            "maxNumberOfCharacters": 100,
+            "imageRatio": "1.25",
+            "reviewerNameColor": "#000000",
+            "textColor": "#000000",
+            "itemBackgroundColor": "#ffffff",
+            "starsColor": "",
+            "starsBackgroundColor": "#ffffff",
+            "arrows_backgroundColor": "#ffffff",
+            "arrows_iconColor": "#9a9a9a",
+            "shadow": "offset-dark",
+            "border_active": false,
+            "border_width": 2,
+            "border_color": "#000000",
+            "productIds": ""
+          }
+        }
+      },
+      "block_order": [
+        "loox_reviews_loox_card_carousel_section_c6efwg"
+      ],
+      "settings": {
+        "color_scheme": "scheme-4",
+        "separate_section_with_border": false,
+        "remove_vertical_spacing": true,
+        "remove_horizontal_spacing": true
+      }
+    },
+    "floow_1130_brand_accordions_jhxc6R": {
+      "type": "floow-1130-brand-accordions",
+      "blocks": {
+        "brand_BP7xyx": {
+          "type": "brand",
+          "repeater": "{{ product.metafields.custom.brand_benefits_pdp.value }}",
+          "settings": {
+            "image": "{{ block.repeater.bild_desktop.value }}",
+            "image_mobile": "{{ block.repeater.bild_mobile.value }}",
+            "heading": "{{ block.repeater.titel.value }}",
+            "text": "<p>{{ block.repeater.untertitel.value }}</p>",
+            "additional_text": "<p>{{ block.repeater.text | metafield_tag }}</p>",
+            "video_youtube": "",
+            "video_height": 200
+          }
+        }
+      },
+      "block_order": [
+        "brand_BP7xyx"
+      ],
+      "name": "Floow Brand Info",
+      "settings": {
+        "heading": "",
+        "heading_type": "h2",
+        "heading_text": "",
+        "alignment": "center",
+        "font_size_desktop": 28,
+        "font_size_mobile": 22,
+        "image_height": 420,
+        "background_section": "",
+        "background_content": "",
+        "alpha_content_opacity": 1,
+        "background_logo": "",
+        "alpha_logo_opacity": 1,
+        "background_text": "#17404d",
+        "background_additional_text": "#17404d",
+        "background_plus": "#17404d",
+        "background_plus_active": "#000000",
+        "color_heading": "#000000",
+        "color_text": "#ffffff",
+        "color_additional_text": "#000000",
+        "color_plus": "#ffffff",
+        "color_plus_active": "#ffffff",
+        "shadow_content": "",
+        "alpha_content": 1,
+        "radius_content": 0,
+        "radius_block": 16,
+        "radius_media": 0,
+        "box_layout": false,
+        "section_width": 1300,
+        "section_margin": 15,
+        "margin_top_bottom_desktop": 48,
+        "margin_top_bottom_mobile": 20
+      }
+    },
+    "floow_grid_B3kJHk": {
+      "type": "floow-grid",
+      "blocks": {
+        "tile_8T7a8t": {
+          "type": "tile",
+          "settings": {
+            "area": "",
+            "placement": "jc: cr; ai: cr;",
+            "placement_mobile": "jc: cr; ai: cr;",
+            "max_content_width": 60,
+            "max_content_width_mobile": 60,
+            "text_align": "center",
+            "text_align_mobile": "center",
+            "margin_x_axis": 45,
+            "margin_x_axis_mobile": 42,
+            "heading": "<strong>Welche Kleiderstange passt zu dir?</strong>",
+            "heading_type": "h2",
+            "heading_size_desktop": 24,
+            "heading_size_mobile": 16,
+            "heading_margin": 0,
+            "text": "Finde in 2 Minuten deine perfekte Kleiderstange",
+            "text_margin": 12,
+            "button_text": "QUIZ STARTEN",
+            "link": "shopify://pages/produktfinder-quiz",
+            "background_image": "shopify://shop_images/Quiz_Banner_Desktop.jpg",
+            "background_image_mobile": "shopify://shop_images/Quiz_Banner_Mobile.jpg",
+            "min_height": 0,
+            "min_height_mobile": 0,
+            "max_height": 0,
+            "max_height_mobile": 0,
+            "background": "",
+            "color": "#ffffff"
+          }
+        }
+      },
+      "block_order": [
+        "tile_8T7a8t"
+      ],
+      "name": "Floow Grid",
+      "settings": {
+        "show_only_in_editor": false,
+        "heading": "",
+        "heading_type": "h2",
+        "font_size_desktop": 24,
+        "font_size_mobile": 18,
+        "subheading": "",
+        "show_as_slider": false,
+        "slides_per_view": 2,
+        "show_as_slider_mobile": false,
+        "slides_per_view_mobile": 1,
+        "areas": "",
+        "areas_mobile": "",
+        "breakpoint": 800,
+        "grid_gap": 20,
+        "grid_gap_mobile": 12,
+        "button_selector": ".button .floow-button-white",
+        "background_section": "",
+        "color_heading": "",
+        "color_subheading": "#ffffff",
+        "shadow_tiles": "",
+        "alpha_tiles": 1,
+        "radius_tiles": 16,
+        "section_width": 1300,
+        "section_margin": 15,
+        "margin_top_bottom_desktop": 20,
+        "margin_top_bottom_mobile": 20
+      }
+    },
+    "floow_1124_community_feedback_NrmWxa": {
+      "type": "floow-1124-community-feedback",
+      "blocks": {
+        "bar_pkmWQk": {
+          "type": "bar",
+          "settings": {
+            "title": "<strong>Montagefreundlichkeit</strong>",
+            "ranking": 75,
+            "labels": "Schwierig | Gut machbar | Sehr einfach"
+          }
+        },
+        "bar_nctAk3": {
+          "type": "bar",
+          "settings": {
+            "title": "<strong>Produktqualität</strong>",
+            "ranking": 80,
+            "labels": "Mangelhaft | Gut | Überragend"
+          }
+        },
+        "bar_C4PTia": {
+          "type": "bar",
+          "settings": {
+            "title": "<strong>Design-Stil</strong>",
+            "ranking": 90,
+            "labels": "Schlicht | Modern | Industrial Style"
+          }
+        },
+        "bar_T7pBxT": {
+          "type": "bar",
+          "settings": {
+            "title": "<strong>Preis-Leistung</strong>",
+            "ranking": 86,
+            "labels": "Zu teuer | Fair | Sehr gut"
+          }
+        },
+        "bar_FyEq6y": {
+          "type": "bar",
+          "settings": {
+            "title": "<strong>Passgenauigkeit der Maße</strong>",
+            "ranking": 95,
+            "labels": "Schlecht | okay | Perfekt"
+          }
+        },
+        "bar_7P9pmc": {
+          "type": "bar",
+          "settings": {
+            "title": "<strong>Kundenservice</strong>",
+            "ranking": 95,
+            "labels": "Schlecht | Normal | Freundlich"
+          }
+        }
+      },
+      "block_order": [
+        "bar_pkmWQk",
+        "bar_nctAk3",
+        "bar_C4PTia",
+        "bar_T7pBxT",
+        "bar_FyEq6y",
+        "bar_7P9pmc"
+      ],
+      "name": "Floow Community Feedback",
+      "settings": {
+        "show_only_in_editor": false,
+        "heading": "Was unsere Kunden an uns schätzen",
+        "font_size_desktop": 24,
+        "font_size_mobile": 18,
+        "number": "4.6",
+        "rating": 4.5,
+        "rating_text": "(500+) Bewertungen",
+        "background_content": "#f8f8f8",
+        "alpha_content": 1,
+        "alpha_content_opacity": 1,
+        "background_bar": "#e6e6e6",
+        "background_dot": "#000000",
+        "color_star": "#fdc558",
+        "color_star_empty": "#f7f7f7",
+        "show_button": false,
+        "button_text": "",
+        "button_class": "",
+        "button_scroll_to": "#shopify-section-xy",
+        "button_link": "",
+        "font_color": "#1c2b39",
+        "radius_content": 16,
+        "box_layout": true,
+        "section_width": 1300,
+        "section_margin": 15,
+        "margin_top_bottom_desktop": 48,
+        "margin_top_bottom_mobile": 36
+      }
+    },
+    "apps_b7ixfD": {
+      "type": "apps",
+      "blocks": {
+        "loox_reviews_loox_card_carousel_section_MWixjE": {
+          "type": "shopify://apps/loox-reviews/blocks/loox-card-carousel-section/5c3b337f-fd14-4df5-b1d6-80ec13e6e28e",
+          "settings": {
+            "maxWidth": 1420,
+            "borderRadius": 8,
+            "itemsPerView": 5,
+            "mobileItemsPerView": 2,
+            "maxNumberOfCharacters": 100,
+            "imageRatio": "1.25",
+            "reviewerNameColor": "#000000",
+            "textColor": "#000000",
+            "itemBackgroundColor": "#ffffff",
+            "starsColor": "",
+            "starsBackgroundColor": "#ffffff",
+            "arrows_backgroundColor": "#ffffff",
+            "arrows_iconColor": "#9a9a9a",
+            "shadow": "offset-dark",
+            "border_active": false,
+            "border_width": 2,
+            "border_color": "#000000",
+            "productIds": ""
+          }
+        }
+      },
+      "block_order": [
+        "loox_reviews_loox_card_carousel_section_MWixjE"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "scheme-1",
+        "separate_section_with_border": false,
+        "remove_vertical_spacing": true,
+        "remove_horizontal_spacing": true
+      }
+    },
+    "floow_1136_wrap_slide_collections_NKHKqL": {
+      "type": "floow-1136-wrap-slide-collections",
+      "blocks": {
+        "category_m9JWaA": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/wandmontage.png",
+            "collection": "wandmontiert",
+            "custom_collection_title": "Wandmontage"
+          }
+        },
+        "category_qeUaYq": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/deckenmontage_5872777e-dada-4a6b-add1-51e1a435a21c.png",
+            "collection": "kleiderstange-deckenmontage",
+            "custom_collection_title": "Deckenmontage"
+          }
+        },
+        "category_pLq76F": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/freistehend_08bb7cdf-fa84-41f5-a4bd-379b75ae239c.png",
+            "collection": "freistehend",
+            "custom_collection_title": "Freistehend"
+          }
+        },
+        "category_rQQhT8": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/um_eck.png",
+            "collection": "kleiderstange-ueber-eck",
+            "custom_collection_title": "Über Ecke"
+          }
+        },
+        "category_FmTiw3": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/mitholz.png",
+            "collection": "kleiderstange-mit-ablage",
+            "custom_collection_title": "Mit Holz"
+          }
+        },
+        "category_XainmN": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/erweiterungsset.png",
+            "collection": "erweiterungssets",
+            "custom_collection_title": "Erweiterungssets"
+          }
+        }
+      },
+      "block_order": [
+        "category_m9JWaA",
+        "category_qeUaYq",
+        "category_pLq76F",
+        "category_rQQhT8",
+        "category_FmTiw3",
+        "category_XainmN"
+      ],
+      "name": "Floow Slide Collections",
+      "settings": {
+        "heading": "Mehr entdecken",
+        "heading_type": "h2",
+        "heading_margin_bottom_desktop": 40,
+        "heading_margin_bottom_mobile": 30,
+        "font_size_desktop": 24,
+        "font_size_mobile": 18,
+        "color_heading": "",
+        "heading_alignment_desktop": "center",
+        "heading_alignment_mobile": "center",
+        "sub_heading": "",
+        "sub_heading_type": "div",
+        "sub_heading_margin_bottom_desktop": 30,
+        "sub_heading_margin_bottom_mobile": 30,
+        "sub_heading_font_size_desktop": 16,
+        "sub_heading_font_size_mobile": 18,
+        "color_sub_heading": "",
+        "sub_heading_alignment_desktop": "left",
+        "sub_heading_alignment_mobile": "left",
+        "category_image_spacing": 10,
+        "category_text_font_size_desktop": 16,
+        "category_text_font_size_mobile": 12,
+        "category_color": "#000000",
+        "border_color": "#e3e3e3",
+        "border_radius": 10,
+        "enable_slider_mobile": false,
+        "mobile_grid_columns": 2,
+        "category_spacing": 10,
+        "section_width": 1300,
+        "section_margin": 15,
+        "margin_top_bottom_desktop": 48,
+        "margin_top_bottom_mobile": 36
+      }
+    },
+    "faq_yQQxwe": {
+      "type": "faq",
+      "blocks": {
+        "question_64nGpR": {
+          "type": "question",
+          "settings": {
+            "question": "{{ product.metafields.custom.pdp_faq.value.question_1.value }}",
+            "answer": "{{ product.metafields.custom.pdp_faq.value.answer_1 | metafield_tag }}"
+          }
+        },
+        "question_igNJ6e": {
+          "type": "question",
+          "settings": {
+            "question": "{{ product.metafields.custom.pdp_faq.value.question_2.value }}",
+            "answer": "{{ product.metafields.custom.pdp_faq.value.answer_2 | metafield_tag }}"
+          }
+        },
+        "question_fJ6Wwf": {
+          "type": "question",
+          "settings": {
+            "question": "{{ product.metafields.custom.pdp_faq.value.question_3.value }}",
+            "answer": "{{ product.metafields.custom.pdp_faq.value.answer_3 | metafield_tag }}"
+          }
+        },
+        "question_Ac6BgF": {
+          "type": "question",
+          "settings": {
+            "question": "{{ product.metafields.custom.pdp_faq.value.question_4.value }}",
+            "answer": "{{ product.metafields.custom.pdp_faq.value.answer_4 | metafield_tag }}"
+          }
+        },
+        "question_64zq3n": {
+          "type": "question",
+          "settings": {
+            "question": "{{ product.metafields.custom.pdp_faq.value.question_5.value }}",
+            "answer": "{{ product.metafields.custom.pdp_faq.value.answer_5 | metafield_tag }}"
+          }
+        }
+      },
+      "block_order": [
+        "question_64nGpR",
+        "question_igNJ6e",
+        "question_fJ6Wwf",
+        "question_Ac6BgF",
+        "question_64zq3n"
+      ],
+      "name": "t:sections.faq.presets.faq.name",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": true,
+        "show_categories": false,
+        "subheading": "",
+        "title": "Häufig gestellte Fragen",
+        "content": ""
+      }
+    },
+    "floow_1150_faq_Uy6gxV": {
+      "type": "floow-1150-faq",
+      "blocks": {
+        "faq_tab_MdPqxb": {
+          "type": "faq_tab",
+          "settings": {
+            "heading": "Wann wird meine Bestellung versendet?",
+            "content": "<p>Wir versenden unsere Bestellungen täglich. Bestellungen bis 14 Uhr werden noch am gleichen Tag versendet. Spätere Bestellungen am nächsten Werktag. Nationale Bestellungen brauchen bei DHL in der Regel 1-3 Werktage bis sie Dich erreicht. Mehr dazu findest Du <a href=\"https://kleidereisen.de/pages/versandbedingungen\" target=\"_blank\" title=\"Versandbedingungen\">hier</a>.<br/></p>",
+            "page": ""
+          }
+        },
+        "faq_tab_gQjwV7": {
+          "type": "faq_tab",
+          "settings": {
+            "heading": "Wie wird mein Paket versendet?",
+            "content": "<p>Wir versenden unsere Produkte mit DHL. Solltest Du Zuhause nicht anzutreffen sein, wird das Paket in eine Filiale geliefert in der Du es sieben Tage lang abholen kannst.</p>",
+            "page": ""
+          }
+        },
+        "faq_tab_VyAiWR": {
+          "type": "faq_tab",
+          "settings": {
+            "heading": "Wie viel Gewicht halten die Stangen?",
+            "content": "<p>Unsere Kleiderstangen halten über 100kg aus, da sie aus stabilen Eisenrohren bestehen. Es ist jedoch wichtig, dass die Wände und Decken stabil genug sind (Gips oder Holzwände sind weniger stabil). Bei einer normalen Nutzung gibt es in der Regel aber keine Probleme. Unsere Kleiderstangen sind nicht als Fitnessgeräte geeignet.</p>",
+            "page": ""
+          }
+        },
+        "faq_tab_CTDPJk": {
+          "type": "faq_tab",
+          "settings": {
+            "heading": "Kann ich später weitere Module oder Teile ergänzen?",
+            "content": "<p>Ja, viele unserer Systeme sind modular erweiterbar. Schau in unserem Shop oder frag uns direkt an.</p>",
+            "page": ""
+          }
+        },
+        "faq_tab_BygBBK": {
+          "type": "faq_tab",
+          "settings": {
+            "heading": "Welche Zahlungsarten werden angeboten?",
+            "content": "<p>Du kannst bei uns mit PayPal, Kreditkarte, Klarna und weiteren sicheren Methoden bezahlen.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "faq_tab_MdPqxb",
+        "faq_tab_gQjwV7",
+        "faq_tab_VyAiWR",
+        "faq_tab_CTDPJk",
+        "faq_tab_BygBBK"
+      ],
+      "disabled": true,
+      "name": "Floow FAQ",
+      "settings": {
+        "show_only_in_editor": false,
+        "heading": "Häufig gestellte Fragen",
+        "heading_type": "h2",
+        "font_size_desktop": 24,
+        "font_size_mobile": 18,
+        "background_section": "",
+        "background_content": "",
+        "background_faq_heading": "#f8f8f8",
+        "background_faq_content": "#f8f8f8",
+        "alpha_content_opacity": 1,
+        "color_heading": "",
+        "color_faq_heading": "",
+        "color_faq_content": "",
+        "border_faq_divider": "",
+        "shadow_content": "",
+        "alpha_content": 1,
+        "radius_content": 16,
+        "radius_faq": 8,
+        "box_layout": false,
+        "section_width": 1000,
+        "section_margin": 15,
+        "margin_top_bottom_desktop": 48,
+        "margin_top_bottom_mobile": 36
+      }
+    },
+    "floow_1030_text_with_media_g8N3bj": {
+      "type": "floow-1030-text-with-media",
+      "blocks": {
+        "heading_JVgbBx": {
+          "type": "heading",
+          "settings": {
+            "heading": "<strong>Junges startup aus München</strong>",
+            "heading_type": "h2",
+            "margin_top": 0,
+            "margin_bottom": 0
+          }
+        },
+        "text_RAygzH": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Als junges Start Up aus München sind wir 2022 mit der Idee des modularen Kleiderschrankes im Industrial Design gestartet. Mit KLEIDEREISEN streben wir seitdem danach, zeitlose Möbel aus Gusseisen für jeden erdenklichen Einsatzbereich zusammenzustellen.</p>",
+            "margin_top": 20,
+            "margin_bottom": 20
+          }
+        },
+        "button_9pj6E6": {
+          "type": "button",
+          "settings": {
+            "button_text": "Unsere Story",
+            "button_link": "shopify://pages/unsere-story",
+            "button_selector": ".button",
+            "margin_top": 0,
+            "margin_bottom": 0
+          }
+        }
+      },
+      "block_order": [
+        "heading_JVgbBx",
+        "text_RAygzH",
+        "button_9pj6E6"
+      ],
+      "name": "Floow Text with Media",
+      "settings": {
+        "content_alignment": "left",
+        "order": "-1",
+        "order_mobile": "-1",
+        "image": "shopify://shop_images/Shopify_Karriere_Desktop_1200_x_1600_px.webp",
+        "video_youtube": "",
+        "detail_size": 60,
+        "detail_outline_width": 8,
+        "position_desktop": 50,
+        "position_mobile": 50,
+        "font_size_desktop": 24,
+        "font_size_mobile": 18,
+        "background_section": "",
+        "background_content": "",
+        "alpha_content_opacity": 1,
+        "color_heading": "",
+        "color_subheading": "",
+        "color_text": "",
+        "shadow_content": "",
+        "alpha_content": 1,
+        "border_detail": "",
+        "radius_content": 16,
+        "radius_media": 16,
+        "box_layout": false,
+        "section_width": 1300,
+        "section_margin": 15,
+        "mobile_margin": false,
+        "margin_top_bottom_desktop": 48,
+        "margin_top_bottom_mobile": 36
+      }
+    },
+    "floow_1146_buybox_garantie_g3UbrB": {
+      "type": "floow-1146-buybox-garantie",
+      "name": "Floow Buybox garantie",
+      "settings": {
+        "icon_width": 20,
+        "heading": "Ihre Überschrift",
+        "heading_type": "h2",
+        "heading_color": "#000000",
+        "heading_background_color": "#f9f9f9",
+        "body_text": "",
+        "body_text_color": "#000000",
+        "border_color": "#000000",
+        "border_width": 1
+      }
+    },
+    "floow_1050_usps_tntrbK": {
+      "type": "floow-1050-usps",
+      "blocks": {
+        "usp_9DfbL4": {
+          "type": "usp",
+          "repeater": "{{ product.metafields.custom.buybox_usp_3_0.value }}",
+          "settings": {
+            "text": "{{ block.repeater.name.value }}",
+            "icon": "{{ block.repeater.icon.value }}"
+          }
+        }
+      },
+      "block_order": [
+        "usp_9DfbL4"
+      ],
+      "name": "Floow USPs",
+      "settings": {
+        "mode": "list",
+        "slide_speed": 16,
+        "fontColor": "#1c1c1c",
+        "backgroundColor": "#f0fdf4",
+        "borderColor": "#15803d",
+        "gap": 12,
+        "mobile_breakpoint": 500,
+        "negativeMargin": 30,
+        "mobileNegativeMargin": 20
+      }
+    },
+    "17562878841823b8a3": {
+      "type": "apps",
+      "blocks": {
+        "loox_reviews_loox_dynamic_section_Qb9DxD": {
+          "type": "shopify://apps/loox-reviews/blocks/loox-dynamic-section/5c3b337f-fd14-4df5-b1d6-80ec13e6e28e",
+          "settings": {
+            "only_photos": false,
+            "aggregated": false,
+            "limit": 20,
+            "hide_thumbnails": false,
+            "maxwidth": 1080,
+            "is_sample": true
+          }
+        }
+      },
+      "block_order": [
+        "loox_reviews_loox_dynamic_section_Qb9DxD"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "remove_vertical_spacing": false,
+        "remove_horizontal_spacing": false
+      }
+    }
+  },
+  "order": [
+    "floow_1092_breadcrumbs_3CrMFX",
+    "main",
+    "floow_1135_tabbed_content_pdp_zmW9pU",
+    "floow_1095_cross_selling_bundle_Qjhmc4",
+    "related-products",
+    "floow_1124_community_feedback_BcByBG",
+    "floow_bb_paypal_text_DtBBLp",
+    "floow_grid_LmFWNA",
+    "floow_comparison_table_bnJf7F",
+    "apps_VyJNVj",
+    "floow_1130_brand_accordions_jhxc6R",
+    "floow_grid_B3kJHk",
+    "floow_1124_community_feedback_NrmWxa",
+    "apps_b7ixfD",
+    "floow_1136_wrap_slide_collections_NKHKqL",
+    "faq_yQQxwe",
+    "floow_1150_faq_Uy6gxV",
+    "floow_1030_text_with_media_g8N3bj",
+    "floow_1146_buybox_garantie_g3UbrB",
+    "floow_1050_usps_tntrbK",
+    "17562878841823b8a3"
+  ]
+}
