@@ -27,6 +27,7 @@
       "blocks": {
         "floow_influencer_trust_MJTeLp": {
           "type": "floow-influencer-trust",
+          "disabled": true,
           "settings": {
             "margin_top": 0,
             "margin_bottom": 0
@@ -275,14 +276,14 @@
       "settings": {
         "color_scheme": "",
         "container_size": "lg",
-        "product_info_size": 40,
+        "product_info_size": 35,
         "show_sticky_add_to_cart": true,
         "center_basic_info": false,
-        "desktop_media_layout": "grid_2x",
-        "desktop_media_grid_gap": 28,
+        "desktop_media_layout": "carousel_thumbnails_left",
+        "desktop_media_grid_gap": 30,
         "mobile_controls": "thumbnails",
-        "enable_media_autoplay": true,
-        "enable_video_looping": true,
+        "enable_media_autoplay": false,
+        "enable_video_looping": false,
         "enable_image_zoom": true,
         "max_image_zoom_level": 3,
         "info_bar_title_1": "{{ product.metafields.custom.info_bars.value.title_1.value }}",
