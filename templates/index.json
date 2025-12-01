@@ -580,6 +580,7 @@
         "brand_dP39U4",
         "brand_947CHM"
       ],
+      "disabled": true,
       "name": "Floow Brand Info",
       "settings": {
         "heading": "",
@@ -613,6 +614,74 @@
         "section_margin": 15,
         "margin_top_bottom_desktop": 48,
         "margin_top_bottom_mobile": 20
+      }
+    },
+    "text_with_icons_V3kbet": {
+      "type": "text-with-icons",
+      "blocks": {
+        "item_QnHHPJ": {
+          "type": "item",
+          "settings": {
+            "icon": "picto-delivery-truck",
+            "custom_icon": "shopify://shop_images/Untitled_design_27.png",
+            "icon_width": 40,
+            "mobile_icon_width": 36,
+            "title": "<strong>Extreme Belastbarkeit</strong>",
+            "content": "<p>Unsere Einzelteile sind aus massivem Gusseisen welches über 100 kg trägt. Du kannst so viel aufhängen wie Du möchtest.</p>"
+          }
+        },
+        "item_CdmkBG": {
+          "type": "item",
+          "settings": {
+            "icon": "picto-delivery-truck",
+            "custom_icon": "shopify://shop_images/Untitled_design_26.png",
+            "icon_width": 40,
+            "mobile_icon_width": 36,
+            "title": "<strong>Kratzfeste Beschichtung</strong>",
+            "content": "<p>Alle unsere Teile sind kratzfest beschichtet. Auch nach vielen Jahren Kleiderbügel verrücken bleibt diese intakt.</p>"
+          }
+        },
+        "item_ehJaFt": {
+          "type": "item",
+          "settings": {
+            "icon": "picto-delivery-truck",
+            "custom_icon": "shopify://shop_images/CUSTOMER_SATIFACTORY_GUARANTEE_002_128X128_a2244752-1062-4e29-ae61-0c4205e0a3be.png",
+            "icon_width": 40,
+            "mobile_icon_width": 36,
+            "title": "<strong>100 Tage risikofrei testen</strong>",
+            "content": "<p>Deine Zufriedenheit ist das wichtigste für uns. Darum geben wir Dir 100 Tage Zeit um dich von der Qualität zu überzeugen.</p>"
+          }
+        },
+        "item_TJirHY": {
+          "type": "item",
+          "settings": {
+            "icon": "picto-delivery-truck",
+            "custom_icon": "shopify://shop_images/FREE_DELIVERY_002_128X128_1d66fb87-0e68-417b-b63f-d8880ceff54d.png",
+            "icon_width": 40,
+            "mobile_icon_width": 36,
+            "title": "<strong>Klimaneutraler Versand</strong>",
+            "content": "<p>Ab 69€ erhältst Du bei uns nationalen kostenlosen Versand. Wir versenden klimaneutral mit DHL Go Green.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "item_QnHHPJ",
+        "item_CdmkBG",
+        "item_ehJaFt",
+        "item_TJirHY"
+      ],
+      "custom_css": [
+        ".h6 {font-size: 16px;}",
+        ".prose {font-size: 14px;}"
+      ],
+      "name": "t:sections.text_with_icons.presets.text_with_icons.name",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "separate_section_with_border": true,
+        "stack_on_mobile": false,
+        "icon_color": "",
+        "text_color": "",
+        "text_alignment": "center"
       }
     },
     "image_with_text_jeezXi": {
@@ -730,6 +799,7 @@
         "bar_8fz4iy",
         "bar_TNdHLx"
       ],
+      "disabled": true,
       "name": "Floow Community Feedback",
       "settings": {
         "show_only_in_editor": false,
@@ -1354,6 +1424,7 @@
     "ss_circle_menu_9qVTDV",
     "featured-collections",
     "floow_1130_brand_accordions_KgXTiG",
+    "text_with_icons_V3kbet",
     "image_with_text_jeezXi",
     "floow_1124_community_feedback_xHTUax",
     "1749116962778c97f8",
