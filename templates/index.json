@@ -450,6 +450,7 @@
         "image_DPqrKz",
         "image_NwJXbq"
       ],
+      "disabled": true,
       "name": "SS - Circle Menu",
       "settings": {
         "slider_width": 100,
