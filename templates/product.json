@@ -145,7 +145,6 @@
         },
         "floow_inventory_status_JCPUL7": {
           "type": "floow-inventory-status",
-          "disabled": true,
           "settings": {
             "margin_top": 0,
             "margin_bottom": 0
@@ -169,6 +168,7 @@
         },
         "new_inventory_em4MzK": {
           "type": "new-inventory",
+          "disabled": true,
           "settings": {
             "inventory_available_text": "Auf Lager | Lieferung bis",
             "inventory_low_stock_text": "Wenige vorhanden | Lieferung bis",
