@@ -42,7 +42,7 @@
         "price": {
           "type": "price",
           "settings": {
-            "show_taxes_notice": false
+            "show_taxes_notice": true
           }
         },
         "floow_shipping_hint_jeXppk": {
@@ -102,6 +102,13 @@
           "settings": {
             "margin_top": 0,
             "margin_bottom": 0
+          }
+        },
+        "liquid_78pg4E": {
+          "type": "liquid",
+          "name": "Liquid USPs",
+          "settings": {
+            "liquid": "<div class=\"lb-pdp-shop-benefits\">\n\n  {% if product.metafields.custom.benefit_aufbauzeit != blank %}\n  <div>\n    <img src={{ product.metafields.custom.benefit_aufbauzeit_icon }}/>\n    <span><strong>{{ product.metafields.custom.benefit_aufbauzeit }}</strong></span>\n  </div>\n  {% endif %}\n\n {% if product.metafields.custom.benefit_modular != blank %}\n  <div>\n    <img src={{ product.metafields.custom.benefit_modular_icon }}/>\n    <span><strong>{{ product.metafields.custom.benefit_modular }}</strong></span>\n  </div>\n  {% endif %}\n\n {% if product.metafields.custom.benefit_belastbarkeit != blank %}\n  <div>\n    <img src={{ product.metafields.custom.benefit_belastbarkeit_icon }}/>\n    <span><strong>{{ product.metafields.custom.benefit_belastbarkeit }}</strong></span>\n  </div>\n  {% endif %}\n\n {% if product.metafields.custom.benefit_boden_bohren != blank %}\n  <div>\n    <img src={{ product.metafields.custom.benefit_boden_bohren_icon }}/>\n    <span><strong>{{ product.metafields.custom.benefit_boden_bohren }}</strong></span>\n  </div>\n  {% endif %}\n\n{% if product.metafields.custom.benefit_beschichtung != blank %}\n  <div>\n    <img src={{ product.metafields.custom.benefit_beschichtung_icon }}/>\n    <span><strong>{{ product.metafields.custom.benefit_beschichtung }}</strong></span>\n  </div>\n  {% endif %}\n\n{% if product.metafields.custom.benefit_hoehenverstellbar != blank %}\n  <div>\n    <img src={{ product.metafields.custom.benefit_hoehenverstellbar_icon }}/>\n    <span><strong>{{ product.metafields.custom.benefit_hoehenverstellbar }}</strong></span>\n  </div>\n  {% endif %}\n\n{% if product.metafields.custom.benefit_custom != blank %}\n  <div>\n    <img src={{ product.metafields.custom.benefit_custom_icon }}/>\n    <span><strong>{{ product.metafields.custom.benefit_custom }}</strong></span>\n  </div>\n  {% endif %}\n\n</div>\n\n<style>\n.lb-pdp-shop-benefits {\n  margin: 0!important;\n  color: #000;\n  background: #FFFFFF;\n  padding: 9px 18px;\n  font-size: 14px;\n  line-height: 13px;\n}\n.lb-pdp-shop-benefits div {\n  display: flex;\n  align-items: center;\n  margin-bottom: 5px;\n}\n.lb-pdp-shop-benefits img {\n  width: 23px;\n  margin-right: 9px;\n}\n</style>"
           }
         },
         "floow_divider_RJU6EG": {
@@ -298,6 +305,7 @@
         "liquid_be8NNr",
         "floow_divider_UdC774",
         "floow_usp_marquee_VNcagx",
+        "liquid_78pg4E",
         "floow_divider_RJU6EG",
         "description",
         "variant_picker",
@@ -1638,7 +1646,7 @@
           "type": "usp",
           "repeater": "{{ product.metafields.custom.buybox_usp_3_0.value }}",
           "settings": {
-            "text": "{{ block.repeater.name.value }}",
+            "text": "<strong>{{ block.repeater.name.value }}</strong>",
             "icon": "{{ block.repeater.icon.value }}"
           }
         }
@@ -1646,6 +1654,7 @@
       "block_order": [
         "usp_9DfbL4"
       ],
+      "custom_css": [],
       "name": "Floow USPs",
       "settings": {
         "mode": "list",
