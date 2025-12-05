@@ -107,6 +107,7 @@
         "liquid_78pg4E": {
           "type": "liquid",
           "name": "Liquid USPs",
+          "disabled": true,
           "settings": {
             "liquid": "<div class=\"lb-pdp-shop-benefits\">\n\n  {% if product.metafields.custom.benefit_aufbauzeit != blank %}\n  <div>\n    <img src={{ product.metafields.custom.benefit_aufbauzeit_icon }}/>\n    <span><strong>{{ product.metafields.custom.benefit_aufbauzeit }}</strong></span>\n  </div>\n  {% endif %}\n\n {% if product.metafields.custom.benefit_modular != blank %}\n  <div>\n    <img src={{ product.metafields.custom.benefit_modular_icon }}/>\n    <span><strong>{{ product.metafields.custom.benefit_modular }}</strong></span>\n  </div>\n  {% endif %}\n\n {% if product.metafields.custom.benefit_belastbarkeit != blank %}\n  <div>\n    <img src={{ product.metafields.custom.benefit_belastbarkeit_icon }}/>\n    <span><strong>{{ product.metafields.custom.benefit_belastbarkeit }}</strong></span>\n  </div>\n  {% endif %}\n\n {% if product.metafields.custom.benefit_boden_bohren != blank %}\n  <div>\n    <img src={{ product.metafields.custom.benefit_boden_bohren_icon }}/>\n    <span><strong>{{ product.metafields.custom.benefit_boden_bohren }}</strong></span>\n  </div>\n  {% endif %}\n\n{% if product.metafields.custom.benefit_beschichtung != blank %}\n  <div>\n    <img src={{ product.metafields.custom.benefit_beschichtung_icon }}/>\n    <span><strong>{{ product.metafields.custom.benefit_beschichtung }}</strong></span>\n  </div>\n  {% endif %}\n\n{% if product.metafields.custom.benefit_hoehenverstellbar != blank %}\n  <div>\n    <img src={{ product.metafields.custom.benefit_hoehenverstellbar_icon }}/>\n    <span><strong>{{ product.metafields.custom.benefit_hoehenverstellbar }}</strong></span>\n  </div>\n  {% endif %}\n\n{% if product.metafields.custom.benefit_custom != blank %}\n  <div>\n    <img src={{ product.metafields.custom.benefit_custom_icon }}/>\n    <span><strong>{{ product.metafields.custom.benefit_custom }}</strong></span>\n  </div>\n  {% endif %}\n\n</div>\n\n<style>\n.lb-pdp-shop-benefits {\n  margin: 0!important;\n  color: #000;\n  background: #FFFFFF;\n  padding: 9px 18px;\n  font-size: 14px;\n  line-height: 13px;\n}\n.lb-pdp-shop-benefits div {\n  display: flex;\n  align-items: center;\n  margin-bottom: 5px;\n}\n.lb-pdp-shop-benefits img {\n  width: 23px;\n  margin-right: 9px;\n}\n</style>"
           }
@@ -132,7 +133,7 @@
           "type": "variant_picker",
           "settings": {
             "hide_sold_out_variants": false,
-            "selector_style": "dropdown",
+            "selector_style": "block",
             "swatch_selector_style": "swatch",
             "variant_image_options": "Variante",
             "size_chart_page": ""
@@ -220,17 +221,6 @@
             "margin_bottom": 0
           }
         },
-        "complementary_products": {
-          "type": "complementary_products",
-          "disabled": true,
-          "settings": {
-            "title": "Pairs well with",
-            "products_count": 2,
-            "show_below_gallery": true,
-            "stack_products": false,
-            "show_quick_buy": true
-          }
-        },
         "floow_upselling_yDXp7j": {
           "type": "floow-upselling",
           "disabled": true,
@@ -263,13 +253,10 @@
         },
         "accordion_FMfVJe": {
           "type": "accordion",
+          "repeater": "{{ product.metafields.custom.produkt_info.value }}",
           "settings": {
-            "show_below_gallery": true,
-            "icon": "none",
-            "title": "<strong>Versandbedingungen</strong>",
-            "content": "{{ product.metafields.custom.versandbedingungen_produktpage.value.versandbedingungen | metafield_tag }}",
-            "liquid": "",
-            "page": ""
+            "title": "<strong>{{ block.repeater.titel.value }}</strong>",
+            "content": "{{ block.repeater.content | metafield_tag }}"
           }
         },
         "image_QVDMmA": {
@@ -292,6 +279,16 @@
           "type": "text",
           "settings": {
             "text": "<p>Als junges deutsches Startup streben wir danach, eine hochqualitative, stabile und flexible Alternative zu Kleiderschränken auf den Möbel Markt zu bringen. Alles in Deutschland konzipiert und designed.</p><p><strong>2025: Auszeichnung als \"Unternehmen der Zukunft\" vom Deutschen Innovationsinstitut.</strong></p>"
+          }
+        },
+        "complementary_products": {
+          "type": "complementary_products",
+          "settings": {
+            "title": "Passt besonders gut zusammen mit:",
+            "products_count": 3,
+            "show_below_gallery": true,
+            "stack_products": true,
+            "show_quick_buy": true
           }
         }
       },
@@ -320,14 +317,14 @@
         "floow_payment_methods_8d3Lwk",
         "floow_icon_boxes_Kj7kQb",
         "floow_support_popup_dKBPzm",
-        "complementary_products",
         "floow_upselling_yDXp7j",
         "accordion_VPBtQf",
         "accordion_JPtjyi",
         "accordion_FMfVJe",
         "image_QVDMmA",
         "text_yNfDCB",
-        "text_LCbnQD"
+        "text_LCbnQD",
+        "complementary_products"
       ],
       "custom_css": [],
       "settings": {
@@ -402,6 +399,7 @@
         "accordion_item_ytfGk4",
         "accordion_item_QkAMpm"
       ],
+      "disabled": true,
       "name": "Floow tabbed content",
       "settings": {
         "product_image_index": 0,
