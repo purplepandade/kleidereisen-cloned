@@ -182,9 +182,9 @@
             "inventory_low_stock_threshold": 100,
             "new_inventory_margin_top": 1,
             "new_inventory_margin_bottom": 0,
-            "new_inventory_auf_lager_color": "#74d2b4",
+            "new_inventory_auf_lager_color": "#307a07",
             "new_inventory_wenig_auf_lager_color": "#ffa500",
-            "new_inventory_nicht_auf_lager_color": "#ff4500"
+            "new_inventory_nicht_auf_lager_color": "#ffa500"
           }
         },
         "floow_paypal_text_pF7NMj": {
