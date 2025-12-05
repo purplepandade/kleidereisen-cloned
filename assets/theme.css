@@ -8168,3 +8168,40 @@ buy-buttons button {
     z-index: 0;
     top: 0;
   }
+
+  /* Inventory */
+
+div.center-pulse {
+  display: flex;
+  align-items: center;
+}
+
+.circle {
+  display: inline-block; 
+  width: 8px;  
+  height: 8px;
+  border-radius: 4px;
+  margin-right: 6px; 
+  box-shadow: 0 0 0 4px rgb(var(--inventory-color) / 33%),0 0 0 8px rgb(var(--inventory-color) / 15%);
+  animation: pulse 1s alternate infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(0.8);
+  }
+}
+.green {
+  --inventory-color: 115 156 89;
+}
+
+.orange {
+  --inventory-color: 206 128 31;
+}
+
+.red {
+  --inventory-color: 238 93 39;
+}
