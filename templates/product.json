@@ -448,6 +448,7 @@
     },
     "floow_1095_cross_selling_bundle_Qjhmc4": {
       "type": "floow-1095-cross-selling-bundle",
+      "disabled": true,
       "name": "Floow Crossselling Bundle",
       "settings": {
         "show_only_in_editor": false,
@@ -493,125 +494,6 @@
         "section_margin": 15,
         "margin_top_bottom_desktop": 48,
         "margin_top_bottom_mobile": 36
-      }
-    },
-    "related-products": {
-      "type": "related-products",
-      "settings": {
-        "color_scheme": "",
-        "separate_section_with_border": false,
-        "hide_product_information": false,
-        "stack_products": false,
-        "recommendations_count": 10,
-        "products_per_row_mobile": "2",
-        "products_per_row_desktop": 4,
-        "horizontal_spacing_factor": 1,
-        "vertical_spacing_factor": 1,
-        "subheading": "",
-        "title": "Könnte dir auch gefallen",
-        "content": ""
-      }
-    },
-    "floow_1124_community_feedback_BcByBG": {
-      "type": "floow-1124-community-feedback",
-      "blocks": {
-        "bar_Y9KGCD": {
-          "type": "bar",
-          "settings": {
-            "title": "<strong>Montagefreundlichkeit</strong>",
-            "ranking": 75,
-            "labels": "Schwierig | Gut machbar | Sehr einfach"
-          }
-        },
-        "bar_FjqJRd": {
-          "type": "bar",
-          "settings": {
-            "title": "<strong>Produktqualität</strong>",
-            "ranking": 80,
-            "labels": "Mangelhaft | Gut | Überragend"
-          }
-        },
-        "bar_VkhGR8": {
-          "type": "bar",
-          "settings": {
-            "title": "<strong>Design-Stil</strong>",
-            "ranking": 90,
-            "labels": "Schlicht | Modern | Industrial Style"
-          }
-        },
-        "bar_m3BKyD": {
-          "type": "bar",
-          "settings": {
-            "title": "<strong>Preis-Leistung</strong>",
-            "ranking": 86,
-            "labels": "Zu teuer | Fair | Sehr gut"
-          }
-        },
-        "bar_FQiFKd": {
-          "type": "bar",
-          "settings": {
-            "title": "<strong>Passgenauigkeit der Maße</strong>",
-            "ranking": 95,
-            "labels": "Schlecht | okay | Perfekt"
-          }
-        },
-        "bar_bDcgpX": {
-          "type": "bar",
-          "settings": {
-            "title": "<strong>Kundenservice</strong>",
-            "ranking": 95,
-            "labels": "Schlecht | Normal | Freundlich"
-          }
-        }
-      },
-      "block_order": [
-        "bar_Y9KGCD",
-        "bar_FjqJRd",
-        "bar_VkhGR8",
-        "bar_m3BKyD",
-        "bar_FQiFKd",
-        "bar_bDcgpX"
-      ],
-      "name": "Floow Community Feedback",
-      "settings": {
-        "show_only_in_editor": false,
-        "heading": "Was unsere Kunden an uns schätzen",
-        "font_size_desktop": 24,
-        "font_size_mobile": 18,
-        "number": "4.6",
-        "rating": 4.5,
-        "rating_text": "(500+) Bewertungen",
-        "background_content": "#f8f8f8",
-        "alpha_content": 1,
-        "alpha_content_opacity": 1,
-        "background_bar": "#e6e6e6",
-        "background_dot": "#000000",
-        "color_star": "#fdc558",
-        "color_star_empty": "#f7f7f7",
-        "show_button": false,
-        "button_text": "",
-        "button_class": "",
-        "button_scroll_to": "#shopify-section-xy",
-        "button_link": "",
-        "font_color": "#1c2b39",
-        "radius_content": 16,
-        "box_layout": true,
-        "section_width": 1300,
-        "section_margin": 15,
-        "margin_top_bottom_desktop": 48,
-        "margin_top_bottom_mobile": 36
-      }
-    },
-    "floow_bb_paypal_text_DtBBLp": {
-      "type": "floow-bb-paypal-text",
-      "name": "Floow Paypal Text",
-      "settings": {
-        "image": "shopify://shop_images/Klarna_Payment_Badge.svg",
-        "url-text-color": "",
-        "text": "Bezahle nach 30 Tagen.",
-        "url_text": "Mehr erfahren",
-        "url": "shopify://pages/versandbedingungen",
-        "image_size": 30
       }
     },
     "floow_grid_LmFWNA": {
@@ -970,6 +852,126 @@
         "margin_top_bottom_mobile": 36
       }
     },
+    "related-products": {
+      "type": "related-products",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "hide_product_information": false,
+        "stack_products": false,
+        "recommendations_count": 10,
+        "products_per_row_mobile": "2",
+        "products_per_row_desktop": 4,
+        "horizontal_spacing_factor": 1,
+        "vertical_spacing_factor": 1,
+        "subheading": "",
+        "title": "Könnte dir auch gefallen",
+        "content": ""
+      }
+    },
+    "floow_1124_community_feedback_BcByBG": {
+      "type": "floow-1124-community-feedback",
+      "blocks": {
+        "bar_Y9KGCD": {
+          "type": "bar",
+          "settings": {
+            "title": "<strong>Montagefreundlichkeit</strong>",
+            "ranking": 75,
+            "labels": "Schwierig | Gut machbar | Sehr einfach"
+          }
+        },
+        "bar_FjqJRd": {
+          "type": "bar",
+          "settings": {
+            "title": "<strong>Produktqualität</strong>",
+            "ranking": 80,
+            "labels": "Mangelhaft | Gut | Überragend"
+          }
+        },
+        "bar_VkhGR8": {
+          "type": "bar",
+          "settings": {
+            "title": "<strong>Design-Stil</strong>",
+            "ranking": 90,
+            "labels": "Schlicht | Modern | Industrial Style"
+          }
+        },
+        "bar_m3BKyD": {
+          "type": "bar",
+          "settings": {
+            "title": "<strong>Preis-Leistung</strong>",
+            "ranking": 86,
+            "labels": "Zu teuer | Fair | Sehr gut"
+          }
+        },
+        "bar_FQiFKd": {
+          "type": "bar",
+          "settings": {
+            "title": "<strong>Passgenauigkeit der Maße</strong>",
+            "ranking": 95,
+            "labels": "Schlecht | okay | Perfekt"
+          }
+        },
+        "bar_bDcgpX": {
+          "type": "bar",
+          "settings": {
+            "title": "<strong>Kundenservice</strong>",
+            "ranking": 95,
+            "labels": "Schlecht | Normal | Freundlich"
+          }
+        }
+      },
+      "block_order": [
+        "bar_Y9KGCD",
+        "bar_FjqJRd",
+        "bar_VkhGR8",
+        "bar_m3BKyD",
+        "bar_FQiFKd",
+        "bar_bDcgpX"
+      ],
+      "disabled": true,
+      "name": "Floow Community Feedback",
+      "settings": {
+        "show_only_in_editor": false,
+        "heading": "Was unsere Kunden an uns schätzen",
+        "font_size_desktop": 24,
+        "font_size_mobile": 18,
+        "number": "4.6",
+        "rating": 4.5,
+        "rating_text": "(500+) Bewertungen",
+        "background_content": "#f8f8f8",
+        "alpha_content": 1,
+        "alpha_content_opacity": 1,
+        "background_bar": "#e6e6e6",
+        "background_dot": "#000000",
+        "color_star": "#fdc558",
+        "color_star_empty": "#f7f7f7",
+        "show_button": false,
+        "button_text": "",
+        "button_class": "",
+        "button_scroll_to": "#shopify-section-xy",
+        "button_link": "",
+        "font_color": "#1c2b39",
+        "radius_content": 16,
+        "box_layout": true,
+        "section_width": 1300,
+        "section_margin": 15,
+        "margin_top_bottom_desktop": 48,
+        "margin_top_bottom_mobile": 36
+      }
+    },
+    "floow_bb_paypal_text_DtBBLp": {
+      "type": "floow-bb-paypal-text",
+      "name": "Floow Paypal Text",
+      "settings": {
+        "image": "shopify://shop_images/Klarna_Payment_Badge.svg",
+        "url-text-color": "",
+        "text": "Bezahle nach 30 Tagen.",
+        "url_text": "Mehr erfahren",
+        "url": "shopify://pages/versandbedingungen",
+        "image_size": 30
+      }
+    },
     "floow_comparison_table_bnJf7F": {
       "type": "floow-comparison-table",
       "blocks": {
@@ -1030,6 +1032,7 @@
         "row_gjrRMP",
         "row_RPPwPF"
       ],
+      "disabled": true,
       "name": "Floow Comparison Table",
       "settings": {
         "heading": "Kleiderstangen-Vergleich: <strong>Kleidereisen</strong> <strong>vs. andere Anbieter</strong>",
@@ -1060,6 +1063,181 @@
         "section_margin": 15,
         "margin_top_bottom_desktop": 48,
         "margin_top_bottom_mobile": 36
+      }
+    },
+    "image_with_text_KJrAyw": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_xB6j9k": {
+          "type": "heading",
+          "settings": {
+            "text": "{{ product.metafields.custom.pp_informative_image_with_text_1_header.value }}",
+            "heading_tag": "h1"
+          }
+        },
+        "richtext_QmahgP": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>{{ product.metafields.custom.pp_informative_image_with_text_1_paragraph | metafield_tag }}</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_xB6j9k",
+        "richtext_QmahgP"
+      ],
+      "name": "t:sections.image_with_text.presets.image_with_text.name",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "image": "{{ product.metafields.custom.pp_informative_image_with_text_1_image_desktop_2000x1400.value }}",
+        "mobile_image": "{{ product.metafields.custom.pp_informative_image_with_text_1_image_mobile_1000x1000.value }}",
+        "reveal_on_scroll": true,
+        "image_position": "start",
+        "content_width": "md",
+        "remove_vertical_spacing": true
+      }
+    },
+    "image_with_text_QWKAt6": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_DDVw9f": {
+          "type": "heading",
+          "settings": {
+            "text": "{{ product.metafields.custom.pp_informative_image_with_text_2_header.value }}",
+            "heading_tag": "h1"
+          }
+        },
+        "richtext_9cgMx6": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>{{ product.metafields.custom.pp_informative_image_with_text_2_paragraph | metafield_tag }}</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_DDVw9f",
+        "richtext_9cgMx6"
+      ],
+      "name": "t:sections.image_with_text.presets.image_with_text.name",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "image": "{{ product.metafields.custom.pp_informative_image_with_text_2_image_desktop_2000x1400.value }}",
+        "mobile_image": "{{ product.metafields.custom.pp_informative_image_with_text_2_image_mobile_1000x1000.value }}",
+        "reveal_on_scroll": true,
+        "image_position": "end",
+        "content_width": "md",
+        "remove_vertical_spacing": true
+      }
+    },
+    "image_with_text_qEHgDJ": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_FNzigy": {
+          "type": "heading",
+          "settings": {
+            "text": "{{ product.metafields.custom.pp_informative_image_with_text_3_header.value }}",
+            "heading_tag": "h1"
+          }
+        },
+        "richtext_7KPDWC": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>{{ product.metafields.custom.pp_informative_image_with_text_3_paragraph | metafield_tag }}</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_FNzigy",
+        "richtext_7KPDWC"
+      ],
+      "name": "t:sections.image_with_text.presets.image_with_text.name",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "image": "{{ product.metafields.custom.pp_informative_image_with_text_3_image_desktop_2000x1400.value }}",
+        "mobile_image": "{{ product.metafields.custom.pp_informative_image_with_text_3_image_mobile_1000x1000.value }}",
+        "reveal_on_scroll": true,
+        "image_position": "start",
+        "content_width": "md",
+        "remove_vertical_spacing": true
+      }
+    },
+    "multi_column_9X9cCG": {
+      "type": "multi-column",
+      "blocks": {
+        "video_with_text_VtJdB3": {
+          "type": "video_with_text",
+          "settings": {
+            "video": "shopify://files/videos/Untitled design (1).mp4",
+            "autoplay": true,
+            "loop": false,
+            "play_button_background": "#ffffff",
+            "title": "Column title",
+            "heading_tag": "h3",
+            "content": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.</p>",
+            "link_url": "",
+            "link_text": ""
+          }
+        },
+        "image_with_text_4c3nAd": {
+          "type": "image_with_text",
+          "settings": {
+            "title": "Column title",
+            "heading_tag": "h3",
+            "content": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.</p>",
+            "link_url": "",
+            "link_text": ""
+          }
+        },
+        "video_with_text_De638Y": {
+          "type": "video_with_text",
+          "settings": {
+            "autoplay": true,
+            "loop": false,
+            "play_button_background": "#ffffff",
+            "title": "Column title",
+            "heading_tag": "h3",
+            "content": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.</p>",
+            "link_url": "",
+            "link_text": ""
+          }
+        },
+        "image_with_text_GwKfqV": {
+          "type": "image_with_text",
+          "settings": {
+            "title": "Column title",
+            "heading_tag": "h3",
+            "content": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.</p>",
+            "link_url": "",
+            "link_text": ""
+          }
+        }
+      },
+      "block_order": [
+        "video_with_text_VtJdB3",
+        "image_with_text_4c3nAd",
+        "video_with_text_De638Y",
+        "image_with_text_GwKfqV"
+      ],
+      "custom_css": [
+        ".h3 {font-size: 18px;}",
+        "@media only screen and (max-width: 600px) {.multi-column {padding: 22px; }}"
+      ],
+      "name": "t:sections.multi_column.presets.multi_column.name",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": true,
+        "columns_per_row": 4,
+        "stack_on_mobile": true,
+        "overlap_image": false,
+        "content_alignment": "center",
+        "text_alignment": "center",
+        "spacing": "md",
+        "subheading": "",
+        "title": "",
+        "content": ""
       }
     },
     "apps_VyJNVj": {
@@ -1723,11 +1901,15 @@
     "main",
     "floow_1135_tabbed_content_pdp_zmW9pU",
     "floow_1095_cross_selling_bundle_Qjhmc4",
+    "floow_grid_LmFWNA",
     "related-products",
     "floow_1124_community_feedback_BcByBG",
     "floow_bb_paypal_text_DtBBLp",
-    "floow_grid_LmFWNA",
     "floow_comparison_table_bnJf7F",
+    "image_with_text_KJrAyw",
+    "image_with_text_QWKAt6",
+    "image_with_text_qEHgDJ",
+    "multi_column_9X9cCG",
     "apps_VyJNVj",
     "floow_1130_brand_accordions_jhxc6R",
     "floow_grid_B3kJHk",
