@@ -160,7 +160,6 @@
         },
         "floow_delivery_time_kDR7nM": {
           "type": "floow-delivery-time",
-          "disabled": true,
           "settings": {
             "margin_top": 10,
             "margin_bottom": 0
