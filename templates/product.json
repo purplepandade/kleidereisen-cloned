@@ -355,8 +355,8 @@
       "custom_css": [],
       "settings": {
         "color_scheme": "",
-        "container_size": "lg",
-        "product_info_size": 35,
+        "container_size": "full",
+        "product_info_size": 30,
         "show_sticky_add_to_cart": true,
         "center_basic_info": false,
         "desktop_media_layout": "carousel_thumbnails_left",
@@ -1270,6 +1270,7 @@
       "block_order": [
         "loox_reviews_loox_card_carousel_section_c6efwg"
       ],
+      "disabled": true,
       "settings": {
         "color_scheme": "scheme-4",
         "separate_section_with_border": false,
@@ -1297,6 +1298,7 @@
       "block_order": [
         "brand_BP7xyx"
       ],
+      "disabled": true,
       "name": "Floow Brand Info",
       "settings": {
         "heading": "",
@@ -1370,6 +1372,7 @@
       "block_order": [
         "tile_8T7a8t"
       ],
+      "disabled": true,
       "name": "Floow Grid",
       "settings": {
         "show_only_in_editor": false,
@@ -1460,6 +1463,7 @@
         "bar_FyEq6y",
         "bar_7P9pmc"
       ],
+      "disabled": true,
       "name": "Floow Community Feedback",
       "settings": {
         "show_only_in_editor": false,
@@ -1588,6 +1592,7 @@
         "category_FmTiw3",
         "category_XainmN"
       ],
+      "disabled": true,
       "name": "Floow Slide Collections",
       "settings": {
         "heading": "Mehr entdecken",
@@ -1621,62 +1626,6 @@
         "section_margin": 15,
         "margin_top_bottom_desktop": 48,
         "margin_top_bottom_mobile": 36
-      }
-    },
-    "faq_yQQxwe": {
-      "type": "faq",
-      "blocks": {
-        "question_64nGpR": {
-          "type": "question",
-          "settings": {
-            "question": "{{ product.metafields.custom.pdp_faq.value.question_1.value }}",
-            "answer": "{{ product.metafields.custom.pdp_faq.value.answer_1 | metafield_tag }}"
-          }
-        },
-        "question_igNJ6e": {
-          "type": "question",
-          "settings": {
-            "question": "{{ product.metafields.custom.pdp_faq.value.question_2.value }}",
-            "answer": "{{ product.metafields.custom.pdp_faq.value.answer_2 | metafield_tag }}"
-          }
-        },
-        "question_fJ6Wwf": {
-          "type": "question",
-          "settings": {
-            "question": "{{ product.metafields.custom.pdp_faq.value.question_3.value }}",
-            "answer": "{{ product.metafields.custom.pdp_faq.value.answer_3 | metafield_tag }}"
-          }
-        },
-        "question_Ac6BgF": {
-          "type": "question",
-          "settings": {
-            "question": "{{ product.metafields.custom.pdp_faq.value.question_4.value }}",
-            "answer": "{{ product.metafields.custom.pdp_faq.value.answer_4 | metafield_tag }}"
-          }
-        },
-        "question_64zq3n": {
-          "type": "question",
-          "settings": {
-            "question": "{{ product.metafields.custom.pdp_faq.value.question_5.value }}",
-            "answer": "{{ product.metafields.custom.pdp_faq.value.answer_5 | metafield_tag }}"
-          }
-        }
-      },
-      "block_order": [
-        "question_64nGpR",
-        "question_igNJ6e",
-        "question_fJ6Wwf",
-        "question_Ac6BgF",
-        "question_64zq3n"
-      ],
-      "name": "t:sections.faq.presets.faq.name",
-      "settings": {
-        "color_scheme": "",
-        "separate_section_with_border": true,
-        "show_categories": false,
-        "subheading": "",
-        "title": "Häufig gestellte Fragen",
-        "content": ""
       }
     },
     "floow_1150_faq_Uy6gxV": {
@@ -1856,6 +1805,7 @@
       "block_order": [
         "usp_9DfbL4"
       ],
+      "disabled": true,
       "custom_css": [],
       "name": "Floow USPs",
       "settings": {
@@ -1868,6 +1818,62 @@
         "mobile_breakpoint": 500,
         "negativeMargin": 30,
         "mobileNegativeMargin": 20
+      }
+    },
+    "faq_yQQxwe": {
+      "type": "faq",
+      "blocks": {
+        "question_64nGpR": {
+          "type": "question",
+          "settings": {
+            "question": "{{ product.metafields.custom.pdp_faq.value.question_1.value }}",
+            "answer": "{{ product.metafields.custom.pdp_faq.value.answer_1 | metafield_tag }}"
+          }
+        },
+        "question_igNJ6e": {
+          "type": "question",
+          "settings": {
+            "question": "{{ product.metafields.custom.pdp_faq.value.question_2.value }}",
+            "answer": "{{ product.metafields.custom.pdp_faq.value.answer_2 | metafield_tag }}"
+          }
+        },
+        "question_fJ6Wwf": {
+          "type": "question",
+          "settings": {
+            "question": "{{ product.metafields.custom.pdp_faq.value.question_3.value }}",
+            "answer": "{{ product.metafields.custom.pdp_faq.value.answer_3 | metafield_tag }}"
+          }
+        },
+        "question_Ac6BgF": {
+          "type": "question",
+          "settings": {
+            "question": "{{ product.metafields.custom.pdp_faq.value.question_4.value }}",
+            "answer": "{{ product.metafields.custom.pdp_faq.value.answer_4 | metafield_tag }}"
+          }
+        },
+        "question_64zq3n": {
+          "type": "question",
+          "settings": {
+            "question": "{{ product.metafields.custom.pdp_faq.value.question_5.value }}",
+            "answer": "{{ product.metafields.custom.pdp_faq.value.answer_5 | metafield_tag }}"
+          }
+        }
+      },
+      "block_order": [
+        "question_64nGpR",
+        "question_igNJ6e",
+        "question_fJ6Wwf",
+        "question_Ac6BgF",
+        "question_64zq3n"
+      ],
+      "name": "t:sections.faq.presets.faq.name",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": true,
+        "show_categories": false,
+        "subheading": "",
+        "title": "Häufig gestellte Fragen",
+        "content": ""
       }
     },
     "17562878841823b8a3": {
@@ -1916,11 +1922,11 @@
     "floow_1124_community_feedback_NrmWxa",
     "apps_b7ixfD",
     "floow_1136_wrap_slide_collections_NKHKqL",
-    "faq_yQQxwe",
     "floow_1150_faq_Uy6gxV",
     "floow_1030_text_with_media_g8N3bj",
     "floow_1146_buybox_garantie_g3UbrB",
     "floow_1050_usps_tntrbK",
+    "faq_yQQxwe",
     "17562878841823b8a3"
   ]
 }

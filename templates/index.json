@@ -847,6 +847,7 @@
         "image_with_text_4xH6fD",
         "image_with_text_8GnkH7"
       ],
+      "disabled": true,
       "name": "t:sections.multi_column.presets.multi_column.name",
       "settings": {
         "color_scheme": "",
@@ -859,79 +860,6 @@
         "spacing": "md",
         "subheading": "",
         "title": "",
-        "content": ""
-      }
-    },
-    "media_grid_kNbAPi": {
-      "type": "media-grid",
-      "blocks": {
-        "image_iDjLbj": {
-          "type": "image",
-          "settings": {
-            "color_scheme": "",
-            "column_count": "8",
-            "row_count": 2,
-            "title": "",
-            "heading_tag": "h4",
-            "content": "",
-            "link_text": "",
-            "link_url": "",
-            "link_style": "link",
-            "text_position": "place-self-center text-center",
-            "overlay_color": "#000000",
-            "overlay_opacity": 0
-          }
-        },
-        "image_68tHVe": {
-          "type": "image",
-          "settings": {
-            "color_scheme": "",
-            "column_count": "4",
-            "row_count": 1,
-            "title": "",
-            "heading_tag": "h4",
-            "content": "",
-            "link_text": "",
-            "link_url": "",
-            "link_style": "link",
-            "text_position": "place-self-center text-center",
-            "overlay_color": "#000000",
-            "overlay_opacity": 0
-          }
-        },
-        "image_bNxqbx": {
-          "type": "image",
-          "settings": {
-            "color_scheme": "",
-            "column_count": "4",
-            "row_count": 1,
-            "title": "",
-            "heading_tag": "h4",
-            "content": "",
-            "link_text": "",
-            "link_url": "",
-            "link_style": "link",
-            "text_position": "place-self-center text-center",
-            "overlay_color": "#000000",
-            "overlay_opacity": 0
-          }
-        }
-      },
-      "block_order": [
-        "image_iDjLbj",
-        "image_68tHVe",
-        "image_bNxqbx"
-      ],
-      "name": "t:sections.media_grid.presets.media_grid.name",
-      "settings": {
-        "color_scheme": "",
-        "separate_section_with_border": true,
-        "desktop_row_height": 290,
-        "mobile_row_height": 180,
-        "section_width": "lg",
-        "spacing": "md",
-        "subheading": "",
-        "title": "Media grid",
         "content": ""
       }
     },
@@ -1086,6 +1014,42 @@
         "subheading": "",
         "title": "Beliebte Kategorien",
         "content": ""
+      }
+    },
+    "shop_the_look_A9mMHB": {
+      "type": "shop-the-look",
+      "blocks": {
+        "look_rh7fN9": {
+          "type": "look",
+          "settings": {
+            "image": "shopify://shop_images/Kleiderstange_Eingangsbereich_13.jpg",
+            "hot_spots_background": "#ffffff",
+            "product_1": "eck-klemme-3-4-aluminium-schwarz",
+            "product_1_horizontal_position": 35,
+            "product_1_vertical_position": 35,
+            "product_2": "industrielles-wasserrohr-6-100-cm-3-4-zoll",
+            "product_2_horizontal_position": 34,
+            "product_2_vertical_position": 65,
+            "product_3": "",
+            "product_3_horizontal_position": 66,
+            "product_3_vertical_position": 42,
+            "product_4": "",
+            "product_4_horizontal_position": 85,
+            "product_4_vertical_position": 85
+          }
+        }
+      },
+      "block_order": [
+        "look_rh7fN9"
+      ],
+      "name": "t:sections.shop_the_look.presets.shop_the_look.name",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "subheading": "",
+        "title": "Shop the room",
+        "content": "",
+        "popover_title": "Shop the look"
       }
     },
     "image_with_text_jeezXi": {
@@ -1264,6 +1228,7 @@
       "block_order": [
         "loox_reviews_loox_card_carousel_section_cDkTR6"
       ],
+      "disabled": true,
       "settings": {
         "color_scheme": "scheme-1",
         "separate_section_with_border": false,
@@ -1382,6 +1347,7 @@
         "buy_buttons_3EFKV8",
         "pickup_availability_cEqTQH"
       ],
+      "disabled": true,
       "name": "t:sections.featured_product.presets.featured_product.name",
       "settings": {
         "color_scheme": "",
@@ -1935,8 +1901,8 @@
     "floow_1130_brand_accordions_KgXTiG",
     "text_with_icons_V3kbet",
     "multi_column_rG9gLV",
-    "media_grid_kNbAPi",
     "media_grid_WRiFG3",
+    "shop_the_look_A9mMHB",
     "image_with_text_jeezXi",
     "floow_1124_community_feedback_xHTUax",
     "1749116962778c97f8",
