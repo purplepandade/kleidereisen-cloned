@@ -81,6 +81,7 @@
       "blocks": {
         "mega_menu_UhhkqM": {
           "type": "mega_menu",
+          "disabled": true,
           "settings": {
             "menu_item": "Produkte",
             "images_position": "right",
@@ -101,6 +102,7 @@
         },
         "mega_menu_YxpfhU": {
           "type": "mega_menu",
+          "disabled": true,
           "settings": {
             "menu_item": "Zubehör",
             "images_position": "right",
@@ -121,6 +123,7 @@
         },
         "mega_menu_XzFyfC": {
           "type": "mega_menu",
+          "disabled": true,
           "settings": {
             "menu_item": "Inspiration",
             "images_position": "right",
@@ -145,7 +148,6 @@
         "mega_menu_YxpfhU",
         "mega_menu_XzFyfC"
       ],
-      "disabled": true,
       "custom_css": [
         ".block {font-weight: bold; font-size: 15px;}",
         ".h6 {font-weight: bold; font-size: 15px;}"
