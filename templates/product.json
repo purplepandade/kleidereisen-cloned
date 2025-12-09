@@ -972,99 +972,6 @@
         "image_size": 30
       }
     },
-    "floow_comparison_table_bnJf7F": {
-      "type": "floow-comparison-table",
-      "blocks": {
-        "row_XXNgkH": {
-          "type": "row",
-          "settings": {
-            "text": "Unendlich erweiterbar",
-            "yes_no_highlighted": "yes",
-            "yes_no_not_highlighted": "no"
-          }
-        },
-        "row_GHEXLb": {
-          "type": "row",
-          "settings": {
-            "text": "100 Tage testen, Geld-zurück-Garantie",
-            "yes_no_highlighted": "yes",
-            "yes_no_not_highlighted": "no"
-          }
-        },
-        "row_JQU4hc": {
-          "type": "row",
-          "settings": {
-            "text": "Einzelteile nachkaufbar",
-            "yes_no_highlighted": "yes",
-            "yes_no_not_highlighted": "no"
-          }
-        },
-        "row_e6r4rG": {
-          "type": "row",
-          "settings": {
-            "text": "Einfache DIY-Montage",
-            "yes_no_highlighted": "yes",
-            "yes_no_not_highlighted": "no"
-          }
-        },
-        "row_gjrRMP": {
-          "type": "row",
-          "settings": {
-            "text": "Unsichtbare Gewinde",
-            "yes_no_highlighted": "yes",
-            "yes_no_not_highlighted": "no"
-          }
-        },
-        "row_RPPwPF": {
-          "type": "row",
-          "settings": {
-            "text": "Hochwertige, nachhaltige Materialien",
-            "yes_no_highlighted": "yes",
-            "yes_no_not_highlighted": "no"
-          }
-        }
-      },
-      "block_order": [
-        "row_XXNgkH",
-        "row_GHEXLb",
-        "row_JQU4hc",
-        "row_e6r4rG",
-        "row_gjrRMP",
-        "row_RPPwPF"
-      ],
-      "disabled": true,
-      "name": "Floow Comparison Table",
-      "settings": {
-        "heading": "Kleiderstangen-Vergleich: <strong>Kleidereisen</strong> <strong>vs. andere Anbieter</strong>",
-        "heading_type": "h2",
-        "product_image_highlighted": "shopify://shop_images/transperent_logo.png",
-        "product_image_not_highlighted": "shopify://shop_images/andere_anbieter.png",
-        "yes_icon": "shopify://shop_images/tick.png",
-        "no_icon": "shopify://shop_images/cross.png",
-        "font_size_desktop": 24,
-        "font_size_mobile": 18,
-        "background_section": "",
-        "background_content": "#d1c5c5",
-        "alpha_content_opacity": 1,
-        "background_table": "#ffffff",
-        "background_row_accent": "#f8f8f8",
-        "background_highlighted_column": "#f8f8f8",
-        "color_heading": "",
-        "color_text": "",
-        "border_table": "#efefef",
-        "shadow_content": "",
-        "alpha_content": 0,
-        "shadow_table": "rgba(0,0,0,0)",
-        "alpha_table": 0,
-        "radius_content": 16,
-        "radius_table": 16,
-        "box_layout": false,
-        "section_width": 1300,
-        "section_margin": 15,
-        "margin_top_bottom_desktop": 48,
-        "margin_top_bottom_mobile": 36
-      }
-    },
     "image_with_text_KJrAyw": {
       "type": "image-with-text",
       "blocks": {
@@ -1284,6 +1191,98 @@
         "cursor_initial_position": 50,
         "cursor_background": "#ffffff",
         "cursor_arrows_color": "#000000"
+      }
+    },
+    "floow_comparison_table_bnJf7F": {
+      "type": "floow-comparison-table",
+      "blocks": {
+        "row_XXNgkH": {
+          "type": "row",
+          "settings": {
+            "text": "Unendlich erweiterbar",
+            "yes_no_highlighted": "yes",
+            "yes_no_not_highlighted": "no"
+          }
+        },
+        "row_GHEXLb": {
+          "type": "row",
+          "settings": {
+            "text": "100 Tage testen, Geld-zurück-Garantie",
+            "yes_no_highlighted": "yes",
+            "yes_no_not_highlighted": "no"
+          }
+        },
+        "row_JQU4hc": {
+          "type": "row",
+          "settings": {
+            "text": "Einzelteile nachkaufbar",
+            "yes_no_highlighted": "yes",
+            "yes_no_not_highlighted": "no"
+          }
+        },
+        "row_e6r4rG": {
+          "type": "row",
+          "settings": {
+            "text": "Einfache DIY-Montage",
+            "yes_no_highlighted": "yes",
+            "yes_no_not_highlighted": "no"
+          }
+        },
+        "row_gjrRMP": {
+          "type": "row",
+          "settings": {
+            "text": "Unsichtbare Gewinde",
+            "yes_no_highlighted": "yes",
+            "yes_no_not_highlighted": "no"
+          }
+        },
+        "row_RPPwPF": {
+          "type": "row",
+          "settings": {
+            "text": "Hochwertige, nachhaltige Materialien",
+            "yes_no_highlighted": "yes",
+            "yes_no_not_highlighted": "no"
+          }
+        }
+      },
+      "block_order": [
+        "row_XXNgkH",
+        "row_GHEXLb",
+        "row_JQU4hc",
+        "row_e6r4rG",
+        "row_gjrRMP",
+        "row_RPPwPF"
+      ],
+      "name": "Floow Comparison Table",
+      "settings": {
+        "heading": "Kleiderstangen-Vergleich: <strong>Kleidereisen</strong> <strong>vs. andere Anbieter</strong>",
+        "heading_type": "h2",
+        "product_image_highlighted": "shopify://shop_images/transperent_logo.png",
+        "product_image_not_highlighted": "shopify://shop_images/andere_anbieter.png",
+        "yes_icon": "shopify://shop_images/tick.png",
+        "no_icon": "shopify://shop_images/cross.png",
+        "font_size_desktop": 24,
+        "font_size_mobile": 18,
+        "background_section": "",
+        "background_content": "#d1c5c5",
+        "alpha_content_opacity": 1,
+        "background_table": "#ffffff",
+        "background_row_accent": "#f8f8f8",
+        "background_highlighted_column": "#f8f8f8",
+        "color_heading": "",
+        "color_text": "",
+        "border_table": "#efefef",
+        "shadow_content": "",
+        "alpha_content": 0,
+        "shadow_table": "rgba(0,0,0,0)",
+        "alpha_table": 0,
+        "radius_content": 16,
+        "radius_table": 16,
+        "box_layout": false,
+        "section_width": 1300,
+        "section_margin": 15,
+        "margin_top_bottom_desktop": 48,
+        "margin_top_bottom_mobile": 36
       }
     },
     "apps_VyJNVj": {
@@ -1672,6 +1671,7 @@
         "text_RAygzH",
         "button_9pj6E6"
       ],
+      "disabled": true,
       "name": "Floow Text with Media",
       "settings": {
         "content_alignment": "left",
@@ -1748,6 +1748,31 @@
         "mobileNegativeMargin": 20
       }
     },
+    "17562878841823b8a3": {
+      "type": "apps",
+      "blocks": {
+        "loox_reviews_loox_dynamic_section_Qb9DxD": {
+          "type": "shopify://apps/loox-reviews/blocks/loox-dynamic-section/5c3b337f-fd14-4df5-b1d6-80ec13e6e28e",
+          "settings": {
+            "only_photos": false,
+            "aggregated": false,
+            "limit": 20,
+            "hide_thumbnails": false,
+            "maxwidth": 1080,
+            "is_sample": true
+          }
+        }
+      },
+      "block_order": [
+        "loox_reviews_loox_dynamic_section_Qb9DxD"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "remove_vertical_spacing": false,
+        "remove_horizontal_spacing": false
+      }
+    },
     "faq_yQQxwe": {
       "type": "faq",
       "blocks": {
@@ -1797,36 +1822,11 @@
       "name": "t:sections.faq.presets.faq.name",
       "settings": {
         "color_scheme": "",
-        "separate_section_with_border": true,
+        "separate_section_with_border": false,
         "show_categories": false,
         "subheading": "",
         "title": "Häufig gestellte Fragen",
         "content": ""
-      }
-    },
-    "17562878841823b8a3": {
-      "type": "apps",
-      "blocks": {
-        "loox_reviews_loox_dynamic_section_Qb9DxD": {
-          "type": "shopify://apps/loox-reviews/blocks/loox-dynamic-section/5c3b337f-fd14-4df5-b1d6-80ec13e6e28e",
-          "settings": {
-            "only_photos": false,
-            "aggregated": false,
-            "limit": 20,
-            "hide_thumbnails": false,
-            "maxwidth": 1080,
-            "is_sample": true
-          }
-        }
-      },
-      "block_order": [
-        "loox_reviews_loox_dynamic_section_Qb9DxD"
-      ],
-      "settings": {
-        "color_scheme": "",
-        "separate_section_with_border": false,
-        "remove_vertical_spacing": false,
-        "remove_horizontal_spacing": false
       }
     }
   },
@@ -1839,12 +1839,12 @@
     "related-products",
     "floow_1124_community_feedback_BcByBG",
     "floow_bb_paypal_text_DtBBLp",
-    "floow_comparison_table_bnJf7F",
     "image_with_text_KJrAyw",
     "image_with_text_QWKAt6",
     "image_with_text_qEHgDJ",
     "multi_column_9X9cCG",
     "before_after_rEFWcX",
+    "floow_comparison_table_bnJf7F",
     "apps_VyJNVj",
     "floow_1130_brand_accordions_jhxc6R",
     "floow_grid_B3kJHk",
@@ -1853,7 +1853,7 @@
     "floow_1030_text_with_media_g8N3bj",
     "floow_1146_buybox_garantie_g3UbrB",
     "floow_1050_usps_tntrbK",
-    "faq_yQQxwe",
-    "17562878841823b8a3"
+    "17562878841823b8a3",
+    "faq_yQQxwe"
   ]
 }
