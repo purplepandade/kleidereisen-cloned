@@ -38,14 +38,14 @@
         "heading_AzQrn6": {
           "type": "heading",
           "settings": {
-            "text": "Image with text overlay",
-            "heading_tag": "h4"
+            "text": "<strong>{{ collection.title }}</strong>",
+            "heading_tag": "h1"
           }
         },
         "richtext_6fDnBm": {
           "type": "richtext",
           "settings": {
-            "content": "<p>Add your own custom content to give more information about your store, availability details...</p>"
+            "content": "<p>{{ collection.metafields.custom.seo_image_text | metafield_tag }}</p>"
           }
         }
       },
@@ -64,7 +64,7 @@
         "remove_vertical_spacing": true,
         "content_width": "lg",
         "mobile_text_position": "place-self-center text-center",
-        "desktop_text_position": "sm:place-self-center sm:text-center",
+        "desktop_text_position": "sm:place-self-center-start sm:text-start",
         "overlay_color": "#ffffff",
         "overlay_opacity": 0
       }
