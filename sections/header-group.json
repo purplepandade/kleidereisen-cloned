@@ -145,6 +145,7 @@
         "mega_menu_YxpfhU",
         "mega_menu_XzFyfC"
       ],
+      "disabled": true,
       "custom_css": [
         ".block {font-weight: bold; font-size: 15px;}",
         ".h6 {font-weight: bold; font-size: 15px;}"
