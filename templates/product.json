@@ -1230,7 +1230,7 @@
       ],
       "name": "t:sections.multi_column.presets.multi_column.name",
       "settings": {
-        "color_scheme": "",
+        "color_scheme": "scheme-2",
         "separate_section_with_border": true,
         "columns_per_row": 4,
         "stack_on_mobile": true,
@@ -1241,6 +1241,49 @@
         "subheading": "",
         "title": "",
         "content": ""
+      }
+    },
+    "before_after_rEFWcX": {
+      "type": "before-after",
+      "blocks": {
+        "before_nxj8QK": {
+          "type": "before",
+          "settings": {
+            "color_scheme": "",
+            "image": "shopify://shop_images/sliderneu1.jpg",
+            "text": "Erich",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link"
+          }
+        },
+        "after_Ww9jUk": {
+          "type": "after",
+          "settings": {
+            "color_scheme": "",
+            "image": "shopify://shop_images/sliderneu2_Kopie.jpg",
+            "text": "Karl II",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link"
+          }
+        }
+      },
+      "block_order": [
+        "before_nxj8QK",
+        "after_Ww9jUk"
+      ],
+      "name": "t:sections.before_after.presets.before_after.name",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": true,
+        "subheading": "",
+        "title": "Unendlich erweiterbares System",
+        "content": "<p>Ergänze Deine Stange ganz einfach mit unseren <a href=\"/collections/diy\" title=\"DIY\">Einzelteilen</a> und verschaffe Dir individuell neuen Platz.</p>",
+        "cursor_direction": "horizontal",
+        "cursor_initial_position": 50,
+        "cursor_background": "#ffffff",
+        "cursor_arrows_color": "#000000"
       }
     },
     "apps_VyJNVj": {
@@ -1801,6 +1844,7 @@
     "image_with_text_QWKAt6",
     "image_with_text_qEHgDJ",
     "multi_column_9X9cCG",
+    "before_after_rEFWcX",
     "apps_VyJNVj",
     "floow_1130_brand_accordions_jhxc6R",
     "floow_grid_B3kJHk",
