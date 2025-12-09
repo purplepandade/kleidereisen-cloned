@@ -629,6 +629,7 @@
         "collection_zhwiYN",
         "collection_CjneaQ"
       ],
+      "disabled": true,
       "name": "t:sections.collection_list.presets.collection_list.name",
       "settings": {
         "color_scheme": "",
@@ -793,7 +794,6 @@
         "item_ehJaFt",
         "item_TJirHY"
       ],
-      "disabled": true,
       "custom_css": [
         ".h6 {font-size: 16px;}",
         ".prose {font-size: 14px;}"
@@ -1002,7 +1002,6 @@
         "image_RnpJhi",
         "image_mX487q"
       ],
-      "disabled": true,
       "name": "t:sections.media_grid.presets.media_grid.name",
       "settings": {
         "color_scheme": "",
@@ -1014,42 +1013,6 @@
         "subheading": "",
         "title": "Beliebte Kategorien",
         "content": ""
-      }
-    },
-    "shop_the_look_A9mMHB": {
-      "type": "shop-the-look",
-      "blocks": {
-        "look_rh7fN9": {
-          "type": "look",
-          "settings": {
-            "image": "shopify://shop_images/Kleiderstange_Eingangsbereich_13.jpg",
-            "hot_spots_background": "#ffffff",
-            "product_1": "eck-klemme-3-4-aluminium-schwarz",
-            "product_1_horizontal_position": 35,
-            "product_1_vertical_position": 35,
-            "product_2": "industrielles-wasserrohr-6-100-cm-3-4-zoll",
-            "product_2_horizontal_position": 34,
-            "product_2_vertical_position": 65,
-            "product_3": "",
-            "product_3_horizontal_position": 66,
-            "product_3_vertical_position": 42,
-            "product_4": "",
-            "product_4_horizontal_position": 85,
-            "product_4_vertical_position": 85
-          }
-        }
-      },
-      "block_order": [
-        "look_rh7fN9"
-      ],
-      "name": "t:sections.shop_the_look.presets.shop_the_look.name",
-      "settings": {
-        "color_scheme": "",
-        "separate_section_with_border": false,
-        "subheading": "",
-        "title": "Shop the room",
-        "content": "",
-        "popover_title": "Shop the look"
       }
     },
     "image_with_text_jeezXi": {
@@ -1228,7 +1191,6 @@
       "block_order": [
         "loox_reviews_loox_card_carousel_section_cDkTR6"
       ],
-      "disabled": true,
       "settings": {
         "color_scheme": "scheme-1",
         "separate_section_with_border": false,
@@ -1347,7 +1309,6 @@
         "buy_buttons_3EFKV8",
         "pickup_availability_cEqTQH"
       ],
-      "disabled": true,
       "name": "t:sections.featured_product.presets.featured_product.name",
       "settings": {
         "color_scheme": "",
@@ -1902,7 +1863,6 @@
     "text_with_icons_V3kbet",
     "multi_column_rG9gLV",
     "media_grid_WRiFG3",
-    "shop_the_look_A9mMHB",
     "image_with_text_jeezXi",
     "floow_1124_community_feedback_xHTUax",
     "1749116962778c97f8",

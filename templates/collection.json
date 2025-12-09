@@ -11,6 +11,7 @@
   "sections": {
     "collection-banner": {
       "type": "collection-banner",
+      "disabled": true,
       "custom_css": [],
       "settings": {
         "color_scheme": "scheme-1",
@@ -28,6 +29,43 @@
         "show_breadcrumb": true,
         "content_width": "xs",
         "overlay_color": "#000000",
+        "overlay_opacity": 0
+      }
+    },
+    "image_with_text_overlay_KNcRy8": {
+      "type": "image-with-text-overlay",
+      "blocks": {
+        "heading_AzQrn6": {
+          "type": "heading",
+          "settings": {
+            "text": "Image with text overlay",
+            "heading_tag": "h4"
+          }
+        },
+        "richtext_6fDnBm": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>Add your own custom content to give more information about your store, availability details...</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_AzQrn6",
+        "richtext_6fDnBm"
+      ],
+      "name": "t:sections.image_with_text_overlay.presets.image_with_text_overlay.name",
+      "settings": {
+        "color_scheme": "",
+        "image_size": "auto",
+        "image": "{{ collection.metafields.custom.seo_banner_desktop_2000x900.value }}",
+        "mobile_image": "{{ collection.metafields.custom.seo_banner_mobile_1100x1500.value }}",
+        "allow_transparent_header": false,
+        "reveal_on_scroll": true,
+        "remove_vertical_spacing": true,
+        "content_width": "lg",
+        "mobile_text_position": "place-self-center text-center",
+        "desktop_text_position": "sm:place-self-center sm:text-center",
+        "overlay_color": "#ffffff",
         "overlay_opacity": 0
       }
     },
@@ -109,6 +147,7 @@
         "image_F3h4A3",
         "image_G9yeth"
       ],
+      "disabled": true,
       "settings": {
         "slider_width": 100,
         "slider_gap": 16,
@@ -247,6 +286,7 @@
   },
   "order": [
     "collection-banner",
+    "image_with_text_overlay_KNcRy8",
     "ss_circle_menu_WPXUKn",
     "main",
     "rich_text_Mwi6j3",
