@@ -1174,9 +1174,9 @@
             "autoplay": true,
             "loop": false,
             "play_button_background": "#ffffff",
-            "title": "Column title",
+            "title": "<strong>Deine letzte Garderobe jemals</strong>",
             "heading_tag": "h3",
-            "content": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.</p>",
+            "content": "<p>Neue Wohnung, neuer Schrank? Damit ist Schluss. Unser System lässt sich kinderleicht und ohne Vorwissen auf und auch wieder abbauen. Das genaue Gegenteil von #fastfurniture.</p>",
             "link_url": "",
             "link_text": ""
           }
@@ -1184,9 +1184,10 @@
         "image_with_text_4c3nAd": {
           "type": "image_with_text",
           "settings": {
-            "title": "Column title",
+            "image": "shopify://shop_images/Kleiderstaender-schwarz.jpg",
+            "title": "<strong>Be Unique</strong>",
             "heading_tag": "h3",
-            "content": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.</p>",
+            "content": "<p>Hebe Dich von Standard Einrichtungsstilen ab. Mit unseren Kleidereisen wird Deine Garderobe zu einem echten Blickfang im Industrial Design.</p>",
             "link_url": "",
             "link_text": ""
           }
@@ -1194,12 +1195,13 @@
         "video_with_text_De638Y": {
           "type": "video_with_text",
           "settings": {
+            "video": "shopify://files/videos/Untitled design.mp4",
             "autoplay": true,
             "loop": false,
             "play_button_background": "#ffffff",
-            "title": "Column title",
+            "title": "<strong>Modulares System</strong>",
             "heading_tag": "h3",
-            "content": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.</p>",
+            "content": "<p>Egal ob große oder kleine Wohnung, begehbarer Kleiderschrank oder Garderobenlösung für den Flur. Mit unserem Modularen System finden wir eine Lösung für alle Umsetzungswünsche.</p>",
             "link_url": "",
             "link_text": ""
           }
@@ -1207,9 +1209,10 @@
         "image_with_text_GwKfqV": {
           "type": "image_with_text",
           "settings": {
-            "title": "Column title",
+            "image": "shopify://shop_images/Untitled_design_9.jpg",
+            "title": "<strong>Massives Gusseisen</strong>",
             "heading_tag": "h3",
-            "content": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.</p>",
+            "content": "<p>Unsere Rohrmöbel sind aus massivem Gusseisen gefertigt. Stabilität ist damit kein Problem. Die Teile halten weit über 100 kg aus und halten Dir ein Leben lang. Zusätzlich sind diese kratzfest beschichtet.</p>",
             "link_url": "",
             "link_text": ""
           }
@@ -1494,44 +1497,6 @@
         "margin_top_bottom_mobile": 36
       }
     },
-    "apps_b7ixfD": {
-      "type": "apps",
-      "blocks": {
-        "loox_reviews_loox_card_carousel_section_MWixjE": {
-          "type": "shopify://apps/loox-reviews/blocks/loox-card-carousel-section/5c3b337f-fd14-4df5-b1d6-80ec13e6e28e",
-          "settings": {
-            "maxWidth": 1420,
-            "borderRadius": 8,
-            "itemsPerView": 5,
-            "mobileItemsPerView": 2,
-            "maxNumberOfCharacters": 100,
-            "imageRatio": "1.25",
-            "reviewerNameColor": "#000000",
-            "textColor": "#000000",
-            "itemBackgroundColor": "#ffffff",
-            "starsColor": "",
-            "starsBackgroundColor": "#ffffff",
-            "arrows_backgroundColor": "#ffffff",
-            "arrows_iconColor": "#9a9a9a",
-            "shadow": "offset-dark",
-            "border_active": false,
-            "border_width": 2,
-            "border_color": "#000000",
-            "productIds": ""
-          }
-        }
-      },
-      "block_order": [
-        "loox_reviews_loox_card_carousel_section_MWixjE"
-      ],
-      "disabled": true,
-      "settings": {
-        "color_scheme": "scheme-1",
-        "separate_section_with_border": false,
-        "remove_vertical_spacing": true,
-        "remove_horizontal_spacing": true
-      }
-    },
     "floow_1136_wrap_slide_collections_NKHKqL": {
       "type": "floow-1136-wrap-slide-collections",
       "blocks": {
@@ -1623,85 +1588,6 @@
         "mobile_grid_columns": 2,
         "category_spacing": 10,
         "section_width": 1300,
-        "section_margin": 15,
-        "margin_top_bottom_desktop": 48,
-        "margin_top_bottom_mobile": 36
-      }
-    },
-    "floow_1150_faq_Uy6gxV": {
-      "type": "floow-1150-faq",
-      "blocks": {
-        "faq_tab_MdPqxb": {
-          "type": "faq_tab",
-          "settings": {
-            "heading": "Wann wird meine Bestellung versendet?",
-            "content": "<p>Wir versenden unsere Bestellungen täglich. Bestellungen bis 14 Uhr werden noch am gleichen Tag versendet. Spätere Bestellungen am nächsten Werktag. Nationale Bestellungen brauchen bei DHL in der Regel 1-3 Werktage bis sie Dich erreicht. Mehr dazu findest Du <a href=\"https://kleidereisen.de/pages/versandbedingungen\" target=\"_blank\" title=\"Versandbedingungen\">hier</a>.<br/></p>",
-            "page": ""
-          }
-        },
-        "faq_tab_gQjwV7": {
-          "type": "faq_tab",
-          "settings": {
-            "heading": "Wie wird mein Paket versendet?",
-            "content": "<p>Wir versenden unsere Produkte mit DHL. Solltest Du Zuhause nicht anzutreffen sein, wird das Paket in eine Filiale geliefert in der Du es sieben Tage lang abholen kannst.</p>",
-            "page": ""
-          }
-        },
-        "faq_tab_VyAiWR": {
-          "type": "faq_tab",
-          "settings": {
-            "heading": "Wie viel Gewicht halten die Stangen?",
-            "content": "<p>Unsere Kleiderstangen halten über 100kg aus, da sie aus stabilen Eisenrohren bestehen. Es ist jedoch wichtig, dass die Wände und Decken stabil genug sind (Gips oder Holzwände sind weniger stabil). Bei einer normalen Nutzung gibt es in der Regel aber keine Probleme. Unsere Kleiderstangen sind nicht als Fitnessgeräte geeignet.</p>",
-            "page": ""
-          }
-        },
-        "faq_tab_CTDPJk": {
-          "type": "faq_tab",
-          "settings": {
-            "heading": "Kann ich später weitere Module oder Teile ergänzen?",
-            "content": "<p>Ja, viele unserer Systeme sind modular erweiterbar. Schau in unserem Shop oder frag uns direkt an.</p>",
-            "page": ""
-          }
-        },
-        "faq_tab_BygBBK": {
-          "type": "faq_tab",
-          "settings": {
-            "heading": "Welche Zahlungsarten werden angeboten?",
-            "content": "<p>Du kannst bei uns mit PayPal, Kreditkarte, Klarna und weiteren sicheren Methoden bezahlen.</p>",
-            "page": ""
-          }
-        }
-      },
-      "block_order": [
-        "faq_tab_MdPqxb",
-        "faq_tab_gQjwV7",
-        "faq_tab_VyAiWR",
-        "faq_tab_CTDPJk",
-        "faq_tab_BygBBK"
-      ],
-      "disabled": true,
-      "name": "Floow FAQ",
-      "settings": {
-        "show_only_in_editor": false,
-        "heading": "Häufig gestellte Fragen",
-        "heading_type": "h2",
-        "font_size_desktop": 24,
-        "font_size_mobile": 18,
-        "background_section": "",
-        "background_content": "",
-        "background_faq_heading": "#f8f8f8",
-        "background_faq_content": "#f8f8f8",
-        "alpha_content_opacity": 1,
-        "color_heading": "",
-        "color_faq_heading": "",
-        "color_faq_content": "",
-        "border_faq_divider": "",
-        "shadow_content": "",
-        "alpha_content": 1,
-        "radius_content": 16,
-        "radius_faq": 8,
-        "box_layout": false,
-        "section_width": 1000,
         "section_margin": 15,
         "margin_top_bottom_desktop": 48,
         "margin_top_bottom_mobile": 36
@@ -1805,7 +1691,6 @@
       "block_order": [
         "usp_9DfbL4"
       ],
-      "disabled": true,
       "custom_css": [],
       "name": "Floow USPs",
       "settings": {
@@ -1920,9 +1805,7 @@
     "floow_1130_brand_accordions_jhxc6R",
     "floow_grid_B3kJHk",
     "floow_1124_community_feedback_NrmWxa",
-    "apps_b7ixfD",
     "floow_1136_wrap_slide_collections_NKHKqL",
-    "floow_1150_faq_Uy6gxV",
     "floow_1030_text_with_media_g8N3bj",
     "floow_1146_buybox_garantie_g3UbrB",
     "floow_1050_usps_tntrbK",
