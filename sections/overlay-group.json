@@ -325,6 +325,7 @@
         },
         "recently_viewed_8D3g69": {
           "type": "recently_viewed",
+          "disabled": true,
           "settings": {
             "heading": "Angesehen",
             "close_text": "Schließen",
