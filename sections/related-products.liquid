@@ -23,9 +23,6 @@
 
           {%- capture product_list -%}
             {%- for product in recommendations.products -%}
-              {% if product.tags contains 'hidden' %}
-                    {% continue %}
-                  {% endif %}
               {%- render 'product-card', product: product, reveal: settings.stagger_products_apparition, position: forloop.index, hide_product_information: section.settings.hide_product_information -%}
             {%- endfor -%}
           {%- endcapture -%}
@@ -45,7 +42,12 @@
                 </button>
               </carousel-prev-button>
 
-              <scroll-carousel id="{{ carousel_id }}" group-cells allow-drag class="product-list {% if section.settings.hide_product_information %}product-list--compact{% endif %} product-list--carousel scroll-area bleed md:unbleed">
+              <scroll-carousel
+                id="{{ carousel_id }}"
+                group-cells
+                allow-drag
+                class="product-list {% if section.settings.hide_product_information %}product-list--compact{% endif %} product-list--carousel scroll-area bleed md:unbleed"
+              >
                 {{- product_list -}}
               </scroll-carousel>
 
@@ -184,7 +186,8 @@
   ],
   "presets": [
     {
-      "name": "t:sections.related_products.presets.related_products.name"
+      "name": "t:sections.related_products.presets.related_products.name",
+      "category": "t:global.categories.products"
     }
   ]
 }

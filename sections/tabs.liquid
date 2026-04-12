@@ -4,7 +4,12 @@
   <div class="section-spacing color-scheme color-scheme--{{ section.settings.color_scheme.id }} color-scheme--bg-{{ color_scheme_hash }} {% if section.settings.separate_section_with_border %}bordered-section{% endif %}">
     <div class="container {% if section.settings.text_alignment == 'center' %}container--xl{% endif %}">
       <div class="section-stack">
-        {%- render 'section-header', subheading: section.settings.subheading, heading: section.settings.title, content: section.settings.content, text_alignment: section.settings.text_alignment -%}
+        {%- render 'section-header',
+          subheading: section.settings.subheading,
+          heading: section.settings.title,
+          content: section.settings.content,
+          text_alignment: section.settings.text_alignment
+        -%}
 
         <!-- DESKTOP LAYOUT -->
 
@@ -172,6 +177,7 @@
   "presets": [
     {
       "name": "t:sections.tabs.presets.tab.name",
+      "category": "t:global.categories.content",
       "blocks": [
         {
           "type": "tab",

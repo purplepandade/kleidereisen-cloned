@@ -1,0 +1,1708 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "badges_fVRXfU": {
+          "type": "badges",
+          "disabled": true,
+          "settings": {}
+        },
+        "floow_image_badge_zQdHEW": {
+          "type": "floow-image-badge",
+          "settings": {
+            "show_only_in_editor": false,
+            "image_badges": "ruckgaberecht-badge",
+            "image_height": 15,
+            "font_color": "#000000",
+            "bg_color": "#ffffff",
+            "padding_top": 1,
+            "padding_bottom": 1,
+            "padding_right": 6,
+            "padding_left": 6
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {
+            "heading_tag": "h2"
+          }
+        },
+        "text_8dRVfr": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "text": "<p>{{ product.metafields.custom.produkttitel_untertitel.value }}</p>"
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {
+            "show_taxes_notice": true
+          }
+        },
+        "liquid_LcxePN": {
+          "type": "liquid",
+          "name": "Sale Badge | Liquid",
+          "settings": {
+            "liquid": "{% assign saving = product.selected_or_first_available_variant.compare_at_price | minus: product.selected_or_first_available_variant.price | times: 100 | divided_by: product.selected_or_first_available_variant.compare_at_price %}\n      \t{% assign percentage_saving = saving | at_least: percentage %}\n\n{% if product.selected_or_first_available_variant.compare_at_price != blank %}\n{% if percentage_saving > 0 %}\n<div class=\"lb-percentage-saving-badge\">\nDu sparst - {{ percentage_saving }}%\n</div>\n{% endif %} \n{% endif %} \n\n\n<style>\n.lb-percentage-saving-badge {\nbackground: #881a3d;\ncolor: white; \ndisplay: inline-block;\npadding: 3px 12px;\nborder-radius: 5px;\nfont-weight: bold;\nfont-size: 14px;\nposition: relative;\nz-index: 5;\nmargin-bottom: -12px;\n}\n</style>"
+          }
+        },
+        "loox_reviews_loox_rating_jhTY3M": {
+          "type": "shopify://apps/loox-reviews/blocks/loox-rating/5c3b337f-fd14-4df5-b1d6-80ec13e6e28e",
+          "settings": {
+            "contentSize": 16,
+            "pattern": "([count] Bewertungen)",
+            "hideText": false,
+            "alignment": "",
+            "layout": "",
+            "textColor": "",
+            "starColor": "#f6bc68",
+            "showAllReviews": false,
+            "looxOpenFloatingWidget": false,
+            "emptyRatingWidget": false
+          }
+        },
+        "ke_pdp_benefit_dKVbP3": {
+          "type": "ke-pdp-benefit",
+          "name": "1 | Kleidereisen PDP Benefit",
+          "disabled": true,
+          "settings": {
+            "text": "{{ product.metafields.custom.relaunch_benefits_buybox_1.value.benefit.value }}",
+            "icon": "{{ product.metafields.custom.relaunch_benefits_buybox_1.value.icon.value }}",
+            "padding_left_desktop": 0,
+            "padding_right_desktop": 0,
+            "padding_left_mobile": 0,
+            "padding_right_mobile": 0,
+            "icon_size_desktop": 23,
+            "icon_size_mobile": 23,
+            "gap_desktop": 8,
+            "gap_mobile": 8,
+            "text_color": "#000000",
+            "font_size_desktop": 16,
+            "font_size_mobile": 14,
+            "margin_top": 10,
+            "spacing_adjustment": -10,
+            "margin_bottom": 0
+          }
+        },
+        "ke_pdp_benefit_gEHatU": {
+          "type": "ke-pdp-benefit",
+          "name": "2 | Kleidereisen PDP Benefit",
+          "disabled": true,
+          "settings": {
+            "text": "{{ product.metafields.custom.relaunch_benefits_buybox_2.value.benefit.value }}",
+            "icon": "{{ product.metafields.custom.relaunch_benefits_buybox_2.value.icon.value }}",
+            "padding_left_desktop": 0,
+            "padding_right_desktop": 0,
+            "padding_left_mobile": 0,
+            "padding_right_mobile": 0,
+            "icon_size_desktop": 23,
+            "icon_size_mobile": 23,
+            "gap_desktop": 8,
+            "gap_mobile": 8,
+            "text_color": "#111111",
+            "font_size_desktop": 16,
+            "font_size_mobile": 14,
+            "margin_top": 0,
+            "spacing_adjustment": -10,
+            "margin_bottom": 0
+          }
+        },
+        "ke_pdp_benefit_XHAVdQ": {
+          "type": "ke-pdp-benefit",
+          "name": "3 | Kleidereisen PDP Benefit",
+          "disabled": true,
+          "settings": {
+            "text": "{{ product.metafields.custom.relaunch_benefits_buybox_3.value.benefit.value }}",
+            "icon": "{{ product.metafields.custom.relaunch_benefits_buybox_3.value.icon.value }}",
+            "padding_left_desktop": 0,
+            "padding_right_desktop": 0,
+            "padding_left_mobile": 0,
+            "padding_right_mobile": 0,
+            "icon_size_desktop": 23,
+            "icon_size_mobile": 23,
+            "gap_desktop": 8,
+            "gap_mobile": 8,
+            "text_color": "#111111",
+            "font_size_desktop": 16,
+            "font_size_mobile": 14,
+            "margin_top": 0,
+            "spacing_adjustment": -10,
+            "margin_bottom": 0
+          }
+        },
+        "ke_pdp_benefit_gYPUQt": {
+          "type": "ke-pdp-benefit",
+          "name": "4 | Kleidereisen PDP Benefit",
+          "disabled": true,
+          "settings": {
+            "text": "{{ product.metafields.custom.relaunch_benefits_buybox_4.value.benefit.value }}",
+            "icon": "{{ product.metafields.custom.relaunch_benefits_buybox_4.value.icon.value }}",
+            "padding_left_desktop": 0,
+            "padding_right_desktop": 0,
+            "padding_left_mobile": 0,
+            "padding_right_mobile": 0,
+            "icon_size_desktop": 23,
+            "icon_size_mobile": 23,
+            "gap_desktop": 8,
+            "gap_mobile": 8,
+            "text_color": "#111111",
+            "font_size_desktop": 16,
+            "font_size_mobile": 14,
+            "margin_top": 0,
+            "spacing_adjustment": -10,
+            "margin_bottom": 0
+          }
+        },
+        "ke_pdp_benefit_8zBciL": {
+          "type": "ke-pdp-benefit",
+          "name": "5 | Kleidereisen PDP Benefit",
+          "disabled": true,
+          "settings": {
+            "text": "{{ product.metafields.custom.relaunch_benefits_buybox_5.value.benefit.value }}",
+            "icon": "{{ product.metafields.custom.relaunch_benefits_buybox_5.value.icon.value }}",
+            "padding_left_desktop": 0,
+            "padding_right_desktop": 0,
+            "padding_left_mobile": 0,
+            "padding_right_mobile": 0,
+            "icon_size_desktop": 23,
+            "icon_size_mobile": 23,
+            "gap_desktop": 8,
+            "gap_mobile": 8,
+            "text_color": "#111111",
+            "font_size_desktop": 16,
+            "font_size_mobile": 14,
+            "margin_top": 0,
+            "spacing_adjustment": -10,
+            "margin_bottom": 0
+          }
+        },
+        "liquid_GkWWy8": {
+          "type": "liquid",
+          "name": "USPs | Liquid",
+          "settings": {
+            "liquid": "<div class=\"lb-pdp-shop-benefits\">\n\n  {% if product.metafields.custom.benefit_aufbauzeit != blank %}\n  <div>\n    <img src={{ product.metafields.custom.benefit_aufbauzeit_icon }}/>\n    <span><strong>{{ product.metafields.custom.benefit_aufbauzeit }}</strong></span>\n  </div>\n  {% endif %}\n\n {% if product.metafields.custom.benefit_modular != blank %}\n  <div>\n    <img src={{ product.metafields.custom.benefit_modular_icon }}/>\n    <span><strong>{{ product.metafields.custom.benefit_modular }}</strong></span>\n  </div>\n  {% endif %}\n\n {% if product.metafields.custom.benefit_belastbarkeit != blank %}\n  <div>\n    <img src={{ product.metafields.custom.benefit_belastbarkeit_icon }}/>\n    <span><strong>{{ product.metafields.custom.benefit_belastbarkeit }}</strong></span>\n  </div>\n  {% endif %}\n\n {% if product.metafields.custom.benefit_boden_bohren != blank %}\n  <div>\n    <img src={{ product.metafields.custom.benefit_boden_bohren_icon }}/>\n    <span><strong>{{ product.metafields.custom.benefit_boden_bohren }}</strong></span>\n  </div>\n  {% endif %}\n\n{% if product.metafields.custom.benefit_beschichtung != blank %}\n  <div>\n    <img src={{ product.metafields.custom.benefit_beschichtung_icon }}/>\n    <span><strong>{{ product.metafields.custom.benefit_beschichtung }}</strong></span>\n  </div>\n  {% endif %}\n\n{% if product.metafields.custom.benefit_hoehenverstellbar != blank %}\n  <div>\n    <img src={{ product.metafields.custom.benefit_hoehenverstellbar_icon }}/>\n    <span><strong>{{ product.metafields.custom.benefit_hoehenverstellbar }}</strong></span>\n  </div>\n  {% endif %}\n\n{% if product.metafields.custom.benefit_custom != blank %}\n  <div>\n    <img src={{ product.metafields.custom.benefit_custom_icon }}/>\n    <span><strong>{{ product.metafields.custom.benefit_custom }}</strong></span>\n  </div>\n  {% endif %}\n\n</div>\n\n<style>\n.lb-pdp-shop-benefits {\n  margin: 0!important;\n  border: 1px solid #BEBEBE;\n  color: #000;\n  background: #FAF9F7;\n  padding: 9px 18px;\n  font-size: 14px;\n  line-height: 13px;\n}\n.lb-pdp-shop-benefits div {\n  display: flex;\n  align-items: center;\n  margin-bottom: 5px;\n}\n.lb-pdp-shop-benefits img {\n  width: 23px;\n  margin-right: 9px;\n}\n</style>"
+          }
+        },
+        "floow_usp_marquee_j8nNej": {
+          "type": "floow-usp-marquee",
+          "disabled": true,
+          "settings": {
+            "margin_top": 0,
+            "margin_bottom": 0
+          }
+        },
+        "liquid_N6qLB9": {
+          "type": "liquid",
+          "name": "LB Benefits | Liquid",
+          "disabled": true,
+          "settings": {
+            "liquid": "<div id=\"lb-pdp-benefits-render\"></div>\n<script> document.getElementById(\"lb-pdp-benefits-render\").innerHTML = document.getElementById(\"lb-pdp-benefits\").innerHTML; \n</script>"
+          }
+        },
+        "liquid_KLCFPH": {
+          "type": "liquid",
+          "name": "Rabattcode Badge | Liquid",
+          "disabled": true,
+          "settings": {
+            "liquid": "<div class=\"lb-price-badge-quantity-discount\">\nSpare <b>15%</b> mit <b>Code: OSTERN15</b> \n</div>\n\n<style>\n.lb-price-badge-quantity-discount {\ncolor: #000000; /* Schriftfarbe */\nfont-size: 14px;\nmargin: 0px 0px 0px 0px;\nbackground: #f3aac8;\ndisplay: inline-block;\npadding: 3px 12px;\nborder-radius: 10px;\n}\n</style>"
+          }
+        },
+        "liquid_HVcgdC": {
+          "type": "liquid",
+          "name": "ARCHIV | Liquid",
+          "disabled": true,
+          "settings": {
+            "liquid": "<div class=\"lb-pdp-shop-benefits\">\n\n  {% if product.metafields.custom.benefit_aufbauzeit != blank %}\n  <div>\n    <img src={{ product.metafields.custom.benefit_aufbauzeit_icon }}/>\n    <span><strong>{{ product.metafields.custom.benefit_aufbauzeit }}</strong></span>\n  </div>\n  {% endif %}\n\n {% if product.metafields.custom.benefit_modular != blank %}\n  <div>\n    <img src={{ product.metafields.custom.benefit_modular_icon }}/>\n    <span><strong>{{ product.metafields.custom.benefit_modular }}</strong></span>\n  </div>\n  {% endif %}\n\n {% if product.metafields.custom.benefit_belastbarkeit != blank %}\n  <div>\n    <img src={{ product.metafields.custom.benefit_belastbarkeit_icon }}/>\n    <span><strong>{{ product.metafields.custom.benefit_belastbarkeit }}</strong></span>\n  </div>\n  {% endif %}\n\n {% if product.metafields.custom.benefit_boden_bohren != blank %}\n  <div>\n    <img src={{ product.metafields.custom.benefit_boden_bohren_icon }}/>\n    <span><strong>{{ product.metafields.custom.benefit_boden_bohren }}</strong></span>\n  </div>\n  {% endif %}\n\n{% if product.metafields.custom.benefit_beschichtung != blank %}\n  <div>\n    <img src={{ product.metafields.custom.benefit_beschichtung_icon }}/>\n    <span><strong>{{ product.metafields.custom.benefit_beschichtung }}</strong></span>\n  </div>\n  {% endif %}\n\n{% if product.metafields.custom.benefit_hoehenverstellbar != blank %}\n  <div>\n    <img src={{ product.metafields.custom.benefit_hoehenverstellbar_icon }}/>\n    <span><strong>{{ product.metafields.custom.benefit_hoehenverstellbar }}</strong></span>\n  </div>\n  {% endif %}\n\n{% if product.metafields.custom.benefit_custom != blank %}\n  <div>\n    <img src={{ product.metafields.custom.benefit_custom_icon }}/>\n    <span><strong>{{ product.metafields.custom.benefit_custom }}</strong></span>\n  </div>\n  {% endif %}\n\n</div>\n\n<style>\n.lb-pdp-shop-benefits {\n  margin: 0!important;\n  border: 1px solid #BEBEBE;\n  color: #000;\n  background: #FAF9F7;\n  padding: 9px 18px;\n  font-size: 14px;\n  line-height: 13px;\n}\n.lb-pdp-shop-benefits div {\n  display: flex;\n  align-items: center;\n  margin-bottom: 5px;\n}\n.lb-pdp-shop-benefits img {\n  width: 23px;\n  margin-right: 9px;\n}\n</style>"
+          }
+        },
+        "liquid_9d7QHm": {
+          "type": "liquid",
+          "disabled": true,
+          "settings": {
+            "liquid": "{% if product.metafields.custom.inclusive_benefits != blank %}\n<div class=\"lb-other-price-badge-inclusive\">\n<img src=\"https://cdn.shopify.com/s/files/1/0151/9917/4742/files/T-Shirt_Icon_1965771b-b4c0-4ed0-9e8a-854b1cc8fb7d.png?v=1744963164\">\n{{ product.metafields.custom.inclusive_benefits }}\n</div> \n{% endif %}\n\n<style>\n.lb-other-price-badge-inclusive {\nbackground: #307A07; /* Hintergrundfarbe */\ncolor: #ffffff; /* Schriftfarbe */\nborder-radius: 9px; /* Ecken Abrundung */\npadding: 3px 18px 3px 3px;\nfont-size: 14px;\nline-height: 14px;\ndisplay: inline-flex;\nalign-items: center;\nfont-weight: bold;\n} \n\n.lb-other-price-badge-inclusive img {\nborder-radius: 9px; \nbackground: white; /* Bild Hintergrundfarbe */\npadding: 3px;\nwidth: 24px; \nmargin-right: 5px;\n}\n</style>"
+          }
+        },
+        "variant_picker_Azy39D": {
+          "type": "variant_picker",
+          "settings": {
+            "hide_sold_out_variants": false,
+            "selector_style": "block",
+            "swatch_selector_style": "block_swatch",
+            "variant_image_options": "Variante",
+            "size_chart_page": ""
+          }
+        },
+        "liquid_T8d9Xe": {
+          "type": "liquid",
+          "name": "Size Guide | Liquid",
+          "settings": {
+            "liquid": "<div id='ss-size-guide'></div>"
+          }
+        },
+        "quantity_selector_aKdbPW": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "new_inventory_HhAJkK": {
+          "type": "new-inventory",
+          "settings": {
+            "inventory_available_text": "Auf Lager | in 1-3 Werktagen bei dir!",
+            "inventory_low_stock_text": "Nur noch wenige vorhanden",
+            "inventory_not_available_text": "Aktuell nicht auf Lager",
+            "show_date": true,
+            "show_date_wenig": true,
+            "time_offset": "1",
+            "liefertage": 3,
+            "inventory_font_size": 14,
+            "inventory_justify_content": "flex-start",
+            "inventory_low_stock_threshold": 35,
+            "new_inventory_margin_top": 1,
+            "new_inventory_margin_bottom": 1,
+            "new_inventory_auf_lager_color": "#74d2b4",
+            "new_inventory_wenig_auf_lager_color": "#ffa500",
+            "new_inventory_nicht_auf_lager_color": "#ff4500"
+          }
+        },
+        "buy_buttons_DP8EAK": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_payment_button": false,
+            "show_gift_card_recipient": true,
+            "atc_button_background": "#1c2b39",
+            "atc_button_text_color": "#ffffff",
+            "payment_button_background": "",
+            "payment_button_text_color": ""
+          }
+        },
+        "liquid_Dp4w4y": {
+          "type": "liquid",
+          "disabled": true,
+          "settings": {
+            "liquid": "<div id=\"lb-pdp-buybox-shop-benefits-render\"></div>\n<script> document.getElementById(\"lb-pdp-buybox-shop-benefits-render\").innerHTML = document.getElementById(\"lb-pdp-buybox-shop-benefits\").innerHTML; \n</script>"
+          }
+        },
+        "liquid_qJtdFR": {
+          "type": "liquid",
+          "name": "AB | Transaktionale Benefits | Liquid",
+          "disabled": true,
+          "settings": {
+            "liquid": "<div class=\"lb-atc-benefits\">\n<div style=\"margin-right: 2%;\">\n<img src=\"https://cdn.shopify.com/s/files/1/0151/9917/4742/files/FREE_RETURNS_002_128X128_6515a840-6762-4468-b865-96ef03c298a7.png?v=1700735908\">\n<b>100 Tage Rückgaberecht</b>\n</div>\n<div>\n<img src=\"{{ product.metafields.custom.benefit_box_2_image | img_url: '100x' }}\">\n<b>{{ product.metafields.custom.benefit_box_2 }}</b>\n</div>\n</div>\n\n<style>\n.lb-atc-benefits {\nmargin: -17px 0px 10px 0px!important; /* Abstand Oben Rechts Unten Links */\noverflow: hidden !important;\n}\n.lb-atc-benefits div {\nbackground: #FAF9F7 !important; /* Hintergrundfarbe */\ncolor: #000000; /* Schriftfarbe */\nborder-radius: 6px !important; /* Abrundung */\nwidth: 49% !important;\nfloat: left !important;\npadding: 9px 9px !important;\nfont-size: 12px !important;\nline-height: 14px !important;\ntext-align: left !important;\ndisplay: flex !important;\nalign-items: center !important;\njustify-content: center !important;\n}\n.lb-atc-benefits div img {\nwidth: 28px !important;\nfloat: left !important;\nmargin-right: 9px !important;\n}\n.lb-atc-benefits div p {\nmargin: 0px !important;\n}\n</style>"
+          }
+        },
+        "liquid_Rmhacc": {
+          "type": "liquid",
+          "name": "Transaktionale Benefits | Liquid",
+          "settings": {
+            "liquid": "<div class=\"lb-atc-benefits\">\n<div style=\"margin-right: 2%;\">\n<img src=\"https://cdn.shopify.com/s/files/1/0151/9917/4742/files/FREE_RETURNS_002_128X128_6515a840-6762-4468-b865-96ef03c298a7.png?v=1700735908\">\n<b>100 Tage Rückgaberecht</b>\n</div>\n<div>\n<img src=\"{{ product.metafields.custom.benefit_box_2_image | img_url: '100x' }}\">\n<b>{{ product.metafields.custom.benefit_box_2 }}</b>\n</div>\n\n<div style=\"margin-right: 2%; margin-top: 2%;\">\n<img src=\"https://cdn.shopify.com/s/files/1/0151/9917/4742/files/Deutschland_Icon_1.png?v=1746633003\">\n<b>Versand aus Aachen</b>\n</div>\n<div style=\"margin-top: 2%;\">\n<img src=\"https://cdn.shopify.com/s/files/1/0151/9917/4742/files/Kratzfeste_Beschichtung.png?v=1747076753\">\n<b>Material hält Jahrzehnte</b>\n</div>\n</div>\n<style>\n.lb-atc-benefits {\nmargin: -17px 0px 10px 0px!important; /* Abstand Oben Rechts Unten Links */\noverflow: hidden !important;\n}\n.lb-atc-benefits div {\nbackground: #FAF9F7 !important; /* Hintergrundfarbe */\ncolor: #000000; /* Schriftfarbe */\nborder-radius: 6px !important; /* Abrundung */\nwidth: 49% !important;\nfloat: left !important;\npadding: 9px 9px !important;\nfont-size: 12px !important;\nline-height: 14px !important;\ntext-align: left !important;\ndisplay: flex !important;\nalign-items: center !important;\njustify-content: center !important;\n}\n.lb-atc-benefits div img {\nwidth: 28px !important;\nfloat: left !important;\nmargin-right: 9px !important;\n}\n.lb-atc-benefits div p {\nmargin: 0px !important;\n}\n</style>"
+          }
+        },
+        "floow_benefits_bar_X3aeRb": {
+          "type": "floow-benefits-bar",
+          "settings": {
+            "margin_top": 0,
+            "margin_bottom": 0
+          }
+        },
+        "liquid_MjPNzT": {
+          "type": "liquid",
+          "name": "Payment Icons | Liquid",
+          "settings": {
+            "liquid": "<div id='ss-payment-icons'></div>"
+          }
+        },
+        "accordion_AekGHU": {
+          "type": "accordion",
+          "name": "Produktdaten | Collapsible text",
+          "settings": {
+            "show_below_gallery": true,
+            "icon": "none",
+            "title": "{{ product.metafields.custom.produktdaten_allgemein.value.titel.value }}",
+            "content": "{{ product.metafields.custom.produktdaten_allgemein.value.inhalt | metafield_tag }}",
+            "liquid": "",
+            "page": ""
+          }
+        },
+        "accordion_6azXpY": {
+          "type": "accordion",
+          "name": "Montage & Anleitung | Collapsible text",
+          "settings": {
+            "show_below_gallery": true,
+            "icon": "none",
+            "title": "{{ product.metafields.custom.produktdaten_montage_anleitung.value.titel.value }}",
+            "content": "{{ product.metafields.custom.produktdaten_montage_anleitung.value.inhalte | metafield_tag }}",
+            "liquid": "",
+            "page": ""
+          }
+        },
+        "accordion_C6TVwd": {
+          "type": "accordion",
+          "name": "Modularität  Nutzen | Collapsible text",
+          "settings": {
+            "show_below_gallery": true,
+            "icon": "none",
+            "title": "{{ product.metafields.custom.produktdaten_modularitat_nutzung.value.titel.value }}",
+            "content": "{{ product.metafields.custom.produktdaten_modularitat_nutzung.value.inhalt | metafield_tag }}",
+            "liquid": "",
+            "page": ""
+          }
+        },
+        "accordion_qg649U": {
+          "type": "accordion",
+          "name": "Versandbedingungen | Collapsible text",
+          "settings": {
+            "show_below_gallery": true,
+            "icon": "none",
+            "title": "Versand",
+            "content": "{{ metaobjects.versandbedingungen_produktpage[\"versandbedingungen-produktpage-ayenrwtr\"].versandbedingungen | metafield_tag }}",
+            "liquid": "",
+            "page": ""
+          }
+        },
+        "accordion_wxT8Gy": {
+          "type": "accordion",
+          "name": "Lieferumfang | Collapsible text",
+          "settings": {
+            "show_below_gallery": true,
+            "icon": "none",
+            "title": "{{ product.metafields.custom.produktdaten_lieferumfang.value.titel.value }}",
+            "content": "{{ product.metafields.custom.produktdaten_lieferumfang.value.inhalt | metafield_tag }}",
+            "liquid": "",
+            "page": ""
+          }
+        },
+        "accordion_wGD8aR": {
+          "type": "accordion",
+          "name": "Produktbeschreibung | Collapsible text",
+          "settings": {
+            "show_below_gallery": true,
+            "icon": "none",
+            "title": "Produktbeschreibung",
+            "content": "{{ product.description }}",
+            "liquid": "",
+            "page": ""
+          }
+        },
+        "accordion_contact_h9gCej": {
+          "type": "accordion_contact",
+          "settings": {
+            "show_below_gallery": true,
+            "icon": "picto-mailbox",
+            "title": "Andere Größe benötigt?",
+            "text": "<p>Du brauchst andere Maße oder Hilfe bei einem ganz anderen Modell? Schreibe uns gerne eine Nachricht und wir helfen gerne weiter. Völlig unverbindlich und kostenlos!</p><p>Gerne kannst du uns auch unter {{ metaobjects.telefonnummer[\"telefonnummer-vnhv3d4q\"].link | metafield_tag }} (Mo.-Fr. 10-16 Uhr) anrufen.</p>"
+          }
+        },
+        "accordion_pYAyhN": {
+          "type": "accordion",
+          "disabled": true,
+          "settings": {
+            "show_below_gallery": true,
+            "icon": "picto-mailbox",
+            "title": "Andere Größe benötigt?",
+            "content": "<p>Du brauchst andere Maße oder Hilfe bei einem ganz anderen Modell? Schreibe uns gerne eine Nachricht und wir helfen gerne weiter. Völlig unverbindlich und kostenlos!Telefon: 089 244110400 (Mo-Fr 10-16 Uhr)</p>",
+            "liquid": "",
+            "page": ""
+          }
+        },
+        "complementary_products_nmC3wi": {
+          "type": "complementary_products",
+          "settings": {
+            "title": "Praktische Ergänzungen",
+            "products_count": 3,
+            "show_below_gallery": true,
+            "stack_products": true,
+            "show_quick_buy": true
+          }
+        },
+        "image_RTLftG": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Deutsches_Startup_1.webp",
+            "alignment": "center",
+            "width_mode": "full_width",
+            "max_width": 300,
+            "mobile_max_width": 200
+          }
+        },
+        "text_miDVrJ": {
+          "type": "text",
+          "settings": {
+            "text": "<h3><strong>Start-Up aus München</strong></h3>"
+          }
+        },
+        "text_gPDcUK": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Als junges Startup streben wir danach, eine hochqualitative, stabile und flexible Alternative zu Kleiderschränken auf den Möbel Markt zu bringen. Alles in Deutschland konzipiert und designed.</p><p><strong>2025: Auszeichnung als \"Unternehmen der Zukunft\" vom Deutschen Innovationsinstitut.</strong></p>"
+          }
+        }
+      },
+      "block_order": [
+        "badges_fVRXfU",
+        "floow_image_badge_zQdHEW",
+        "title",
+        "text_8dRVfr",
+        "price",
+        "liquid_LcxePN",
+        "loox_reviews_loox_rating_jhTY3M",
+        "ke_pdp_benefit_dKVbP3",
+        "ke_pdp_benefit_gEHatU",
+        "ke_pdp_benefit_XHAVdQ",
+        "ke_pdp_benefit_gYPUQt",
+        "ke_pdp_benefit_8zBciL",
+        "liquid_GkWWy8",
+        "floow_usp_marquee_j8nNej",
+        "liquid_N6qLB9",
+        "liquid_KLCFPH",
+        "liquid_HVcgdC",
+        "liquid_9d7QHm",
+        "variant_picker_Azy39D",
+        "liquid_T8d9Xe",
+        "quantity_selector_aKdbPW",
+        "new_inventory_HhAJkK",
+        "buy_buttons_DP8EAK",
+        "liquid_Dp4w4y",
+        "liquid_qJtdFR",
+        "liquid_Rmhacc",
+        "floow_benefits_bar_X3aeRb",
+        "liquid_MjPNzT",
+        "accordion_AekGHU",
+        "accordion_6azXpY",
+        "accordion_C6TVwd",
+        "accordion_qg649U",
+        "accordion_wxT8Gy",
+        "accordion_wGD8aR",
+        "accordion_contact_h9gCej",
+        "accordion_pYAyhN",
+        "complementary_products_nmC3wi",
+        "image_RTLftG",
+        "text_miDVrJ",
+        "text_gPDcUK"
+      ],
+      "custom_css": [
+        ".button {font-weight: bold;}",
+        ".gap-4 {gap: 0.5rem;}",
+        ".product-info {gap: 0.5rem;}",
+        ".product-info__block-item {gap: 0.1rem;}",
+        ".h4 {font-size: 17px;}",
+        ".w-full {font-size: 13px; height: 60.9167px;}"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "allow_transparent_header": false,
+        "transparent_header_use_primary_colors": false,
+        "container_size": "lg",
+        "product_info_size": 35,
+        "show_sticky_add_to_cart": true,
+        "center_basic_info": false,
+        "desktop_media_layout": "carousel_thumbnails_left",
+        "desktop_media_grid_gap": 30,
+        "mobile_controls": "thumbnails",
+        "enable_media_autoplay": false,
+        "enable_video_looping": false,
+        "enable_image_zoom": false,
+        "max_image_zoom_level": 3
+      }
+    },
+    "lb_pdp_benefits_86amne": {
+      "type": "lb-pdp-benefits",
+      "blocks": {
+        "block_8mhgh7": {
+          "type": "block",
+          "settings": {
+            "text": "Benefit"
+          }
+        },
+        "block_EJK7Xp": {
+          "type": "block",
+          "settings": {
+            "icon": "shopify://shop_images/Spring_Sale_2026_Mobile.webp",
+            "text": "Benefit"
+          }
+        },
+        "block_4W7mpG": {
+          "type": "block",
+          "settings": {
+            "text": "Benefit"
+          }
+        }
+      },
+      "block_order": [
+        "block_8mhgh7",
+        "block_EJK7Xp",
+        "block_4W7mpG"
+      ],
+      "name": "lb buybox benefits",
+      "settings": {
+        "margintop": 0,
+        "marginbottom": 0,
+        "fontcolor": "#000000",
+        "elementdistance": 6,
+        "fontsize": "16px",
+        "iconsize": 20,
+        "iconradius": 0,
+        "iconpadding": 0,
+        "backgroundcolor": "#ffffff"
+      }
+    },
+    "ss_size_guide_4N9eWT": {
+      "type": "ss-size-guide",
+      "blocks": {
+        "tab_QkmTBe": {
+          "type": "tab",
+          "name": "Größe Aufbau | Tab",
+          "repeater": "{{ product.metafields.custom.size_chart_content.value }}",
+          "settings": {
+            "tab_title": "{{ block.repeater.titel.value }}",
+            "tab_text": "{{ block.repeater.text | metafield_tag }}",
+            "size_chart_page": "",
+            "image": "{{ block.repeater.image.value }}"
+          }
+        }
+      },
+      "block_order": [
+        "tab_QkmTBe"
+      ],
+      "name": "SS - Size Guide",
+      "settings": {
+        "guide_position": "above_buy",
+        "toggle": "{{ product.metafields.custom.section_size_guide_on_off.value.frage.value }}",
+        "toggle_custom": false,
+        "toggle_font": "josefin_sans_n4",
+        "toggle_size": 16,
+        "toggle_size_mobile": 14,
+        "toggle_height": 130,
+        "toggle_align": "right",
+        "toggle_align_mobile": "right",
+        "icon": "{{ product.metafields.custom.section_size_guide_on_off.value.icon.value }}",
+        "icon_size": 24,
+        "icon_size_mobile": 24,
+        "modal_width": 70,
+        "modal_width_mobile": 95,
+        "modal_padding_vertical": 48,
+        "modal_padding_vertical_mobile": 48,
+        "modal_padding_horizontal": 80,
+        "modal_padding_horizontal_mobile": 24,
+        "modal_radius": 0,
+        "modal_border_thickness": 0,
+        "modal_overlay": 0.3,
+        "close_icon_size": 20,
+        "close_icon_size_mobile": 20,
+        "toggles_border_thickness": 1,
+        "title_padding_vertical": 12,
+        "title_padding_vertical_mobile": 12,
+        "title_padding_horizontal": 20,
+        "title_padding_horizontal_mobile": 20,
+        "title_border_thickness": 1,
+        "title_custom": false,
+        "title_font": "josefin_sans_n4",
+        "title_size": 16,
+        "title_size_mobile": 14,
+        "title_height": 130,
+        "tab_gap": 20,
+        "tab_gap_mobile": 20,
+        "tab_mt": 20,
+        "tab_mt_mobile": 20,
+        "text_custom": false,
+        "text_font": "josefin_sans_n4",
+        "text_size": 16,
+        "text_size_mobile": 13,
+        "text_height": 140,
+        "text_align": "left",
+        "text_align_mobile": "left",
+        "modal_overlay_color": "#000000",
+        "modal_bg_color": "#ffffff",
+        "modal_border_color": "#000000",
+        "close_icon_color": "#000000",
+        "toggles_border_color": "#e5e5e5",
+        "title_color": "#000000",
+        "title_hover_color": "#000000",
+        "title_active_color": "#000000",
+        "title_bg_color": "#f6f8fa",
+        "title_bg_hover_color": "#f6f8fa",
+        "title_bg_active_color": "#ffffff",
+        "title_border_color": "#e5e5e5",
+        "title_border_hover_color": "#e5e5e5",
+        "title_border_active_color": "#e5e5e5",
+        "text_color": "#000000",
+        "toggle_color": "#000000",
+        "toggle_hover_color": "#555555",
+        "background_color": "",
+        "background_gradient": "",
+        "border_color": "#000000",
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_horizontal": 0,
+        "padding_horizontal_mobile": 0,
+        "border_thickness": 0,
+        "lazy": true
+      }
+    },
+    "ss_payment_icons_YQUc3P": {
+      "type": "ss-payment-icons",
+      "blocks": {
+        "item_EigJ6F": {
+          "type": "item",
+          "settings": {
+            "icon": "<svg width=\"226\" height=\"167\" viewbox=\"0 0 226 167\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><g filter=\"url(#filter0_d_353_4587)\"><rect x=\"21.3229\" y=\"21.3229\" width=\"182.562\" height=\"124.354\" rx=\"14.5521\" fill=\"white\" stroke=\"#D9D9D9\" stroke-width=\"2.64583\"></rect><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M72.3875 100.65H64.1557C63.5924 100.65 63.1133 101.059 63.0255 101.615L59.6961 122.724C59.63 123.141 59.9525 123.516 60.375 123.516H64.305C64.8683 123.516 65.3474 123.107 65.4352 122.55L66.3332 116.856C66.4198 116.299 66.9001 115.89 67.4622 115.89H70.0681C75.4907 115.89 78.62 113.266 79.4377 108.066C79.8059 105.791 79.4533 104.004 78.3877 102.752C77.218 101.377 75.1425 100.65 72.3875 100.65ZM73.3372 108.36C72.8872 111.313 70.6303 111.313 68.448 111.313H67.2058L68.0773 105.797C68.129 105.464 68.4179 105.218 68.7549 105.218H69.3243C70.8108 105.218 72.2132 105.218 72.9379 106.065C73.3696 106.571 73.5021 107.322 73.3372 108.36ZM96.9944 108.265H93.0524C92.7165 108.265 92.4263 108.511 92.3745 108.844L92.2001 109.947L91.9244 109.547C91.0711 108.308 89.1683 107.894 87.2689 107.894C82.9124 107.894 79.1921 111.194 78.4674 115.822C78.0909 118.13 78.6261 120.338 79.9357 121.877C81.1372 123.293 82.8561 123.883 84.901 123.883C88.4107 123.883 90.3575 121.626 90.3575 121.626L90.1815 122.721C90.1152 123.14 90.4377 123.516 90.8577 123.516H94.4087C94.9735 123.516 95.4498 123.106 95.5389 122.549L97.6695 109.057C97.7369 108.642 97.4155 108.265 96.9944 108.265ZM91.4994 115.937C91.119 118.189 89.3315 119.701 87.0522 119.701C85.9075 119.701 84.9923 119.334 84.4052 118.638C83.8226 117.948 83.6009 116.964 83.7864 115.869C84.1417 113.636 85.9593 112.075 88.2041 112.075C89.3231 112.075 90.2333 112.446 90.8327 113.148C91.4331 113.857 91.6715 114.847 91.4994 115.937ZM114.027 108.264H117.989C118.544 108.264 118.867 108.887 118.552 109.342L105.377 128.359C105.164 128.667 104.812 128.851 104.437 128.851H100.48C99.9232 128.851 99.5979 128.223 99.9204 127.767L104.023 121.976L99.6597 109.172C99.5088 108.727 99.8374 108.264 100.311 108.264H104.203C104.709 108.264 105.155 108.596 105.301 109.08L107.617 116.814L113.081 108.766C113.294 108.452 113.65 108.264 114.027 108.264Z\" fill=\"#253B80\"></path><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M156.977 122.724L160.356 101.229C160.407 100.895 160.696 100.65 161.032 100.649H164.836C165.256 100.649 165.578 101.025 165.512 101.442L162.18 122.55C162.093 123.107 161.614 123.516 161.05 123.516H157.653C157.233 123.516 156.911 123.141 156.977 122.724ZM131.104 100.65H122.871C122.309 100.65 121.83 101.059 121.742 101.615L118.413 122.724C118.346 123.141 118.669 123.516 119.089 123.516H123.314C123.706 123.516 124.042 123.23 124.104 122.84L125.048 116.856C125.135 116.299 125.615 115.89 126.177 115.89H128.782C134.206 115.89 137.334 113.266 138.153 108.066C138.522 105.791 138.167 104.004 137.102 102.751C135.933 101.377 133.859 100.65 131.104 100.65ZM132.054 108.359C131.605 111.313 129.348 111.313 127.164 111.313H125.923L126.796 105.797C126.848 105.464 127.134 105.218 127.472 105.218H128.042C129.527 105.218 130.931 105.218 131.655 106.065C132.087 106.571 132.219 107.322 132.054 108.359ZM155.709 108.265H151.77C151.431 108.265 151.144 108.51 151.093 108.844L150.918 109.946L150.642 109.547C149.788 108.308 147.887 107.894 145.987 107.894C141.631 107.894 137.912 111.194 137.187 115.822C136.811 118.13 137.344 120.338 138.654 121.877C139.858 123.293 141.574 123.882 143.619 123.882C147.129 123.882 149.075 121.625 149.075 121.625L148.9 122.721C148.834 123.14 149.156 123.515 149.579 123.515H153.128C153.69 123.515 154.169 123.106 154.257 122.549L156.389 109.057C156.454 108.642 156.132 108.265 155.709 108.265ZM150.214 115.937C149.836 118.189 148.046 119.701 145.767 119.701C144.624 119.701 143.707 119.334 143.12 118.638C142.537 117.947 142.318 116.964 142.501 115.869C142.858 113.636 144.674 112.075 146.919 112.075C148.038 112.075 148.948 112.446 149.548 113.148C150.15 113.857 150.389 114.847 150.214 115.937Z\" fill=\"#179BD7\"></path><path d=\"M102.852 93.0986L103.864 86.6706L101.61 86.6182H90.8452L98.3259 39.1846C98.3488 39.0414 98.4245 38.9079 98.5348 38.8131C98.6451 38.7183 98.7866 38.666 98.9336 38.666H117.084C123.11 38.666 127.268 39.9199 129.439 42.3948C130.457 43.5559 131.105 44.7691 131.419 46.1043C131.748 47.5053 131.754 49.1791 131.432 51.2205L131.409 51.3696V52.6776L132.427 53.2543C133.284 53.709 133.965 54.2295 134.488 54.8255C135.359 55.8182 135.922 57.0798 136.16 58.5756C136.405 60.114 136.324 61.9445 135.922 64.0169C135.457 66.4009 134.706 68.4772 133.693 70.1762C132.76 71.7416 131.572 73.0398 130.161 74.0463C128.814 75.0021 127.214 75.7279 125.405 76.1925C123.651 76.6487 121.653 76.8793 119.46 76.8793H118.048C117.038 76.8793 116.056 77.243 115.287 77.8953C114.515 78.5609 114.003 79.47 113.847 80.4648L113.74 81.0436L111.952 92.3728L111.871 92.7889C111.85 92.9209 111.813 92.9866 111.759 93.0312C111.711 93.0713 111.641 93.0986 111.573 93.0986H102.852Z\" fill=\"#253B80\"></path><path d=\"M133.391 51.5212C133.337 51.8676 133.275 52.2217 133.205 52.5855C130.811 64.8749 122.623 69.1204 112.163 69.1204H106.838C105.559 69.1204 104.482 70.0492 104.282 71.3108L101.556 88.6025L100.784 93.5037C100.654 94.332 101.293 95.079 102.128 95.079H111.574C112.692 95.079 113.642 94.2663 113.818 93.1634L113.911 92.6833L115.689 81.3981L115.804 80.7792C115.977 79.6724 116.929 78.8597 118.048 78.8597H119.46C128.611 78.8597 135.775 75.1444 137.869 64.3931C138.743 59.9019 138.29 56.1518 135.976 53.5143C135.276 52.719 134.407 52.0592 133.391 51.5212Z\" fill=\"#179BD7\"></path><path d=\"M130.886 50.5232C130.52 50.4168 130.143 50.32 129.756 50.2329C129.367 50.1478 128.968 50.0724 128.558 50.0066C127.122 49.7744 125.549 49.6641 123.864 49.6641H109.637C109.287 49.6641 108.954 49.7434 108.656 49.8866C108 50.202 107.513 50.8232 107.395 51.5836L104.368 70.7521L104.281 71.3113C104.48 70.0497 105.558 69.1208 106.837 69.1208H112.162C122.621 69.1208 130.811 64.8735 133.204 52.586C133.276 52.2222 133.336 51.8681 133.39 51.5217C132.784 51.2005 132.128 50.9257 131.422 50.6915C131.248 50.6335 131.068 50.5774 130.886 50.5232Z\" fill=\"#222D65\"></path><path d=\"M107.395 51.5834C107.513 50.8229 108.001 50.2018 108.657 49.8883C108.957 49.7451 109.288 49.6658 109.637 49.6658H123.864C125.55 49.6658 127.123 49.776 128.558 50.0083C128.969 50.0741 129.368 50.1495 129.756 50.2346C130.144 50.3218 130.521 50.4185 130.887 50.5249C131.068 50.5791 131.248 50.6352 131.424 50.6913C132.13 50.9255 132.787 51.2022 133.392 51.5215C134.105 46.9799 133.387 43.8877 130.931 41.0877C128.224 38.0052 123.338 36.6855 117.086 36.6855H98.9349C97.6577 36.6855 96.5687 37.6143 96.3709 38.8779L88.8111 86.7991C88.6618 87.7472 89.3932 88.6028 90.349 88.6028H101.555L104.369 70.7519L107.395 51.5834Z\" fill=\"#253B80\"></path></g><defs><filter id=\"filter0_d_353_4587\" x=\"0\" y=\"0\" width=\"225.208\" height=\"167\" filterunits=\"userSpaceOnUse\" color-interpolation-filters=\"sRGB\"><feflood flood-opacity=\"0\" result=\"BackgroundImageFix\"></feflood><fecolormatrix in=\"SourceAlpha\" type=\"matrix\" values=\"0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0\" result=\"hardAlpha\"></fecolormatrix><feoffset></feoffset><fegaussianblur stddeviation=\"10\"></fegaussianblur><fecomposite in2=\"hardAlpha\" operator=\"out\"></fecomposite><fecolormatrix type=\"matrix\" values=\"0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.07 0\"></fecolormatrix><feblend mode=\"normal\" in2=\"BackgroundImageFix\" result=\"effect1_dropShadow_353_4587\"></feblend><feblend mode=\"normal\" in=\"SourceGraphic\" in2=\"effect1_dropShadow_353_4587\" result=\"shape\"></feblend></filter></defs></svg>"
+          }
+        },
+        "item_rckc3P": {
+          "type": "item",
+          "settings": {
+            "icon": "<svg width=\"226\" height=\"167\" viewbox=\"0 0 226 167\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><g filter=\"url(#filter0_d_353_4785)\"><rect x=\"21.3229\" y=\"21.3229\" width=\"182.562\" height=\"124.354\" rx=\"14.5521\" fill=\"#FEB4C7\" stroke=\"#D9D9D9\" stroke-width=\"2.64583\"></rect><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M48.7028 101.384H41.1666V67.625H48.7028V101.384ZM67.5176 67.625H60.1448C60.1448 73.8375 57.3665 79.5396 52.5225 83.2701L49.6016 85.519L60.9193 101.385H70.2247L59.8109 86.7858C64.7472 81.7323 67.5176 74.9335 67.5176 67.625ZM79.5379 101.375H72.4209V67.6315H79.5379V101.375ZM101.041 78.0331V79.5263C99.1207 78.1795 96.8028 77.388 94.3029 77.388C87.6864 77.388 82.3227 82.9022 82.3227 89.7044C82.3227 96.5066 87.6864 102.021 94.3029 102.021C96.8028 102.021 99.1207 101.229 101.041 99.8829V101.375H107.839V78.0331H101.041ZM101.021 89.7046C101.021 93.0213 98.2628 95.7102 94.8609 95.7102C91.4593 95.7102 88.7015 93.0213 88.7015 89.7046C88.7015 86.3878 91.4593 83.6996 94.8609 83.6996C98.2628 83.6996 101.021 86.3878 101.021 89.7046ZM172.755 79.5263V78.0331H179.553V101.375H172.755V99.8829C170.835 101.229 168.517 102.021 166.016 102.021C159.4 102.021 154.036 96.5066 154.036 89.7044C154.036 82.9022 159.4 77.388 166.016 77.388C168.517 77.388 170.835 78.1795 172.755 79.5263ZM166.575 95.7102C169.976 95.7102 172.734 93.0213 172.734 89.7046C172.734 86.3878 169.976 83.6996 166.575 83.6996C163.173 83.6996 160.415 86.3878 160.415 89.7046C160.415 93.0213 163.173 95.7102 166.575 95.7102ZM141.957 77.4054C139.242 77.4054 136.672 78.2721 134.954 80.6632V78.0346H128.185V101.375H135.037V89.1087C135.037 85.5592 137.352 83.821 140.14 83.821C143.127 83.821 144.845 85.6558 144.845 89.0603V101.375H151.634V86.5314C151.634 81.0995 147.433 77.4054 141.957 77.4054ZM118.354 78.0333V81.0733C119.717 79.2498 122.256 78.0346 125.016 78.0346V84.8266C125.004 84.8265 124.991 84.8258 124.979 84.8251L124.955 84.824C124.949 84.8237 124.942 84.8236 124.936 84.8236C122.246 84.8236 118.37 86.7999 118.37 90.4766V101.374H111.395V78.0333H118.354ZM182.503 97.4813C182.503 95.059 184.412 93.0957 186.768 93.0957C189.124 93.0957 191.034 95.059 191.034 97.4813C191.034 99.9029 189.124 101.867 186.768 101.867C184.412 101.867 182.503 99.9029 182.503 97.4813Z\" fill=\"#17120F\"></path></g><defs><filter id=\"filter0_d_353_4785\" x=\"0\" y=\"0\" width=\"225.208\" height=\"167\" filterunits=\"userSpaceOnUse\" color-interpolation-filters=\"sRGB\"><feflood flood-opacity=\"0\" result=\"BackgroundImageFix\"></feflood><fecolormatrix in=\"SourceAlpha\" type=\"matrix\" values=\"0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0\" result=\"hardAlpha\"></fecolormatrix><feoffset></feoffset><fegaussianblur stddeviation=\"10\"></fegaussianblur><fecomposite in2=\"hardAlpha\" operator=\"out\"></fecomposite><fecolormatrix type=\"matrix\" values=\"0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.07 0\"></fecolormatrix><feblend mode=\"normal\" in2=\"BackgroundImageFix\" result=\"effect1_dropShadow_353_4785\"></feblend><feblend mode=\"normal\" in=\"SourceGraphic\" in2=\"effect1_dropShadow_353_4785\" result=\"shape\"></feblend></filter></defs></svg>"
+          }
+        },
+        "item_ptRktm": {
+          "type": "item",
+          "settings": {
+            "icon": "<svg width=\"226\" height=\"167\" viewbox=\"0 0 226 167\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><g filter=\"url(#filter0_d_353_4498)\"><rect x=\"21.3229\" y=\"21.3229\" width=\"182.562\" height=\"124.354\" rx=\"14.5521\" fill=\"white\" stroke=\"#D9D9D9\" stroke-width=\"2.64583\"></rect><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M64.1654 67.2703C66.6527 67.4801 69.14 66.0114 70.6946 64.1493C72.2232 62.2347 73.2337 59.6645 72.9746 57.0417C70.7723 57.1467 68.0518 58.5105 66.4972 60.425C65.0722 62.0774 63.8545 64.7525 64.1654 67.2703ZM93.7539 101.051V60.163H108.911C116.735 60.163 122.202 65.6182 122.202 73.5913C122.202 81.5643 116.632 87.072 108.704 87.072H100.024V101.051H93.7539ZM72.9484 67.7685C70.7571 67.6409 68.7577 68.4356 67.1427 69.0776C66.1034 69.4907 65.2233 69.8405 64.5538 69.8405C63.8024 69.8405 62.886 69.472 61.857 69.0582C60.5088 68.516 58.9674 67.8962 57.351 67.9259C53.6459 67.9784 50.2 70.1028 48.3086 73.4861C44.4222 80.2526 47.2981 90.2714 51.055 95.7791C52.8946 98.5067 55.0968 101.497 57.9987 101.392C59.2753 101.343 60.1937 100.948 61.1441 100.54C62.2382 100.07 63.3749 99.582 65.1497 99.582C66.863 99.582 67.9499 100.058 68.9933 100.514C69.9854 100.948 70.9381 101.365 72.3525 101.339C75.358 101.287 77.2494 98.6116 79.0889 95.884C81.0741 92.9565 81.9465 90.0994 82.0789 89.6659C82.0865 89.6411 82.0916 89.6242 82.0944 89.6157C82.0912 89.6125 82.0667 89.6011 82.0235 89.5811L82.0235 89.5811C81.3598 89.2736 76.2875 86.923 76.2389 80.6198C76.1901 75.3292 80.2621 72.6487 80.9031 72.2267L80.9033 72.2266C80.9422 72.201 80.9684 72.1837 80.9803 72.1747C78.3894 68.2931 74.3475 67.8735 72.9484 67.7685ZM133.655 101.365C137.593 101.365 141.246 99.3459 142.904 96.1461H143.034V101.051H148.837V80.6984C148.837 74.7973 144.174 70.9944 136.997 70.9944C130.338 70.9944 125.415 74.8498 125.234 80.1476H130.882C131.349 77.6298 133.655 75.9775 136.816 75.9775C140.65 75.9775 142.801 77.7872 142.801 81.118V83.3736L134.976 83.8456C127.695 84.2915 123.757 87.3076 123.757 92.553C123.757 97.8509 127.825 101.365 133.655 101.365ZM135.338 96.5138C131.996 96.5138 129.871 94.8877 129.871 92.3961C129.871 89.8259 131.918 88.331 135.83 88.0949L142.8 87.6491V89.957C142.8 93.7862 139.587 96.5138 135.338 96.5138ZM168.088 102.65C165.575 109.81 162.699 112.171 156.584 112.171C156.118 112.171 154.563 112.118 154.2 112.014V107.109C154.589 107.162 155.548 107.214 156.04 107.214C158.812 107.214 160.367 106.034 161.325 102.965L161.895 101.156L151.273 71.3878H157.828L165.212 95.5429H165.341L172.726 71.3878H179.099L168.088 102.65ZM100.023 65.5128H107.252C112.693 65.5128 115.802 68.4502 115.802 73.617C115.802 78.7837 112.693 81.7474 107.226 81.7474H100.023V65.5128Z\" fill=\"black\"></path></g><defs><filter id=\"filter0_d_353_4498\" x=\"0\" y=\"0\" width=\"225.208\" height=\"167\" filterunits=\"userSpaceOnUse\" color-interpolation-filters=\"sRGB\"><feflood flood-opacity=\"0\" result=\"BackgroundImageFix\"></feflood><fecolormatrix in=\"SourceAlpha\" type=\"matrix\" values=\"0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0\" result=\"hardAlpha\"></fecolormatrix><feoffset></feoffset><fegaussianblur stddeviation=\"10\"></fegaussianblur><fecomposite in2=\"hardAlpha\" operator=\"out\"></fecomposite><fecolormatrix type=\"matrix\" values=\"0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.07 0\"></fecolormatrix><feblend mode=\"normal\" in2=\"BackgroundImageFix\" result=\"effect1_dropShadow_353_4498\"></feblend><feblend mode=\"normal\" in=\"SourceGraphic\" in2=\"effect1_dropShadow_353_4498\" result=\"shape\"></feblend></filter></defs></svg>"
+          }
+        },
+        "item_cEcDpR": {
+          "type": "item",
+          "settings": {
+            "icon": "<svg width=\"226\" height=\"167\" viewbox=\"0 0 226 167\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><g filter=\"url(#filter0_d_353_4479)\"><rect x=\"21.3229\" y=\"21.3229\" width=\"182.562\" height=\"124.354\" rx=\"14.5521\" fill=\"white\" stroke=\"#D9D9D9\" stroke-width=\"2.64583\"></rect><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M113.927 110.789C107.622 116.23 99.4425 119.515 90.5049 119.515C70.5624 119.515 54.3958 103.161 54.3958 82.9865C54.3958 62.8125 70.5624 46.4583 90.5049 46.4583C99.4425 46.4583 107.622 49.7431 113.927 55.1844C120.232 49.7431 128.412 46.4583 137.349 46.4583C157.292 46.4583 173.458 62.8126 173.458 82.9866C173.458 103.161 157.292 119.515 137.349 119.515C128.412 119.515 120.232 116.23 113.927 110.789Z\" fill=\"#ED0006\"></path><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M113.927 110.789C121.691 104.089 126.614 94.1193 126.614 82.9865C126.614 71.8538 121.691 61.8843 113.927 55.1843C120.232 49.743 128.412 46.4583 137.349 46.4583C157.292 46.4583 173.458 62.8125 173.458 82.9865C173.458 103.161 157.292 119.515 137.349 119.515C128.412 119.515 120.232 116.23 113.927 110.789Z\" fill=\"#F9A000\"></path><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M113.927 110.789C121.691 104.089 126.614 94.1193 126.614 82.9866C126.614 71.854 121.691 61.8845 113.927 55.1846C106.163 61.8845 101.24 71.854 101.24 82.9866C101.24 94.1193 106.163 104.089 113.927 110.789Z\" fill=\"#FF5E00\"></path></g><defs><filter id=\"filter0_d_353_4479\" x=\"0\" y=\"0\" width=\"225.208\" height=\"167\" filterunits=\"userSpaceOnUse\" color-interpolation-filters=\"sRGB\"><feflood flood-opacity=\"0\" result=\"BackgroundImageFix\"></feflood><fecolormatrix in=\"SourceAlpha\" type=\"matrix\" values=\"0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0\" result=\"hardAlpha\"></fecolormatrix><feoffset></feoffset><fegaussianblur stddeviation=\"10\"></fegaussianblur><fecomposite in2=\"hardAlpha\" operator=\"out\"></fecomposite><fecolormatrix type=\"matrix\" values=\"0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.07 0\"></fecolormatrix><feblend mode=\"normal\" in2=\"BackgroundImageFix\" result=\"effect1_dropShadow_353_4479\"></feblend><feblend mode=\"normal\" in=\"SourceGraphic\" in2=\"effect1_dropShadow_353_4479\" result=\"shape\"></feblend></filter></defs></svg>"
+          }
+        },
+        "item_j4KKE7": {
+          "type": "item",
+          "settings": {
+            "icon": "<svg width=\"226\" height=\"167\" viewbox=\"0 0 226 167\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><g filter=\"url(#filter0_d_353_4566)\"><rect x=\"21.3229\" y=\"21.3229\" width=\"182.562\" height=\"124.354\" rx=\"14.5521\" fill=\"white\" stroke=\"#D9D9D9\" stroke-width=\"2.64583\"></rect><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M76.2253 106.033H65.0053L56.5916 73.9349C56.1923 72.4584 55.3444 71.153 54.0971 70.5378C50.9844 68.9917 47.5543 67.7613 43.8125 67.1407V65.9049H61.8871C64.3816 65.9049 66.2526 67.7613 66.5644 69.9172L70.9299 93.071L82.1444 65.9049H93.0526L76.2253 106.033ZM99.2891 106.033H88.6927L97.4182 65.9049H108.015L99.2891 106.033ZM121.724 77.0216C122.035 74.8603 123.906 73.6245 126.089 73.6245C129.519 73.3142 133.256 73.9348 136.374 75.4755L138.245 66.8356C135.126 65.5998 131.696 64.9792 128.584 64.9792C118.299 64.9792 110.815 70.5377 110.815 78.252C110.815 84.1207 116.116 87.2022 119.858 89.0585C123.906 90.9095 125.466 92.1453 125.154 93.9964C125.154 96.7729 122.035 98.0087 118.923 98.0087C115.181 98.0087 111.439 97.0832 108.015 95.5371L106.144 104.182C109.885 105.723 113.934 106.344 117.675 106.344C129.207 106.649 136.374 101.095 136.374 92.7606C136.374 82.2643 121.724 81.6491 121.724 77.0216ZM173.458 106.033L165.045 65.9049H156.007C154.136 65.9049 152.266 67.1407 151.642 68.9917L136.062 106.033H146.97L149.147 100.17H162.55L163.797 106.033H173.458ZM157.566 76.7111L160.679 91.8349H151.954L157.566 76.7111Z\" fill=\"#172B85\"></path></g><defs><filter id=\"filter0_d_353_4566\" x=\"0\" y=\"0\" width=\"225.208\" height=\"167\" filterunits=\"userSpaceOnUse\" color-interpolation-filters=\"sRGB\"><feflood flood-opacity=\"0\" result=\"BackgroundImageFix\"></feflood><fecolormatrix in=\"SourceAlpha\" type=\"matrix\" values=\"0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0\" result=\"hardAlpha\"></fecolormatrix><feoffset></feoffset><fegaussianblur stddeviation=\"10\"></fegaussianblur><fecomposite in2=\"hardAlpha\" operator=\"out\"></fecomposite><fecolormatrix type=\"matrix\" values=\"0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.07 0\"></fecolormatrix><feblend mode=\"normal\" in2=\"BackgroundImageFix\" result=\"effect1_dropShadow_353_4566\"></feblend><feblend mode=\"normal\" in=\"SourceGraphic\" in2=\"effect1_dropShadow_353_4566\" result=\"shape\"></feblend></filter></defs></svg>"
+          }
+        },
+        "item_cTRTJM": {
+          "type": "item",
+          "settings": {
+            "icon": "<svg width=\"226\" height=\"167\" viewbox=\"0 0 226 167\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><g filter=\"url(#filter0_d_353_4458)\"><rect x=\"21.3229\" y=\"21.3229\" width=\"182.562\" height=\"124.354\" rx=\"14.5521\" fill=\"#1F72CD\" stroke=\"#D9D9D9\" stroke-width=\"2.64583\"></rect><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M53.2035 64.9792L35.875 103.327H56.6196L59.1913 97.2124H65.0697L67.6415 103.327H90.4755V98.6601L92.5101 103.327H104.322L106.356 98.5614V103.327H153.845L159.619 97.3712L165.026 103.327L189.417 103.376L172.034 84.26L189.417 64.9792H165.404L159.783 70.8246L154.547 64.9792H102.885L98.4493 74.877L93.909 64.9792H73.2077V69.487L70.9048 64.9792H53.2035ZM124.118 70.4246H151.388L159.729 79.434L168.338 70.4246H176.679L164.006 84.2545L176.679 97.9251H167.96L159.619 88.811L150.966 97.9251H124.118V70.4246ZM130.852 81.1454V76.1222V76.1174H147.868L155.293 84.1507L147.539 92.228H130.852V86.7441H145.729V81.1454H130.852ZM57.2174 70.4246H67.3293L78.8233 96.4281V70.4246H89.9005L98.7782 89.069L106.96 70.4246H117.982V97.9413H111.275L111.221 76.3794L101.443 97.9413H95.4439L85.6117 76.3794V97.9413H71.8148L69.1992 91.7724H55.0679L52.4577 97.9359H45.0655L57.2174 70.4246ZM57.4809 86.0693L62.1366 75.08L66.7869 86.0693H57.4809Z\" fill=\"white\"></path></g><defs><filter id=\"filter0_d_353_4458\" x=\"0\" y=\"0\" width=\"225.208\" height=\"167\" filterunits=\"userSpaceOnUse\" color-interpolation-filters=\"sRGB\"><feflood flood-opacity=\"0\" result=\"BackgroundImageFix\"></feflood><fecolormatrix in=\"SourceAlpha\" type=\"matrix\" values=\"0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0\" result=\"hardAlpha\"></fecolormatrix><feoffset></feoffset><fegaussianblur stddeviation=\"10\"></fegaussianblur><fecomposite in2=\"hardAlpha\" operator=\"out\"></fecomposite><fecolormatrix type=\"matrix\" values=\"0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.07 0\"></fecolormatrix><feblend mode=\"normal\" in2=\"BackgroundImageFix\" result=\"effect1_dropShadow_353_4458\"></feblend><feblend mode=\"normal\" in=\"SourceGraphic\" in2=\"effect1_dropShadow_353_4458\" result=\"shape\"></feblend></filter></defs></svg>"
+          }
+        }
+      },
+      "block_order": [
+        "item_EigJ6F",
+        "item_rckc3P",
+        "item_ptRktm",
+        "item_cEcDpR",
+        "item_j4KKE7",
+        "item_cTRTJM"
+      ],
+      "settings": {
+        "payment_position": "below_buy",
+        "use_payments_store": false,
+        "payment_title": "",
+        "color": "",
+        "text_size": 16,
+        "icon_size": 56,
+        "icon_size_mobile": 46,
+        "icon_gap": 0,
+        "icon_gap_mobile": 0,
+        "mt": 0,
+        "mb": 2,
+        "bg_color": ""
+      }
+    },
+    "link_icons_RKPRDJ": {
+      "type": "link-icons",
+      "blocks": {
+        "link_icon_BNKCAz": {
+          "type": "link_icon",
+          "settings": {
+            "code": "",
+            "link_klarna": false,
+            "link_paypal": false,
+            "icon": "picto-award-gift",
+            "custom_icon": "shopify://shop_images/paypal.png",
+            "icon_width": 24,
+            "mobile_icon_width": 24,
+            "text": "In 30 Tagen bezahlen",
+            "url": ""
+          }
+        },
+        "link_icon_L9aHCP": {
+          "type": "link_icon",
+          "settings": {
+            "code": "",
+            "link_klarna": false,
+            "link_paypal": false,
+            "icon": "picto-award-gift",
+            "custom_icon": "shopify://shop_images/3a2293c1-3e28-4dcb-8ed2-1d8182448d82.png",
+            "icon_width": 24,
+            "mobile_icon_width": 24,
+            "text": "In 30 Tagen bezahlen",
+            "url": ""
+          }
+        }
+      },
+      "block_order": [
+        "link_icon_BNKCAz",
+        "link_icon_L9aHCP"
+      ],
+      "name": "Link Icons | PP",
+      "settings": {
+        "color_scheme": "scheme-3",
+        "separate_section_with_border": false,
+        "remove_vertical_spacing": false,
+        "remove_horizontal_spacing": false
+      }
+    },
+    "masonry_pp_4fqLgV": {
+      "type": "masonry-pp",
+      "name": "Masonry - PurplePanda Ecom",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": true,
+        "hide_inspiration": true,
+        "remove_vertical_spacing": false,
+        "remove_horizontal_spacing": false,
+        "metaobject_id": "",
+        "background": "",
+        "text_color": "",
+        "title": "{{ product.metafields.custom.customer_images_subtitle.value }}",
+        "subheading": "{{ product.metafields.custom.customer_images_title.value }}",
+        "content": ""
+      }
+    },
+    "related_products_wcWrd6": {
+      "type": "related-products",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "hide_product_information": false,
+        "stack_products": false,
+        "recommendations_count": 10,
+        "products_per_row_mobile": "2",
+        "products_per_row_desktop": 4,
+        "horizontal_spacing_factor": 1,
+        "vertical_spacing_factor": 1,
+        "subheading": "",
+        "title": "Andere Optionen:",
+        "content": ""
+      }
+    },
+    "image_with_text_RiP6gF": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_6GAb4E": {
+          "type": "heading",
+          "settings": {
+            "text": "{{ product.metafields.custom.a_content_emotional_1.value.titel.value }}",
+            "heading_tag": "h2"
+          }
+        },
+        "richtext_9pKrWH": {
+          "type": "richtext",
+          "settings": {
+            "content": "{{ product.metafields.custom.a_content_emotional_1.value.beschreibung | metafield_tag }}"
+          }
+        }
+      },
+      "block_order": [
+        "heading_6GAb4E",
+        "richtext_9pKrWH"
+      ],
+      "disabled": true,
+      "name": "A/B | A+ Content 1 | Image with text",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "image": "{{ product.metafields.custom.a_content_emotional_1.value.bild_desktop.value }}",
+        "mobile_image": "{{ product.metafields.custom.a_content_emotional_1.value.bild_mobile.value }}",
+        "reveal_on_scroll": true,
+        "image_position": "start",
+        "content_width": "md",
+        "remove_vertical_spacing": true
+      }
+    },
+    "image_with_text_jiYdCc": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_kEyQXc": {
+          "type": "heading",
+          "settings": {
+            "text": "{{ product.metafields.custom.a_content_emotional_2.value.titel.value }}",
+            "heading_tag": "h2"
+          }
+        },
+        "richtext_yywVEb": {
+          "type": "richtext",
+          "settings": {
+            "content": "{{ product.metafields.custom.a_content_emotional_2.value.beschreibung | metafield_tag }}"
+          }
+        }
+      },
+      "block_order": [
+        "heading_kEyQXc",
+        "richtext_yywVEb"
+      ],
+      "disabled": true,
+      "name": "A/B | A+ Content 2 | Image with text",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "image": "{{ product.metafields.custom.a_content_emotional_2.value.bild_desktop.value }}",
+        "mobile_image": "{{ product.metafields.custom.a_content_emotional_2.value.bild_mobile.value }}",
+        "reveal_on_scroll": true,
+        "image_position": "end",
+        "content_width": "md",
+        "remove_vertical_spacing": true
+      }
+    },
+    "image_with_text_NzgEDb": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_zUjmmd": {
+          "type": "heading",
+          "settings": {
+            "text": "{{ product.metafields.custom.a_content_emotional_3.value.titel.value }}",
+            "heading_tag": "h2"
+          }
+        },
+        "richtext_3fWp4H": {
+          "type": "richtext",
+          "settings": {
+            "content": "{{ product.metafields.custom.a_content_emotional_3.value.beschreibung | metafield_tag }}"
+          }
+        }
+      },
+      "block_order": [
+        "heading_zUjmmd",
+        "richtext_3fWp4H"
+      ],
+      "disabled": true,
+      "name": "A/B | A+ Content 3 | Image with text",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "image": "{{ product.metafields.custom.a_content_emotional_3.value.bild_desktop.value }}",
+        "mobile_image": "{{ product.metafields.custom.a_content_emotional_3.value.bild_mobile.value }}",
+        "reveal_on_scroll": true,
+        "image_position": "start",
+        "content_width": "md",
+        "remove_vertical_spacing": true
+      }
+    },
+    "image_with_text_fCXkp4": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_cfwFWt": {
+          "type": "heading",
+          "settings": {
+            "text": "{{ product.metafields.custom.pp_informative_image_with_text_1_header.value }}",
+            "heading_tag": "h1"
+          }
+        },
+        "richtext_hxpwxF": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>{{ product.metafields.custom.pp_informative_image_with_text_1_paragraph | metafield_tag }}</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_cfwFWt",
+        "richtext_hxpwxF"
+      ],
+      "name": "t:sections.image_with_text.presets.image_with_text.name",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "image": "{{ product.metafields.custom.pp_informative_image_with_text_1_image_desktop_2000x1400.value }}",
+        "mobile_image": "{{ product.metafields.custom.pp_informative_image_with_text_1_image_mobile_1000x1000.value }}",
+        "reveal_on_scroll": true,
+        "image_position": "start",
+        "content_width": "md",
+        "remove_vertical_spacing": true
+      }
+    },
+    "image_with_text_bmVB8d": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_k88EDG": {
+          "type": "heading",
+          "settings": {
+            "text": "{{ product.metafields.custom.pp_informative_image_with_text_2_header.value }}",
+            "heading_tag": "h1"
+          }
+        },
+        "richtext_bGE7hH": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>{{ product.metafields.custom.pp_informative_image_with_text_2_paragraph | metafield_tag }}</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_k88EDG",
+        "richtext_bGE7hH"
+      ],
+      "name": "t:sections.image_with_text.presets.image_with_text.name",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "image": "{{ product.metafields.custom.pp_informative_image_with_text_2_image_desktop_2000x1400.value }}",
+        "mobile_image": "{{ product.metafields.custom.pp_informative_image_with_text_2_image_mobile_1000x1000.value }}",
+        "reveal_on_scroll": true,
+        "image_position": "end",
+        "content_width": "md",
+        "remove_vertical_spacing": true
+      }
+    },
+    "image_with_text_qWLTJ8": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_qz8bpD": {
+          "type": "heading",
+          "settings": {
+            "text": "{{ product.metafields.custom.pp_informative_image_with_text_3_header.value }}",
+            "heading_tag": "h1"
+          }
+        },
+        "richtext_JfH7xn": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>{{ product.metafields.custom.pp_informative_image_with_text_3_paragraph | metafield_tag }}</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_qz8bpD",
+        "richtext_JfH7xn"
+      ],
+      "name": "t:sections.image_with_text.presets.image_with_text.name",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "image": "{{ product.metafields.custom.pp_informative_image_with_text_3_image_desktop_2000x1400.value }}",
+        "mobile_image": "{{ product.metafields.custom.pp_informative_image_with_text_3_image_mobile_1000x1000.value }}",
+        "reveal_on_scroll": true,
+        "image_position": "start",
+        "content_width": "md",
+        "remove_vertical_spacing": true
+      }
+    },
+    "multi_column_AjFAtK": {
+      "type": "multi-column",
+      "blocks": {
+        "image_with_text_n6zcgP": {
+          "type": "image_with_text",
+          "settings": {
+            "title": "<strong>Ein System, kein Einzelstück</strong>",
+            "heading_tag": "h4",
+            "content": "<p>Alles, was du kombinierst, gehört zu einem durchdachten System. Die einzelnen Teile sind aufeinander abgestimmt und greifen sauber ineinander. So kannst du jederzeit erweitern, umbauen oder anpassen – mit dem sicheren Gefühl, dass alles zusammenpasst und funktioniert.</p>",
+            "link_url": "",
+            "link_text": ""
+          }
+        },
+        "image_with_text_QRB7DY": {
+          "type": "image_with_text",
+          "settings": {
+            "title": "<strong>Gemacht für den Alltag</strong>",
+            "heading_tag": "h4",
+            "content": "<p>Die kratzfeste Beschichtung schützt das Material dort, wo es im Alltag wirklich zählt. Jacken, Kleiderbügel und häufiges Umhängen hinterlassen keine Spuren. So bleibt die Oberfläche lange schön – auch wenn die Kleiderstange täglich genutzt wird.</p>",
+            "link_url": "",
+            "link_text": ""
+          }
+        },
+        "image_with_text_6ULzD7": {
+          "type": "image_with_text",
+          "settings": {
+            "title": "<strong>Stabil, egal wie du sie nutzt</strong>",
+            "heading_tag": "h4",
+            "content": "<p>Auch bei modularer Zusammenstellung bleibt die Konstruktion stabil. Die verwendeten Materialien sind bewusst massiv gewählt und für Belastung gemacht. Selbst voll behängt fühlt sich alles sicher und ruhig an.</p>",
+            "link_url": "",
+            "link_text": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_with_text_n6zcgP",
+        "image_with_text_QRB7DY",
+        "image_with_text_6ULzD7"
+      ],
+      "disabled": true,
+      "name": "A/B | Multi-column",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "columns_per_row": 3,
+        "stack_on_mobile": false,
+        "overlap_image": false,
+        "content_alignment": "center",
+        "text_alignment": "center",
+        "spacing": "md",
+        "subheading": "",
+        "title": "<strong>Langfristig gedacht</strong>",
+        "content": ""
+      }
+    },
+    "multi_column_3RQJec": {
+      "type": "multi-column",
+      "blocks": {
+        "image_with_text_Az7AKk": {
+          "type": "image_with_text",
+          "repeater": "{{ product.metafields.custom.pe_product_benefit_1.value }}",
+          "settings": {
+            "image": "{{ block.repeater.pe_image_product_benefit_1.value }}",
+            "title": "<strong>{{ block.repeater.pe_title_product_benefit_1.value }}</strong>",
+            "heading_tag": "h3",
+            "content": "{{ block.repeater.pe_text_product_benefit_1 | metafield_tag }}",
+            "link_url": "",
+            "link_text": ""
+          }
+        },
+        "video_with_text_rt9krY": {
+          "type": "video_with_text",
+          "source": "{{ product.metafields.custom.pe_product_benefit_video.value }}",
+          "settings": {
+            "video": "{{ product.metafields.custom.pe_product_benefit_video.value.product_benefit_video.value }}",
+            "autoplay": true,
+            "loop": false,
+            "play_button_background": "#ffffff",
+            "title": "{{ product.metafields.custom.pe_product_benefit_video.value.product_benefit_video_header.value }}",
+            "heading_tag": "h3",
+            "content": "{{ product.metafields.custom.pe_product_benefit_video.value.product_benefit_video_text | metafield_tag }}",
+            "link_url": "",
+            "link_text": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_with_text_Az7AKk",
+        "video_with_text_rt9krY"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".h3 {font-size: 18px;}",
+        "@media only screen and (max-width: 600px) {.multi-column {padding: 22px; }}"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "columns_per_row": 4,
+        "stack_on_mobile": true,
+        "overlap_image": false,
+        "content_alignment": "center",
+        "text_alignment": "center",
+        "spacing": "md",
+        "subheading": "",
+        "title": "",
+        "content": ""
+      }
+    },
+    "multi_column_ftWTHF": {
+      "type": "multi-column",
+      "blocks": {
+        "video_with_text_UGMYJJ": {
+          "type": "video_with_text",
+          "settings": {
+            "video": "shopify://files/videos/Untitled design (1).mp4",
+            "autoplay": true,
+            "loop": false,
+            "play_button_background": "#ffffff",
+            "title": "<strong>Deine letzte Garderobe jemals</strong>",
+            "heading_tag": "h3",
+            "content": "<p>Neue Wohnung, neuer Schrank? Damit ist Schluss. Unser System lässt sich kinderleicht und ohne Vorwissen auf und auch wieder abbauen. Das genaue Gegenteil von #fastfurniture.</p>",
+            "link_url": "",
+            "link_text": ""
+          }
+        },
+        "image_with_text_fPjQpx": {
+          "type": "image_with_text",
+          "settings": {
+            "image": "shopify://shop_images/Kleiderstaender-schwarz.jpg",
+            "title": "<strong>Be Unique</strong>",
+            "heading_tag": "h3",
+            "content": "<p>Hebe Dich von Standard Einrichtungsstilen ab. Mit unseren Kleidereisen wird Deine Garderobe zu einem echten Blickfang im Industrial Design.</p>",
+            "link_url": "",
+            "link_text": ""
+          }
+        },
+        "video_with_text_gyqD7i": {
+          "type": "video_with_text",
+          "settings": {
+            "video": "shopify://files/videos/Untitled design.mp4",
+            "autoplay": true,
+            "loop": false,
+            "play_button_background": "#ffffff",
+            "title": "<strong>Modulares System</strong>",
+            "heading_tag": "h3",
+            "content": "<p>Egal ob große oder kleine Wohnung, begehbarer Kleiderschrank oder Garderobenlösung für den Flur. Mit unserem Modularen System finden wir eine Lösung für alle Umsetzungswünsche.</p>",
+            "link_url": "",
+            "link_text": ""
+          }
+        },
+        "image_with_text_QhVcih": {
+          "type": "image_with_text",
+          "settings": {
+            "image": "shopify://shop_images/Untitled_design_9.jpg",
+            "title": "<strong>Massives Eisen</strong>",
+            "heading_tag": "h3",
+            "content": "<p>Unsere Rohrmöbel sind aus massivem Gusseisen gefertigt. Stabilität ist damit kein Problem. Die Teile halten weit über 100 kg aus und halten Dir ein Leben lang. Zusätzlich sind diese kratzfest beschichtet.</p>",
+            "link_url": "",
+            "link_text": ""
+          }
+        }
+      },
+      "block_order": [
+        "video_with_text_UGMYJJ",
+        "image_with_text_fPjQpx",
+        "video_with_text_gyqD7i",
+        "image_with_text_QhVcih"
+      ],
+      "custom_css": [
+        ".h3 {font-size: 18px;}",
+        "@media only screen and (max-width: 600px) {.multi-column {padding: 22px; }}"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "columns_per_row": 4,
+        "stack_on_mobile": true,
+        "overlap_image": false,
+        "content_alignment": "center",
+        "text_alignment": "center",
+        "spacing": "md",
+        "subheading": "",
+        "title": "",
+        "content": ""
+      }
+    },
+    "before_after_VcrNUH": {
+      "type": "before-after",
+      "blocks": {
+        "before_cff4nK": {
+          "type": "before",
+          "settings": {
+            "color_scheme": "",
+            "image": "shopify://shop_images/sliderneu1.jpg",
+            "text": "Erich",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link"
+          }
+        },
+        "after_wmnnTk": {
+          "type": "after",
+          "settings": {
+            "color_scheme": "",
+            "image": "shopify://shop_images/sliderneu2.jpg",
+            "text": "Karl II",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link"
+          }
+        }
+      },
+      "block_order": [
+        "before_cff4nK",
+        "after_wmnnTk"
+      ],
+      "name": "t:sections.before_after.presets.before_after.name",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": true,
+        "subheading": "",
+        "title": "Unendlich erweiterbares System",
+        "content": "<p>Ergänze Deine Stange ganz einfach mit unseren <a href=\"/collections/diy\" title=\"DIY\">Einzelteilen</a> und verschaffe Dir individuell neuen Platz.</p>",
+        "cursor_direction": "horizontal",
+        "cursor_initial_position": 50,
+        "cursor_background": "#ffffff",
+        "cursor_arrows_color": "#000000"
+      }
+    },
+    "17495737465edb20b2": {
+      "type": "apps",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "remove_vertical_spacing": true,
+        "remove_horizontal_spacing": true
+      }
+    },
+    "ss_comparison_table_4_PFxYXp": {
+      "type": "ss-comparison-table-4",
+      "blocks": {
+        "item_DXBDAw": {
+          "type": "item",
+          "settings": {
+            "row_heading": "Modulares System",
+            "first_column": "Unendlich erweiterbar",
+            "second_column": "Feste Größen",
+            "third_column": "",
+            "four_column": ""
+          }
+        },
+        "item_VHAx6a": {
+          "type": "item",
+          "settings": {
+            "row_heading": "Rückgabe",
+            "first_column": "100 Tage testen",
+            "second_column": "14 Tage Rückgaberecht",
+            "third_column": "",
+            "four_column": ""
+          }
+        },
+        "item_PfEDkX": {
+          "type": "item",
+          "settings": {
+            "row_heading": "DIY Projekte",
+            "first_column": "Alle Teile einzeln kaufbar",
+            "second_column": "Nur fertige Modelle",
+            "third_column": "",
+            "four_column": ""
+          }
+        },
+        "item_zEnMG7": {
+          "type": "item",
+          "settings": {
+            "row_heading": "Montage",
+            "first_column": "Leichte Montage",
+            "second_column": "Handwerker nötig",
+            "third_column": "",
+            "four_column": ""
+          }
+        },
+        "item_ijjXmd": {
+          "type": "item",
+          "settings": {
+            "row_heading": "Material",
+            "first_column": "Pulverbeschichtetes Eisen",
+            "second_column": "Ölige Stangen",
+            "third_column": "",
+            "four_column": ""
+          }
+        },
+        "item_ReTq6x": {
+          "type": "item",
+          "settings": {
+            "row_heading": "Gewinde",
+            "first_column": "Unsichtbare Gewinde",
+            "second_column": "Sichtbare Gewinde",
+            "third_column": "",
+            "four_column": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_DXBDAw",
+        "item_VHAx6a",
+        "item_PfEDkX",
+        "item_zEnMG7",
+        "item_ijjXmd",
+        "item_ReTq6x"
+      ],
+      "name": "SS - Comparison Table #4",
+      "settings": {
+        "heading": "<h2><strong>Der Kleidereisen Vorteil:</strong></h2>",
+        "heading_custom": false,
+        "heading_font": "assistant_n4",
+        "heading_size": 40,
+        "heading_size_mobile": 26,
+        "heading_height": 130,
+        "heading_align": "center",
+        "heading_align_mobile": "center",
+        "table_width": 120,
+        "table_columns": 2,
+        "table_align": "center",
+        "table_mt": 44,
+        "table_column_active": "1",
+        "table_column_active_radius": 16,
+        "table_column_active_border_thickness": 2,
+        "table_heading_image_size": 100,
+        "table_heading_image_size_mobile": 82,
+        "first_heading": "Kleidereisen",
+        "first_heading_image": "shopify://shop_images/kleidereisen-font-logo-Transparent_280x119_d75fd2e6-6494-40d8-ba30-c8d753aa165e.png",
+        "second_heading": "Andere Anbieter",
+        "third_heading": "",
+        "four_heading": "",
+        "table_heading_custom": false,
+        "table_heading_font": "assistant_n4",
+        "table_heading_size": 16,
+        "table_heading_size_mobile": 12,
+        "table_heading_height": 130,
+        "table_heading_align": "center",
+        "table_heading_padding_horizontal": 12,
+        "table_heading_padding_horizontal_mobile": 4,
+        "table_heading_padding_vertical": 10,
+        "table_heading_padding_vertical_mobile": 10,
+        "table_row_padding_horizontal": 52,
+        "table_row_padding_horizontal_mobile": 2,
+        "table_row_padding_vertical": 16,
+        "table_row_padding_vertical_mobile": 10,
+        "table_row_border_thickness": 1,
+        "table_row_heading_image_size": 38,
+        "table_row_heading_image_size_mobile": 40,
+        "table_row_heading_width_mobile": 28,
+        "table_row_heading_custom": false,
+        "table_row_heading_font": "assistant_n4",
+        "table_row_heading_size": 22,
+        "table_row_heading_size_mobile": 12,
+        "table_row_heading_height": 130,
+        "table_row_heading_align": "left",
+        "table_row_text_custom": false,
+        "table_row_text_font": "assistant_n4",
+        "table_row_text_size": 12,
+        "table_row_text_size_mobile": 10,
+        "table_row_text_height": 130,
+        "table_row_text_align": "center",
+        "table_row_image_size": 52,
+        "table_row_image_size_mobile": 40,
+        "buttons_mt": 44,
+        "buttons_gap": 16,
+        "button": "",
+        "button_url": "",
+        "button_custom": false,
+        "button_font": "josefin_sans_n4",
+        "button_size": 22,
+        "button_size_mobile": 18,
+        "button_height": 100,
+        "button_padding_vertical": 20,
+        "button_padding_horizontal": 40,
+        "button_radius": 6,
+        "button_border_thickness": 2,
+        "second_button": "",
+        "second_button_url": "",
+        "second_button_custom": false,
+        "second_button_font": "josefin_sans_n4",
+        "second_button_size": 22,
+        "second_button_size_mobile": 18,
+        "second_button_height": 100,
+        "second_button_padding_vertical": 20,
+        "second_button_padding_horizontal": 40,
+        "second_button_radius": 6,
+        "second_button_border_thickness": 2,
+        "table_heading_color": "#2f1718",
+        "table_heading_active_color": "#ffffff",
+        "table_heading_bg_active_color": "#efefef",
+        "table_column_active_bg_color": "#efefef",
+        "table_column_active_border_color": "#333304",
+        "table_row_border_color": "#1c1c1c",
+        "table_row_heading_color": "#2f1718",
+        "table_row_text_color": "#2f1718",
+        "table_row_active_text_color": "#1a2e47",
+        "button_color": "#a8252e",
+        "button_hover_color": "#ffffff",
+        "button_bg_color": "",
+        "button_bg_hover_color": "#a8252e",
+        "button_border_color": "#a8252e",
+        "button_border_hover_color": "#a8252e",
+        "second_button_color": "#ffffff",
+        "second_button_hover_color": "#ffffff",
+        "second_button_bg_color": "#a8252e",
+        "second_button_bg_hover_color": "#791119",
+        "second_button_border_color": "#a8252e",
+        "second_button_border_hover_color": "#791119",
+        "heading_color": "#333333",
+        "background_color": "#efefef",
+        "background_gradient": "",
+        "border_color": "#000000",
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "padding_top": 72,
+        "padding_bottom": 72,
+        "padding_horizontal": 5,
+        "padding_horizontal_mobile": 1.5,
+        "full_width": false,
+        "content_width": 120,
+        "border_thickness": 0,
+        "lazy": true
+      }
+    },
+    "ss_comparison_table_4_MHRXXm": {
+      "type": "ss-comparison-table-4",
+      "blocks": {
+        "item_7rHaRc": {
+          "type": "item",
+          "settings": {
+            "row_heading": "Offenes Raumgefühl",
+            "first_column": "Ja",
+            "second_column": "Nein",
+            "third_column": "",
+            "four_column": ""
+          }
+        },
+        "item_FexNph": {
+          "type": "item",
+          "settings": {
+            "row_heading": "Flexibel anpassbar",
+            "first_column": "Ja",
+            "second_column": "Nein",
+            "third_column": "",
+            "four_column": ""
+          }
+        },
+        "item_fLExzb": {
+          "type": "item",
+          "settings": {
+            "row_heading": "Kleidung sichtbar & griffbereit",
+            "first_column": "Ja",
+            "second_column": "Nein",
+            "third_column": "",
+            "four_column": ""
+          }
+        },
+        "item_cXb9H4": {
+          "type": "item",
+          "settings": {
+            "row_heading": "Modular erweiterbar",
+            "first_column": "Ja",
+            "second_column": "Nein",
+            "third_column": "",
+            "four_column": ""
+          }
+        },
+        "item_URpdyC": {
+          "type": "item",
+          "settings": {
+            "row_heading": "Reduziertes zeitloses Design",
+            "first_column": "Ja",
+            "second_column": "Nein",
+            "third_column": "",
+            "four_column": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_7rHaRc",
+        "item_FexNph",
+        "item_fLExzb",
+        "item_cXb9H4",
+        "item_URpdyC"
+      ],
+      "disabled": true,
+      "name": "A/B | SS - Comparison Table #4",
+      "settings": {
+        "heading": "<h2><strong>2 Konzepte - Eine Entscheidung</strong></h2>",
+        "heading_custom": true,
+        "heading_font": "nunito_n4",
+        "heading_size": 30,
+        "heading_size_mobile": 20,
+        "heading_height": 70,
+        "heading_align": "center",
+        "heading_align_mobile": "center",
+        "table_width": 80,
+        "table_columns": 2,
+        "table_align": "center",
+        "table_mt": 44,
+        "table_column_active": "1",
+        "table_column_active_radius": 10,
+        "table_column_active_border_thickness": 2,
+        "table_heading_image_size": 66,
+        "table_heading_image_size_mobile": 40,
+        "first_heading": "Kleiderstange",
+        "second_heading": "Schrank",
+        "third_heading": "",
+        "four_heading": "",
+        "table_heading_custom": true,
+        "table_heading_font": "nunito_n4",
+        "table_heading_size": 14,
+        "table_heading_size_mobile": 13,
+        "table_heading_height": 120,
+        "table_heading_align": "center",
+        "table_heading_padding_horizontal": 12,
+        "table_heading_padding_horizontal_mobile": 4,
+        "table_heading_padding_vertical": 10,
+        "table_heading_padding_vertical_mobile": 10,
+        "table_row_padding_horizontal": 6,
+        "table_row_padding_horizontal_mobile": 0,
+        "table_row_padding_vertical": 16,
+        "table_row_padding_vertical_mobile": 10,
+        "table_row_border_thickness": 1,
+        "table_row_heading_image_size": 66,
+        "table_row_heading_image_size_mobile": 40,
+        "table_row_heading_width_mobile": 66,
+        "table_row_heading_custom": true,
+        "table_row_heading_font": "open_sans_n4",
+        "table_row_heading_size": 16,
+        "table_row_heading_size_mobile": 15,
+        "table_row_heading_height": 130,
+        "table_row_heading_align": "left",
+        "table_row_text_custom": true,
+        "table_row_text_font": "open_sans_n4",
+        "table_row_text_size": 14,
+        "table_row_text_size_mobile": 13,
+        "table_row_text_height": 100,
+        "table_row_text_align": "center",
+        "table_row_image_size": 52,
+        "table_row_image_size_mobile": 40,
+        "buttons_mt": 44,
+        "buttons_gap": 16,
+        "button": "",
+        "button_url": "",
+        "button_custom": false,
+        "button_font": "josefin_sans_n4",
+        "button_size": 22,
+        "button_size_mobile": 18,
+        "button_height": 100,
+        "button_padding_vertical": 20,
+        "button_padding_horizontal": 40,
+        "button_radius": 6,
+        "button_border_thickness": 2,
+        "second_button": "",
+        "second_button_url": "",
+        "second_button_custom": false,
+        "second_button_font": "josefin_sans_n4",
+        "second_button_size": 22,
+        "second_button_size_mobile": 18,
+        "second_button_height": 100,
+        "second_button_padding_vertical": 20,
+        "second_button_padding_horizontal": 40,
+        "second_button_radius": 6,
+        "second_button_border_thickness": 2,
+        "table_heading_color": "#000000",
+        "table_heading_active_color": "#ffffff",
+        "table_heading_bg_active_color": "#17404d",
+        "table_column_active_bg_color": "#a6cec6",
+        "table_column_active_border_color": "#17404d",
+        "table_row_border_color": "#898888",
+        "table_row_heading_color": "#000000",
+        "table_row_text_color": "#000000",
+        "table_row_active_text_color": "#000000",
+        "button_color": "#a8252e",
+        "button_hover_color": "#ffffff",
+        "button_bg_color": "",
+        "button_bg_hover_color": "#a8252e",
+        "button_border_color": "#a8252e",
+        "button_border_hover_color": "#a8252e",
+        "second_button_color": "#ffffff",
+        "second_button_hover_color": "#ffffff",
+        "second_button_bg_color": "#a8252e",
+        "second_button_bg_hover_color": "#791119",
+        "second_button_border_color": "#a8252e",
+        "second_button_border_hover_color": "#791119",
+        "heading_color": "#000000",
+        "background_color": "#ffffff",
+        "background_gradient": "",
+        "border_color": "#000000",
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "padding_top": 72,
+        "padding_bottom": 72,
+        "padding_horizontal": 5,
+        "padding_horizontal_mobile": 1.5,
+        "full_width": false,
+        "content_width": 120,
+        "border_thickness": 0,
+        "lazy": true
+      }
+    },
+    "faq_CRfiGw": {
+      "type": "faq",
+      "blocks": {
+        "question_DXCmhz": {
+          "type": "question",
+          "settings": {
+            "question": "{{ product.metafields.custom.pdp_faq.value.question_1.value }}",
+            "answer": "{{ product.metafields.custom.pdp_faq.value.answer_1 | metafield_tag }}"
+          }
+        },
+        "question_dxA9MN": {
+          "type": "question",
+          "settings": {
+            "question": "{{ product.metafields.custom.pdp_faq.value.question_2.value }}",
+            "answer": "{{ product.metafields.custom.pdp_faq.value.answer_2 | metafield_tag }}"
+          }
+        },
+        "question_FpfWzA": {
+          "type": "question",
+          "settings": {
+            "question": "{{ product.metafields.custom.pdp_faq.value.question_3.value }}",
+            "answer": "{{ product.metafields.custom.pdp_faq.value.answer_3 | metafield_tag }}"
+          }
+        },
+        "question_FjDDiB": {
+          "type": "question",
+          "settings": {
+            "question": "{{ product.metafields.custom.pdp_faq.value.question_4.value }}",
+            "answer": "{{ product.metafields.custom.pdp_faq.value.answer_4 | metafield_tag }}"
+          }
+        },
+        "question_GqFkbJ": {
+          "type": "question",
+          "settings": {
+            "question": "{{ product.metafields.custom.pdp_faq.value.question_5.value }}",
+            "answer": "{{ product.metafields.custom.pdp_faq.value.answer_5 | metafield_tag }}"
+          }
+        }
+      },
+      "block_order": [
+        "question_DXCmhz",
+        "question_dxA9MN",
+        "question_FpfWzA",
+        "question_FjDDiB",
+        "question_GqFkbJ"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "show_categories": false,
+        "subheading": "",
+        "title": "Häufig gestellte Fragen:",
+        "content": ""
+      }
+    },
+    "1749574891bc47db52": {
+      "type": "apps",
+      "blocks": {
+        "loox_reviews_loox_dynamic_section_NNacwP": {
+          "type": "shopify://apps/loox-reviews/blocks/loox-dynamic-section/5c3b337f-fd14-4df5-b1d6-80ec13e6e28e",
+          "settings": {
+            "reviews_to_display": "",
+            "default_tab": "automatic",
+            "only_photos": false,
+            "aggregated": false,
+            "limit": 6,
+            "hide_thumbnails": false,
+            "maxwidth": 1080,
+            "is_sample": true
+          }
+        }
+      },
+      "block_order": [
+        "loox_reviews_loox_dynamic_section_NNacwP"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": true,
+        "remove_vertical_spacing": false,
+        "remove_horizontal_spacing": false
+      }
+    }
+  },
+  "order": [
+    "main",
+    "lb_pdp_benefits_86amne",
+    "ss_size_guide_4N9eWT",
+    "ss_payment_icons_YQUc3P",
+    "link_icons_RKPRDJ",
+    "masonry_pp_4fqLgV",
+    "related_products_wcWrd6",
+    "image_with_text_RiP6gF",
+    "image_with_text_jiYdCc",
+    "image_with_text_NzgEDb",
+    "image_with_text_fCXkp4",
+    "image_with_text_bmVB8d",
+    "image_with_text_qWLTJ8",
+    "multi_column_AjFAtK",
+    "multi_column_3RQJec",
+    "multi_column_ftWTHF",
+    "before_after_VcrNUH",
+    "17495737465edb20b2",
+    "ss_comparison_table_4_PFxYXp",
+    "ss_comparison_table_4_MHRXXm",
+    "faq_CRfiGw",
+    "1749574891bc47db52"
+  ]
+}

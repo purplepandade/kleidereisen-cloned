@@ -12,22 +12,21 @@
     "slideshow": {
       "type": "slideshow",
       "blocks": {
-        "image_NCcq9K": {
+        "image_MJ3jCb": {
           "type": "image",
-          "disabled": true,
           "settings": {
-            "image": "shopify://shop_images/BANNER_DESKTOP_1944_x_873_px.jpg",
-            "mobile_image": "shopify://shop_images/BANNER_MOBIL_430_x_542_px_1.jpg",
+            "image": "shopify://shop_images/Ostern26.jpg",
+            "mobile_image": "shopify://shop_images/Ostern26_mobil_1.jpg",
             "subheading": "",
             "title": "",
             "mobile_text_position": "place-self-end-center text-center",
             "desktop_text_position": "sm:place-self-end-center sm:text-center",
             "content_max_width": 780,
-            "button_1_text": "ZUM SALE",
+            "button_1_text": "Jetzt sparen",
             "button_1_link": "shopify://collections/kleiderstange",
             "button_1_style": "solid",
-            "button_1_background": "#5a4b3e",
-            "button_1_text_color": "#ffffff",
+            "button_1_background": "#ffffff",
+            "button_1_text_color": "#000000",
             "button_2_text": "",
             "button_2_link": "",
             "button_2_style": "outline",
@@ -80,7 +79,7 @@
             "button_1_text": "Jetzt entdecken",
             "button_1_link": "shopify://collections/kleiderstange-mit-ablage",
             "button_1_style": "solid",
-            "button_1_background": "#17404d",
+            "button_1_background": "#1c2b39",
             "button_1_text_color": "#ffffff",
             "button_2_text": "",
             "button_2_link": "",
@@ -96,9 +95,10 @@
         },
         "image_BVjUry": {
           "type": "image",
+          "disabled": true,
           "settings": {
-            "image": "shopify://shop_images/AVA_Herobanner_Desktop.webp",
-            "mobile_image": "shopify://shop_images/AVA_Herobanner_Mobile_430_x_542_px.webp",
+            "image": "shopify://shop_images/Ava_Herobanner_Desktop_20_Rabatt.webp",
+            "mobile_image": "shopify://shop_images/Ava_Herobanner_Mobile_20_Rabatt.jpg",
             "subheading": "",
             "title": "",
             "mobile_text_position": "place-self-end-center text-center",
@@ -107,8 +107,8 @@
             "button_1_text": "JETZT SHOPPEN",
             "button_1_link": "shopify://products/kleiderstange-ava",
             "button_1_style": "solid",
-            "button_1_background": "#1c2b39",
-            "button_1_text_color": "#ffffff",
+            "button_1_background": "#fff9e3",
+            "button_1_text_color": "#000000",
             "button_2_text": "",
             "button_2_link": "",
             "button_2_style": "outline",
@@ -123,7 +123,7 @@
         }
       },
       "block_order": [
-        "image_NCcq9K",
+        "image_MJ3jCb",
         "slide-1",
         "slide-2",
         "image_BVjUry"
@@ -132,7 +132,7 @@
         ".button {font-weight: bold;}"
       ],
       "settings": {
-        "allow_transparent_header": false,
+        "allow_transparent_header": true,
         "show_next_section_button": false,
         "media_size": "auto",
         "show_initial_transition": false,
@@ -143,313 +143,85 @@
         "controls_color": "#ffffff"
       }
     },
-    "floow_grid_WYpRUJ": {
-      "type": "floow-grid",
-      "blocks": {
-        "tile_RC7MPA": {
-          "type": "tile",
-          "settings": {
-            "area": "a",
-            "placement": "jc: fe; ai: fs;",
-            "placement_mobile": "jc: fe; ai: fs;",
-            "max_content_width": 100,
-            "max_content_width_mobile": 100,
-            "text_align": "left",
-            "text_align_mobile": "left",
-            "margin_x_axis": 0,
-            "margin_x_axis_mobile": 0,
-            "heading": "<strong>WANDMONTIERT</strong>",
-            "heading_type": "h2",
-            "heading_size_desktop": 20,
-            "heading_size_mobile": 14,
-            "heading_margin": 0,
-            "text": "",
-            "text_margin": 12,
-            "button_text": "",
-            "link": "shopify://collections/wandmontiert",
-            "background_image": "shopify://shop_images/lasse.webp",
-            "background_image_mobile": "shopify://shop_images/wandmontage_2.png",
-            "min_height": 0,
-            "min_height_mobile": 0,
-            "max_height": 304,
-            "max_height_mobile": 0,
-            "background": "",
-            "color": "#ffffff"
-          }
-        },
-        "tile_b68yVj": {
-          "type": "tile",
-          "settings": {
-            "area": "b",
-            "placement": "jc: fe; ai: fs;",
-            "placement_mobile": "jc: fe; ai: fs;",
-            "max_content_width": 100,
-            "max_content_width_mobile": 100,
-            "text_align": "left",
-            "text_align_mobile": "left",
-            "margin_x_axis": 0,
-            "margin_x_axis_mobile": 0,
-            "heading": "<strong>DECKENMONTIERT</strong>",
-            "heading_type": "h2",
-            "heading_size_desktop": 20,
-            "heading_size_mobile": 14,
-            "heading_margin": 0,
-            "text": "",
-            "text_margin": 12,
-            "button_text": "",
-            "link": "shopify://collections/kleiderstange-deckenmontage",
-            "background_image": "shopify://shop_images/deckenmontiert.jpg",
-            "background_image_mobile": "shopify://shop_images/deckenmontiert.jpg",
-            "min_height": 0,
-            "min_height_mobile": 0,
-            "max_height": 304,
-            "max_height_mobile": 0,
-            "background": "",
-            "color": "#ffffff"
-          }
-        },
-        "tile_b9Y6aM": {
-          "type": "tile",
-          "settings": {
-            "area": "c",
-            "placement": "jc: fe; ai: fs;",
-            "placement_mobile": "jc: fe; ai: fs;",
-            "max_content_width": 100,
-            "max_content_width_mobile": 100,
-            "text_align": "left",
-            "text_align_mobile": "left",
-            "margin_x_axis": 0,
-            "margin_x_axis_mobile": 0,
-            "heading": "<strong>FREISTEHEND</strong>",
-            "heading_type": "h2",
-            "heading_size_desktop": 20,
-            "heading_size_mobile": 14,
-            "heading_margin": 0,
-            "text": "",
-            "text_margin": 12,
-            "button_text": "",
-            "link": "shopify://collections/freistehend",
-            "background_image": "shopify://shop_images/freistehend_20204bb5-89c8-442f-9b3a-f0d91601ea4c.jpg",
-            "background_image_mobile": "shopify://shop_images/freistehend_20204bb5-89c8-442f-9b3a-f0d91601ea4c.jpg",
-            "min_height": 0,
-            "min_height_mobile": 0,
-            "max_height": 304,
-            "max_height_mobile": 0,
-            "background": "",
-            "color": "#ffffff"
-          }
-        },
-        "tile_6LHpqC": {
-          "type": "tile",
-          "settings": {
-            "area": "d",
-            "placement": "jc: fe; ai: fs;",
-            "placement_mobile": "jc: fe; ai: fs;",
-            "max_content_width": 100,
-            "max_content_width_mobile": 100,
-            "text_align": "left",
-            "text_align_mobile": "left",
-            "margin_x_axis": 0,
-            "margin_x_axis_mobile": 0,
-            "heading": "<strong>MIT Ablage</strong>",
-            "heading_type": "h2",
-            "heading_size_desktop": 20,
-            "heading_size_mobile": 14,
-            "heading_margin": 0,
-            "text": "",
-            "text_margin": 12,
-            "button_text": "",
-            "link": "shopify://collections/kleiderstange-mit-ablage",
-            "background_image": "shopify://shop_images/mitholz.jpg",
-            "background_image_mobile": "shopify://shop_images/mitholz.jpg",
-            "min_height": 0,
-            "min_height_mobile": 0,
-            "max_height": 304,
-            "max_height_mobile": 0,
-            "background": "",
-            "color": "#ffffff"
-          }
-        },
-        "tile_DUjfTX": {
-          "type": "tile",
-          "settings": {
-            "area": "e",
-            "placement": "jc: fe; ai: fs;",
-            "placement_mobile": "jc: fe; ai: fs;",
-            "max_content_width": 100,
-            "max_content_width_mobile": 100,
-            "text_align": "left",
-            "text_align_mobile": "left",
-            "margin_x_axis": 0,
-            "margin_x_axis_mobile": 0,
-            "heading": "<strong>ÜBER ECK</strong>",
-            "heading_type": "h2",
-            "heading_size_desktop": 20,
-            "heading_size_mobile": 14,
-            "heading_margin": 0,
-            "text": "",
-            "text_margin": 12,
-            "button_text": "",
-            "link": "shopify://collections/kleiderstange-ueber-eck",
-            "background_image": "shopify://shop_images/umeck.png",
-            "background_image_mobile": "shopify://shop_images/umeck.png",
-            "min_height": 0,
-            "min_height_mobile": 0,
-            "max_height": 304,
-            "max_height_mobile": 0,
-            "background": "",
-            "color": "#ffffff"
-          }
-        },
-        "tile_JzWDf3": {
-          "type": "tile",
-          "settings": {
-            "area": "f",
-            "placement": "jc: fe; ai: fs;",
-            "placement_mobile": "jc: fe; ai: fs;",
-            "max_content_width": 100,
-            "max_content_width_mobile": 100,
-            "text_align": "left",
-            "text_align_mobile": "left",
-            "margin_x_axis": 0,
-            "margin_x_axis_mobile": 0,
-            "heading": "<strong>ERWEITERUNGSSETS</strong>",
-            "heading_type": "h2",
-            "heading_size_desktop": 20,
-            "heading_size_mobile": 14,
-            "heading_margin": 0,
-            "text": "",
-            "text_margin": 12,
-            "button_text": "",
-            "link": "shopify://collections/erweiterungssets",
-            "background_image": "shopify://shop_images/erweiterungssets.jpg",
-            "background_image_mobile": "shopify://shop_images/erweiterungssets.jpg",
-            "min_height": 0,
-            "min_height_mobile": 0,
-            "max_height": 304,
-            "max_height_mobile": 0,
-            "background": "",
-            "color": "#ffffff"
-          }
-        }
-      },
-      "block_order": [
-        "tile_RC7MPA",
-        "tile_b68yVj",
-        "tile_b9Y6aM",
-        "tile_6LHpqC",
-        "tile_DUjfTX",
-        "tile_JzWDf3"
-      ],
-      "disabled": true,
-      "name": "Floow Grid",
-      "settings": {
-        "show_only_in_editor": false,
-        "heading": "",
-        "heading_type": "h2",
-        "font_size_desktop": 24,
-        "font_size_mobile": 18,
-        "subheading": "",
-        "show_as_slider": false,
-        "slides_per_view": 2,
-        "show_as_slider_mobile": true,
-        "slides_per_view_mobile": 2,
-        "areas": "a a b c \nd e f f",
-        "areas_mobile": "a b\nc d\ne f",
-        "breakpoint": 800,
-        "grid_gap": 20,
-        "grid_gap_mobile": 12,
-        "button_selector": ".button",
-        "background_section": "",
-        "color_heading": "",
-        "color_subheading": "",
-        "shadow_tiles": "rgba(0,0,0,0)",
-        "alpha_tiles": 1,
-        "radius_tiles": 10,
-        "section_width": 1300,
-        "section_margin": 15,
-        "margin_top_bottom_desktop": 48,
-        "margin_top_bottom_mobile": 36
-      }
-    },
-    "ss_circle_menu_9qVTDV": {
+    "ss_circle_menu_cMxX4x": {
       "type": "ss-circle-menu",
       "blocks": {
-        "image_KcBDyK": {
+        "image_PHUwCY": {
           "type": "Image",
+          "name": "Wandmontage",
           "settings": {
-            "bubble_img": "shopify://shop_images/lasse.webp",
             "bubble_text": "Wandmontiert",
             "bubble_link": "shopify://collections/wandmontiert"
           }
         },
-        "image_3Pqqta": {
+        "image_jqEqUn": {
           "type": "Image",
+          "name": "Deckenmontage",
           "settings": {
-            "bubble_img": "shopify://shop_images/Frieda.webp",
-            "bubble_text": "Von der Decke",
+            "bubble_text": "Deckenmontiert",
             "bubble_link": "shopify://collections/kleiderstange-deckenmontage"
           }
         },
-        "image_htLrny": {
+        "image_PmbnAJ": {
           "type": "Image",
+          "name": "Freistehend",
           "settings": {
-            "bubble_img": "shopify://shop_images/Paula.webp",
             "bubble_text": "Freistehend",
             "bubble_link": "shopify://collections/freistehend"
           }
         },
-        "image_xN9dQr": {
+        "image_bKHAK9": {
           "type": "Image",
+          "name": "Über Eck",
           "settings": {
-            "bubble_img": "shopify://shop_images/rick_1f22ff30-3614-4545-bba2-fcb97879e297.webp",
             "bubble_text": "Über Eck",
             "bubble_link": "shopify://collections/kleiderstange-ueber-eck"
           }
         },
-        "image_VyKdNb": {
+        "image_XAePdJ": {
           "type": "Image",
+          "name": "Mit Ablage",
           "settings": {
-            "bubble_img": "shopify://shop_images/Elias_1.webp",
             "bubble_text": "Mit Ablage",
             "bubble_link": "shopify://collections/kleiderstange-mit-ablage"
           }
         },
-        "image_Wp766y": {
+        "image_WdpkdW": {
           "type": "Image",
+          "name": "Erweiterungssets",
           "settings": {
-            "bubble_img": "shopify://shop_images/Pipe.webp",
-            "bubble_text": "Einzelteile",
-            "bubble_link": "shopify://collections/diy"
-          }
-        },
-        "image_DPqrKz": {
-          "type": "Image",
-          "settings": {
-            "bubble_img": "shopify://shop_images/Pin.webp",
             "bubble_text": "Erweiterungen",
             "bubble_link": "shopify://collections/erweiterungssets"
           }
         },
-        "image_NwJXbq": {
+        "image_mRnK9n": {
           "type": "Image",
+          "name": "DIY",
           "settings": {
-            "bubble_img": "shopify://shop_images/S-hook.webp",
+            "bubble_text": "DIY",
+            "bubble_link": "shopify://collections/diy"
+          }
+        },
+        "image_GgD6BQ": {
+          "type": "Image",
+          "name": "Zubehör",
+          "settings": {
             "bubble_text": "Zubehör",
             "bubble_link": "shopify://collections/zubehoer"
           }
         }
       },
       "block_order": [
-        "image_KcBDyK",
-        "image_3Pqqta",
-        "image_htLrny",
-        "image_xN9dQr",
-        "image_VyKdNb",
-        "image_Wp766y",
-        "image_DPqrKz",
-        "image_NwJXbq"
+        "image_PHUwCY",
+        "image_jqEqUn",
+        "image_PmbnAJ",
+        "image_bKHAK9",
+        "image_XAePdJ",
+        "image_WdpkdW",
+        "image_mRnK9n",
+        "image_GgD6BQ"
       ],
+      "disabled": true,
       "name": "SS - Circle Menu",
       "settings": {
         "slider_width": 100,
@@ -497,9 +269,9 @@
           "settings": {
             "collection": "kleiderstange",
             "products_count": 8,
-            "title": "Beliebteste Produkte:",
+            "title": "Bestseller:",
             "link_url": "shopify://collections/kleiderstange",
-            "link_text": "Zu den Bestsellern"
+            "link_text": "alle kleiderstangen"
           }
         }
       },
@@ -518,100 +290,450 @@
         "products_per_row_desktop": 4,
         "horizontal_spacing_factor": 1,
         "vertical_spacing_factor": 1,
-        "subheading": "Von Kunden empfohlen"
+        "subheading": "",
+        "hide_collection_title": false
       }
     },
-    "floow_1130_brand_accordions_KgXTiG": {
-      "type": "floow-1130-brand-accordions",
+    "text_with_icons_URDaWm": {
+      "type": "text-with-icons",
       "blocks": {
-        "brand_rDhrzR": {
-          "type": "brand",
+        "item_a899Ug": {
+          "type": "item",
           "settings": {
-            "image": "shopify://shop_images/More_light.jpg",
-            "image_mobile": "shopify://shop_images/More_light_jpg.webp",
-            "heading": "Mehr Licht, mehr Leichtigkeit",
-            "text": "<p>Offene Kleiderstangen für ein helleres Zuhause</p>",
-            "additional_text": "<p>Du liebst es, wenn dein Zuhause leicht und luftig wirkt? Unsere offenen Kleiderstangen lassen Räume größer und heller erscheinen – ganz ohne wuchtige Schränke. Mehr Licht, mehr Freiraum, mehr Wohlfühlen. Für dich und dein ganz persönliches Zuhausegefühl.</p>",
-            "video_youtube": "",
-            "video_height": 200
+            "icon": "picto-delivery-truck",
+            "custom_icon": "shopify://shop_images/Weight_Icon_4ec7ad8b-d06f-45cf-ad1b-f08f0187bfd1.png",
+            "icon_width": 40,
+            "mobile_icon_width": 36,
+            "title": "<strong>Extreme Belastbarkeit</strong>",
+            "content": "<p>Unsere Einzelteile sind aus massivem Gusseisen welches über 100 kg trägt. Du kannst so viel aufhängen wie Du möchtest.</p>"
           }
         },
-        "brand_QLaXx4": {
-          "type": "brand",
+        "item_4jRdc9": {
+          "type": "item",
           "settings": {
-            "image": "shopify://shop_images/Montage_1.webp",
-            "image_mobile": "shopify://shop_images/Expandable-System.webp",
-            "heading": "Wächst mit dir",
-            "text": "<p>Modulares System für dein Leben in Bewegung</p>",
-            "additional_text": "<p>Ob du umziehst, umräumst oder einfach neu denkst – unsere Kleiderstangen passen sich dir an. Du kannst sie jederzeit erweitern, neu kombinieren oder komplett verändern. Ein System, das mit deinem Leben mitwächst. Flexibel, stabil und so individuell wie du.</p>",
-            "video_youtube": "",
-            "video_height": 200
+            "icon": "picto-customer-support",
+            "custom_icon": "shopify://shop_images/Kratzfeste_Beschichtung.webp",
+            "icon_width": 40,
+            "mobile_icon_width": 36,
+            "title": "<strong>Kratzfeste Beschichtung</strong>",
+            "content": "<p>Alle unsere Teile sind kratzfest beschichtet. Auch nach vielen Jahren Kleiderbügel verrücken bleibt diese intakt.</p>"
           }
         },
-        "brand_dP39U4": {
-          "type": "brand",
+        "item_x8mLH3": {
+          "type": "item",
           "settings": {
-            "image": "shopify://shop_images/Industrial_Style.jpg",
-            "image_mobile": "shopify://shop_images/Industrial_Style_jpg.webp",
-            "heading": "Industrial Design zum Verlieben",
-            "text": "<p>Zeitlos. Stilvoll. Und dabei total du.</p>",
-            "additional_text": "<p>Du stehst auf cleanes Design mit Charakter? Unsere Kleiderstangen im Industrial Look bringen genau das in dein Zuhause – geradlinig, modern und doch wohnlich. Sie passen sich jedem Einrichtungsstil an und setzen trotzdem ein Statement. Für echte Lieblingsstücke mit Stil.</p>",
-            "video_youtube": "",
-            "video_height": 200
+            "icon": "picto-shield",
+            "custom_icon": "shopify://shop_images/CUSTOMER_SATIFACTORY_GUARANTEE_002_128X128_a2244752-1062-4e29-ae61-0c4205e0a3be.png",
+            "icon_width": 40,
+            "mobile_icon_width": 36,
+            "title": "<strong>100 Tage risikofrei testen</strong>",
+            "content": "<p>Deine Zufriedenheit ist das wichtigste für uns. Darum geben wir Dir 100 Tage Zeit um dich von der Qualität zu überzeugen.</p>"
           }
         },
-        "brand_947CHM": {
-          "type": "brand",
+        "item_peAYGg": {
+          "type": "item",
           "settings": {
-            "image": "shopify://shop_images/Rohrmoebel.webp",
-            "image_mobile": "shopify://shop_images/DIY_jpg.webp",
-            "heading": "DIY? Yes you can!",
-            "text": "<p>Mach’s selbst – wir helfen dir dabei.</p>",
-            "additional_text": "<p>Du liebst es, Dinge selbst in die Hand zu nehmen? Bei uns findest du alle Einzelteile, um deine ganz eigene Kleiderstange zu bauen. Und wenn du mal nicht weiterweißt, sind wir für dich da. Lass uns gemeinsam dein DIY-Projekt verwirklichen – ganz nach deinem Geschmack.</p>",
-            "video_youtube": "",
-            "video_height": 200
+            "icon": "picto-award-gift",
+            "custom_icon": "shopify://shop_images/FREE_DELIVERY_002_128X128_1d66fb87-0e68-417b-b63f-d8880ceff54d.png",
+            "icon_width": 40,
+            "mobile_icon_width": 36,
+            "title": "<strong>Klimaneutraler Versand</strong>",
+            "content": "<p>Ab 69€ erhältst Du bei uns nationalen kostenlosen Versand. Wir versenden klimaneutral mit DHL Go Green.</p>"
           }
         }
       },
       "block_order": [
-        "brand_rDhrzR",
-        "brand_QLaXx4",
-        "brand_dP39U4",
-        "brand_947CHM"
+        "item_a899Ug",
+        "item_4jRdc9",
+        "item_x8mLH3",
+        "item_peAYGg"
       ],
-      "name": "Floow Brand Info",
+      "custom_css": [
+        ".h6 {font-size: 16px;}",
+        ".prose {font-size: 14px;}"
+      ],
+      "name": "t:sections.text_with_icons.presets.text_with_icons.name",
       "settings": {
-        "heading": "",
-        "heading_type": "h2",
-        "heading_text": "",
-        "alignment": "center",
-        "font_size_desktop": 28,
-        "font_size_mobile": 22,
-        "image_height": 360,
-        "background_section": "",
-        "background_content": "",
-        "alpha_content_opacity": 1,
-        "background_logo": "",
-        "alpha_logo_opacity": 1,
-        "background_text": "#17404d",
-        "background_additional_text": "#17404d",
-        "background_plus": "#17404d",
-        "background_plus_active": "#000000",
-        "color_heading": "#000000",
-        "color_text": "#ffffff",
-        "color_additional_text": "#000000",
-        "color_plus": "#ffffff",
-        "color_plus_active": "#ffffff",
-        "shadow_content": "",
-        "alpha_content": 1,
-        "radius_content": 0,
-        "radius_block": 12,
-        "radius_media": 0,
-        "box_layout": false,
-        "section_width": 1300,
-        "section_margin": 15,
-        "margin_top_bottom_desktop": 48,
-        "margin_top_bottom_mobile": 20
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "stack_on_mobile": false,
+        "icon_color": "",
+        "text_color": "",
+        "text_alignment": "center"
+      }
+    },
+    "media_grid_GtBtCd": {
+      "type": "media-grid",
+      "blocks": {
+        "image_xGfbnK": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "",
+            "image": "shopify://shop_images/Untitled_design_4.jpg",
+            "column_count": "6",
+            "row_count": 1,
+            "add_padding": false,
+            "title": "",
+            "heading_tag": "h4",
+            "content": "",
+            "link_text": "Alle kleiderstangen",
+            "link_url": "shopify://collections/kleiderstange",
+            "link_style": "solid",
+            "text_position": "place-self-end-start text-start",
+            "overlay_color": "#000000",
+            "overlay_opacity": 20
+          }
+        },
+        "image_EzmraY": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "",
+            "image": "shopify://shop_images/Media_Grid_Wandmontiert_2.jpg",
+            "column_count": "6",
+            "row_count": 1,
+            "add_padding": false,
+            "title": "",
+            "heading_tag": "h4",
+            "content": "",
+            "link_text": "Wandmontiert",
+            "link_url": "shopify://collections/wandmontiert",
+            "link_style": "solid",
+            "text_position": "place-self-end-start text-start",
+            "overlay_color": "#000000",
+            "overlay_opacity": 20
+          }
+        },
+        "image_Mp6CLW": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "",
+            "image": "shopify://shop_images/media_grid_eckenmontiert.jpg",
+            "column_count": "6",
+            "row_count": 1,
+            "add_padding": false,
+            "title": "",
+            "heading_tag": "h4",
+            "content": "",
+            "link_text": "Über eck",
+            "link_url": "shopify://collections/kleiderstange-ueber-eck",
+            "link_style": "solid",
+            "text_position": "place-self-end-start text-start",
+            "overlay_color": "#000000",
+            "overlay_opacity": 20
+          }
+        },
+        "image_EgfacE": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "",
+            "image": "shopify://shop_images/Untitled_design_3.jpg",
+            "column_count": "6",
+            "row_count": 1,
+            "add_padding": false,
+            "title": "",
+            "heading_tag": "h4",
+            "content": "",
+            "link_text": "deckenmontiert",
+            "link_url": "shopify://collections/kleiderstange-deckenmontage",
+            "link_style": "solid",
+            "text_position": "place-self-end-start text-start",
+            "overlay_color": "#000000",
+            "overlay_opacity": 20
+          }
+        },
+        "image_FxWeiz": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "",
+            "image": "shopify://shop_images/Media_Grid_DIY.jpg",
+            "column_count": "6",
+            "row_count": 1,
+            "add_padding": false,
+            "title": "",
+            "heading_tag": "h4",
+            "content": "",
+            "link_text": "freistehend",
+            "link_url": "shopify://collections/freistehend",
+            "link_style": "solid",
+            "text_position": "place-self-end-start text-start",
+            "overlay_color": "#000000",
+            "overlay_opacity": 20
+          }
+        },
+        "image_ieegYQ": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "",
+            "image": "shopify://shop_images/Untitled_design_4.jpg",
+            "column_count": "6",
+            "row_count": 1,
+            "add_padding": false,
+            "title": "",
+            "heading_tag": "h4",
+            "content": "",
+            "link_text": "Mit ablage",
+            "link_url": "shopify://collections/kleiderstange-mit-ablage",
+            "link_style": "solid",
+            "text_position": "place-self-end-start text-start",
+            "overlay_color": "#000000",
+            "overlay_opacity": 20
+          }
+        },
+        "image_TQWd94": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "",
+            "image": "shopify://shop_images/Untitled_design_4.jpg",
+            "column_count": "6",
+            "row_count": 1,
+            "add_padding": false,
+            "title": "",
+            "heading_tag": "h4",
+            "content": "",
+            "link_text": "DIY",
+            "link_url": "shopify://collections/diy",
+            "link_style": "solid",
+            "text_position": "place-self-end-start text-start",
+            "overlay_color": "#000000",
+            "overlay_opacity": 20
+          }
+        }
+      },
+      "block_order": [
+        "image_xGfbnK",
+        "image_EzmraY",
+        "image_Mp6CLW",
+        "image_EgfacE",
+        "image_FxWeiz",
+        "image_ieegYQ",
+        "image_TQWd94"
+      ],
+      "name": "t:sections.media_grid.presets.media_grid.name",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "desktop_row_height": 290,
+        "mobile_row_height": 180,
+        "section_width": "lg",
+        "spacing": "md",
+        "subheading": "",
+        "title": "Beliebte Kategorien:",
+        "content": ""
+      }
+    },
+    "collection_list_d39ePM": {
+      "type": "collection-list",
+      "blocks": {
+        "collection_RTHHNr": {
+          "type": "collection",
+          "settings": {
+            "color_scheme": "scheme-4",
+            "collection": "wandmontiert",
+            "expand_collection": false,
+            "content_position": "place-self-end-start text-start",
+            "subheading": "",
+            "title": "",
+            "button_text": "Wandmontiert",
+            "button_link": "shopify://collections/wandmontiert",
+            "button_style": "solid",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        },
+        "collection_f34UJt": {
+          "type": "collection",
+          "settings": {
+            "color_scheme": "scheme-4",
+            "collection": "freistehend",
+            "expand_collection": false,
+            "content_position": "place-self-end-start text-start",
+            "subheading": "",
+            "title": "",
+            "button_text": "Freistehend",
+            "button_link": "shopify://collections/freistehend",
+            "button_style": "solid",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "collection_Y6aiHY": {
+          "type": "collection",
+          "settings": {
+            "color_scheme": "scheme-4",
+            "collection": "kleiderstange-deckenmontage",
+            "expand_collection": false,
+            "content_position": "place-self-end-start text-start",
+            "subheading": "",
+            "title": "",
+            "button_text": "Deckenmontiert",
+            "button_link": "shopify://collections/kleiderstange-deckenmontage",
+            "button_style": "solid",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "collection_iTk9xi": {
+          "type": "collection",
+          "settings": {
+            "color_scheme": "scheme-1",
+            "collection": "kleiderstange-mit-ablage",
+            "expand_collection": false,
+            "content_position": "place-self-end-start text-start",
+            "subheading": "",
+            "title": "",
+            "button_text": "Mit Ablage",
+            "button_link": "shopify://collections/kleiderstange-mit-ablage",
+            "button_style": "solid",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        },
+        "collection_EJw9Xp": {
+          "type": "collection",
+          "settings": {
+            "color_scheme": "scheme-4",
+            "collection": "kleiderstange-ueber-eck",
+            "expand_collection": false,
+            "content_position": "place-self-end-start text-start",
+            "subheading": "",
+            "title": "",
+            "button_text": "Über Eck",
+            "button_link": "shopify://collections/kleiderstange-ueber-eck",
+            "button_style": "solid",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "collection_pay3gK": {
+          "type": "collection",
+          "settings": {
+            "color_scheme": "scheme-4",
+            "collection": "erweiterungssets",
+            "expand_collection": false,
+            "content_position": "place-self-end-start text-start",
+            "subheading": "",
+            "title": "",
+            "button_text": "Erweiterungssets",
+            "button_link": "shopify://collections/erweiterungssets",
+            "button_style": "solid",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "collection_ebUXLT": {
+          "type": "collection",
+          "settings": {
+            "color_scheme": "",
+            "collection": "diy",
+            "expand_collection": false,
+            "content_position": "place-self-end-start text-start",
+            "subheading": "",
+            "title": "",
+            "button_text": "DIY - Einzelteile",
+            "button_link": "shopify://collections/diy",
+            "button_style": "solid",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        },
+        "collection_CGekib": {
+          "type": "collection",
+          "settings": {
+            "color_scheme": "scheme-4",
+            "collection": "zubehoer",
+            "expand_collection": false,
+            "content_position": "place-self-end-start text-start",
+            "subheading": "",
+            "title": "",
+            "button_text": "Zubehör",
+            "button_link": "shopify://collections/zubehoer",
+            "button_style": "solid",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        }
+      },
+      "block_order": [
+        "collection_RTHHNr",
+        "collection_f34UJt",
+        "collection_Y6aiHY",
+        "collection_iTk9xi",
+        "collection_EJw9Xp",
+        "collection_pay3gK",
+        "collection_ebUXLT",
+        "collection_CGekib"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "image_size": "auto",
+        "show_text_outside": false,
+        "space_items": true,
+        "stack_collections": false,
+        "collections_per_row_desktop": 3,
+        "stack_collections_mobile": false,
+        "collections_per_row_mobile": "1",
+        "subheading": "",
+        "title": "Kategorien",
+        "content": ""
+      }
+    },
+    "shop_the_look_qE3ryG": {
+      "type": "shop-the-look",
+      "blocks": {
+        "look_fn7BMz": {
+          "type": "look",
+          "settings": {
+            "image": "shopify://shop_images/Lasse_eb065c5c-9494-458c-8709-ba7c10f09ba8.webp",
+            "hot_spots_background": "#ffffff",
+            "product_1": "kleiderstange-lasse-iii-schwarz",
+            "product_1_horizontal_position": 33,
+            "product_1_vertical_position": 35,
+            "product_2": "erweiterungsset-querstange",
+            "product_2_horizontal_position": 70,
+            "product_2_vertical_position": 52,
+            "product_3": "",
+            "product_3_horizontal_position": 60,
+            "product_3_vertical_position": 65,
+            "product_4": "",
+            "product_4_horizontal_position": 85,
+            "product_4_vertical_position": 85
+          }
+        },
+        "look_9UVqMU": {
+          "type": "look",
+          "settings": {
+            "image": "shopify://shop_images/Elias_V.webp",
+            "hot_spots_background": "#ffffff",
+            "product_1": "kaspar-double-schwarz",
+            "product_1_horizontal_position": 12,
+            "product_1_vertical_position": 20,
+            "product_2": "kleiderstange-elisa-iii-schwarz",
+            "product_2_horizontal_position": 54,
+            "product_2_vertical_position": 60,
+            "product_3": "holzbrett-hohenverstellbar",
+            "product_3_horizontal_position": 66,
+            "product_3_vertical_position": 42,
+            "product_4": "",
+            "product_4_horizontal_position": 85,
+            "product_4_vertical_position": 85
+          }
+        }
+      },
+      "block_order": [
+        "look_fn7BMz",
+        "look_9UVqMU"
+      ],
+      "disabled": true,
+      "name": "A/B | Shop the look",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "separate_section_with_border": false,
+        "subheading": "",
+        "title": "Räume mit Charakter",
+        "content": "",
+        "popover_title": "Räume mit Charakter"
       }
     },
     "image_with_text_jeezXi": {
@@ -646,8 +768,8 @@
             "style": "outline",
             "text": "Ich benötige  unterstützung",
             "url": "shopify://pages/kontakt",
-            "background": "#17404d",
-            "text_color": "#17404d"
+            "background": "",
+            "text_color": ""
           }
         }
       },
@@ -658,6 +780,7 @@
         "button_i6UVhR"
       ],
       "custom_css": [],
+      "name": "DIY | Image with text",
       "settings": {
         "color_scheme": "",
         "separate_section_with_border": false,
@@ -669,106 +792,16 @@
         "remove_vertical_spacing": true
       }
     },
-    "floow_1124_community_feedback_xHTUax": {
-      "type": "floow-1124-community-feedback",
-      "blocks": {
-        "bar_4fxXhp": {
-          "type": "bar",
-          "settings": {
-            "title": "<strong>Montagefreundlichkeit</strong>",
-            "ranking": 75,
-            "labels": "Schwierig | Gut machbar | Sehr einfach"
-          }
-        },
-        "bar_4hWxyM": {
-          "type": "bar",
-          "settings": {
-            "title": "<strong>Produktqualität</strong>",
-            "ranking": 80,
-            "labels": "Mangelhaft | Gut | Überragend"
-          }
-        },
-        "bar_9nXaPA": {
-          "type": "bar",
-          "settings": {
-            "title": "<strong>Design-Stil</strong>",
-            "ranking": 90,
-            "labels": "Schlicht | Modern | Industrial Style"
-          }
-        },
-        "bar_cajzky": {
-          "type": "bar",
-          "settings": {
-            "title": "<strong>Preis-Leistung</strong>",
-            "ranking": 86,
-            "labels": "Zu teuer | Fair | Sehr gut"
-          }
-        },
-        "bar_8fz4iy": {
-          "type": "bar",
-          "settings": {
-            "title": "<strong>Passgenauigkeit der Maße</strong>",
-            "ranking": 95,
-            "labels": "Schlecht | Okay | Perfekt"
-          }
-        },
-        "bar_TNdHLx": {
-          "type": "bar",
-          "settings": {
-            "title": "<strong>Kundenservice</strong>",
-            "ranking": 95,
-            "labels": "Schlecht | Normal | Freundlich"
-          }
-        }
-      },
-      "block_order": [
-        "bar_4fxXhp",
-        "bar_4hWxyM",
-        "bar_9nXaPA",
-        "bar_cajzky",
-        "bar_8fz4iy",
-        "bar_TNdHLx"
-      ],
-      "name": "Floow Community Feedback",
-      "settings": {
-        "show_only_in_editor": false,
-        "heading": "Was unsere Kunden an uns schätzen",
-        "font_size_desktop": 24,
-        "font_size_mobile": 18,
-        "number": "4.6",
-        "rating": 4.5,
-        "rating_text": "(500+) Bewertungen",
-        "background_content": "#f8f8f8",
-        "alpha_content": 1,
-        "alpha_content_opacity": 1,
-        "background_bar": "#e6e6e6",
-        "background_dot": "#000000",
-        "color_star": "#fdc558",
-        "color_star_empty": "#f7f7f7",
-        "show_button": false,
-        "button_text": "",
-        "button_class": "",
-        "button_scroll_to": "#shopify-section-xy",
-        "button_link": "",
-        "font_color": "#1c2b39",
-        "radius_content": 16,
-        "box_layout": true,
-        "section_width": 1300,
-        "section_margin": 15,
-        "margin_top_bottom_desktop": 48,
-        "margin_top_bottom_mobile": 36
-      }
-    },
-    "1749116962778c97f8": {
+    "1773397699f61bc9cc": {
       "type": "apps",
       "blocks": {
-        "loox_reviews_loox_card_carousel_section_cDkTR6": {
+        "loox_reviews_loox_card_carousel_section_6rxJnF": {
           "type": "shopify://apps/loox-reviews/blocks/loox-card-carousel-section/5c3b337f-fd14-4df5-b1d6-80ec13e6e28e",
           "settings": {
             "maxWidth": 1420,
             "borderRadius": 8,
             "itemsPerView": 5,
-            "mobileItemsPerView": 2,
+            "mobileItemsPerView": 3,
             "maxNumberOfCharacters": 100,
             "imageRatio": "1.25",
             "reviewerNameColor": "#000000",
@@ -787,187 +820,214 @@
         }
       },
       "block_order": [
-        "loox_reviews_loox_card_carousel_section_cDkTR6"
+        "loox_reviews_loox_card_carousel_section_6rxJnF"
       ],
-      "settings": {
-        "color_scheme": "scheme-1",
-        "separate_section_with_border": false,
-        "remove_vertical_spacing": true,
-        "remove_horizontal_spacing": true
-      }
-    },
-    "featured_collections_7UEyeJ": {
-      "type": "featured-collections",
-      "blocks": {
-        "collection_XQLxTV": {
-          "type": "collection",
-          "settings": {
-            "collection": "diy",
-            "products_count": 8,
-            "title": "Selbst zusammenstellen",
-            "link_url": "shopify://collections/diy",
-            "link_text": "Zu allen DIY Produkten"
-          }
-        }
-      },
-      "block_order": [
-        "collection_XQLxTV"
-      ],
-      "name": "t:sections.featured_collections.presets.featured_collections.name",
       "settings": {
         "color_scheme": "",
         "separate_section_with_border": false,
-        "hide_product_information": false,
-        "stack_products": false,
-        "products_per_row_mobile": "2",
-        "products_per_row_desktop": 4,
-        "horizontal_spacing_factor": 1,
-        "vertical_spacing_factor": 1,
-        "subheading": "Individuell wie dein Zuhause"
+        "remove_vertical_spacing": false,
+        "remove_horizontal_spacing": false
       }
     },
-    "floow_1136_wrap_slide_collections_crth9H": {
-      "type": "floow-1136-wrap-slide-collections",
+    "featured_product_PpPRgH": {
+      "type": "featured-product",
       "blocks": {
-        "category_4d9p6F": {
-          "type": "category",
+        "title_LQkGED": {
+          "type": "title",
           "settings": {
-            "image": "shopify://shop_images/wandmontage.png",
-            "collection": "wandmontiert",
-            "custom_collection_title": "Wandmontage"
+            "heading_tag": "h3"
           }
         },
-        "category_KN6hRQ": {
-          "type": "category",
+        "badges_NX6JHC": {
+          "type": "badges",
+          "settings": {}
+        },
+        "price_dLmpfn": {
+          "type": "price",
           "settings": {
-            "image": "shopify://shop_images/deckenmontage_5872777e-dada-4a6b-add1-51e1a435a21c.png",
-            "collection": "kleiderstange-deckenmontage",
-            "custom_collection_title": "Deckenmontage"
+            "show_taxes_notice": false
           }
         },
-        "category_JzeCfD": {
-          "type": "category",
+        "payment_terms_AfpKRJ": {
+          "type": "payment_terms",
+          "settings": {}
+        },
+        "separator_8pQ3gW": {
+          "type": "separator",
+          "settings": {}
+        },
+        "variant_picker_y4x6yf": {
+          "type": "variant_picker",
           "settings": {
-            "image": "shopify://shop_images/freistehend_08bb7cdf-fa84-41f5-a4bd-379b75ae239c.png",
-            "collection": "freistehend",
-            "custom_collection_title": "Freistehend"
+            "hide_sold_out_variants": false,
+            "selector_style": "block",
+            "swatch_selector_style": "swatch",
+            "variant_image_options": "",
+            "size_chart_page": ""
           }
         },
-        "category_qKq3Vc": {
-          "type": "category",
+        "quantity_selector_Kx8c6m": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons_67nJRW": {
+          "type": "buy_buttons",
           "settings": {
-            "image": "shopify://shop_images/um_eck.png",
-            "collection": "kleiderstange-ueber-eck",
-            "custom_collection_title": "Über Ecke"
+            "show_payment_button": false,
+            "show_gift_card_recipient": false,
+            "atc_button_background": "",
+            "atc_button_text_color": "",
+            "payment_button_background": "",
+            "payment_button_text_color": ""
           }
         },
-        "category_pyYn3r": {
-          "type": "category",
+        "pickup_availability_HMhtx9": {
+          "type": "pickup_availability",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "title_LQkGED",
+        "badges_NX6JHC",
+        "price_dLmpfn",
+        "payment_terms_AfpKRJ",
+        "separator_8pQ3gW",
+        "variant_picker_y4x6yf",
+        "quantity_selector_Kx8c6m",
+        "buy_buttons_67nJRW",
+        "pickup_availability_HMhtx9"
+      ],
+      "name": "t:sections.featured_product.presets.featured_product.name",
+      "settings": {
+        "color_scheme": "",
+        "product": "kleiderstange-lisa",
+        "separate_section_with_border": false,
+        "container_size": "lg",
+        "product_info_size": 45,
+        "center_basic_info": false,
+        "desktop_media_layout": "carousel_thumbnails_bottom",
+        "desktop_media_grid_gap": 30,
+        "mobile_controls": "dots",
+        "enable_media_autoplay": false,
+        "enable_video_looping": true,
+        "enable_image_zoom": true,
+        "max_image_zoom_level": 3,
+        "subheading": "",
+        "title": "Neu im Shop",
+        "content": ""
+      }
+    },
+    "multi_column_MFm3Mj": {
+      "type": "multi-column",
+      "blocks": {
+        "image_with_text_tNfBy4": {
+          "type": "image_with_text",
           "settings": {
-            "image": "shopify://shop_images/mitholz.png",
-            "collection": "kleiderstange-mit-ablage",
-            "custom_collection_title": "Mit Holz"
-          }
-        },
-        "category_FXaMUJ": {
-          "type": "category",
-          "settings": {
-            "image": "shopify://shop_images/erweiterungsset.png",
-            "collection": "erweiterungssets",
-            "custom_collection_title": "Erweiterungssets"
+            "image": "shopify://shop_images/Kundenbild_Erich_Silber_1.webp",
+            "title": "",
+            "heading_tag": "h3",
+            "content": "",
+            "link_url": "",
+            "link_text": ""
           }
         }
       },
       "block_order": [
-        "category_4d9p6F",
-        "category_KN6hRQ",
-        "category_JzeCfD",
-        "category_qKq3Vc",
-        "category_pyYn3r",
-        "category_FXaMUJ"
+        "image_with_text_tNfBy4"
       ],
-      "name": "Floow Slide Collections",
+      "disabled": true,
+      "name": "t:sections.multi_column.presets.multi_column.name",
       "settings": {
-        "heading": "Mehr entdecken",
-        "heading_type": "h2",
-        "heading_margin_bottom_desktop": 40,
-        "heading_margin_bottom_mobile": 30,
-        "font_size_desktop": 24,
-        "font_size_mobile": 18,
-        "color_heading": "",
-        "heading_alignment_desktop": "center",
-        "heading_alignment_mobile": "center",
-        "sub_heading": "",
-        "sub_heading_type": "div",
-        "sub_heading_margin_bottom_desktop": 30,
-        "sub_heading_margin_bottom_mobile": 30,
-        "sub_heading_font_size_desktop": 16,
-        "sub_heading_font_size_mobile": 18,
-        "color_sub_heading": "",
-        "sub_heading_alignment_desktop": "left",
-        "sub_heading_alignment_mobile": "left",
-        "category_image_spacing": 10,
-        "category_text_font_size_desktop": 16,
-        "category_text_font_size_mobile": 12,
-        "category_color": "#000000",
-        "border_color": "#e3e3e3",
-        "border_radius": 10,
-        "enable_slider_mobile": false,
-        "mobile_grid_columns": 2,
-        "category_spacing": 10,
-        "section_width": 1300,
-        "section_margin": 15,
-        "margin_top_bottom_desktop": 48,
-        "margin_top_bottom_mobile": 36
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "columns_per_row": 3,
+        "stack_on_mobile": false,
+        "overlap_image": false,
+        "content_alignment": "start",
+        "text_alignment": "start",
+        "spacing": "md",
+        "subheading": "",
+        "title": "",
+        "content": ""
       }
     },
-    "faq_3NDw8U": {
+    "image_with_text_aF8X9b": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_6D3bby": {
+          "type": "heading",
+          "settings": {
+            "text": "<strong>Junges startup aus München</strong>",
+            "heading_tag": "h2"
+          }
+        },
+        "richtext_VdhF3d": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>Gegründet 2022 in München, stehen wir für modulare Kleiderlösungen aus stabilem Eisen.</p><p>Wir entwickeln modulare Systeme aus stabilen Materialien – zeitlos im Design und gemacht für ein Zuhause, das sich verändern darf.</p>"
+          }
+        },
+        "button_y64PTw": {
+          "type": "button",
+          "settings": {
+            "style": "solid",
+            "text": "Über uns",
+            "url": "shopify://pages/unsere-story",
+            "background": "",
+            "text_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "heading_6D3bby",
+        "richtext_VdhF3d",
+        "button_y64PTw"
+      ],
+      "custom_css": [
+        ".button {font-weight: bold;}"
+      ],
+      "name": "About the Brand | Image with text",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "image": "shopify://shop_images/Ueber_uns_-_homepage_-_desktop_84955772-946d-476a-9106-331adce92c6d.webp",
+        "mobile_image": "shopify://shop_images/ueber_uns_homepage_mobile_c792ddd9-76f4-42db-88e7-ca517483c2fe.webp",
+        "reveal_on_scroll": true,
+        "image_position": "start",
+        "content_width": "md",
+        "remove_vertical_spacing": true
+      }
+    },
+    "faq_RhRmhn": {
       "type": "faq",
       "blocks": {
-        "question_8trFtX": {
+        "question_zm7D9Y": {
           "type": "question",
           "settings": {
-            "question": "Wann wird meine Bestellung versendet?",
-            "answer": "<p>Wir versenden unsere Bestellungen täglich. Bestellungen bis 14 Uhr werden noch am gleichen Tag versendet. Spätere Bestellungen am nächsten Werktag. Nationale Bestellungen brauchen bei DHL in der Regel 1-3 Werktage bis sie Dich erreicht. Mehr dazu findest Du <a href=\"https://kleidereisen.de/pages/versandbedingungen\" target=\"_blank\" title=\"Versandbedingungen\">hier</a>.<br/></p>"
+            "question": "Was ist der Unterschied zwischen fertigen Kleiderständern und DIY?",
+            "answer": "<p>Unsere fertigen <a href=\"/collections/kleiderstange\" title=\"KLEIDERSTANGE\">Kleiderständer</a> sind durchdachte Komplettlösungen, die sofort einsatzbereit sind.</p><p>Mit den modularen <a href=\"/collections/diy\" title=\"DIY\">DIY-Teilen</a> kannst du dir deine Kleiderstange individuell zusammenstellen – passend zu deinem Raum und deinen Bedürfnissen.</p><p>Beide Varianten basieren auf demselben stabilen System.</p>"
           }
         },
-        "question_A3gMqz": {
+        "question_dCQ9eW": {
           "type": "question",
           "settings": {
-            "question": "Wie wird mein Paket versendet?",
-            "answer": "<p>Wir versenden unsere Produkte versichert mit DHL. Solltest Du Zuhause nicht anzutreffen sein, wird das Paket in eine Filiale geliefert in der Du es sieben Tage lang abholen kannst.</p>"
+            "question": "Sind die Kleiderständer wirklich stabil?",
+            "answer": "<p><br/>Ja. Unsere Kleiderständer bestehen aus extrem belastbarem Eisen, halten über 100kg und sind für den Alltagsgebrauch optimiert.</p><p>Bei <a href=\"/collections/wandmontiert\" title=\"KLEIDERSTANGE WANDMONTAGE\">wandmontierten Kleiderstangen</a> hängt die maximale Belastbarkeit von der Wand ab, an der sie befestigt werden – nicht von der Stange selbst.</p>"
           }
         },
-        "question_tUbjT6": {
+        "question_yxTMLg": {
           "type": "question",
           "settings": {
-            "question": "Wie viel Gewicht halten die Stangen?",
-            "answer": "<p>Unsere Kleiderstangen halten über 100kg aus, da sie aus stabilen Eisenrohren bestehen. Es ist jedoch wichtig, dass die Wände und Decken stabil genug sind (Gips oder Holzwände sind weniger stabil). Bei einer normalen Nutzung gibt es in der Regel aber keine Probleme. Unsere Kleiderstangen sind nicht als Fitnessgeräte geeignet.</p>"
-          }
-        },
-        "question_6F6DFd": {
-          "type": "question",
-          "settings": {
-            "question": "Kann ich später weitere Module oder Teile ergänzen?",
-            "answer": "<p>Ja, viele unserer Systeme sind modular erweiterbar. Schau in unserem Shop oder frag uns direkt an.</p>"
-          }
-        },
-        "question_BicTFb": {
-          "type": "question",
-          "settings": {
-            "question": "Welche Zahlungsarten werden angeboten?",
-            "answer": "<p>Du kannst bei uns mit PayPal, Kreditkarte, Klarna und weiteren sicheren Methoden bezahlen.</p>"
+            "question": "Was, wenn ich mir unsicher bin, welche Lösung zu mir passt?",
+            "answer": "<p><br/>Kein Problem. Du kannst dich an unseren fertigen Modellen orientieren oder dir Schritt für Schritt eine eigene Lösung zusammenstellen.</p><p>Auf den Produktseiten zeigen wir dir genau, welche Möglichkeiten du hast – damit du bewusst entscheiden kannst.</p><p>Wir unterstützen und beraten dich natürlich auch unverbindlich und kostenfrei. So lange bis du zufrieden bist. Kontaktiere uns dazu gerne <a href=\"/pages/kontakt\" title=\"KONTAKT\">hier</a>.</p>"
           }
         }
       },
       "block_order": [
-        "question_8trFtX",
-        "question_A3gMqz",
-        "question_tUbjT6",
-        "question_6F6DFd",
-        "question_BicTFb"
+        "question_zm7D9Y",
+        "question_dCQ9eW",
+        "question_yxTMLg"
       ],
-      "name": "t:sections.faq.presets.faq.name",
       "settings": {
         "color_scheme": "",
         "separate_section_with_border": false,
@@ -976,392 +1036,21 @@
         "title": "Häufig gestellte Fragen",
         "content": ""
       }
-    },
-    "floow_1150_faq_rd6xaz": {
-      "type": "floow-1150-faq",
-      "blocks": {
-        "faq_tab_CY8QyY": {
-          "type": "faq_tab",
-          "settings": {
-            "heading": "Wann wird meine Bestellung versendet?",
-            "content": "<p>Wir versenden unsere Bestellungen täglich. Bestellungen bis 14 Uhr werden noch am gleichen Tag versendet. Spätere Bestellungen am nächsten Werktag. Nationale Bestellungen brauchen bei DHL in der Regel 1-3 Werktage bis sie Dich erreicht. Mehr dazu findest Du <a href=\"https://kleidereisen.de/pages/versandbedingungen\" target=\"_blank\" title=\"Versandbedingungen\">hier</a>.<br/></p>",
-            "page": ""
-          }
-        },
-        "faq_tab_Fa6Nba": {
-          "type": "faq_tab",
-          "settings": {
-            "heading": "Wie wird mein Paket versendet?",
-            "content": "<p>Wir versenden unsere Produkte mit DHL. Solltest Du Zuhause nicht anzutreffen sein, wird das Paket in eine Filiale geliefert in der Du es sieben Tage lang abholen kannst.</p>",
-            "page": ""
-          }
-        },
-        "faq_tab_6Qkpw6": {
-          "type": "faq_tab",
-          "settings": {
-            "heading": "Wie viel Gewicht halten die Stangen?",
-            "content": "<p>Unsere Kleiderstangen halten über 100kg aus, da sie aus stabilen Eisenrohren bestehen. Es ist jedoch wichtig, dass die Wände und Decken stabil genug sind (Gips oder Holzwände sind weniger stabil). Bei einer normalen Nutzung gibt es in der Regel aber keine Probleme. Unsere Kleiderstangen sind nicht als Fitnessgeräte geeignet.</p>",
-            "page": ""
-          }
-        },
-        "faq_tab_GBGkih": {
-          "type": "faq_tab",
-          "settings": {
-            "heading": "Kann ich später weitere Module oder Teile ergänzen?",
-            "content": "<p>Ja, viele unserer Systeme sind modular erweiterbar. Schau in unserem Shop oder frag uns direkt an.</p>",
-            "page": ""
-          }
-        },
-        "faq_tab_N993L7": {
-          "type": "faq_tab",
-          "settings": {
-            "heading": "Welche Zahlungsarten werden angeboten?",
-            "content": "<p>Du kannst bei uns mit PayPal, Kreditkarte, Klarna und weiteren sicheren Methoden bezahlen.</p>",
-            "page": ""
-          }
-        }
-      },
-      "block_order": [
-        "faq_tab_CY8QyY",
-        "faq_tab_Fa6Nba",
-        "faq_tab_6Qkpw6",
-        "faq_tab_GBGkih",
-        "faq_tab_N993L7"
-      ],
-      "disabled": true,
-      "name": "Floow FAQ",
-      "settings": {
-        "show_only_in_editor": false,
-        "heading": "Häufig gestellte Fragen",
-        "heading_type": "h2",
-        "font_size_desktop": 24,
-        "font_size_mobile": 18,
-        "background_section": "",
-        "background_content": "",
-        "background_faq_heading": "#efefef",
-        "background_faq_content": "#efefef",
-        "alpha_content_opacity": 1,
-        "color_heading": "",
-        "color_faq_heading": "",
-        "color_faq_content": "",
-        "border_faq_divider": "",
-        "shadow_content": "",
-        "alpha_content": 1,
-        "radius_content": 16,
-        "radius_faq": 8,
-        "box_layout": false,
-        "section_width": 1000,
-        "section_margin": 15,
-        "margin_top_bottom_desktop": 80,
-        "margin_top_bottom_mobile": 36
-      }
-    },
-    "floow_1030_text_with_media_mhGYJq": {
-      "type": "floow-1030-text-with-media",
-      "blocks": {
-        "heading_j9UACU": {
-          "type": "heading",
-          "settings": {
-            "heading": "<strong>Junges startup aus München</strong>",
-            "heading_type": "h2",
-            "margin_top": 0,
-            "margin_bottom": 0
-          }
-        },
-        "text_kqmJid": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Als junges Start Up aus München sind wir 2022 mit der Idee des modularen Kleiderschrankes im Industrial Design gestartet. Mit KLEIDEREISEN streben wir seitdem danach, zeitlose Möbel aus Gusseisen für jeden erdenklichen Einsatzbereich zusammenzustellen.</p>",
-            "margin_top": 20,
-            "margin_bottom": 20
-          }
-        },
-        "button_YkQPy3": {
-          "type": "button",
-          "settings": {
-            "button_text": "Unsere Story",
-            "button_link": "shopify://pages/unsere-story",
-            "button_selector": ".button",
-            "margin_top": 0,
-            "margin_bottom": 0
-          }
-        }
-      },
-      "block_order": [
-        "heading_j9UACU",
-        "text_kqmJid",
-        "button_YkQPy3"
-      ],
-      "name": "Floow Text with Media",
-      "settings": {
-        "content_alignment": "center",
-        "order": "-1",
-        "order_mobile": "-1",
-        "image": "shopify://shop_images/Shopify_Karriere_Desktop_1200_x_1600_px.webp",
-        "video_youtube": "",
-        "detail_size": 60,
-        "detail_outline_width": 8,
-        "position_desktop": 50,
-        "position_mobile": 50,
-        "font_size_desktop": 24,
-        "font_size_mobile": 18,
-        "background_section": "",
-        "background_content": "",
-        "alpha_content_opacity": 1,
-        "color_heading": "",
-        "color_subheading": "",
-        "color_text": "",
-        "shadow_content": "",
-        "alpha_content": 1,
-        "border_detail": "",
-        "radius_content": 16,
-        "radius_media": 16,
-        "box_layout": false,
-        "section_width": 1300,
-        "section_margin": 15,
-        "mobile_margin": false,
-        "margin_top_bottom_desktop": 48,
-        "margin_top_bottom_mobile": 36
-      }
-    },
-    "text_with_icons_zi9CRY": {
-      "type": "text-with-icons",
-      "blocks": {
-        "item_7CkQVi": {
-          "type": "item",
-          "settings": {
-            "icon": "picto-delivery-truck",
-            "custom_icon": "shopify://shop_images/kg.png",
-            "icon_width": 40,
-            "mobile_icon_width": 36,
-            "title": "<strong>Extreme Belastbarkeit</strong>",
-            "content": "<p>Unsere Einzelteile sind aus massivem Gusseisen welches über 100 kg trägt. Du kannst so viel aufhängen wie Du möchtest.</p>"
-          }
-        },
-        "item_9YArqm": {
-          "type": "item",
-          "settings": {
-            "icon": "picto-customer-support",
-            "custom_icon": "shopify://shop_images/tick_aa9def99-88ed-44dd-9cc2-efbd3aa365c0.png",
-            "icon_width": 40,
-            "mobile_icon_width": 36,
-            "title": "<strong>Kratzfeste Beschichtung</strong>",
-            "content": "<p>Alle unsere Teile sind kratzfest beschichtet. Auch nach vielen Jahren Kleiderbügel verrücken bleibt diese intakt.</p>"
-          }
-        },
-        "item_eCYUgm": {
-          "type": "item",
-          "settings": {
-            "icon": "picto-shield",
-            "custom_icon": "shopify://shop_images/CUSTOMER_SATIFACTORY_GUARANTEE_002_128X128_a2244752-1062-4e29-ae61-0c4205e0a3be.png",
-            "icon_width": 40,
-            "mobile_icon_width": 36,
-            "title": "<strong>100 Tage risikofrei testen</strong>",
-            "content": "<p>Deine Zufriedenheit ist das wichtigste für uns. Darum geben wir Dir 100 Tage Zeit um dich von der Qualität zu überzeugen.</p>"
-          }
-        },
-        "item_qYhR7e": {
-          "type": "item",
-          "settings": {
-            "icon": "picto-award-gift",
-            "custom_icon": "shopify://shop_images/FREE_DELIVERY_002_128X128_1d66fb87-0e68-417b-b63f-d8880ceff54d.png",
-            "icon_width": 40,
-            "mobile_icon_width": 36,
-            "title": "<strong>Klimaneutraler Versand</strong>",
-            "content": "<p>Ab 69€ erhältst Du bei uns nationalen kostenlosen Versand. Wir versenden klimaneutral mit DHL Go Green.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "item_7CkQVi",
-        "item_9YArqm",
-        "item_eCYUgm",
-        "item_qYhR7e"
-      ],
-      "custom_css": [
-        ".h6 {font-size: 16px;}",
-        ".prose {font-size: 14px;}"
-      ],
-      "settings": {
-        "color_scheme": "scheme-1",
-        "separate_section_with_border": false,
-        "stack_on_mobile": false,
-        "icon_color": "",
-        "text_color": "",
-        "text_alignment": "center"
-      }
-    },
-    "media_grid_m6db3X": {
-      "type": "media-grid",
-      "blocks": {
-        "image_8Kp8NC": {
-          "type": "image",
-          "settings": {
-            "color_scheme": "",
-            "image": "shopify://shop_images/Alle_Kleiderstangen_Collection.webp",
-            "column_count": "6",
-            "row_count": 1,
-            "title": "",
-            "heading_tag": "h4",
-            "content": "",
-            "link_text": "ALLE KLEIDERSTANGEN",
-            "link_url": "shopify://collections/kleiderstange",
-            "link_style": "solid",
-            "text_position": "place-self-end-start text-start",
-            "overlay_color": "#ffffff",
-            "overlay_opacity": 20
-          }
-        },
-        "image_tWbXtN": {
-          "type": "image",
-          "settings": {
-            "color_scheme": "",
-            "image": "shopify://shop_images/wandmontiert_Collection.webp",
-            "column_count": "6",
-            "row_count": 1,
-            "title": "",
-            "heading_tag": "h4",
-            "content": "",
-            "link_text": "Wandmontiert",
-            "link_url": "shopify://collections/wandmontiert",
-            "link_style": "solid",
-            "text_position": "place-self-end-start text-start",
-            "overlay_color": "#ffffff",
-            "overlay_opacity": 20
-          }
-        },
-        "image_MWWw8F": {
-          "type": "image",
-          "settings": {
-            "color_scheme": "",
-            "image": "shopify://shop_images/deckenmontiert_Collection.webp",
-            "column_count": "6",
-            "row_count": 1,
-            "title": "",
-            "heading_tag": "h4",
-            "content": "",
-            "link_text": "Deckenmontiert",
-            "link_url": "shopify://collections/kleiderstange-deckenmontage",
-            "link_style": "solid",
-            "text_position": "place-self-end-start text-start",
-            "overlay_color": "#ffffff",
-            "overlay_opacity": 20
-          }
-        },
-        "image_gh49Jz": {
-          "type": "image",
-          "settings": {
-            "color_scheme": "scheme-4",
-            "image": "shopify://shop_images/Eckenmontiert_Collection.webp",
-            "column_count": "6",
-            "row_count": 1,
-            "title": "",
-            "heading_tag": "h4",
-            "content": "",
-            "link_text": "Eckenmontiert",
-            "link_url": "shopify://collections/kleiderstange-ueber-eck",
-            "link_style": "solid",
-            "text_position": "place-self-end-start text-start",
-            "overlay_color": "#ffffff",
-            "overlay_opacity": 20
-          }
-        },
-        "image_qgXYnV": {
-          "type": "image",
-          "settings": {
-            "color_scheme": "scheme-4",
-            "image": "shopify://shop_images/Freistehend_Collection.webp",
-            "column_count": "6",
-            "row_count": 1,
-            "title": "",
-            "heading_tag": "h4",
-            "content": "",
-            "link_text": "DIY Einzelteile",
-            "link_url": "shopify://collections/diy",
-            "link_style": "solid",
-            "text_position": "place-self-end-start text-start",
-            "overlay_color": "#ffffff",
-            "overlay_opacity": 20
-          }
-        },
-        "image_jcjEXe": {
-          "type": "image",
-          "settings": {
-            "color_scheme": "scheme-4",
-            "image": "shopify://shop_images/Holzkollektion.webp",
-            "column_count": "6",
-            "row_count": 1,
-            "title": "",
-            "heading_tag": "h4",
-            "content": "",
-            "link_text": "Mit Holz",
-            "link_url": "shopify://collections/kleiderstange-mit-ablage",
-            "link_style": "solid",
-            "text_position": "place-self-end-start text-start",
-            "overlay_color": "#ffffff",
-            "overlay_opacity": 20
-          }
-        },
-        "image_dqwMy3": {
-          "type": "image",
-          "settings": {
-            "color_scheme": "scheme-4",
-            "image": "shopify://shop_images/DIY_Collection.webp",
-            "column_count": "6",
-            "row_count": 1,
-            "title": "",
-            "heading_tag": "h4",
-            "content": "",
-            "link_text": "DIY Einzelteile",
-            "link_url": "shopify://collections/diy",
-            "link_style": "solid",
-            "text_position": "place-self-end-start text-start",
-            "overlay_color": "#ffffff",
-            "overlay_opacity": 20
-          }
-        }
-      },
-      "block_order": [
-        "image_8Kp8NC",
-        "image_tWbXtN",
-        "image_MWWw8F",
-        "image_gh49Jz",
-        "image_qgXYnV",
-        "image_jcjEXe",
-        "image_dqwMy3"
-      ],
-      "disabled": true,
-      "custom_css": [
-        ".button {font-weight: bold;}"
-      ],
-      "settings": {
-        "color_scheme": "",
-        "separate_section_with_border": true,
-        "desktop_row_height": 290,
-        "mobile_row_height": 180,
-        "section_width": "lg",
-        "spacing": "md",
-        "subheading": "",
-        "title": "Beliebte Kategorien:",
-        "content": ""
-      }
     }
   },
   "order": [
     "slideshow",
-    "floow_grid_WYpRUJ",
-    "ss_circle_menu_9qVTDV",
+    "ss_circle_menu_cMxX4x",
     "featured-collections",
-    "floow_1130_brand_accordions_KgXTiG",
+    "text_with_icons_URDaWm",
+    "media_grid_GtBtCd",
+    "collection_list_d39ePM",
+    "shop_the_look_qE3ryG",
     "image_with_text_jeezXi",
-    "floow_1124_community_feedback_xHTUax",
-    "1749116962778c97f8",
-    "featured_collections_7UEyeJ",
-    "floow_1136_wrap_slide_collections_crth9H",
-    "faq_3NDw8U",
-    "floow_1150_faq_rd6xaz",
-    "floow_1030_text_with_media_mhGYJq",
-    "text_with_icons_zi9CRY",
-    "media_grid_m6db3X"
+    "1773397699f61bc9cc",
+    "featured_product_PpPRgH",
+    "multi_column_MFm3Mj",
+    "image_with_text_aF8X9b",
+    "faq_RhRmhn"
   ]
 }

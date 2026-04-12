@@ -9,140 +9,156 @@
  */
 {
   "sections": {
-    "rich_text_6HwQcQ": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "",
+        "show_title": true,
+        "page_width": "xs"
+      }
+    },
+    "rich_text_7Hyk9z": {
       "type": "rich-text",
       "blocks": {
-        "heading_EaPRqi": {
+        "heading_Tp4YpN": {
           "type": "heading",
           "settings": {
             "text": "{{ page.title }}",
             "heading_tag": "h1"
           }
         },
-        "richtext_aiq783": {
+        "richtext_PYpL6k": {
           "type": "richtext",
           "settings": {
-            "content": "<p>Alle Kleidungsstücke auf einen Blick und viel Stauraum. Wer Ordnung liebt und lieber mehr Platz aus seinem Schlafzimmer holen möchte ist hier genau richtig. Schau wie andere ihren begehbaren Kleiderschrank gestaltet haben.<\/p>"
+            "content": "<p>Alle Kleidungsstücke auf einen Blick und viel Stauraum. Wer Ordnung liebt und lieber mehr Platz aus seinem Schlafzimmer holen möchte ist hier genau richtig. Schau wie andere ihren begehbaren Kleiderschrank gestaltet haben.</p>"
           }
         }
       },
       "block_order": [
-        "heading_EaPRqi",
-        "richtext_aiq783"
+        "heading_Tp4YpN",
+        "richtext_PYpL6k"
       ],
+      "name": "t:sections.rich_text.presets.rich_text.name",
       "settings": {
         "color_scheme": "",
-        "separate_section_with_border": true,
-        "content_width": "sm",
+        "separate_section_with_border": false,
+        "content_width": "lg",
         "text_position": "center",
         "remove_vertical_spacing": false
       }
     },
-    "media_grid_hjVfb8": {
+    "media_grid_cRVKUY": {
       "type": "media-grid",
       "blocks": {
-        "image_QHP89F": {
+        "image_VgYrXh": {
           "type": "image",
           "settings": {
             "color_scheme": "",
-            "image": "shopify:\/\/shop_images\/2_11zon_4.webp",
+            "image": "shopify://shop_images/2_11zon_4.webp",
             "column_count": "6",
             "row_count": 2,
+            "add_padding": false,
             "title": "",
             "heading_tag": "h4",
             "content": "",
             "link_text": "Zum Produkt",
-            "link_url": "https:\/\/kleidereisen.de\/products\/kleiderstange-elisa-iii-schwarz?variant=50942677090568",
+            "link_url": "shopify://products/kleiderstange-elisa-iii-schwarz",
             "link_style": "solid",
             "text_position": "place-self-end-center text-center",
             "overlay_color": "#000000",
             "overlay_opacity": 0
           }
         },
-        "image_ayhUgG": {
+        "image_H78k83": {
           "type": "image",
           "settings": {
             "color_scheme": "",
-            "image": "shopify:\/\/shop_images\/5_11zon_3.webp",
+            "image": "shopify://shop_images/5_11zon_3.webp",
             "column_count": "6",
             "row_count": 2,
+            "add_padding": false,
             "title": "",
             "heading_tag": "h4",
             "content": "",
             "link_text": "Zum Produkt",
-            "link_url": "https:\/\/kleidereisen.de\/products\/kleiderstange-elisa-iii-schwarz?variant=50992802529544",
+            "link_url": "https://kleidereisen.de/products/kleiderstange-elisa-iii-schwarz?variant=50992802529544",
             "link_style": "solid",
             "text_position": "place-self-end-center text-center",
             "overlay_color": "#000000",
             "overlay_opacity": 0
           }
         },
-        "image_ypTDyr": {
+        "image_Mt3BAr": {
           "type": "image",
           "settings": {
             "color_scheme": "",
-            "image": "shopify:\/\/shop_images\/3_11zon_3.webp",
+            "image": "shopify://shop_images/3_11zon_3.webp",
             "column_count": "6",
             "row_count": 2,
+            "add_padding": false,
             "title": "",
             "heading_tag": "h4",
             "content": "",
             "link_text": "Zum Produkt",
-            "link_url": "https:\/\/kleidereisen.de\/products\/kleiderstange-lasse-iii-schwarz?variant=50875994997000",
+            "link_url": "shopify://products/kleiderstange-lasse-iii-schwarz",
             "link_style": "solid",
             "text_position": "place-self-end-center text-center",
             "overlay_color": "#000000",
             "overlay_opacity": 0
           }
         },
-        "image_kqNPFQ": {
+        "image_mKw83p": {
           "type": "image",
           "settings": {
-            "color_scheme": "scheme-4",
-            "image": "shopify:\/\/shop_images\/4_11zon_3.webp",
+            "color_scheme": "",
+            "image": "shopify://shop_images/4_11zon_3.webp",
             "column_count": "6",
             "row_count": 2,
+            "add_padding": false,
             "title": "",
             "heading_tag": "h4",
             "content": "",
             "link_text": "Zum Produkt",
-            "link_url": "https:\/\/kleidereisen.de\/products\/kleiderstange-karl-schwarz?variant=50882742419720",
+            "link_url": "https://kleidereisen.de/products/kleiderstange-karl-schwarz?variant=50882742419720",
             "link_style": "solid",
             "text_position": "place-self-end-center text-center",
             "overlay_color": "#000000",
             "overlay_opacity": 0
           }
         },
-        "image_qQYzhx": {
+        "image_LVRV4F": {
           "type": "image",
           "settings": {
-            "color_scheme": "scheme-4",
-            "image": "shopify:\/\/shop_images\/6_11zon_1.webp",
+            "color_scheme": "",
+            "image": "shopify://shop_images/6_11zon_1.webp",
             "column_count": "6",
             "row_count": 2,
+            "add_padding": false,
             "title": "",
             "heading_tag": "h4",
             "content": "",
-            "link_text": "Zum produkt",
-            "link_url": "shopify:\/\/products\/kleiderstange-karl-schwarz",
+            "link_text": "Zum Produkt",
+            "link_url": "shopify://products/kleiderstange-karl-schwarz",
             "link_style": "solid",
             "text_position": "place-self-end-center text-center",
             "overlay_color": "#000000",
             "overlay_opacity": 0
           }
         },
-        "image_i3qiD8": {
+        "image_pncikN": {
           "type": "image",
           "settings": {
-            "color_scheme": "scheme-4",
-            "image": "shopify:\/\/shop_images\/1_11zon_4.webp",
+            "color_scheme": "",
+            "image": "shopify://shop_images/1_11zon_4.webp",
             "column_count": "6",
             "row_count": 2,
+            "add_padding": false,
             "title": "",
             "heading_tag": "h4",
             "content": "",
             "link_text": "Zum Produkt",
-            "link_url": "shopify:\/\/products\/kleiderstange-elisa-iii-schwarz",
+            "link_url": "shopify://products/kleiderstange-elisa-iii-schwarz",
             "link_style": "solid",
             "text_position": "place-self-end-center text-center",
             "overlay_color": "#000000",
@@ -151,16 +167,17 @@
         }
       },
       "block_order": [
-        "image_QHP89F",
-        "image_ayhUgG",
-        "image_ypTDyr",
-        "image_kqNPFQ",
-        "image_qQYzhx",
-        "image_i3qiD8"
+        "image_VgYrXh",
+        "image_H78k83",
+        "image_Mt3BAr",
+        "image_mKw83p",
+        "image_LVRV4F",
+        "image_pncikN"
       ],
+      "name": "t:sections.media_grid.presets.media_grid.name",
       "settings": {
         "color_scheme": "",
-        "separate_section_with_border": true,
+        "separate_section_with_border": false,
         "desktop_row_height": 290,
         "mobile_row_height": 180,
         "section_width": "lg",
@@ -170,37 +187,7 @@
         "content": ""
       }
     },
-    "featured_collections_He3njM": {
-      "type": "featured-collections",
-      "blocks": {
-        "collection_6DqHrk": {
-          "type": "collection",
-          "settings": {
-            "collection": "zubehoer",
-            "products_count": 8,
-            "title": "Unser Zubehör",
-            "link_url": "shopify:\/\/collections\/zubehoer",
-            "link_text": "Alles ansehen"
-          }
-        }
-      },
-      "block_order": [
-        "collection_6DqHrk"
-      ],
-      "disabled": true,
-      "settings": {
-        "color_scheme": "",
-        "separate_section_with_border": true,
-        "hide_product_information": false,
-        "stack_products": false,
-        "products_per_row_mobile": "2",
-        "products_per_row_desktop": 4,
-        "horizontal_spacing_factor": 1,
-        "vertical_spacing_factor": 1,
-        "subheading": "Passt perfekt zusammen"
-      }
-    },
-    "recently_viewed_products_mrnjU3": {
+    "recently_viewed_products_X8tJcH": {
       "type": "recently-viewed-products",
       "name": "t:sections.recently_viewed_products.presets.recently_viewed_products.name",
       "settings": {
@@ -214,47 +201,15 @@
         "horizontal_spacing_factor": 1,
         "vertical_spacing_factor": 1,
         "subheading": "",
-        "title": "Zuletzt angesehene Produkte:",
+        "title": "Zuletzt angesehene Produkte",
         "content": ""
-      }
-    },
-    "main": {
-      "type": "main-page",
-      "disabled": true,
-      "settings": {
-        "color_scheme": "",
-        "show_title": true,
-        "page_width": "xs"
-      }
-    },
-    "16771472538ece2bd8": {
-      "type": "apps",
-      "blocks": {
-        "85c6c226-90f4-42c3-97d6-7970e7353a37": {
-          "type": "shopify:\/\/apps\/klaviyo-email-marketing-sms\/blocks\/form-embed-block\/2632fe16-c075-4321-a88b-50b567f42507",
-          "disabled": true,
-          "settings": {
-            "formId": "<div class=\"klaviyo-form-RKEtRZ\"><\/div>"
-          }
-        }
-      },
-      "block_order": [
-        "85c6c226-90f4-42c3-97d6-7970e7353a37"
-      ],
-      "settings": {
-        "color_scheme": "",
-        "separate_section_with_border": true,
-        "remove_vertical_spacing": false,
-        "remove_horizontal_spacing": false
       }
     }
   },
   "order": [
-    "rich_text_6HwQcQ",
-    "media_grid_hjVfb8",
-    "featured_collections_He3njM",
-    "recently_viewed_products_mrnjU3",
     "main",
-    "16771472538ece2bd8"
+    "rich_text_7Hyk9z",
+    "media_grid_cRVKUY",
+    "recently_viewed_products_X8tJcH"
   ]
 }

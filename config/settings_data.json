@@ -10,7 +10,7 @@
 {
   "current": {
     "section_vertical_spacing": "sm",
-    "button_border_radius": 8,
+    "button_border_radius": 0,
     "input_border_radius": 0,
     "default_color_scheme": "scheme-1",
     "modal_color_scheme": "scheme-2",
@@ -22,9 +22,10 @@
     "warning_color": "#307a07",
     "error_color": "#cb2b2b",
     "heading_font": "nunito_n4",
-    "heading_letter_spacing": -5,
+    "heading_letter_spacing": 2,
     "text_font": "open_sans_n4",
     "text_font_size_desktop": 16,
+    "text_font_letter_spacing": 0,
     "button_text_font": "body",
     "button_letter_spacing": 0,
     "show_button_transition": false,
@@ -36,7 +37,7 @@
     "product_image_aspect_ratio": "natural",
     "show_secondary_image": true,
     "show_product_rating": false,
-    "show_quick_buy": true,
+    "show_quick_buy": false,
     "show_sold_out_badge": true,
     "show_discount": true,
     "discount_mode": "percentage",
@@ -59,6 +60,11 @@
     },
     "content_for_index": [],
     "blocks": {
+      "855628211100114053": {
+        "type": "shopify://apps/klaviyo-email-marketing-sms/blocks/klaviyo-onsite-embed/2632fe16-c075-4321-a88b-50b567f42507",
+        "disabled": false,
+        "settings": {}
+      },
       "11532412952436166569": {
         "type": "shopify://apps/loox-reviews/blocks/loox-inject/5c3b337f-fd14-4df5-b1d6-80ec13e6e28e",
         "disabled": false,
@@ -83,26 +89,6 @@
         "type": "shopify://apps/bsure-checkout-rules/blocks/embed/01dc9f18-0935-422b-a3f7-3d2458585368",
         "disabled": false,
         "settings": {}
-      },
-      "855628211100114053": {
-        "type": "shopify://apps/klaviyo-email-marketing-sms/blocks/klaviyo-onsite-embed/2632fe16-c075-4321-a88b-50b567f42507",
-        "disabled": false,
-        "settings": {}
-      },
-      "5537102726230261467": {
-        "type": "shopify://apps/revenuehunt-quizzes/blocks/v2-link-quiz/672f3d48-fd3b-4227-8778-c6e58c4f8a98",
-        "disabled": false,
-        "settings": {
-          "quiz_width": "100",
-          "quiz_height": "100",
-          "quiz_z_index": 100,
-          "show_list": true
-        }
-      },
-      "17676059084223943535": {
-        "type": "shopify://apps/triplewhale/blocks/triple_pixel_snippet/483d496b-3f1a-4609-aea7-8eee3b6b7a2a",
-        "disabled": true,
-        "settings": {}
       }
     },
     "color_schemes": {
@@ -111,10 +97,10 @@
           "background": "#ffffff",
           "background_gradient": "",
           "text_color": "#1c1c1c",
-          "primary_button_background": "#17404d",
+          "primary_button_background": "#1c2b39",
           "primary_button_text_color": "#ffffff",
-          "circle_button_background": "#1c2b39",
-          "circle_button_icon": "#ffffff"
+          "circle_button_background": "#ffffff",
+          "circle_button_icon": "#1c2b39"
         }
       },
       "scheme-2": {
@@ -125,23 +111,23 @@
           "primary_button_background": "#1c2b39",
           "primary_button_text_color": "#ffffff",
           "circle_button_background": "#ffffff",
-          "circle_button_icon": "#1c1c1c"
+          "circle_button_icon": "#1c2b39"
         }
       },
       "scheme-3": {
         "settings": {
-          "background": "#17404d",
+          "background": "#1c2b39",
           "background_gradient": "",
           "text_color": "#ffffff",
           "primary_button_background": "#ffffff",
-          "primary_button_text_color": "#17404d",
+          "primary_button_text_color": "#1c2b39",
           "circle_button_background": "#ffffff",
           "circle_button_icon": "#1c1c1c"
         }
       },
       "scheme-4": {
         "settings": {
-          "background": "#f8f8f8",
+          "background": "#faf9f7",
           "background_gradient": "",
           "text_color": "#333333",
           "primary_button_background": "#1c2b39",
@@ -159,17 +145,6 @@
           "primary_button_text_color": "#ffffff",
           "circle_button_background": "#ffffff",
           "circle_button_icon": "#1c2b39"
-        }
-      },
-      "scheme-4a6fee9d-5334-48b0-842f-ed96cbde1cbd": {
-        "settings": {
-          "background": "#5a4b3e",
-          "background_gradient": "",
-          "text_color": "#ffffff",
-          "primary_button_background": "#e8d5b3",
-          "primary_button_text_color": "#000000",
-          "circle_button_background": "#1c2b39",
-          "circle_button_icon": "#ffffff"
         }
       }
     }
@@ -345,6 +320,72 @@
       "product_on_sale_accent": "#e32c2b",
       "product_sold_out_badge_background": "#efefef",
       "product_custom_badge_background": "#1c1c1c"
+    },
+    "Strass": {
+      "icon_stroke_width": 1,
+      "section_vertical_spacing": "xl",
+      "product_rating_color": "#1c1c1c",
+      "product_on_sale_accent": "#e32c2b",
+      "product_sold_out_badge_background": "#efefef",
+      "product_custom_badge_background": "#1c1c1c",
+      "success_color": "#307a07",
+      "warning_color": "#ed8a00",
+      "error_color": "#cb2b2b",
+      "heading_font": "red_rose_n4",
+      "heading_font_size_factor": 0.9,
+      "heading_letter_spacing": 5,
+      "text_font": "geist_n4",
+      "text_font_size_mobile": 13,
+      "text_font_size_desktop": 13,
+      "button_text_font": "heading",
+      "button_letter_spacing": 2,
+      "product_image_aspect_ratio": "portrait",
+      "color_schemes": {
+        "scheme-1": {
+          "settings": {
+            "background": "#fdfdfc",
+            "background_gradient": "",
+            "text_color": "#394943",
+            "primary_button_background": "#394943",
+            "primary_button_text_color": "#fdfdfc",
+            "circle_button_background": "#fdfdfc",
+            "circle_button_icon": "#394943"
+          }
+        },
+        "scheme-2": {
+          "settings": {
+            "background": "#ffffff",
+            "background_gradient": "",
+            "text_color": "#1c1c1c",
+            "primary_button_background": "#1c1c1c",
+            "primary_button_text_color": "#ffffff",
+            "circle_button_background": "#ffffff",
+            "circle_button_icon": "#1c1c1c"
+          }
+        },
+        "scheme-3": {
+          "settings": {
+            "background": "#304038",
+            "background_gradient": "",
+            "text_color": "#fdfdfc",
+            "primary_button_background": "#fdfdfc",
+            "primary_button_text_color": "#394943",
+            "circle_button_background": "#fdfdfc",
+            "circle_button_icon": "#394943"
+          }
+        },
+        "scheme-4": {
+          "settings": {
+            "background": "rgba(0,0,0,0)",
+            "background_gradient": "",
+            "text_color": "#fdfdfc",
+            "primary_button_background": "#ffffff",
+            "primary_button_text_color": "#1c1c1c",
+            "circle_button_background": "#ffffff",
+            "circle_button_icon": "#1c1c1c"
+          }
+        }
+      }
     }
   },
   "platform_customizations": {

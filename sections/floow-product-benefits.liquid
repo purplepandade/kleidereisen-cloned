@@ -1,341 +1,227 @@
-{%- assign ss = section.settings -%}
-{%- assign si = section.id -%}
-{% assign titles = product.metafields.custom.produkt_tab_titel.value %}
-{% assign texts = product.metafields.custom.produkt_tab_inhalt.value %}
-{% assign imgs = product.metafields.custom.produkt_tab_icons.value %}
-{% assign bg_imgs = product.metafields.custom.produkt_tab_hintergrundbilder.value %}
+{% assign si = section.id %}
+{% assign ss = section.settings %}
 
-<div class="content-wrapper-{{ si }}" id="floow-product-benefits">
-  <img
-    alt="Background Image"
-    class="image-{{ si }}"
-    src="{{ section.blocks.first.settings.background_image | image_url }}"
-    width="auto"
-    height="auto"
-    loading="eager"
-  >
-  <div class="block-image-wrapper-{{ si }}">
-    {%- for block in section.blocks -%}
-      {%- assign index = forloop.index0 -%}
-      {%- assign bs = block.settings -%}
+{% capture benefits_markup %}
+  {% if section.blocks.size > 0 %}
+    <div class="floow-product-benefits-{{ si }}">
+      {% for block in section.blocks %}
+        {% assign bs = block.settings %}
 
-      <div
-        class="image-block-{{ index }} floow-benefit-item"
-        onclick="toggleBenefit({{ index }}, {% if bs.background_image != blank %}'{{ bs.background_image | image_url }}'{% else %}null{% endif %})"
-      >
-        <img
-          alt="{{ bs.name }}"
-          class="image-{{ index }}"
-          src="{{ bs.icon | image_url }}"
-          width="{{ ss.benefit_image_size }}px"
-          height="{{ ss.benefit_image_size }}px"
-          loading="eager"
-        >
-        <p class="block-name-{{ index }} block-names-{{ si }}">
-          {{ bs.title }}
-        </p>
-      </div>
-    {%- endfor -%}
-    {% for img in imgs %}
-      {% assign metafield_index = section.blocks.size | plus: forloop.index0 %}
-      {% assign outer_forloop_index = forloop.index0 %}
+        {% if bs.text != blank %}
+          <div class="floow-product-benefits__item-{{ si }}" {{ block.shopify_attributes }}>
+            {% if bs.icon != blank %}
+              <img
+                class="floow-product-benefits__icon-{{ si }}"
+                src="{{ bs.icon | image_url: width: 80 }}"
+                alt="{{ bs.text | strip_html | escape }}"
+                loading="lazy"
+                width="{{ ss.icon_size }}"
+                height="{{ ss.icon_size }}"
+              >
+            {% elsif ss.fallback_icon != blank %}
+              <img
+                class="floow-product-benefits__icon-{{ si }}"
+                src="{{ ss.fallback_icon | image_url: width: 80 }}"
+                alt="{{ bs.text | strip_html | escape }}"
+                loading="lazy"
+                width="{{ ss.icon_size }}"
+                height="{{ ss.icon_size }}"
+              >
+            {% endif %}
 
-      <div
-        class="image-block-{{ metafield_index }} image-block-{{ si }} floow-benefit-item"
-        onclick="toggleBenefit({{ metafield_index }}, {% for bg_img in bg_imgs %}{% if forloop.index0 == outer_forloop_index %}'{{ bg_img | image_url }}'{% endif %}{% endfor %})"
-      >
-        <img
-          alt="{{ titles[forloop.index0] }}"
-          class="image-{{ metafield_index }} block-image-{{ si }}"
-          src="{{ img | image_url }}"
-          width="{{ ss.benefit_image_size }}px"
-          height="{{ ss.benefit_image_size }}px"
-          loading="eager"
-        >
-        <p class="block-name-{{ metafield_index }} block-names-{{ si }}">
-          {{ titles[forloop.index0] }}
-        </p>
-      </div>
-    {% endfor %}
-  </div>
-
-  <div class="block-text-wrapper-{{ si }}">
-    {%- for block in section.blocks -%}
-      {%- assign index = forloop.index0 -%}
-      {%- assign bs = block.settings -%}
-
-      <div class="block-text-{{ index }} block-texts-{{ si }}">
-        {{ bs.richtext }}
-      </div>
-    {%- endfor -%}
-    {% for text in texts %}
-      {% assign metafield_index = section.blocks.size | plus: forloop.index0 %}
-
-      <div class="block-text-{{ metafield_index }} block-texts-{{ si }}">
-        {{ text }}
-      </div>
-    {% endfor %}
-  </div>
-</div>
-
-<style>
-   #shopify-section-{{ si }} {
-    display: flex;
-    justify-content: center;
-    padding: 0 {{ ss.horizontal_section_padding }}px;
-    padding-top: {{ ss.section_padding_top }}px;
-    padding-bottom: {{ ss.section_padding_bottom }}px;
-   }
-  .content-wrapper-{{ si }} {
-    background-color: {{ ss.bg_color }};
-    display: flex;
-    flex-direction: column;
-    border-radius: {{ ss.border_radius }}px;
-    padding: {{ ss.padding }}px;
-    width: 100%;
-    {% unless ss.max_width == 1700 %}
-        max-width: {{ ss.max_width }}px;
-    {% endunless %}
-    @media (max-width: 768px) {
-      padding: {{ ss.mobile_padding }}px;
-    }
-    {% if ss.show_only_in_editor %}
-      display: none;
-        {% if request.design_mode %}
-          display: flex;
+            <div class="floow-product-benefits__text-{{ si }}">
+              {{ bs.text }}
+            </div>
+          </div>
         {% endif %}
-    {% endif %}
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endcapture %}
 
-    p {
-       margin: 0;
-       color: {{ ss.font_color }};
-    }
-    ul {
-      margin-bottom: 0;
-    }
-  }
-
-  .image-{{ si }} {
-    border-radius: {{ ss.border_radius }}px;
-    object-fit: cover;
-    max-height: {{ ss.image_max_height }}px;
-    align-self: center;
-    width: 100%;
-  }
-
-  .block-image-wrapper-{{ si }} {
-    width: 100%;
-    margin-top: -30px;
-    display: flex;
-    justify-content: space-evenly;
-    gap: 10px;
-  }
-
-  .block-text-wrapper-{{ si }} {
-    margin-top: {{ ss.gap }}px;
-  }
-
-  .block-text-wrapper-{{ si }} span {
-    font-size: unset !important;
-  }
-
-  {%- for block in section.blocks -%}
-    {%- assign index = forloop.index0 -%}
-    .image-block-{{ index }}, .image-block-{{ si }} {
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      flex: 1;
-    }
-
-    .image-{{ index }}, .block-image-{{ si }} {
-      border-radius: 100%;
-      height: {{ ss.benefit_image_size }}px;
-      width: {{ ss.benefit_image_size }}px;
-      background-color: {{ ss.benefit_image_bg_color }};
-      padding: 5px;
-    }
-
-    .block-name-{{ index }}, .block-names-{{ si }} {
-      text-align: center;
-      hyphens: auto;
-      font-weight: bold;
-    }
-  {%- endfor -%}
-</style>
+{% if benefits_markup != blank %}
+  {{ benefits_markup }}
+{% endif %}
 
 <script>
   document.addEventListener('DOMContentLoaded', function () {
-    toggleBenefit(0, {% if section.blocks.first.settings.background_image != blank %}'{{ section.blocks.first.settings.background_image | image_url }}'{% else %}null{% endif %});
+    const sourceSection = document.querySelector('#shopify-section-{{ si }}');
+    const target = document.querySelector('#floow-product-benefits');
+
+    if (sourceSection && target) {
+      target.innerHTML = sourceSection.innerHTML;
+    }
   });
 
-  function toggleBenefit(index, imageUrl) {
-    const backgroundImage = document.querySelector('.image-{{ si }}');
+  document.addEventListener('shopify:section:load', function () {
+    const sourceSection = document.querySelector('#shopify-section-{{ si }}');
+    const target = document.querySelector('#floow-product-benefits');
 
-    const allBenefitBlocks = document.querySelectorAll(`.block-texts-{{ si }}`);
-    const allBenefitNames = document.querySelectorAll(`.block-names-{{ si }}`);
+    if (sourceSection && target) {
+      target.innerHTML = sourceSection.innerHTML;
+    }
+  });
+</script>
 
-    allBenefitBlocks.forEach(block => block.style.display = 'none');
-    allBenefitNames.forEach(name => {
-      name.style.color = '{{ ss.font_color }}';
-      name.style.textDecoration = 'none';
-    });
+<style>
+  #shopify-section-{{ si }} {
+    display: none;
+  }
 
-    const activeText = document.querySelector(`.block-text-${index}`);
-    const activeName = document.querySelector(`.block-name-${index}`);
+  .floow-product-benefits-{{ si }} {
+    display: flex;
+    flex-direction: column;
+    gap: {{ ss.item_gap }}px;
+    padding-left: {{ ss.side_padding }}px;
+    padding-right: {{ ss.side_padding }}px;
+  }
 
-    if (activeText) activeText.style.display = 'block';
-    if (activeName) {
-      activeName.style.color = '{{ ss.selected_color }}';
-      activeName.style.textDecoration = 'underline';
+  .floow-product-benefits__item-{{ si }} {
+    display: flex;
+    align-items: center;
+    gap: {{ ss.icon_text_gap }}px;
+  }
+
+  .floow-product-benefits__icon-{{ si }} {
+    width: {{ ss.icon_size }}px;
+    height: {{ ss.icon_size }}px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  .floow-product-benefits__text-{{ si }} {
+    color: {{ ss.text_color }};
+    font-size: {{ ss.font_size_desktop }}px;
+    line-height: 1.4;
+  }
+
+  @media screen and (max-width: 749px) {
+    .floow-product-benefits-{{ si }} {
+      padding-left: {{ ss.side_padding_mobile }}px;
+      padding-right: {{ ss.side_padding_mobile }}px;
+      gap: {{ ss.item_gap_mobile }}px;
     }
 
-    if (backgroundImage) {
-      backgroundImage.src = imageUrl || '{{ ss.bg_image | image_url }}';
+    .floow-product-benefits__text-{{ si }} {
+      font-size: {{ ss.font_size_mobile }}px;
+    }
+
+    .floow-product-benefits__icon-{{ si }} {
+      width: {{ ss.icon_size_mobile }}px;
+      height: {{ ss.icon_size_mobile }}px;
     }
   }
-</script>
+</style>
 
 {% schema %}
 {
   "name": "Floow Product Benefits",
-  "tag": "section",
+  "presets": [
+    {
+      "name": "Floow Product Benefits"
+    }
+  ],
   "settings": [
     {
-      "type": "checkbox",
-      "id": "show_only_in_editor",
-      "label": "Show Only In Editor",
-    },
-    {
-      "type": "header",
-      "content": "Color"
+      "type": "image_picker",
+      "id": "fallback_icon",
+      "label": "Fallback Icon"
     },
     {
       "type": "color",
-      "id": "bg_color",
-      "label": "Background Color"
-    },
-    {
-      "type": "color",
-      "id": "font_color",
-      "label": "Font Color"
-    },
-    {
-      "type": "color",
-      "id": "benefit_image_bg_color",
-      "label": "Benefit Image Background Color",
-      "default": "#ffffff"
-    },
-    {
-      "type": "color",
-      "id": "selected_color",
-      "label": "Selected Benefit Color"
-    },
-    {
-      "type": "header",
-      "content": "Range"
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#111111"
     },
     {
       "type": "range",
-      "id": "border_radius",
-      "label": "Border Radius",
-      "min": 0,
-      "max": 200,
-      "step": 10,
+      "id": "font_size_desktop",
+      "min": 10,
+      "max": 30,
+      "step": 1,
       "unit": "px",
-      "default": 20
+      "label": "Font size desktop",
+      "default": 14
     },
     {
       "type": "range",
-      "id": "padding",
-      "label": "Padding",
-      "min": 0,
-      "max": 200,
-      "step": 10,
+      "id": "font_size_mobile",
+      "min": 10,
+      "max": 24,
+      "step": 1,
       "unit": "px",
-      "default": 50
+      "label": "Font size mobile",
+      "default": 13
     },
     {
       "type": "range",
-      "id": "mobile_padding",
-      "label": "Mobile Padding",
-      "min": 0,
+      "id": "icon_size",
+      "min": 12,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "label": "Icon size desktop",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "icon_size_mobile",
+      "min": 12,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "label": "Icon size mobile",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "icon_text_gap",
+      "min": 4,
       "max": 20,
       "step": 1,
       "unit": "px",
-      "default": 20
+      "label": "Gap icon / text",
+      "default": 8
     },
     {
       "type": "range",
-      "id": "horizontal_section_padding",
-      "label": "Horizontal Section Padding",
+      "id": "item_gap",
       "min": 0,
-      "max": 200,
-      "step": 2,
-      "unit": "px",
-      "default": 20
-    },
-    {
-      "type": "range",
-      "id": "section_padding_top",
-      "label": "Section Padding Top",
-      "min": 0,
-      "max": 200,
-      "step": 2,
-      "unit": "px",
-      "default": 20
-    },
-    {
-      "type": "range",
-      "id": "section_padding_bottom",
-      "label": "Section Padding Bottom",
-      "min": 0,
-      "max": 200,
-      "step": 2,
-      "unit": "px",
-      "default": 20
-    },
-    {
-      "type": "range",
-      "id": "gap",
-      "label": "Gap",
-      "min": 0,
-      "max": 100,
+      "max": 24,
       "step": 1,
       "unit": "px",
-      "default": 20
+      "label": "Item gap desktop",
+      "default": 8
     },
     {
       "type": "range",
-      "id": "max_width",
-      "min": 700,
-      "max": 1700,
-      "step": 10,
-      "unit": "px",
-      "label": "Max Width",
-      "default": 1000,
-      "info": "Set to 1700 for full width"
-    },
-    {
-      "type": "range",
-      "id": "image_max_height",
-      "min": 10,
-      "max": 1000,
-      "step": 10,
-      "unit": "px",
-      "label": "Max Height Image",
-      "default": 1000,
-    },
-    {
-      "type": "range",
-      "id": "benefit_image_size",
-      "label": "Benefit Image Size",
-      "min": 5,
-      "max": 100,
+      "id": "item_gap_mobile",
+      "min": 0,
+      "max": 24,
       "step": 1,
       "unit": "px",
-      "default": 50
+      "label": "Item gap mobile",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "side_padding",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Side padding desktop",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "side_padding_mobile",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Side padding mobile",
+      "default": 0
     }
   ],
   "blocks": [
@@ -345,31 +231,18 @@
       "settings": [
         {
           "type": "image_picker",
-          "id": "background_image",
-          "label": "Background Image"
-        },
-        {
-          "type": "image_picker",
           "id": "icon",
           "label": "Icon"
         },
         {
-          "type": "text",
-          "id": "title",
-          "label": "Title"
-        },
-        {
-          "type": "richtext",
-          "id": "richtext",
-          "label": "Richtext",
-        },
+          "type": "inline_richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "Benefit Text"
+        }
       ]
     }
   ],
-  "presets": [
-    {
-      "name": "Floow Product Benefits"
-    }
-  ]
+  "max_blocks": 10
 }
 {% endschema %}

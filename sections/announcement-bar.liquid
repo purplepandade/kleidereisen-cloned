@@ -45,7 +45,14 @@
         </carousel-prev-button>
       {%- endif -%}
 
-      <announcement-bar-carousel allow-swipe {% if section.settings.autoplay %}autoplay="{{ section.settings.cycle_speed }}"{% endif %} id="{{ carousel_id }}" class="announcement-bar__carousel">
+      <announcement-bar-carousel
+        allow-swipe
+        {% if section.settings.autoplay %}
+          autoplay="{{ section.settings.cycle_speed }}"
+        {% endif %}
+        id="{{ carousel_id }}"
+        class="announcement-bar__carousel"
+      >
         {%- for block in section.blocks -%}
           <p class="prose heading {% if forloop.first %}is-selected{% endif %}" {{ block.shopify_attributes }}>{{- block.settings.text -}}</p>
         {%- endfor -%}
@@ -71,6 +78,10 @@
 {
   "name": "t:sections.announcement_bar.name",
   "class": "shopify-section--announcement-bar",
+  "limit": 1,
+  "enabled_on": {
+    "groups": ["header"]
+  },
   "tag": "aside",
   "max_blocks": 5,
   "blocks": [
@@ -133,6 +144,19 @@
       "unit": "px",
       "label": "t:sections.announcement_bar.mobile_text_size",
       "default": 10
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.announcement_bar.name",
+      "blocks": [
+        {
+          "type": "message",
+          "settings": {
+            "text": "Announce something here"
+          }
+        }
+      ]
     }
   ]
 }

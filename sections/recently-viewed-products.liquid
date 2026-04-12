@@ -23,7 +23,12 @@
     <div class="section-stack">
       {%- render 'section-header', subheading: section.settings.subheading, heading: section.settings.title, content: section.settings.content -%}
 
-      <recently-viewed-products products-count="{{ section.settings.products_count }}" {% if request.page_type == 'product' %}exclude-id="{{ product.id }}"{% endif %}>
+      <recently-viewed-products
+        products-count="{{ section.settings.products_count }}"
+        {% if request.page_type == 'product' %}
+          exclude-id="{{ product.id }}"
+        {% endif %}
+      >
         {%- if search.performed and search.results_count > 0 -%}
           {%- assign parsed_terms = search.terms | split: ' OR ' -%}
 
@@ -40,7 +45,7 @@
 
           {%- if section.settings.stack_products -%}
             <product-list class="product-list {% if section.settings.hide_product_information %}product-list--compact{% endif %} justify-center">
-                {{- product_list -}}
+              {{- product_list -}}
             </product-list>
           {%- else -%}
             {%- assign carousel_id = 'carousel-' | append: section.id -%}
@@ -53,7 +58,12 @@
                 </button>
               </carousel-prev-button>
 
-              <scroll-carousel id="{{ carousel_id }}" group-cells allow-drag class="product-list scroll-area {% if section.settings.hide_product_information %}product-list--compact{% endif %} product-list--carousel scroll-area bleed md:unbleed">
+              <scroll-carousel
+                id="{{ carousel_id }}"
+                group-cells
+                allow-drag
+                class="product-list scroll-area {% if section.settings.hide_product_information %}product-list--compact{% endif %} product-list--carousel scroll-area bleed md:unbleed"
+              >
                 {{- product_list -}}
               </scroll-carousel>
 
@@ -189,7 +199,8 @@
   ],
   "presets": [
     {
-      "name": "t:sections.recently_viewed_products.presets.recently_viewed_products.name"
+      "name": "t:sections.recently_viewed_products.presets.recently_viewed_products.name",
+      "category": "t:global.categories.products"
     }
   ]
 }

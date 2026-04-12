@@ -12,38 +12,18 @@
     "main": {
       "type": "main-customers-login",
       "blocks": {
-        "8832d36b-04ae-4364-aed3-bd3670c666c0": {
+        "fields": {
           "type": "fields",
-          "settings": {
-            "return_to": ""
-          }
+          "settings": {}
         }
       },
       "block_order": [
-        "8832d36b-04ae-4364-aed3-bd3670c666c0"
+        "fields"
       ],
       "settings": {}
-    },
-    "13e0bd88-e0b4-47fe-b2de-18146e774a7e": {
-      "type": "recently-viewed-products",
-      "settings": {
-        "separate_section_with_border": true,
-        "color_scheme": "scheme-2",
-        "hide_product_information": false,
-        "stack_products": false,
-        "products_count": 9,
-        "products_per_row_mobile": "2",
-        "products_per_row_desktop": 4,
-        "horizontal_spacing_factor": 1,
-        "vertical_spacing_factor": 1,
-        "subheading": "",
-        "title": "Deine zuletzt angesehenen Produkte:",
-        "content": ""
-      }
     }
   },
   "order": [
-    "main",
-    "13e0bd88-e0b4-47fe-b2de-18146e774a7e"
+    "main"
   ]
 }

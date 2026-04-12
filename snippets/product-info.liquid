@@ -53,7 +53,7 @@
         assign next_block_index = forloop.index0 | plus: 1
         assign next_block = filtered_blocks[next_block_index]
 
-        if block.settings.show_below_gallery
+        if block.settings.show_below_gallery == true
           continue
         endif
 
@@ -113,222 +113,7 @@
       {%- capture block_content -%}
         {%- case block.type -%}
           {%- when '@app' -%}
-            {% unless block.name contains 'Loox' %}
             {%- render block -%}
-            {% endunless %}
-            {% comment %}
-                  ---------------------------------------------------------------------------------------------------
-                  FLOOW BLOCKS
-                  ---------------------------------------------------------------------------------------------------
-                {% endcomment %}
-
-              {% when 'floow-single-upsell' %}
-                <div
-                  id="floow-single-upsell"
-                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
-                  {{ block.shopify_attributes }}
-                ></div>
-
-              {% when 'floow-inventory-status' %}
-                <div
-                  id="floow-inventory-status"
-                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
-                  {{ block.shopify_attributes }}
-                ></div>
-
-          {% when 'floow-buybox-garantie' %}
-                <div
-                  id="floow-buybox-garantie"
-                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
-                  {{ block.shopify_attributes }}
-                ></div>
-
-              {% when 'floow-support-popup' %}
-                <div
-                  id="floow-support-popup"
-                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
-                  {{ block.shopify_attributes }}
-                ></div>
-
-              {% when 'floow-alt-product' %}
-                <div
-                  id="floow-alt-product"
-                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
-                  {{ block.shopify_attributes }}
-                ></div>
-
-              {% when 'floow-paypal-text' %}
-                <div
-                  id="floow-paypal-text"
-                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
-                  {{ block.shopify_attributes }}
-                ></div>
-
-              {% when 'floow-bought-x-times' %}
-                <div
-                  id="floow-bought-x-times"
-                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
-                  {{ block.shopify_attributes }}
-                ></div>
-
-              {% when 'floow-delivery-time' %}
-                <div
-                  id="floow-delivery-time"
-                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
-                  {{ block.shopify_attributes }}
-                ></div>
-
-              {% when 'floow-buybox-reviews' %}
-                <div
-                  id="floow-buybox-reviews"
-                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
-                  {{ block.shopify_attributes }}
-                ></div>
-
-              {% when 'floow-buybox-countdown' %}
-                <div
-                  id="floow-buybox-countdown"
-                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
-                  {{ block.shopify_attributes }}
-                ></div>
-
-              {% when 'floow-buybox-tabs' %}
-                <!-- TODO muss noch für theme blocks umgecoded werden -->
-                <div
-                  id="floow-buybox-tabs"
-                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
-                  {{ block.shopify_attributes }}
-                ></div>
-
-              {% when 'floow-divider' %}
-                <div
-                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px; height: {{ block.settings.thickness }}; width: 100%; display: block !important; background: {{ block.settings.background }}"
-                  {{ block.shopify_attributes }}
-                ></div>
-
-              {% when 'floow-delivery-steps' %}
-                <div
-                  id="floow-delivery-steps"
-                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
-                  {{ block.shopify_attributes }}
-                ></div>
-
-              {% when 'floow-discount-timer' %}
-                <div
-                  id="floow-discount-timer"
-                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
-                  {{ block.shopify_attributes }}
-                ></div>
-
-              {% when 'floow-selling-quickly' %}
-                <div
-                  id="floow-selling-quickly"
-                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
-                  {{ block.shopify_attributes }}
-                ></div>
-
-              {% when 'floow-sellout-risk' %}
-                <div
-                  id="floow-sellout-risk"
-                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
-                  {{ block.shopify_attributes }}
-                ></div>
-
-              {% when 'floow-top-deal' %}
-                <div
-                  id="floow-top-deal"
-                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
-                  {{ block.shopify_attributes }}
-                ></div>
-
-              {% when 'floow-shipping-hint' %}
-                <div
-                  id="floow-shipping-hint"
-                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
-                  {{ block.shopify_attributes }}
-                ></div>
-
-              {% when 'floow-payment-methods' %}
-                <div
-                  id="floow-payment-methods"
-                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
-                  {{ block.shopify_attributes }}
-                ></div>
-
-              {% when 'floow-upselling' %}
-                <div
-                  id="floow-vue-upselling"
-                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
-                  {{ block.shopify_attributes }}
-                ></div>
-
-              {% when 'floow-influencer-trust' %}
-                <div
-                  id="floow-influencer-trust"
-                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
-                  {{ block.shopify_attributes }}
-                ></div>
-
-              {% when 'floow-inventory' %}
-                <div
-                  id="floow-inventory"
-                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px"
-                  {{ block.shopify_attributes }}
-                ></div>
-
-              {% when 'floow-icon-boxes' %}
-                <div
-                  id="floow-icon-boxes"
-                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
-                  {{ block.shopify_attributes }}
-                ></div>
-
-              {% when 'floow-accordions' %}
-                <div
-                  id="floow-accordions"
-                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
-                  {{ block.shopify_attributes }}
-                ></div>
-
-              {% when 'floow-icon-boxes' %}
-                <div
-                  id="floow-icon-boxes"
-                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
-                  {{ block.shopify_attributes }}
-                ></div>
-
-              {% when 'floow-usp-marquee' %}
-                <div
-                  id="floow-usp-marquee"
-                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
-                  {{ block.shopify_attributes }}
-                ></div>
-
-              {% when 'floow-quantity-discount' %}
-                <div
-                  id="floow-quantity-discount"
-                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
-                  {{ block.shopify_attributes }}
-                ></div>
-
-              {% when 'floow-review-slider' %}
-                <div
-                  id="floow-review-slider"
-                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
-                  {{ block.shopify_attributes }}
-                ></div>
-
-              {% when 'floow-benefits-bar' %}
-                <div
-                  id="floow-benefits-bar"
-                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
-                  {{ block.shopify_attributes }}
-                ></div>
-                {% comment %}
-                  ---------------------------------------------------------------------------------------------------
-                  End of FLOOW BLOCKS
-                  ---------------------------------------------------------------------------------------------------
-                {% endcomment %}
 
           {%- when 'vendor' -%}
             {%- if product != blank -%}
@@ -465,16 +250,25 @@
                   {%- assign metafield_key = metafield_parts | last -%}
 
                   {%- if block.settings.option_name != blank -%}
+                    {%- assign metafield = product.metafields[metafield_namespace][metafield_key] -%}
+
                     <div class="h-stack gap-1">
                       <p class="text-subdued">{{ block.settings.option_name | escape }}:</p>
-                      <span>{{ product.metafields[metafield_namespace][metafield_key].value | escape }}</span>
+
+                      {%- if block.settings.option_value_metafield == 'shopify.color-pattern' and metafield.value.count == 1 -%}
+                        <span>{{ metafield | metafield_text: field: 'label' }}</span>
+                      {%- else -%}
+                        <span>{{ metafield.value }}</span>
+                      {%- endif -%}
                     </div>
                   {%- endif -%}
 
                   <div class="variant-picker__option-values h-stack gap-2.5 wrap">
                     {%- liquid
                       for product_variation in block.settings.products
-                        assign label = product_variation.metafields[metafield_namespace][metafield_key].value
+                        assign metafield = product_variation.metafields[metafield_namespace][metafield_key]
+                        assign color_metaobject = nil
+                        assign label = metafield.value
 
                         if product_variation == product
                           assign selected = true
@@ -482,9 +276,17 @@
                           assign selected = false
                         endif
 
+                        if block.settings.option_value_metafield == 'shopify.color-pattern' and metafield.value.count == 1
+                          assign color_metaobject = metafield.value | first
+                          assign label = metafield | metafield_text: field: 'label'
+                        endif
+
                         case block.settings.selector_style
                           when 'swatch'
-                            render 'option-value', type: 'swatch', url: product_variation.url, label: label, selected: selected
+                            render 'option-value', type: 'swatch', color_metaobject: color_metaobject, url: product_variation.url, label: label, selected: selected
+
+                          when 'swatch_underline'
+                            render 'option-value', type: 'swatch_underline', color_metaobject: color_metaobject, url: product_variation.url, label: label, selected: selected
 
                           when 'variant_image'
                             render 'option-value', type: 'thumbnail', url: product_variation.url, label: label, image: product_variation.featured_media, selected: selected
@@ -493,7 +295,7 @@
                             render 'option-value', type: 'block', url: product_variation.url, label: label, selected: selected
 
                           when 'block_swatch'
-                            render 'option-value', type: 'block', url: product_variation.url, label: label, selected: selected, show_swatch: true
+                            render 'option-value', type: 'block', color_metaobject: color_metaobject, url: product_variation.url, label: label, selected: selected, show_swatch: true
                         endcase
                       endfor
                     -%}
@@ -566,6 +368,123 @@
                 progress_bar_max_value: block.settings.progress_bar_max_value,
                 low_threshold: block.settings.low_inventory_threshold
             -%}
+
+            {% when 'floow-audio-file' %}
+          <div
+            id="floow-audio-file"
+            style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
+            {{ block.shopify_attributes }}
+          ></div>
+
+        
+
+        {% when 'floow-influencer-trust' %}
+          <div
+            id="floow-influencer-trust"
+            style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
+            {{ block.shopify_attributes }}
+          ></div>
+        
+        {% when 'floow-usp-marquee' %}
+                <div
+                  id="floow-usp-marquee"
+                  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
+                  {{ block.shopify_attributes }}
+                ></div>
+
+        {% when 'floow-product-benefits' %}
+                <div
+                    id="floow-product-benefits"
+                    style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
+                   {{ block.shopify_attributes }}
+                ></div>
+
+        {% when 'floow-benefits-bar' %}
+        <div
+          id="floow-benefits-bar"
+          style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
+          {{ block.shopify_attributes }}
+        ></div>
+
+        {% when 'ke-pdp-benefit' %}
+  {% if block.settings.text != blank %}
+    <style>
+      .ke-pdp-benefit-{{ block.id }} {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+
+        margin-top: {{ block.settings.margin_top | plus: block.settings.spacing_adjustment }}px;
+        margin-bottom: {{ block.settings.margin_bottom }}px;
+
+        padding-left: {{ block.settings.padding_left_desktop }}px;
+        padding-right: {{ block.settings.padding_right_desktop }}px;
+      }
+
+      .ke-pdp-benefit-{{ block.id }} .ke-pdp-benefit__inner {
+        display: flex;
+        align-items: center;
+        gap: {{ block.settings.gap_desktop }}px;
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .ke-pdp-benefit-{{ block.id }} .ke-pdp-benefit__icon {
+        width: {{ block.settings.icon_size_desktop }}px;
+        height: {{ block.settings.icon_size_desktop }}px;
+        min-width: {{ block.settings.icon_size_desktop }}px;
+        object-fit: contain;
+        flex-shrink: 0;
+      }
+
+      .ke-pdp-benefit-{{ block.id }} .ke-pdp-benefit__text {
+        color: {{ block.settings.text_color }};
+        font-size: {{ block.settings.font_size_desktop }}px;
+        line-height: 1.4;
+        min-width: 0;
+      }
+
+      @media screen and (max-width: 749px) {
+        .ke-pdp-benefit-{{ block.id }} {
+          padding-left: {{ block.settings.padding_left_mobile }}px;
+          padding-right: {{ block.settings.padding_right_mobile }}px;
+        }
+
+        .ke-pdp-benefit-{{ block.id }} .ke-pdp-benefit__inner {
+          gap: {{ block.settings.gap_mobile }}px;
+        }
+
+        .ke-pdp-benefit-{{ block.id }} .ke-pdp-benefit__icon {
+          width: {{ block.settings.icon_size_mobile }}px;
+          height: {{ block.settings.icon_size_mobile }}px;
+          min-width: {{ block.settings.icon_size_mobile }}px;
+        }
+
+        .ke-pdp-benefit-{{ block.id }} .ke-pdp-benefit__text {
+          font-size: {{ block.settings.font_size_mobile }}px;
+        }
+      }
+    </style>
+
+    <div class="ke-pdp-benefit-{{ block.id }}" {{ block.shopify_attributes }}>
+      <div class="ke-pdp-benefit__inner">
+        {% if block.settings.icon != blank %}
+          <img
+            class="ke-pdp-benefit__icon"
+            src="{{ block.settings.icon | image_url: width: 80 }}"
+            alt="{{ block.settings.text | strip_html | escape }}"
+            loading="lazy"
+            width="{{ block.settings.icon_size_desktop }}"
+            height="{{ block.settings.icon_size_desktop }}"
+          >
+        {% endif %}
+
+        <div class="ke-pdp-benefit__text">
+          {{ block.settings.text }}
+        </div>
+      </div>
+    </div>
+  {% endif %}
 
           {%- when 'buy_buttons' -%}
             {%- render 'buy-buttons',
@@ -653,6 +572,55 @@
                 render 'accordion', title: accordion_title, content: accordion_content, prose_content: true, icon: block.settings.icon, custom_icon: block.settings.custom_icon, block: block
               endif
             -%}
+
+          {% when 'new-inventory' %}
+            {%render 'new-inventory', product: product, block: block %}  
+
+          {%- when 'accordion_contact' -%}
+              {% capture accordion_content %}
+              {% form 'contact' %}
+                {%- if form.posted_successfully? -%}
+                  {%- assign content = 'contact.form.success_message' | t -%}
+                  {%- render 'banner', status: 'success', content: content -%}
+                {%- endif -%}
+        
+                {%- if form.errors -%}
+                  {%- capture content -%}{{ form.errors.translated_fields[form.errors.first] | capitalize }} {{ form.errors.messages[form.errors.first] }}{%- endcapture -%}
+                  {%- render 'banner', status: 'error', content: content -%}
+                {%- endif -%}
+              
+                <div class="v-stack gap-2">
+
+                  {% if block.settings.text != blank %}
+                    <div class="prose">
+                      {{ block.settings.text }}
+                    </div>
+                {% endif %}
+
+                  <div class="fieldset-row">
+                  {%- assign label  = 'contact.form.name' | t -%}
+                  {%- render 'input', type: 'text', name: 'contact[name]', label: label, value: customer.name, required: true, autocomplete: 'name' -%}
+                  </div>
+                  {%- assign label  = 'contact.form.email' | t -%}
+                  {%- render 'input', type: 'text', name: 'contact[email]', label: label, value: customer.email, required: true, autocomplete: 'email' -%}
+
+                  {%- assign label  = 'contact.form.message' | t -%}
+                  {%- render 'input', type: 'text', name: 'contact[message]', label: label, required: true, multiline: 4-%}
+
+                  <input type="hidden" name="contact[product]" value="{{ product.url }}">
+
+                </div>
+                <div class="" style="padding-top: 1rem">
+                {% render 'button', type: "submit", content: "Absenden",stretch: true  %}
+                </div>
+              {% endform %}
+              {% endcapture %}
+              {%- liquid
+                assign accordion_title = block.settings.title | default: block.settings.page.title
+                if accordion_title != blank and accordion_content != blank
+                  render 'accordion', title: accordion_title, content: accordion_content, size: 'lg', icon: block.settings.icon, custom_icon: block.settings.custom_icon, block: block
+                endif
+              -%}
 
           {%- when 'feature_with_icon' -%}
             {%- if block.settings.text != blank or block.settings.icon != 'none' or block.settings.custom_icon != blank -%}

@@ -1,0 +1,506 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "",
+        "show_title": true,
+        "page_width": "xs"
+      }
+    },
+    "ss_hero_29_aGKWCh": {
+      "type": "ss-hero-29",
+      "blocks": {
+        "heading_C8kQUR": {
+          "type": "heading",
+          "settings": {
+            "heading": "<h1><strong>Kleiderstangen für dein Zuhause</strong></h1>",
+            "heading_custom": false,
+            "heading_font": "josefin_sans_n4",
+            "heading_size": 48,
+            "heading_size_mobile": 28,
+            "heading_height": 130,
+            "heading_mt": 20,
+            "heading_mt_mobile": 16,
+            "heading_color": "#333333",
+            "heading_accent_color": "#ffffff"
+          }
+        },
+        "text_XM493r": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Entdecke modulare Garderobenlösungen für Flur, Schlafzimmer, begehbare Kleiderschränke und mehr.</p>",
+            "text_custom": false,
+            "text_font": "josefin_sans_n4",
+            "text_size": 16,
+            "text_size_mobile": 14,
+            "text_height": 150,
+            "text_mt": 20,
+            "text_mt_mobile": 16,
+            "text_color": "#faf9f7"
+          }
+        },
+        "review_rjgi7X": {
+          "type": "review",
+          "settings": {
+            "stars_count": 4.5,
+            "stars_size": 18,
+            "stars_size_mobile": 16,
+            "stars_text": "<p><strong>15,000+ Zufriedene Kunden</strong></p>",
+            "review_custom": false,
+            "review_font": "josefin_sans_n4",
+            "review_size": 15,
+            "review_size_mobile": 12,
+            "review_height": 130,
+            "review_mt": 20,
+            "review_mt_mobile": 20,
+            "review_color": "#121212",
+            "review_accent_color": "#ffffff",
+            "stars_color": "#ffffff",
+            "stars_bg_color": "#00b67a",
+            "stars_bg_half_color": "#dddddd"
+          }
+        },
+        "feature_axa6jL": {
+          "type": "feature",
+          "settings": {
+            "title": "Hohe Belastbarkeit",
+            "text": ""
+          }
+        },
+        "feature_CAErz8": {
+          "type": "feature",
+          "settings": {
+            "title": "Zeitloses industrial Design",
+            "text": ""
+          }
+        },
+        "feature_8taNXd": {
+          "type": "feature",
+          "settings": {
+            "title": "Kinderleichte Montage",
+            "text": ""
+          }
+        },
+        "feature_E4ip7K": {
+          "type": "feature",
+          "settings": {
+            "title": "Modulares System",
+            "text": ""
+          }
+        }
+      },
+      "block_order": [
+        "heading_C8kQUR",
+        "text_XM493r",
+        "review_rjgi7X",
+        "feature_axa6jL",
+        "feature_CAErz8",
+        "feature_8taNXd",
+        "feature_E4ip7K"
+      ],
+      "name": "SS - Hero #29",
+      "settings": {
+        "layout_height": "fixed_height",
+        "layout_fixed_height": 680,
+        "layout_fixed_height_mobile": 460,
+        "layout_padding_horizontal": 50,
+        "layout_padding_horizontal_mobile": 16,
+        "layout_padding_vertical": 20,
+        "layout_padding_vertical_mobile": 20,
+        "layout_radius": 0,
+        "bg_image": "shopify://shop_images/DSC09160_Kopie_2.jpg",
+        "bg_image_mobile": "shopify://shop_images/Unbenannt-6.webp",
+        "bg_image_overlay": 0.2,
+        "content_max_width": 40,
+        "content_align": "left",
+        "content_align_mobile": "left",
+        "content_vertical_align": "center",
+        "content_vertical_align_mobile": "center",
+        "features_gap": 16,
+        "features_gap_mobile": 12,
+        "features_mt": -100,
+        "features_mt_mobile": -72,
+        "feature_padding_horizontal": 16,
+        "feature_padding_horizontal_mobile": 14,
+        "feature_padding_vertical": 16,
+        "feature_padding_vertical_mobile": 14,
+        "feature_radius": 10,
+        "feature_border_thickness": 0,
+        "feature_align": "center",
+        "feature_align_mobile": "center",
+        "feature_shadow": true,
+        "feature_title_custom": false,
+        "feature_title_font": "josefin_sans_n4",
+        "feature_title_size": 18,
+        "feature_title_size_mobile": 15,
+        "feature_title_height": 130,
+        "feature_text_custom": false,
+        "feature_text_font": "josefin_sans_n4",
+        "feature_text_size": 16,
+        "feature_text_size_mobile": 14,
+        "feature_text_height": 150,
+        "feature_text_mt": 12,
+        "feature_text_mt_mobile": 8,
+        "feature_title_color": "#121212",
+        "feature_text_color": "#333333",
+        "feature_bg_color": "#efefef",
+        "feature_border_color": "#121212",
+        "bg_image_overlay_color": "#121212",
+        "background_color": "#faf9f7",
+        "background_gradient": "",
+        "border_color": "#121212",
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "margin_horizontal": 0,
+        "margin_horizontal_mobile": 0,
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "padding_horizontal": 5,
+        "padding_horizontal_mobile": 1.5,
+        "full_width": true,
+        "content_width": 1200,
+        "border_thickness": 0,
+        "section_radius": 0,
+        "lazy": false
+      }
+    },
+    "image_with_text_RKb4iw": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_DFMUHQ": {
+          "type": "heading",
+          "settings": {
+            "text": "Eingangsbereich",
+            "heading_tag": "h1"
+          }
+        },
+        "richtext_fMCLWP": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>Im Flur sammelt sich schnell alles: Jacken, Taschen und Schuhe lassen den Raum unruhig wirken. Offene Garderoben schaffen Struktur, ohne den Eingangsbereich zu überladen. So wird aus dem Durchgang ein klarer, funktionaler Startpunkt deines Zuhauses.</p>"
+          }
+        },
+        "button_VHc3FA": {
+          "type": "button",
+          "settings": {
+            "style": "solid",
+            "text": "Flur neu organisieren  →",
+            "url": "https://kleidereisen.de/collections/kleiderstange?filter.p.m.custom.raum=Garderobe%2F+Eingangsbereich",
+            "background": "",
+            "text_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "heading_DFMUHQ",
+        "richtext_fMCLWP",
+        "button_VHc3FA"
+      ],
+      "name": "t:sections.image_with_text.presets.image_with_text.name",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "image": "shopify://shop_images/Eingangsbereich_A_Content.webp",
+        "mobile_image": "shopify://shop_images/Eingangsbereich_A_Content.webp",
+        "reveal_on_scroll": true,
+        "image_position": "start",
+        "content_width": "md",
+        "remove_vertical_spacing": true
+      }
+    },
+    "image_with_text_4nF4cB": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_KLp7pp": {
+          "type": "heading",
+          "settings": {
+            "text": "Schlafzimmer",
+            "heading_tag": "h1"
+          }
+        },
+        "richtext_3eQQd8": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>Große Kleiderschränke wirken schnell massiv und nehmen dem Schlafzimmer seine Leichtigkeit. Offene Kleiderstangen mit Ablage schaffen Struktur, ohne den Raum zu blockieren. Kleidung bleibt sichtbar, griffbereit und Teil eines ruhigen, aufgeräumten Zimmers.</p>"
+          }
+        },
+        "button_9w4XWR": {
+          "type": "button",
+          "settings": {
+            "style": "solid",
+            "text": "Schlafzimmerlösungen →",
+            "url": "https://kleidereisen.de/collections/kleiderstange?filter.p.m.custom.raum=Schlafzimmer",
+            "background": "",
+            "text_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "heading_KLp7pp",
+        "richtext_3eQQd8",
+        "button_9w4XWR"
+      ],
+      "name": "t:sections.image_with_text.presets.image_with_text.name",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "image": "shopify://shop_images/Bgehbarer_Kleiderschrank_A_Laningpage.webp",
+        "mobile_image": "shopify://shop_images/Bgehbarer_Kleiderschrank_A_Laningpage.webp",
+        "reveal_on_scroll": true,
+        "image_position": "end",
+        "content_width": "md",
+        "remove_vertical_spacing": true
+      }
+    },
+    "image_with_text_pziRFX": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_xGCwXj": {
+          "type": "heading",
+          "settings": {
+            "text": "Begehbarer Kleiderschrank",
+            "heading_tag": "h1"
+          }
+        },
+        "richtext_Kx6zEM": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>Ein begehbarer Kleiderschrank lebt von Überblick und Struktur. Modulare Basis-Systeme passen sich deinem Raum an und wachsen mit deiner Garderobe. So wird Kleidung sichtbar, erreichbar und klar organisiert.</p>"
+          }
+        },
+        "button_FVryHD": {
+          "type": "button",
+          "settings": {
+            "style": "solid",
+            "text": "Kleiderschranksysteme →",
+            "url": "https://kleidereisen.de/collections/kleiderstange?filter.p.m.custom.befestigungsart=Wandmontiert&filter.p.m.custom.raum=Schlafzimmer",
+            "background": "",
+            "text_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "heading_xGCwXj",
+        "richtext_Kx6zEM",
+        "button_FVryHD"
+      ],
+      "name": "t:sections.image_with_text.presets.image_with_text.name",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "image": "shopify://shop_images/Begehbarer_Kleiderschrank_a_Content.webp",
+        "mobile_image": "shopify://shop_images/Begehbarer_Kleiderschrank_a_Content.webp",
+        "reveal_on_scroll": true,
+        "image_position": "start",
+        "content_width": "md",
+        "remove_vertical_spacing": true
+      }
+    },
+    "image_with_text_4ftmM3": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_nbqFEi": {
+          "type": "heading",
+          "settings": {
+            "text": "Schuhregale",
+            "heading_tag": "h1"
+          }
+        },
+        "richtext_Ut9dtU": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>Schuhe müssen nicht versteckt werden – sie können Teil der Einrichtung sein. Unsere Schuhregale aus Wasserrohren verbinden Funktion mit einem klaren Industrial Design. So wird aus Aufbewahrung ein Designstatement im Eingangsbereich.</p>"
+          }
+        },
+        "button_6nWi8r": {
+          "type": "button",
+          "settings": {
+            "style": "solid",
+            "text": "Schuhregale entdecken →",
+            "url": "https://kleidereisen.de/collections/kleiderstange?filter.p.m.custom.raum=Schuhregal",
+            "background": "",
+            "text_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "heading_nbqFEi",
+        "richtext_Ut9dtU",
+        "button_6nWi8r"
+      ],
+      "name": "t:sections.image_with_text.presets.image_with_text.name",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "image": "shopify://shop_images/Unbenannt-1_e9062159-3041-4690-b4b8-5d0fd8768983.webp",
+        "mobile_image": "shopify://shop_images/Unbenannt-1_e9062159-3041-4690-b4b8-5d0fd8768983.webp",
+        "reveal_on_scroll": true,
+        "image_position": "end",
+        "content_width": "md",
+        "remove_vertical_spacing": true
+      }
+    },
+    "image_with_text_m4Gwy8": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_rpdVaQ": {
+          "type": "heading",
+          "settings": {
+            "text": "Do it yourself",
+            "heading_tag": "h1"
+          }
+        },
+        "richtext_X9zqLz": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>Manche Räume brauchen individuelle Lösungen. Mit unserem DIY-System lassen sich Kleiderstangen und Regale genau an deinen Raum anpassen. Ideal für Nischen, Dachschrägen oder besondere Wandflächen.</p>"
+          }
+        },
+        "button_Pt33pV": {
+          "type": "button",
+          "settings": {
+            "style": "solid",
+            "text": "Individuell Planen →",
+            "url": "shopify://collections/diy",
+            "background": "",
+            "text_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "heading_rpdVaQ",
+        "richtext_X9zqLz",
+        "button_Pt33pV"
+      ],
+      "name": "t:sections.image_with_text.presets.image_with_text.name",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "image": "shopify://shop_images/diy_a_landingpage.webp",
+        "mobile_image": "shopify://shop_images/diy_a_landingpage.webp",
+        "reveal_on_scroll": true,
+        "image_position": "start",
+        "content_width": "md",
+        "remove_vertical_spacing": true
+      }
+    },
+    "rich_text_wAJCkk": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_yrh3am": {
+          "type": "heading",
+          "settings": {
+            "text": "Noch Fragen? wir helfen sofort",
+            "heading_tag": "h1"
+          }
+        }
+      },
+      "block_order": [
+        "heading_yrh3am"
+      ],
+      "name": "t:sections.rich_text.presets.rich_text.name",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "content_width": "sm",
+        "text_position": "center",
+        "remove_vertical_spacing": false
+      }
+    },
+    "text_with_icons_dmXjnX": {
+      "type": "text-with-icons",
+      "blocks": {
+        "item_EkQBL6": {
+          "type": "item",
+          "settings": {
+            "icon": "picto-phone",
+            "icon_width": 40,
+            "mobile_icon_width": 28,
+            "title": "<strong>Ruf uns an!</strong>",
+            "content": "<p>Ruf uns an unter {{ metaobjects.telefonnummer[\"telefonnummer-vnhv3d4q\"].link | metafield_tag }} (Mo-Fr 10-16 Uhr) und wir beraten dich kompetent und unverbindlich.</p>"
+          }
+        },
+        "item_JxhAUF": {
+          "type": "item",
+          "settings": {
+            "icon": "picto-mailbox",
+            "icon_width": 40,
+            "mobile_icon_width": 28,
+            "title": "<strong>Schreib uns!</strong>",
+            "content": "<p>Kontaktiere uns jederzeit über unser <a href=\"/pages/kontakt\" title=\"KONTAKT\">Kontaktformular</a>. Wir antworten in der Regel innerhalb von 24h.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "item_EkQBL6",
+        "item_JxhAUF"
+      ],
+      "custom_css": [
+        ".h6 {font-size: 20px;}"
+      ],
+      "name": "t:sections.text_with_icons.presets.text_with_icons.name",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "stack_on_mobile": false,
+        "icon_color": "",
+        "text_color": "",
+        "text_alignment": "center"
+      }
+    },
+    "featured_collections_xmQMhb": {
+      "type": "featured-collections",
+      "blocks": {
+        "collection_j89ea4": {
+          "type": "collection",
+          "settings": {
+            "collection": "kleiderstange",
+            "products_count": 8,
+            "title": "Unsere Bestseller",
+            "link_url": "shopify://collections/kleiderstange",
+            "link_text": "Alles ansehen"
+          }
+        }
+      },
+      "block_order": [
+        "collection_j89ea4"
+      ],
+      "name": "t:sections.featured_collections.presets.featured_collections.name",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "hide_product_information": false,
+        "stack_products": false,
+        "products_per_row_mobile": "2",
+        "products_per_row_desktop": 4,
+        "horizontal_spacing_factor": 1,
+        "vertical_spacing_factor": 1,
+        "subheading": "",
+        "hide_collection_title": false
+      }
+    }
+  },
+  "order": [
+    "main",
+    "ss_hero_29_aGKWCh",
+    "image_with_text_RKb4iw",
+    "image_with_text_4nF4cB",
+    "image_with_text_pziRFX",
+    "image_with_text_4ftmM3",
+    "image_with_text_m4Gwy8",
+    "rich_text_wAJCkk",
+    "text_with_icons_dmXjnX",
+    "featured_collections_xmQMhb"
+  ]
+}

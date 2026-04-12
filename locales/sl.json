@@ -57,7 +57,9 @@
     },
     "localization": {
       "country": "Država",
-      "language": "Jezik"
+      "language": "Jezik",
+      "change_country_accessibility_text": "Spremeni državo ali valuto",
+      "change_language_accessibility_text": "Spremeni jezik"
     },
     "privacy_banner": {
       "accept": "Sprejmi",
@@ -84,10 +86,7 @@
       "cart": "Košarica",
       "primary_navigation": "Primarno krmarjenje",
       "secondary_navigation": "Sekundarno krmarjenje",
-      "open_menu": "Odpri meni za krmarjenje",
-      "open_search": "Odpri iskanje",
-      "open_account": "Odpri stran z računom",
-      "open_cart": "Odpri nakupovalno košarico"
+      "menu": "Meni"
     }
   },
   "product": {
@@ -100,6 +99,7 @@
       "choose_options": "Izberite možnosti",
       "view_details": "Prikaz podrobnosti",
       "added_to_cart": "Dodano v vašo košarico!",
+      "added_to_cart_with_title": "{{ product_title }} je bil dodan v košarico.",
       "sold_out_badge": "Razprodano",
       "on_sale_badge": "Znižano",
       "discount_badge_html": "Prihranek {{ savings }}",
@@ -132,7 +132,15 @@
       "change_quantity": "Spremeni količino",
       "increase_quantity": "Povečaj količino",
       "decrease_quantity": "Zmanjšaj količino",
+      "minimum_of": "Najmanj {{ min }}",
+      "maximum_of": "Največ {{ max }}",
+      "increment_of": "Povečanje za {{ step }}",
       "cannot_add_more": "Več ni mogoče dodati"
+    },
+    "volume_pricing": {
+      "title": "Količinski popust",
+      "minimum": "{{ quantity }} in več",
+      "price_at_each": "po ceni {{ price }}/kos"
     },
     "rating_count": {
       "zero": "Ni mnenj",
@@ -143,6 +151,7 @@
     },
     "inventory": {
       "in_stock": "Na zalogi",
+      "low_stock": "Na voljo je le še nekaj enot",
       "in_stock_with_quantity_count": {
         "one": "{{ count }} na zalogi",
         "other": "{{ count }} na zalogi"
@@ -211,6 +220,7 @@
     },
     "post": {
       "written_by": "Avtor {{ author }}",
+      "visit_author_website": "Obiščite spletno stran avtorja",
       "share": "Deli",
       "tags": "Oznake"
     },
@@ -375,7 +385,8 @@
       "product": "Izdelek",
       "total": "Skupaj",
       "quantity": "Količina",
-      "remove": "Odstrani"
+      "remove": "Odstrani",
+      "remove_with_title": "Odstrani {{ title }}"
     },
     "free_shipping_bar": {
       "limit_unreached_html": "Dodajte še za {{ remaining_amount }} izdelkov in izkoristite brezplačno poštnino!",
@@ -391,6 +402,10 @@
       "one_result": "Za vaš naslov je na voljo ena tarifa za pošiljanje:",
       "multiple_results": "Za vaš naslov je na voljo več tarif za pošiljanje:",
       "error": "Napaka med pridobivanjem tarif za pošiljanje:"
+    },
+    "discount": {
+      "label": "Koda za popust",
+      "error": "Vnesite veljavno kodo za popust"
     }
   },
   "404": {
@@ -471,7 +486,7 @@
   },
   "sections": {
     "before_after": {
-      "not_enough_blocks": "Če želite prikazati primerjavo pred\/potem, dodajte več vsebine v razdelek.",
+      "not_enough_blocks": "Če želite prikazati primerjavo pred/potem, dodajte več vsebine v razdelek.",
       "percentage_shown": "Odstotek prikaza slike potem",
       "cursor_accessibility_text": "Uporabite levo in desno puščico za navigacijo med fotografijami pred in po."
     },
@@ -489,6 +504,29 @@
     "shop_the_look": {
       "view_products": "Prikaz izdelkov",
       "view_product": "Prikaz izdelka"
+    },
+    "quick_order_list": {
+      "products": "Izdelki",
+      "variants": "Različice",
+      "quantity": "Količina",
+      "price": "Cena",
+      "total": "Skupaj",
+      "remove": "Odstrani",
+      "quantity_rules": "Pravila količin",
+      "volume_pricing": "Količinski popust",
+      "volume_pricing_available": "Količinski popust na voljo",
+      "show_variants": "Prikaži različice",
+      "minimum_of": "Najmanj: {{ min }}",
+      "maximum_of": "Največ: {{ max }}",
+      "increment_of": "Povečanje: {{ step }}",
+      "view_cart": "Ogled košarice",
+      "remove_all": "Odstrani vse",
+      "item_count": {
+        "zero": "{{ count }} izdelkov",
+        "one": "{{ count }} izdelek",
+        "other": "{{ count }} izdelki"
+      },
+      "product_subtotal": "Delna vsota izdelkov"
     }
   }
 }

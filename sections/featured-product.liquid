@@ -22,21 +22,22 @@
         <div class="product">
           {%- if product.media.size > 0 or product == blank -%}
             {%- render 'product-gallery',
-                product: section.settings.product,
-                product_form_id: product_form_id,
-                desktop_layout: section.settings.desktop_media_layout,
-                mobile_controls: section.settings.mobile_controls,
-                enable_media_autoplay: section.settings.enable_media_autoplay,
-                enable_video_looping: section.settings.enable_video_looping,
-                enable_image_zoom: section.settings.enable_image_zoom,
-                max_image_zoom_level: section.settings.max_image_zoom_level -%}
+              product: section.settings.product,
+              product_form_id: product_form_id,
+              desktop_layout: section.settings.desktop_media_layout,
+              mobile_controls: section.settings.mobile_controls,
+              enable_media_autoplay: section.settings.enable_media_autoplay,
+              enable_video_looping: section.settings.enable_video_looping,
+              enable_image_zoom: section.settings.enable_image_zoom,
+              max_image_zoom_level: section.settings.max_image_zoom_level
+            -%}
           {%- endif -%}
 
-          {%- render 'product-info', 
-            product: section.settings.product, 
+          {%- render 'product-info',
+            product: section.settings.product,
             product_form_id: product_form_id,
-            center_basic_info: section.settings.center_basic_info, 
-            context: 'featured_product' 
+            center_basic_info: section.settings.center_basic_info,
+            context: 'featured_product'
           -%}
         </div>
       </product-rerender>
@@ -391,6 +392,10 @@
             {
               "value": "dropdown",
               "label": "t:sections.main_product.blocks.variant_picker.selector_style_options.dropdown"
+            },
+            {
+              "value": "underline",
+              "label": "t:sections.main_product.blocks.variant_picker.selector_style_options.underline"
             }
           ],
           "default": "block"
@@ -404,6 +409,10 @@
             {
               "value": "swatch",
               "label": "t:sections.main_product.blocks.variant_picker.swatch_selector_style_options.swatch"
+            },
+            {
+              "value": "swatch_underline",
+              "label": "t:sections.main_product.blocks.variant_picker.swatch_selector_style_options.swatch_underline"
             },
             {
               "value": "block_swatch",
@@ -472,6 +481,10 @@
             {
               "value": "swatch",
               "label": "t:sections.main_product.blocks.variant_picker.swatch_selector_style_options.swatch"
+            },
+            {
+              "value": "swatch_underline",
+              "label": "t:sections.main_product.blocks.variant_picker.swatch_selector_style_options.swatch_underline"
             },
             {
               "value": "variant_image",
@@ -1676,6 +1689,7 @@
   "presets": [
     {
       "name": "t:sections.featured_product.presets.featured_product.name",
+      "category": "t:global.categories.products",
       "blocks": [
         {
           "type": "vendor"

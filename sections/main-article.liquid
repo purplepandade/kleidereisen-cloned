@@ -50,10 +50,18 @@
     <div class="article__image">
       {%- if section.settings.enable_parallax -%}
         <image-parallax class="contents">
-          {{- article.image | image_url: width: article.image.width | image_tag: widths: '200,300,400,500,600,700,800,900,1000,1200,1400,1600,1800,2000,2200,2400,2600,2800,3000,3200', class: 'w-full' -}}
+          {{-
+            article.image
+            | image_url: width: article.image.width
+            | image_tag: widths: '200,300,400,500,600,700,800,900,1000,1200,1400,1600,1800,2000,2200,2400,2600,2800,3000,3200', class: 'w-full'
+          -}}
         </image-parallax>
       {%- else -%}
-        {{- article.image | image_url: width: article.image.width | image_tag: widths: '200,300,400,500,600,700,800,900,1000,1200,1400,1600,1800,2000,2200,2400,2600,2800,3000,3200', class: 'w-full' -}}
+        {{-
+          article.image
+          | image_url: width: article.image.width
+          | image_tag: widths: '200,300,400,500,600,700,800,900,1000,1200,1400,1600,1800,2000,2200,2400,2600,2800,3000,3200', class: 'w-full'
+        -}}
       {%- endif -%}
     </div>
   {%- endif -%}
@@ -65,7 +73,9 @@
           {%- if section.settings.show_date or section.settings.show_category and article.tags.size > 0 -%}
             <div class="h-stack gap-4">
               {%- if section.settings.show_date -%}
-                <span class="h6 text-subdued"><time>{{- article.published_at | date: format: 'abbreviated_date' -}}</time></span>
+                <span class="h6 text-subdued"
+                  ><time>{{- article.published_at | date: format: 'abbreviated_date' -}}</time></span
+                >
               {%- endif -%}
 
               {%- if section.settings.show_category and article.tags.size > 0 -%}
@@ -97,7 +107,11 @@
           {%- if has_extended_profile -%}
             <div class="article__author">
               {%- if article.user.image != blank -%}
-                {{- article.user.image | image_url: width: article.user.image.width | image_tag: loading: 'lazy', sizes: '60px', widths: '60,120,180', class: 'article__author-image' -}}
+                {{-
+                  article.user.image
+                  | image_url: width: article.user.image.width
+                  | image_tag: loading: 'lazy', sizes: '60px', widths: '60,120,180', class: 'article__author-image'
+                -}}
               {%- endif -%}
 
               <div class="v-stack gap-3 justify-items-start">

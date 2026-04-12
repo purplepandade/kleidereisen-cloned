@@ -1,21 +1,25 @@
 {%- comment -%}
-----------------------------------------------------------------------------------------------------------------------
-LINE ITEM
-----------------------------------------------------------------------------------------------------------------------
+  ----------------------------------------------------------------------------------------------------------------------
+  LINE ITEM
+  ----------------------------------------------------------------------------------------------------------------------
 
-This component renders a single line item product information, and is used on order and cart page.
+  This component renders a single line item product information, and is used on order and cart page.
 
-********************************************
-Supported variables
-********************************************
+  ********************************************
+  Supported variables
+  ********************************************
 
-* line_item: the line item to render (required)
-* show_quantity_selector: if set to true, the quantity selector is displayed (useful for instance of mini-cart)
+  * line_item: the line item to render (required)
+  * show_quantity_selector: if set to true, the quantity selector is displayed (useful for instance of mini-cart)
 {%- endcomment -%}
 
 <line-item class="line-item">
   {%- if line_item.image != blank -%}
-    {{- line_item.image | image_url: width: line_item.image.width | image_tag: loading: 'lazy', sizes: '(max-width: 699px) 70px, 120px', widths: '70,120,140,210,240,360', class: 'line-item__media' -}}
+    {{-
+      line_item.image
+      | image_url: width: line_item.image.width
+      | image_tag: loading: 'lazy', sizes: '(max-width: 699px) 70px, 120px', widths: '70,120,140,210,240,360', class: 'line-item__media'
+    -}}
   {%- endif -%}
 
   <div class="line-item-info">
@@ -60,7 +64,7 @@ Supported variables
               {%- endif -%}
 
               <li>
-                {%- if property.last contains '/uploads/' -%}
+                {%- if property.last contains '/uploads/' or property.last contains '/files/' -%}
                   <a href="{{ property.last }}">{{ property.last | split: '/' | last }}</a>
                 {%- else -%}
                   {{ property.first }}: {{ property.last }}
@@ -80,7 +84,7 @@ Supported variables
       {%- if show_quantity_selector -%}
         <line-item-quantity class="h-stack gap-4 {% if request.page_type == 'cart' %}sm:hidden{% endif %}">
           {%- render 'quantity-selector', line_item: line_item, size: 'sm' -%}
-          
+
           <a href="{{ line_item.url_to_remove }}" class="link text-xs" aria-label="{{ 'cart.order.remove_with_title' | t: title: line_item.title | escape }}">
             {{- 'cart.order.remove' | t -}}
           </a>
@@ -93,7 +97,14 @@ Supported variables
         <ul class="v-stack justify-items-start gap-1 unstyled-list" role="list">
           {%- for discount_allocation in line_item.line_level_discount_allocations -%}
             <li class="discount-badge text-xs">
-              {%- render 'icon' with 'discount', width: 12 -%} {{ discount_allocation.discount_application.title }} (-{{ discount_allocation.amount | money }})
+              {%- render 'icon' with 'discount', width: 12 -%}
+              {{ discount_allocation.discount_application.title }} (-{{ discount_allocation.amount | money }})
+
+              {%- if section.settings.allow_discount_application and discount_allocation.discount_application.type != '' -%}
+                <cart-discount-remove-button discount-code="{{ discount_allocation.discount_application.title }}" class="h-stack align-center">
+                  <button type="button">{%- render 'icon' with 'close', width: 8 -%}</button>
+                </cart-discount-remove-button>
+              {%- endif -%}
             </li>
           {%- endfor -%}
         </ul>

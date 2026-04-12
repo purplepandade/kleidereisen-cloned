@@ -12,100 +12,71 @@
     "main": {
       "type": "main-page",
       "settings": {
-        "color_scheme": "scheme-1",
+        "color_scheme": "",
         "show_title": true,
         "page_width": "xs"
       }
     },
-    "rich_text_DdP4UW": {
+    "rich_text_M8KW68": {
       "type": "rich-text",
       "blocks": {
-        "button_hCae3k": {
+        "button_p7KrFr": {
           "type": "button",
           "settings": {
             "style": "solid",
-            "text": "Jetzt herunterladen",
-            "url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0151\/9917\/4742\/files\/Retourenschein_6982e2d8-8479-430a-96ac-0556031f84d2.pdf?v=1742285582",
+            "text": "JETZT HERUNTERLADEN",
+            "url": "https://cdn.shopify.com/s/files/1/0151/9917/4742/files/Retourenschein_6982e2d8-8479-430a-96ac-0556031f84d2.pdf?v=1742285582",
             "background": "",
             "text_color": ""
           }
         }
       },
       "block_order": [
-        "button_hCae3k"
+        "button_p7KrFr"
       ],
+      "name": "t:sections.rich_text.presets.rich_text.name",
       "settings": {
-        "color_scheme": "scheme-1",
+        "color_scheme": "",
         "separate_section_with_border": false,
         "content_width": "sm",
         "text_position": "center",
         "remove_vertical_spacing": false
       }
     },
-    "16771472538ece2bd8": {
-      "type": "apps",
-      "blocks": {
-        "85c6c226-90f4-42c3-97d6-7970e7353a37": {
-          "type": "shopify:\/\/apps\/klaviyo-email-marketing-sms\/blocks\/form-embed-block\/2632fe16-c075-4321-a88b-50b567f42507",
-          "disabled": true,
-          "settings": {
-            "formId": "<div class=\"klaviyo-form-RKEtRZ\"><\/div>"
-          }
-        }
-      },
-      "block_order": [
-        "85c6c226-90f4-42c3-97d6-7970e7353a37"
-      ],
-      "disabled": true,
-      "settings": {
-        "color_scheme": "",
-        "separate_section_with_border": true,
-        "remove_vertical_spacing": false,
-        "remove_horizontal_spacing": false
-      }
-    },
-    "faq_gWaVmt": {
+    "faq_9etmXW": {
       "type": "faq",
       "blocks": {
-        "category_PjDXzq": {
-          "type": "category",
-          "settings": {
-            "title": "Rückgabe",
-            "icon": "none",
-            "icon_width": 16
-          }
-        },
-        "question_ARnxVn": {
+        "question_jDdcLH": {
           "type": "question",
           "settings": {
-            "question": "<strong>Habe ich für eine Sonderanfertigung ein Rückgaberecht?<\/strong>",
-            "answer": "<p>Unsere Modelle sind nach einem Baukastensystem zusammengestellt. Somit wird bei einer Sonderanfertigung nichts extra zugeschnitten sondern lediglich anders zusammengestellt, genau passend für dich. Dein Rückgaberecht wird dadurch nicht eingeschränkt und beträgt ganz normal 100 Tage.<\/p>"
+            "question": "<strong>Habe ich für eine Sonderanfertigung ein Rückgaberecht?</strong>",
+            "answer": "<p>Unsere Modelle sind nach einem Baukastensystem zusammengestellt. Somit wird bei einer Sonderanfertigung nichts extra zugeschnitten sondern lediglich anders zusammengestellt, genau passend für dich. Dein Rückgaberecht wird dadurch nicht eingeschränkt und beträgt ganz normal 100 Tage.</p>"
           }
         },
-        "question_M4c3Ar": {
+        "question_wXTwfx": {
           "type": "question",
           "settings": {
-            "question": "<strong>Welches Rückgaberecht habe ich?<\/strong>",
-            "answer": "<p>Wir möchten sicherstellen, dass Du absolut zufrieden bist. Darum kannst Du Deine Bestellung innerhalb von Deutschland 100 Tagen nach Erhalt zurücksenden.<\/p>"
+            "question": "<strong>Welches Rückgaberecht habe ich?</strong>",
+            "answer": "<p>Wir möchten sicherstellen, dass Du absolut zufrieden bist. Darum kannst Du Deine Bestellung innerhalb von Deutschland 100 Tagen nach Erhalt zurücksenden.</p>"
           }
         },
-        "question_wTwjM9": {
+        "question_xbWBLq": {
           "type": "question",
           "settings": {
-            "question": "<strong>Wann erhalte ich meine Rückerstattung?<\/strong>",
-            "answer": "<p>Nachdem die Rücksendung bei uns eingetroffen ist wird diese innerhalb von 7 Tagen bei uns bearbeitet. Deine Rückerstattung erhältst Du im Anschluss. In Ausnahmefällen kann die Bearbeitung bis zu 14 Tage in Anspruch nehmen.<\/p>"
+            "question": "<strong>Wann erhalte ich meine Rückerstattung?</strong>",
+            "answer": "<p>Nachdem die Rücksendung bei uns eingetroffen ist wird diese innerhalb von 7 Tagen bei uns bearbeitet. Deine Rückerstattung erhältst Du im Anschluss. In Ausnahmefällen kann die Bearbeitung bis zu 14 Tage in Anspruch nehmen.</p>"
           }
         }
       },
       "block_order": [
-        "category_PjDXzq",
-        "question_ARnxVn",
-        "question_M4c3Ar",
-        "question_wTwjM9"
+        "question_jDdcLH",
+        "question_wXTwfx",
+        "question_xbWBLq"
       ],
+      "name": "t:sections.faq.presets.faq.name",
       "settings": {
-        "color_scheme": "scheme-2",
-        "separate_section_with_border": true,
+        "color_scheme": "",
+        "separate_section_with_border": false,
         "show_categories": false,
         "subheading": "",
         "title": "Häufig gestellte Fragen:",
@@ -115,8 +86,7 @@
   },
   "order": [
     "main",
-    "rich_text_DdP4UW",
-    "16771472538ece2bd8",
-    "faq_gWaVmt"
+    "rich_text_M8KW68",
+    "faq_9etmXW"
   ]
 }

@@ -9,230 +9,231 @@
  */
 {
   "sections": {
-    "rich_text_6HwQcQ": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "color_scheme": "",
+        "show_title": true,
+        "page_width": "xs"
+      }
+    },
+    "rich_text_7Hyk9z": {
       "type": "rich-text",
       "blocks": {
-        "heading_EaPRqi": {
-          "type": "heading",
-          "settings": {
-            "text": "{{ page.title }}",
-            "heading_tag": "h1"
-          }
-        },
-        "richtext_aiq783": {
+        "richtext_PYpL6k": {
           "type": "richtext",
           "settings": {
-            "content": "<p>Im Eingangsbereich ist nicht nur der Platz begrenzt sondern es ist auch der erste Eindruck den ein Besucher sieht. Eine schlichte und platzsparende Garderobenlösung mit Möbeln im industrial Design schafft Platz und sieht dabei noch gut aus! Schau wie andere ihren Eingangsbereich gestaltet haben.<\/p>"
+            "content": "<p>Im Eingangsbereich ist nicht nur der Platz begrenzt sondern es ist auch der erste Eindruck den ein Besucher sieht. Eine schlichte und platzsparende Garderobenlösung mit Möbeln im industrial Design schafft Platz und sieht dabei noch gut aus! Schau wie andere ihren Eingangsbereich gestaltet haben.</p>"
           }
         }
       },
       "block_order": [
-        "heading_EaPRqi",
-        "richtext_aiq783"
+        "richtext_PYpL6k"
       ],
+      "name": "t:sections.rich_text.presets.rich_text.name",
       "settings": {
         "color_scheme": "",
-        "separate_section_with_border": true,
-        "content_width": "sm",
+        "separate_section_with_border": false,
+        "content_width": "lg",
         "text_position": "center",
         "remove_vertical_spacing": false
       }
     },
-    "media_grid_hjVfb8": {
+    "media_grid_cRVKUY": {
       "type": "media-grid",
       "blocks": {
-        "image_QHP89F": {
+        "image_VgYrXh": {
           "type": "image",
           "settings": {
             "color_scheme": "",
-            "image": "shopify:\/\/shop_images\/1_11zon_5.webp",
+            "image": "shopify://shop_images/1_11zon_5.webp",
             "column_count": "6",
             "row_count": 2,
             "title": "",
             "heading_tag": "h4",
             "content": "",
             "link_text": "Zum Produkt",
-            "link_url": "shopify:\/\/products\/kleiderstange-frieda-schwarz",
+            "link_url": "shopify://products/kleiderstange-frieda-schwarz",
             "link_style": "solid",
             "text_position": "place-self-end-center text-center",
             "overlay_color": "#000000",
             "overlay_opacity": 0
           }
         },
-        "image_ayhUgG": {
+        "image_H78k83": {
           "type": "image",
           "settings": {
             "color_scheme": "",
-            "image": "shopify:\/\/shop_images\/2_11zon_5.webp",
+            "image": "shopify://shop_images/2_11zon_5.webp",
             "column_count": "6",
             "row_count": 2,
             "title": "",
             "heading_tag": "h4",
             "content": "",
             "link_text": "Zum Produkt",
-            "link_url": "shopify:\/\/products\/schuhregal-amy-schwarz",
+            "link_url": "shopify://products/schuhregal-amy-schwarz",
             "link_style": "solid",
             "text_position": "place-self-end-center text-center",
             "overlay_color": "#000000",
             "overlay_opacity": 0
           }
         },
-        "image_ypTDyr": {
+        "image_JFbUND": {
           "type": "image",
           "settings": {
             "color_scheme": "",
-            "image": "shopify:\/\/shop_images\/15_11zon.webp",
+            "image": "shopify://shop_images/15_11zon.webp",
             "column_count": "6",
             "row_count": 2,
             "title": "",
             "heading_tag": "h4",
             "content": "",
             "link_text": "Zum Produkt",
-            "link_url": "shopify:\/\/products\/kleiderstange-jack-schwarz",
+            "link_url": "shopify://products/kleiderstange-jack-schwarz",
             "link_style": "solid",
             "text_position": "place-self-end-center text-center",
             "overlay_color": "#000000",
             "overlay_opacity": 0
           }
         },
-        "image_kqNPFQ": {
+        "image_qregQ9": {
           "type": "image",
           "settings": {
-            "color_scheme": "scheme-4",
-            "image": "shopify:\/\/shop_images\/7_11zon_1.webp",
+            "color_scheme": "",
+            "image": "shopify://shop_images/7_11zon_1.webp",
             "column_count": "6",
             "row_count": 2,
             "title": "",
             "heading_tag": "h4",
             "content": "",
             "link_text": "Zum Produkt",
-            "link_url": "shopify:\/\/products\/kaspar-double-schwarz",
+            "link_url": "shopify://products/kaspar-double-schwarz",
             "link_style": "solid",
             "text_position": "place-self-end-center text-center",
             "overlay_color": "#000000",
             "overlay_opacity": 0
           }
         },
-        "image_qQYzhx": {
+        "image_CxHyEF": {
           "type": "image",
           "settings": {
-            "color_scheme": "scheme-4",
-            "image": "shopify:\/\/shop_images\/16_11zon.webp",
-            "column_count": "6",
-            "row_count": 2,
-            "title": "",
-            "heading_tag": "h4",
-            "content": "",
-            "link_text": "Zum produkt",
-            "link_url": "shopify:\/\/products\/kleiderstange-lasse-iii-schwarz",
-            "link_style": "solid",
-            "text_position": "place-self-end-center text-center",
-            "overlay_color": "#000000",
-            "overlay_opacity": 0
-          }
-        },
-        "image_i3qiD8": {
-          "type": "image",
-          "settings": {
-            "color_scheme": "scheme-4",
-            "image": "shopify:\/\/shop_images\/5_11zon_4.webp",
+            "color_scheme": "",
+            "image": "shopify://shop_images/16_11zon.webp",
             "column_count": "6",
             "row_count": 2,
             "title": "",
             "heading_tag": "h4",
             "content": "",
             "link_text": "Zum Produkt",
-            "link_url": "shopify:\/\/products\/hendrik-double-schwarz",
+            "link_url": "shopify://products/kleiderstange-lasse-iii-schwarz",
             "link_style": "solid",
             "text_position": "place-self-end-center text-center",
             "overlay_color": "#000000",
             "overlay_opacity": 0
           }
         },
-        "image_xkxtPM": {
+        "image_DHkyKP": {
           "type": "image",
           "settings": {
-            "color_scheme": "scheme-4",
-            "image": "shopify:\/\/shop_images\/11_11zon.webp",
+            "color_scheme": "",
+            "image": "shopify://shop_images/5_11zon_4.webp",
             "column_count": "6",
             "row_count": 2,
             "title": "",
             "heading_tag": "h4",
             "content": "",
             "link_text": "Zum Produkt",
-            "link_url": "shopify:\/\/products\/schuhregal-kate-schwarz",
+            "link_url": "shopify://products/hendrik-double-schwarz",
             "link_style": "solid",
             "text_position": "place-self-end-center text-center",
             "overlay_color": "#000000",
             "overlay_opacity": 0
           }
         },
-        "image_6FNnGK": {
+        "image_XBxPbU": {
           "type": "image",
           "settings": {
-            "color_scheme": "scheme-4",
-            "image": "shopify:\/\/shop_images\/9_11zon_1.webp",
+            "color_scheme": "",
+            "image": "shopify://shop_images/11_11zon.webp",
             "column_count": "6",
             "row_count": 2,
             "title": "",
             "heading_tag": "h4",
             "content": "",
             "link_text": "Zum Produkt",
-            "link_url": "shopify:\/\/products\/pin-mittel-schwarz",
+            "link_url": "shopify://products/schuhregal-kate-schwarz",
             "link_style": "solid",
             "text_position": "place-self-end-center text-center",
             "overlay_color": "#000000",
             "overlay_opacity": 0
           }
         },
-        "image_MdhWXJ": {
+        "image_eWAb34": {
           "type": "image",
           "settings": {
-            "color_scheme": "scheme-4",
-            "image": "shopify:\/\/shop_images\/3_11zon_4.webp",
+            "color_scheme": "",
+            "image": "shopify://shop_images/9_11zon_1.webp",
             "column_count": "6",
             "row_count": 2,
             "title": "",
             "heading_tag": "h4",
             "content": "",
             "link_text": "Zum Produkt",
-            "link_url": "shopify:\/\/products\/kleiderstange-frieda-schwarz",
+            "link_url": "shopify://products/pin-mittel-schwarz",
             "link_style": "solid",
             "text_position": "place-self-end-center text-center",
             "overlay_color": "#000000",
             "overlay_opacity": 0
           }
         },
-        "image_E8dVHD": {
+        "image_Dy9Be7": {
           "type": "image",
           "settings": {
-            "color_scheme": "scheme-4",
-            "image": "shopify:\/\/shop_images\/6_11zon_2.webp",
+            "color_scheme": "",
+            "image": "shopify://shop_images/3_11zon_4.webp",
             "column_count": "6",
             "row_count": 2,
             "title": "",
             "heading_tag": "h4",
             "content": "",
             "link_text": "Zum Produkt",
-            "link_url": "shopify:\/\/products\/kleiderstange-hendrik-schwarz",
+            "link_url": "shopify://products/kleiderstange-frieda-schwarz",
             "link_style": "solid",
             "text_position": "place-self-end-center text-center",
             "overlay_color": "#000000",
             "overlay_opacity": 0
           }
         },
-        "image_6MEUFC": {
+        "image_UtjV3L": {
           "type": "image",
           "settings": {
-            "color_scheme": "scheme-4",
-            "image": "shopify:\/\/shop_images\/8_11zon_1.webp",
+            "color_scheme": "",
+            "image": "shopify://shop_images/6_11zon_2.webp",
             "column_count": "6",
             "row_count": 2,
             "title": "",
             "heading_tag": "h4",
             "content": "",
             "link_text": "Zum Produkt",
-            "link_url": "shopify:\/\/products\/schuhregal-amy-schwarz",
+            "link_url": "shopify://products/kleiderstange-hendrik-schwarz",
+            "link_style": "solid",
+            "text_position": "place-self-end-center text-center",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        },
+        "image_U34HaF": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "",
+            "image": "shopify://shop_images/8_11zon_1.webp",
+            "column_count": "6",
+            "row_count": 2,
+            "title": "",
+            "heading_tag": "h4",
+            "content": "",
+            "link_text": "Zum Produkt",
+            "link_url": "shopify://products/schuhregal-amy-schwarz",
             "link_style": "solid",
             "text_position": "place-self-end-center text-center",
             "overlay_color": "#000000",
@@ -241,21 +242,22 @@
         }
       },
       "block_order": [
-        "image_QHP89F",
-        "image_ayhUgG",
-        "image_ypTDyr",
-        "image_kqNPFQ",
-        "image_qQYzhx",
-        "image_i3qiD8",
-        "image_xkxtPM",
-        "image_6FNnGK",
-        "image_MdhWXJ",
-        "image_E8dVHD",
-        "image_6MEUFC"
+        "image_VgYrXh",
+        "image_H78k83",
+        "image_JFbUND",
+        "image_qregQ9",
+        "image_CxHyEF",
+        "image_DHkyKP",
+        "image_XBxPbU",
+        "image_eWAb34",
+        "image_Dy9Be7",
+        "image_UtjV3L",
+        "image_U34HaF"
       ],
+      "name": "t:sections.media_grid.presets.media_grid.name",
       "settings": {
         "color_scheme": "",
-        "separate_section_with_border": true,
+        "separate_section_with_border": false,
         "desktop_row_height": 290,
         "mobile_row_height": 180,
         "section_width": "lg",
@@ -265,71 +267,41 @@
         "content": ""
       }
     },
-    "featured_collections_He3njM": {
+    "featured_collections_acU6Nq": {
       "type": "featured-collections",
       "blocks": {
-        "collection_6DqHrk": {
+        "collection_th8KqH": {
           "type": "collection",
           "settings": {
             "collection": "zubehoer",
             "products_count": 8,
-            "title": "Unser Zubehör",
-            "link_url": "shopify:\/\/collections\/zubehoer",
+            "title": "Unser zubehör",
+            "link_url": "shopify://collections/zubehoer",
             "link_text": "Alles ansehen"
           }
         }
       },
       "block_order": [
-        "collection_6DqHrk"
+        "collection_th8KqH"
       ],
+      "name": "t:sections.featured_collections.presets.featured_collections.name",
       "settings": {
         "color_scheme": "",
-        "separate_section_with_border": true,
+        "separate_section_with_border": false,
         "hide_product_information": false,
         "stack_products": false,
         "products_per_row_mobile": "2",
         "products_per_row_desktop": 4,
         "horizontal_spacing_factor": 1,
         "vertical_spacing_factor": 1,
-        "subheading": "Passt perfekt zusammen"
-      }
-    },
-    "main": {
-      "type": "main-page",
-      "disabled": true,
-      "settings": {
-        "color_scheme": "",
-        "show_title": true,
-        "page_width": "xs"
-      }
-    },
-    "16771472538ece2bd8": {
-      "type": "apps",
-      "blocks": {
-        "85c6c226-90f4-42c3-97d6-7970e7353a37": {
-          "type": "shopify:\/\/apps\/klaviyo-email-marketing-sms\/blocks\/form-embed-block\/2632fe16-c075-4321-a88b-50b567f42507",
-          "disabled": true,
-          "settings": {
-            "formId": "<div class=\"klaviyo-form-RKEtRZ\"><\/div>"
-          }
-        }
-      },
-      "block_order": [
-        "85c6c226-90f4-42c3-97d6-7970e7353a37"
-      ],
-      "settings": {
-        "color_scheme": "",
-        "separate_section_with_border": true,
-        "remove_vertical_spacing": false,
-        "remove_horizontal_spacing": false
+        "subheading": "Passt perfekt zusammen mit:"
       }
     }
   },
   "order": [
-    "rich_text_6HwQcQ",
-    "media_grid_hjVfb8",
-    "featured_collections_He3njM",
     "main",
-    "16771472538ece2bd8"
+    "rich_text_7Hyk9z",
+    "media_grid_cRVKUY",
+    "featured_collections_acU6Nq"
   ]
 }

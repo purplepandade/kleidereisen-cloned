@@ -57,7 +57,9 @@
     },
     "localization": {
       "country": "Land",
-      "language": "Språk"
+      "language": "Språk",
+      "change_country_accessibility_text": "Byt land eller valuta",
+      "change_language_accessibility_text": "Byt språk"
     },
     "privacy_banner": {
       "accept": "Godkänn",
@@ -84,10 +86,7 @@
       "cart": "Kundvagn",
       "primary_navigation": "Primär navigering",
       "secondary_navigation": "Sekundär navigering",
-      "open_menu": "Öppna navigeringsmenyn",
-      "open_search": "Öppna sök",
-      "open_account": "Öppna kontosidan",
-      "open_cart": "Öppna varukorgen"
+      "menu": "Meny"
     }
   },
   "product": {
@@ -100,6 +99,7 @@
       "choose_options": "Välj alternativ",
       "view_details": "Visa detaljer",
       "added_to_cart": "Tillagt i din varukorg!",
+      "added_to_cart_with_title": "{{ product_title }} har lagts till i varukorgen.",
       "sold_out_badge": "Utsåld",
       "on_sale_badge": "Till salu",
       "discount_badge_html": "Spara {{savings }}",
@@ -108,7 +108,7 @@
       "view_in_space": "Visa i ditt utrymme",
       "taxes_included": "Inkl. moms.",
       "taxes_excluded": "Exkl. moms.",
-      "shipping_policy_html": "<a href=\"{{ link }}\" class=\"link\">Frakt<\/a> beräknas i kassan",
+      "shipping_policy_html": "<a href=\"{{ link }}\" class=\"link\">Frakt</a> beräknas i kassan",
       "size_chart": "Jämför storlekar",
       "available_colors_count": {
         "one": "{{ count }} färg tillgänglig",
@@ -130,7 +130,15 @@
       "change_quantity": "Ändra antal",
       "increase_quantity": "Öka antal",
       "decrease_quantity": "Minska antal",
+      "minimum_of": "Minimum av {{ min }}",
+      "maximum_of": "Maximum av {{ max }}",
+      "increment_of": "Ökning med {{ step }}",
       "cannot_add_more": "Du kan inte lägga till mer"
+    },
+    "volume_pricing": {
+      "title": "Volymprissättning",
+      "minimum": "Fler än {{ quantity }}",
+      "price_at_each": "för {{ price }}/styck"
     },
     "rating_count": {
       "one": "{{ count }} recension",
@@ -138,6 +146,7 @@
     },
     "inventory": {
       "in_stock": "I lager",
+      "low_stock": "Endast några få enheter kvar",
       "in_stock_with_quantity_count": {
         "one": "{{ count }} i lager",
         "other": "{{ count }} i lager"
@@ -201,6 +210,7 @@
     },
     "post": {
       "written_by": "Av {{ author }}",
+      "visit_author_website": "Besök författarens webbplats",
       "share": "Dela",
       "tags": "Taggar"
     },
@@ -344,9 +354,9 @@
       "weight": "Vikt",
       "subtotal": "Delsumma",
       "total": "Totalt",
-      "taxes_and_shipping_policy_at_checkout_html": "Moms och <a href=\"{{ link }}\" class=\"link\">frakt<\/a> beräknas i kassan",
+      "taxes_and_shipping_policy_at_checkout_html": "Moms och <a href=\"{{ link }}\" class=\"link\">frakt</a> beräknas i kassan",
       "taxes_included_but_shipping_at_checkout": "Moms ingår och frakt beräknas i kassan",
-      "taxes_included_and_shipping_policy_html": "Moms ingår. <a href=\"{{ link }}\" class=\"link\">Frakt<\/a> beräknas i kassan.",
+      "taxes_included_and_shipping_policy_html": "Moms ingår. <a href=\"{{ link }}\" class=\"link\">Frakt</a> beräknas i kassan.",
       "taxes_and_shipping_at_checkout": "Moms och frakt beräknas i kassan",
       "add_order_note": "Lägg till orderkommentar",
       "edit_order_note": "Redigera ditt orderkommentar",
@@ -362,7 +372,8 @@
       "product": "Produkt",
       "total": "Totalt",
       "quantity": "Antal",
-      "remove": "Ta bort"
+      "remove": "Ta bort",
+      "remove_with_title": "Ta bort {{ title }}"
     },
     "free_shipping_bar": {
       "limit_unreached_html": "Hnadla för {{ remaining_amount }} till och få gratis frakt!",
@@ -378,6 +389,10 @@
       "one_result": "Det finns en fraktkostnad för din adress:",
       "multiple_results": "Det finns flera fraktpriser för din adress:",
       "error": "Ett eller flera fel uppstod vid hämtning av fraktpriser:"
+    },
+    "discount": {
+      "label": "Rabattkod",
+      "error": "Ange en giltig rabattkod"
     }
   },
   "404": {
@@ -452,7 +467,7 @@
   },
   "sections": {
     "before_after": {
-      "not_enough_blocks": "För att visa före\/efter jämförelse, lägg till fler block i sektionen.",
+      "not_enough_blocks": "För att visa före/efter jämförelse, lägg till fler block i sektionen.",
       "percentage_shown": "Procentandel efter det visade fotot",
       "cursor_accessibility_text": "Använd vänster- och högerpiltangenterna för att navigera mellan före och efter foton."
     },
@@ -470,6 +485,29 @@
     "shop_the_look": {
       "view_products": "Visa produkter",
       "view_product": "Visa produkt"
+    },
+    "quick_order_list": {
+      "products": "Produkter",
+      "variants": "Varianter",
+      "quantity": "Antal",
+      "price": "Pris",
+      "total": "Totalt",
+      "remove": "Ta bort",
+      "quantity_rules": "Kvotregler",
+      "volume_pricing": "Volymprissättning",
+      "volume_pricing_available": "Volymprissättning tillgänglig",
+      "show_variants": "Visa varianter",
+      "minimum_of": "Minimalt: {{ min }}",
+      "maximum_of": "Maximalt: {{ max }}",
+      "increment_of": "Ökning: {{ step }}",
+      "view_cart": "Visa kundvagn",
+      "remove_all": "Ta bort alla",
+      "item_count": {
+        "zero": "{{ count }} artiklar",
+        "one": "{{ count }} artikel",
+        "other": "{{ count }} artiklar"
+      },
+      "product_subtotal": "Produktsumma"
     }
   }
 }

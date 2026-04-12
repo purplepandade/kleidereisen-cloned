@@ -1,0 +1,338 @@
+{% assign ss = section.settings %}
+{% assign si = section.id %}
+
+{% assign product_handle = request.path | split: '/' | last %}
+{% assign product = all_products[product_handle] %}
+
+{% if product.metafields.custom.audio_file != blank %}
+  {% assign audio_file_metaobject = product.metafields.custom.audio_file.value %}
+{% else %}
+  {% assign audio_file_metaobject = ss.audio_file_metaobject_secondary %}
+{% endif %}
+
+{% if audio_file_metaobject %}
+  <div class="html-{{ si }}">
+    {% if ss.heading != blank %}
+      <p class="audio-heading-{{ si }}">{{ ss.heading }}</p>
+    {% endif %}
+
+    <div class="audio-player-wrapper-{{ si }}">
+      <div class="audio-avatar-{{ si }}">
+        {% if audio_file_metaobject.avatar != blank %}
+          {{ audio_file_metaobject.avatar | image_url: width: 100 | image_tag: loading: 'lazy', class: 'avatar-img' }}
+        {% else %}
+          <div class="avatar-placeholder"></div>
+        {% endif %}
+      </div>
+
+      <div class="audio-center-{{ si }}">
+        <div class="waveform-container-{{ si }}"></div>
+
+        <div class="time-display-{{ si }}">
+          <span class="current-time">0:00</span> / <span class="duration-time">0:00</span>
+        </div>
+      </div>
+
+      <button class="play-btn-{{ si }} floow-audio-button" type="button">
+        <svg
+          class="icon-play"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path d="M5 3L19 12L5 21V3Z" fill="#ffffff" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <svg
+          class="icon-pause"
+          style="display:none;"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path d="M6 4L6 20" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M18 4L18 20" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <audio class="real-audio-{{ si }}" preload="metadata">
+        <source src="{{ audio_file_metaobject.audio | file_url }}" type="audio/mp3">
+      </audio>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const sourceHtml = document.querySelector('.html-{{ si }}').innerHTML;
+      const targetBlock = document.querySelector('#floow-audio-file');
+
+      function initAudioPlayer(container) {
+        const audio = container.querySelector('.real-audio-{{ si }}');
+        const btn = container.querySelector('.play-btn-{{ si }}');
+        const playIcon = container.querySelector('.icon-play');
+        const pauseIcon = container.querySelector('.icon-pause');
+        const currentTimeEl = container.querySelector('.current-time');
+        const durationEl = container.querySelector('.duration-time');
+        const waveContainer = container.querySelector('.waveform-container-{{ si }}');
+        
+        let bars = [];
+
+        if (!audio || !btn || !waveContainer) return;
+        audio.volume = {{ ss.volume }};
+
+        const renderBars = () => {
+          const width = waveContainer.clientWidth;
+          if (width === 0) return;
+
+          const barWidth = 3;
+          const barGap = 3;
+          const totalItemWidth = barWidth + barGap;
+          
+          const count = Math.floor(width / totalItemWidth);
+          
+          if (waveContainer.children.length === count) return;
+
+          waveContainer.innerHTML = '';
+          for (let i = 0; i < count; i++) {
+            const b = document.createElement('div');
+            b.classList.add('bar');
+            waveContainer.appendChild(b);
+          }
+          bars = waveContainer.querySelectorAll('.bar');
+          
+          updateBarColors();
+        };
+
+        const resizeObserver = new ResizeObserver(() => {
+           renderBars();
+        });
+        resizeObserver.observe(waveContainer);
+
+        // --- PLAYER LOGIC ---
+
+        const formatTime = (time) => {
+          if (isNaN(time)) return '0:00';
+          const minutes = Math.floor(time / 60);
+          const seconds = Math.floor(time % 60);
+          return `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+        };
+
+        const updateBarColors = () => {
+            if (audio.duration > 0 && bars.length > 0) {
+            const percent = audio.currentTime / audio.duration;
+            const totalBars = bars.length;
+            const activeBars = Math.ceil(percent * totalBars);
+
+            bars.forEach((bar, index) => {
+              if (index < activeBars) {
+                bar.classList.add('filled');
+              } else {
+                bar.classList.remove('filled');
+              }
+            });
+          }
+        };
+
+        audio.addEventListener('loadedmetadata', () => {
+          durationEl.textContent = formatTime(audio.duration);
+        });
+
+        audio.addEventListener('timeupdate', () => {
+          currentTimeEl.textContent = formatTime(audio.currentTime);
+          updateBarColors();
+        });
+
+        btn.addEventListener('click', () => {
+          if (audio.paused) {
+            audio.play();
+            playIcon.style.display = 'none';
+            pauseIcon.style.display = 'block';
+          } else {
+            audio.pause();
+            playIcon.style.display = 'block';
+            pauseIcon.style.display = 'none';
+          }
+        });
+
+        audio.addEventListener('ended', () => {
+          playIcon.style.display = 'block';
+          pauseIcon.style.display = 'none';
+          audio.currentTime = 0;
+          bars.forEach((bar) => bar.classList.remove('filled'));
+        });
+
+        renderBars();
+      }
+
+      if (targetBlock) {
+        targetBlock.innerHTML = sourceHtml;
+        initAudioPlayer(targetBlock);
+      }
+
+      document.addEventListener('shopify:section:load', function (e) {
+        if (e.detail.sectionId === '{{ si }}') {
+          const updatedSection = document.querySelector('.html-{{ si }}').innerHTML;
+          if (targetBlock && updatedSection) {
+            targetBlock.innerHTML = updatedSection;
+            initAudioPlayer(targetBlock);
+          }
+        }
+      });
+    });
+  </script>
+
+  <style>
+    {% if ss.show_only_in_editor %}
+      #floow-audio-file { display: none; }
+      {% if request.design_mode %}
+          #floow-audio-file { display: block; }
+      {% endif %}
+    {% endif %}
+
+    #shopify-section-{{ si }} { display: none; }
+
+    /* --- Styles --- */
+    .waveform-container-{{ si }} .bar { display: block !important; }
+
+    .audio-heading-{{ si }} {
+      font-size: 15px;
+      margin-top: 0;
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+
+    .audio-player-wrapper-{{ si }} {
+      background-color: {{ ss.bg_color }};
+      border-radius: 20px;
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .audio-avatar-{{ si }} {
+      flex-shrink: 0;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      overflow: hidden;
+      background-color: #ddd;
+    }
+    .audio-avatar-{{ si }} img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .avatar-placeholder {
+      width: 100%;
+      height: 100%;
+      background: #ccc;
+    }
+
+    .audio-center-{{ si }} {
+      flex-grow: 1;
+      display: flex;
+      gap: 15px;
+      overflow: hidden;
+      @media(max-width: 768px) {
+        flex-direction: column;
+        gap: 5px;
+        margin-top: 10px;
+    }
+    }
+
+    .waveform-container-{{ si }} {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      height: 24px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .waveform-container-{{ si }} .bar {
+      width: 3px;
+      background-color: #b0b0b0;
+      border-radius: 2px;
+      height: 10px;
+      transition: background-color 0.1s ease;
+      flex-shrink: 0;
+    }
+
+    .waveform-container-{{ si }} .bar.filled { background-color: #000000 !important; }
+    .waveform-container-{{ si }} .bar:nth-child(odd) { height: 16px; }
+    .waveform-container-{{ si }} .bar:nth-child(3n) { height: 22px; }
+    .waveform-container-{{ si }} .bar:nth-child(4n) { height: 8px; }
+    .waveform-container-{{ si }} .bar:nth-child(5n) { height: 14px; }
+
+    .time-display-{{ si }} {
+      font-size: 14px;
+      color: #333;
+      font-family: monospace;
+      white-space: nowrap;
+    }
+
+    .play-btn-{{ si }} {
+      flex-shrink: 0;
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      background-color: #000;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.1s;
+      padding: 0;
+    }
+    .play-btn-{{ si }}:active { transform: scale(0.95); }
+    .play-btn-{{ si }} .icon-play { margin-left: 2px; }
+  </style>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Floow Audio File",
+  "presets": [{ "name": "Floow Audio File" }],
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_only_in_editor",
+      "label": "Show Only In Editor"
+    },
+    {
+      "type": "metaobject",
+      "metaobject_type": "audio_file",
+      "label": "Audio File Metaobject Secondary",
+      "id": "audio_file_metaobject_secondary",
+      "info": "Will be used if the metafield is blank"
+    },
+    {
+      "type": "range",
+      "min": 0.1,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.2,
+      "id": "volume",
+      "label": "Volume of Audio"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Unsere Produkte einfach erklärt:"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#f4f4f4"
+    }
+  ]
+}
+{% endschema %}

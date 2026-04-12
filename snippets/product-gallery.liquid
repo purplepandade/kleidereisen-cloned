@@ -1,36 +1,83 @@
 {%- comment -%}
-  Product Gallery Component
-  Desktop: Grid layout with 4 images initially, "Show more" button for additional images
-  Mobile: Slider with bullet navigation
+  ----------------------------------------------------------------------------------------------------------------------
+  PRODUCT GALLERY COMPONENT
+  ----------------------------------------------------------------------------------------------------------------------
+
+  This component is used to show the product gallery (used in product page and featured product section)
+
+  ********************************************
+  Supported variables
+  ********************************************
+
+  * product: the product to render (if empty, renders placeholder content)
+  * desktop_layout: the layout on desktop (can be "carousel_thumbnails_left", "carousel_thumbnails_bottom", "carousel_dots", "grid", "grid_2x" or "grid_2x_highlighted")
+  * mobile_controls: the controls to show on mobile (can be "thumbnails", "dots", "arrows" or "free_scroll")
+  * enable_media_autoplay: if set to true media are autoplayed when switched to
+  * enable_video_looping: if set to true videos automatically loop when finished
+  * enable_image_zoom: if set to true the gallery allow zoom
+  * max_image_zoom_level: the maximum zoom level allowed (if enabled)
 {%- endcomment -%}
 
-{%- assign media_count = product.media.size -%}
-{%- assign initial_display_count = 4 -%}
+<style>
+  {%- if mobile_controls == 'free_scroll' -%}
+    @media screen and (max-width: 999px) {
+      #shopify-section-{{ section.id }} {
+        --product-gallery-carousel-grid: auto / auto-flow min(28rem, 75vw);
+        --product-gallery-carousel-gap: 0.125rem;
+        --product-gallery-carousel-scroll-snap-type: none;
+      }
+    }
+  {%- endif -%}
 
+  @media screen and (min-width: 1000px) {
+    #shopify-section-{{ section.id }} {
+      {%- if desktop_layout == 'carousel_thumbnails_left' or desktop_layout == 'grid' -%}
+        /* Thumbnails on the left */
+        --product-gallery-flex-direction: row-reverse;
+        --product-gallery-thumbnail-list-grid-auto-flow: row;
 
-{% comment %}
-  Since we cannot trigger it via the Theme JS anymore, I have to do manually on load:
-{% endcomment %}
+        {%- if desktop_layout == 'carousel_thumbnails_left' -%}
+          --product-gallery-thumbnail-list-max-height: 45rem;
+        {%- endif -%}
+      {%- endif -%}
 
-<script>
+      {%- if desktop_layout contains 'grid' -%}
+        --product-gallery-carousel-grid: auto-flow dense / {% if desktop_layout == 'grid' %}auto{% else %}repeat(2, minmax(0, 1fr)){% endif %};
+        --product-gallery-carousel-scroll-snap-type: none;
+        --product-gallery-carousel-gap: {{ section.settings.desktop_media_grid_gap }}px;
+      {%- endif -%}
+    }
 
-  document.addEventListener("custom:code:ready", () => {
-  let variant = JSON.parse('{{ product.selected_or_first_available_variant | json }}');
-  document.documentElement.dispatchEvent(new CustomEvent("variant:change", {
-        bubbles: true,
-        detail: {
-          formId: null,
-          variant: variant,
-        }
-      }));
-  
-  })
+    {%- if desktop_layout == 'grid_2x_highlighted' -%}
+      #shopify-section-{{ section.id }} .product-gallery__media:not([hidden]) {
+        grid-column: span 2;
+      }
 
-</script>
+      #shopify-section-{{ section.id }} .product-gallery__media:not([hidden]) ~ .product-gallery__media {
+        grid-column: span 1;
+      }
+    {%- endif -%}
+  }
 
+  .product-gallery__media {
+    position: relative;
+  }
+
+  .product-gallery__zoom-button {
+    inset-block-start: 19.5rem !important;
+    inset-inline-end: -0.5rem !important;
+  }
+</style>
+
+{%- comment -%}
+  IMPLEMENTATION NOTE: Shopify does not natively offer a way to create a set of images per variant. This is often
+  pretty limited when you have a lot of colors and would like to only see the images specific to a given color. To
+  goes around that, Prestige offers a hack using alt tags whose usage is described here: https://prestige-theme.helpscoutdocs.com/article/425-variant-images-set
+  The implementation is rather complex and inefficient due to a lot of string parsings, but it is, unfortunately, the
+  only way to do it on Shopify right now.
+{%- endcomment -%}
 
 {% liquid
-  assign product_form_id = 'product-form-' | append: product.id | append: '-' | append: section.id
   assign default_media = product.selected_or_first_available_variant.featured_media | default: product.featured_media
   assign product_gallery_carousel_id = 'product-gallery-carousel-' | append: product.id | append: '-' | append: section.id
   assign filtered_indexes = null | sort
@@ -53,790 +100,407 @@
   endif
 %}
 
-<div class="product-gallery" 
-     data-desktop-layout="{{ desktop_layout | default: 'grid' }}"
-     data-enable-zoom="{{ enable_image_zoom | default: true }}"
-     data-max-zoom="{{ max_image_zoom_level | default: 3 }}"
-     data-media-count="{{ media_count }}">
+{% liquid
+  assign product_form_id = product_form_id
+  assign default_media = product.selected_or_first_available_variant.featured_media | default: product.featured_media
+  assign product_gallery_carousel_id = 'product-gallery-carousel-' | append: product.id | append: '-' | append: section.id
+  assign filtered_indexes = null | sort
 
-  <!-- Lightbox Overlay -->
-  <div class="lightbox-overlay" id="lightbox-{{ product.id }}" onclick="closeLightbox(event, '{{ product.id }}')">
-    <div class="lightbox-content">
-      <img class="lightbox-image" id="lightbox-image-{{ product.id }}" alt="">
-      <button class="lightbox-close" onclick="closeLightbox(null, '{{ product.id }}')">×</button>
-      <div class="lightbox-controls">
-        <button class="lightbox-control" onclick="zoomIn('{{ product.id }}')">Zoom +</button>
-        <button class="lightbox-control" onclick="zoomOut('{{ product.id }}')">Zoom -</button>
-        <button class="lightbox-control" onclick="resetZoom('{{ product.id }}')">Reset</button>
-      </div>
-    </div>
-  </div>
+  if product.variants.size > 1
+    for media in product.media
+      if media.alt contains '#' and media.alt != product.title
+        assign alt_parts = media.alt | split: '#'
+        assign media_group_parts = alt_parts.last | split: '_'
+        assign option = product.options_by_name[media_group_parts.first]
+        assign option_value = option.selected_value | downcase
+        assign downcase_group_value = media_group_parts.last | strip | downcase
 
-  <!-- Desktop Gallery -->
-  <div class="product-gallery__desktop" data-media-autoplay="{{ enable_media_autoplay | default: false }}">
-    <div class="product-gallery__grid" data-initial-count="{{ initial_display_count }}">
-      {%- for media in product.media -%}
+        if option_value != downcase_group_value and media != default_media
+          assign media_position = media.position | sort
+          assign filtered_indexes = filtered_indexes | concat: media_position
+        endif
+      endif
+    endfor
+  endif
+%}
 
-        {% if media.media_type == "image" %}
-            {% assign alt_text = media.alt %}
-            {% assign media_variants_json = null | json %}
-            {% assign render = true %}
-            {% if media.alt contains "|||" %}
-              {% assign alt_text = media.alt | split: "|||" | first | split: ":::" | first %}
-              {% assign media_variants = media.alt | split: "|||" | last | replace: " ", "" |  split: "," %}
-              {% assign media_variants_json = media_variants | json %}
-              {% assign current_id = product.selected_or_first_available_variant.id | append: "" %}
-              {% if media_variants contains current_id %}
+<product-gallery
+  class="product-gallery"
+  filtered-indexes="{{ filtered_indexes | json }}"
+  form="{{ product_form_id }}"
+  {% if enable_media_autoplay %}
+    autoplay-media
+  {% endif %}
+  {% if enable_image_zoom %}
+    allow-zoom="{{ max_image_zoom_level }}"
+  {% endif %}
+>
+  {%- if enable_image_zoom -%}
+    <button class="product-gallery__zoom-button circle-button circle-button--sm md:hidden" is="open-lightbox-button">
+      <span class="sr-only">{{ 'product.gallery.zoom' | t }}</span>
+      {%- render 'icon' with 'zoom' -%}
+    </button>
+  {%- endif -%}
+
+  <div class="product-gallery__image-list">
+    {%- comment -%}
+      ----------------------------------------------------------------------------------------------------------------------
+      CAROUSEL
+      ----------------------------------------------------------------------------------------------------------------------
+    {%- endcomment -%}
+
+    <div class="{% if mobile_controls == 'arrows' %}product-gallery__carousel-with-arrows{% else %}contents{% endif %}">
+      {%- if mobile_controls == 'arrows' -%}
+        <button
+          type="button"
+          class="tap-area sm:hidden"
+          is="carousel-prev-button"
+          aria-controls="{{ product_gallery_carousel_id }}"
+        >
+          <span class="sr-only">{{ 'general.accessibility.previous' | t }}</span>
+          {%- render 'icon' with 'arrow-left', direction_aware: true -%}
+        </button>
+      {%- endif -%}
+
+      <scroll-carousel
+        adaptive-height
+        id="{{ product_gallery_carousel_id }}"
+        class="product-gallery__carousel scroll-area {% unless mobile_controls == 'arrows' %}full-bleed md:unbleed{% endunless %}"
+        role="region"
+      >
+        {%- if product != blank -%}
+          {%- liquid
+            capture sizes
+              echo '(max-width: 699px) calc(100vw - 40px), (max-width: 999px) calc(100vw - 64px), '
+
+              assign media_ratio = 100 | minus: section.settings.product_info_size
+
+              if desktop_layout == 'grid_2x'
+                assign media_ratio = media_ratio | divided_by: 2
+              endif
+
+              if section.settings.container_size == 'full'
+                echo 'calc(' | append: media_ratio | append: 'vw - 96px)'
+              else
+                assign media_ratio = 1260 | times: media_ratio | divided_by: 100 | round
+
+                if desktop_layout == 'grid_2x'
+                  assign maximum_width = '560px'
+                else
+                  assign maximum_width = '1100px'
+                endif
+
+                echo 'min(' | append: maximum_width | append: ', ' | append: media_ratio | append: 'px - 96px)'
+              endif
+            endcapture
+          -%}
+
+          {%- for media in product.media -%}
+            {% case media.media_type %}
+              {% when 'image' %}
+                {% assign alt_text = media.alt %}
+                {% assign media_variants_json = null | json %}
                 {% assign render = true %}
-              {% else %}
-                {% assign render = false %}
-              {% endif %}
-            {% endif %}
+                {% if media.alt contains '|||' %}
+                  {% assign alt_text = media.alt | split: '|||' | first | split: ':::' | first %}
+                  {% assign media_variants = media.alt | split: '|||' | last | replace: ' ', '' | split: ',' %}
+                  {% assign media_variants_json = media_variants | json %}
+                  {% assign current_id = product.selected_or_first_available_variant.id | append: '' %}
+                  {% if media_variants contains current_id %}
+                    {% assign render = true %}
+                  {% else %}
+                    {% assign render = false %}
+                  {% endif %}
+                {% endif %}
 
-            {% assign media_options_json = null | json %}
-            {%if media.alt contains ":::" %}
-              {% assign media_options = media.alt | split: ":::" | last | replace: " ", "" |  split: "," %}
-              {% assign media_options_json = media_options | json %}
-              {% assign current_options = product.selected_or_first_available_variant.options  %}
-              {% assign render = false %}
-              {% for option_val in current_options %}
-                {% assign option_val_downcase = option_val | downcase %}
-                {% if media_options contains option_val_downcase %}
-                  {% assign render = true %}
-                  {% break %}
+                {% assign media_options_json = null | json %}
+                {% if media.alt contains ':::' %}
+                  {% assign media_options = media.alt | split: ':::' | last | replace: ' ', '' | split: ',' %}
+                  {% assign media_options_json = media_options | json %}
+                  {% assign current_options = product.selected_or_first_available_variant.options %}
+                  {% assign render = false %}
+                  {% for option_val in current_options %}
+                    {% assign option_val_downcase = option_val | downcase %}
+                    {% if media_options contains option_val_downcase %}
+                      {% assign render = true %}
+                      {% break %}
+                    {% endif %}
+                  {% endfor %}
+                {% endif %}
+            {% endcase %}
+            <div
+              data-options="{{ media_options_json | escape }}"
+              data-variants="{{ media_variants_json | escape }}"
+              class="product-gallery__media snap-center {% if media == default_media %}is-initial{% endif %}"
+              data-media-type="{{ media.media_type }}"
+              data-media-id="{{ media.id }}"
+              data-index="{{forloop.index0}}"
+              role="group"
+              aria-label="{{ 'general.accessibility.item_nth_of_count' | t: index: media.position, count: product.media.size }}"
+              {% if filtered_indexes contains media.position or render == false %}
+                hidden
+              {% endif %}
+            >
+              {%- if default_media == media -%}
+                {%- assign preload = true -%}
+              {%- else -%}
+                {%- assign preload = false -%}
+              {%- endif -%}
+
+              {%- comment -%}
+                NOTE: for the product gallery, the autoplay does not work in a similar way. It is always false at the product level,
+                and the product-gallery component itself will autoplay (if needed)
+              {%- endcomment -%}
+              {%- render 'media',
+                media: media,
+                sizes: sizes,
+                preload: preload,
+                controls: true,
+                playsinline: true,
+                muted: enable_media_autoplay,
+                loop: enable_video_looping,
+                group: 'product',
+                alt_text: alt_text
+              -%}
+
+              {% for block in section.blocks %}
+                {% if block.type == 'floow-image-badge' %}
+                  {% render 'floow-image-badge', media_loop_index0: forloop.parentloop.index0, block: block %}
+                {% elsif block.type == 'floow-video-popup' %}
+                  {% render 'floow-video-popup', block: block %}
                 {% endif %}
               {% endfor %}
-            {% endif %}
-        {% endif %}
+            </div>
+          {%- endfor -%}
+        {%- else -%}
+          {%- for i in (1..3) -%}
+            {%- capture placeholder_name -%}product-{{ i }}{%- endcapture -%}
 
-        <div {% if media.media_type == "image" %}data-options='{{ media_options_json }}' data-variants='{{ media_variants_json }}'{% endif %} class="product-gallery__item{% if forloop.index > initial_display_count %} product-gallery__item--hidden{% endif %}" 
-             data-media-type="{{ media.media_type }}"
-             data-media-id="{{ media.id }}"
-             data-index="{{ forloop.index0 }}">
-          
-          {%- case media.media_type -%}
-            {%- when 'image' -%}
-              <div class="product-gallery__image-wrapper">
-                <button class="product-gallery__image-button" 
-                        data-media-id="{{ media.id }}"
-                        data-media-index="{{ forloop.index0 }}"
-                        onclick="openLightbox('{{ media | image_url: width: 1200 }}', {{ forloop.index0 }}, '{{ product.id }}')">
-                  <img src="{{ media | image_url: width: 800 }}"
-                       alt="{{ media.alt | escape }}"
-                       loading="{% if forloop.index <= initial_display_count %}eager{% else %}lazy{% endif %}"
-                       width="{{ media.width }}"
-                       height="{{ media.height }}"
-                       class="product-gallery__image">
-                  
-                  {%- if enable_image_zoom -%}
-                    <div class="product-gallery__zoom-button circle-button circle-button--sm">
-                      <span class="sr-only">{{ 'product.gallery.zoom' | t }}</span>
-                      <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="11" cy="11" r="8"></circle>
-                        <path d="M21 21l-4.35-4.35"></path>
-                        <line x1="11" y1="8" x2="11" y2="14"></line>
-                        <line x1="8" y1="11" x2="14" y2="11"></line>
-                      </svg>
-                    </div>
-                  {%- endif -%}
-                </button>
-              </div>
+            <div
+              class="product-gallery__media snap-center {% if forloop.first %}is-initial{% endif %}"
+              data-media-type="{{ media.media_type }}"
+              data-media-position="{{ media.position }}"
+              data-media-id="{{ media.id }}"
+              role="group"
+              aria-label="{{ 'general.accessibility.item_nth_of_count' | t: index: forloop.index, count: 3 }}"
+            >
+              {{- placeholder_name | placeholder_svg_tag: 'placeholder' -}}
+            </div>
+          {%- endfor -%}
+        {%- endif -%}
+      </scroll-carousel>
 
-            {%- when 'video' -%}
-              <div class="product-gallery__video-wrapper">
-                <video class="product-gallery__video"
-                       {% if enable_video_looping %}loop{% endif %}
-                       {% if enable_media_autoplay %}autoplay{% endif %}
-                       muted
-                       playsinline
-                       controls
-                       poster="{{ media.preview_image | image_url: width: 800 }}">
-                  {%- for source in media.sources -%}
-                    <source src="{{ source.url }}" type="{{ source.mime_type }}">
-                  {%- endfor -%}
-                </video>
-                
-                <div class="product-gallery__play-button">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M8 5v14l11-7z"/>
-                  </svg>
-                </div>
-              </div>
-
-            {%- when 'external_video' -%}
-              <div class="product-gallery__external-video">
-                {{ media | external_video_tag: loading: 'lazy' }}
-              </div>
-
-            {%- when 'model' -%}
-              <div class="product-gallery__model-wrapper">
-                {{ media | model_viewer_tag: image_size: "800x", toggleable: true }}
-              </div>
-          {%- endcase -%}
-        </div>
-      {%- endfor -%}
+      {%- if mobile_controls == 'arrows' -%}
+        <button
+          type="button"
+          class="tap-area sm:hidden"
+          is="carousel-next-button"
+          aria-controls="{{ product_gallery_carousel_id }}"
+        >
+          <span class="sr-only">{{ 'general.accessibility.next' | t }}</span>
+          {%- render 'icon' with 'arrow-right', direction_aware: true -%}
+        </button>
+      {%- endif -%}
     </div>
 
-    {% comment %}
-    {%- if media_count > initial_display_count -%}
-      <button type="button" 
-              class="product-gallery__show-more btn btn--secondary"
-              data-show-text="Mehr anzeigen"
-              data-hide-text="Weniger anzeigen">
-        <span class="product-gallery__show-more-text">
-          Mehr anzeigen
+    {%- comment -%}
+      ----------------------------------------------------------------------------------------------------------------------
+      VIEW IN YOUR SPACE
+      ----------------------------------------------------------------------------------------------------------------------
+    {%- endcomment -%}
+
+    {%- assign first_3d_model = product.media | where: 'media_type', 'model' | first -%}
+
+    {%- if first_3d_model -%}
+      <link
+        rel="stylesheet"
+        href="https://cdn.shopify.com/shopifycloud/model-viewer-ui/assets/v1.0/model-viewer-ui.css"
+        media="print"
+        onload="this.media='all'; this.onload = null"
+      >
+
+      <button
+        class="button w-full md:hidden"
+        data-shopify-xr
+        data-shopify-model3d-id="{{ first_3d_model.id }}"
+        data-shopify-model3d-default-id="{{ first_3d_model.id }}"
+        data-shopify-title="{{ product.title | escape }}"
+        data-shopify-xr-hidden
+      >
+        <span class="text-with-icon justify-center">
+          {%- render 'icon' with 'media-view-in-space' -%}
+          {{- 'product.general.view_in_space' | t -}}
         </span>
-        <svg class="product-gallery__show-more-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="6,9 12,15 18,9"></polyline>
-        </svg>
       </button>
     {%- endif -%}
-     {% endcomment %}
   </div>
 
-  <div class="product-gallery__mobile">
-    <div class="product-gallery__slider" data-slider>
-      <div class="product-gallery__slider-track" data-slider-track>
-        {%- for media in product.media -%}
+  {%- comment -%}
+    ----------------------------------------------------------------------------------------------------------------------
+    CONTROLS
+    ----------------------------------------------------------------------------------------------------------------------
+  {%- endcomment -%}
 
-            {% if media.media_type == "image" %}
-            {% assign alt_text = media.alt %}
-            {% assign media_variants_json = null | json %}
-            {% assign render = true %}
-            {% if media.alt contains "|||" %}
-              {% assign alt_text = media.alt | split: "|||" | first | split: ":::" | first %}
-              {% assign media_variants = media.alt | split: "|||" | last | replace: " ", "" |  split: "," %}
-              {% assign media_variants_json = media_variants | json %}
-              {% assign current_id = product.selected_or_first_available_variant.id | append: "" %}
-              {% if media_variants contains current_id %}
-                {% assign render = true %}
-              {% else %}
-                {% assign render = false %}
-              {% endif %}
-            {% endif %}
+  {%- if product.media.size > 1 or product == blank -%}
+    {%- liquid
+      assign show_thumbnails_mobile = false
+      assign show_thumbnails_desktop = false
 
-            {% assign media_options_json = null | json %}
-            {%if media.alt contains ":::" %}
-              {% assign media_options = media.alt | split: ":::" | last | replace: " ", "" |  split: "," %}
-              {% assign media_options_json = media_options | json %}
-              {% assign current_options = product.selected_or_first_available_variant.options  %}
-              {% assign render = false %}
-              {% for option_val in current_options %}
-                {% assign option_val_downcase = option_val | downcase %}
-                {% if media_options contains option_val_downcase %}
+      if mobile_controls == 'thumbnails'
+        assign show_thumbnails_mobile = true
+      endif
+
+      if desktop_layout contains 'thumbnails' or desktop_layout == 'grid'
+        assign show_thumbnails_desktop = true
+      endif
+    -%}
+
+    {%- if show_thumbnails_mobile or show_thumbnails_desktop -%}
+      <safe-sticky class="product-gallery__thumbnail-list {% unless show_thumbnails_mobile %}hidden{% endunless %} {% unless show_thumbnails_desktop %}md:hidden{% else %}md:block{% endunless %}">
+        <product-gallery-navigation
+          align-selected
+          aria-controls="{{ product_gallery_carousel_id }}"
+          class="product-gallery__thumbnail-scroller bleed md:unbleed"
+        >
+          {%- if product != blank -%}
+            {%- for media in product.media -%}
+              {% case media.media_type %}
+                {% when 'image' %}
+                  {% assign alt_text = media.alt %}
+                  {% assign media_variants_json = null | json %}
                   {% assign render = true %}
-                  {% break %}
+                  {% if media.alt contains '|||' %}
+                    {% assign alt_text = media.alt | split: '|||' | first | split: ':::' | first %}
+                    {% assign media_variants = media.alt | split: '|||' | last | split: ',' %}
+                    {% assign media_variants_json = media_variants | json %}
+                    {% assign current_id = product.selected_or_first_available_variant.id | append: '' %}
+                    {% if media_variants contains current_id %}
+                      {% assign render = true %}
+                    {% else %}
+                      {% assign render = false %}
+                    {% endif %}
+                  {% endif %}
+
+                  {% assign media_options_json = null | json %}
+                  {% if media.alt contains ':::' %}
+                    {% assign media_options = media.alt | split: ':::' | last | replace: ' ', '' | split: ',' %}
+                    {% assign media_options_json = media_options | json %}
+                    {% assign current_options = product.selected_or_first_available_variant.options %}
+                    {% assign render = false %}
+                    {% for option_val in current_options %}
+                      {% assign option_val_downcase = option_val | downcase %}
+                      {% if media_options contains option_val_downcase %}
+                        {% assign render = true %}
+                        {% break %}
+                      {% endif %}
+                    {% endfor %}
+                  {% endif %}
+              {% endcase %}
+              <button
+                type="button"
+                class="product-gallery__thumbnail"
+                {% if filtered_indexes contains media.position or render == false %}
+                  hidden
                 {% endif %}
-              {% endfor %}
-            {% endif %}
-        {% endif %}
+                data-media-type="{{ media.media_type }}"
+                data-media-position="{{ media.position }}"
+                data-media-id="{{ media.id }}"
+                aria-current="{% if media == default_media %}true{% else %}false{% endif %}"
+                aria-label="{{ 'general.accessibility.go_to_item' | t: index: forloop.index | escape }}"
+              >
+                {{-
+                  media
+                  | image_url: width: media.preview_image.width
+                  | image_tag: loading: 'lazy', sizes: '56px', widths: '56,112,168', class: 'object-contain'
+                -}}
 
-          <div class="product-gallery__slide" 
-              {% if media.media_type == "image" %}data-options='{{ media_options_json }}' data-variants='{{ media_variants_json }}'{% endif %}
-               data-slide="{{ forloop.index0 }}"
-               data-media-type="{{ media.media_type }}">
-            
-            {%- case media.media_type -%}
-              {%- when 'image' -%}
-                {%- if enable_image_zoom -%}
-                  <div class="product-gallery__mobile-image-wrapper" onclick="openLightbox('{{ media | image_url: width: 1200 }}', {{ forloop.index0 }}, '{{ product.id }}')">
-                    <img src="{{ media | image_url: width: 600 }}"
-                         alt="{{ media.alt | escape }}"
-                         loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
-                         width="{{ media.width }}"
-                         height="{{ media.height }}"
-                         class="product-gallery__mobile-image"
-                         data-zoom-src="{{ media | image_url: width: 1200 }}">
+                {%- unless media.media_type == 'image' -%}
+                  <div class="product-gallery__media-badge">
+                    {%- if media.media_type == 'model' -%}
+                      {%- render 'icon' with 'media-model-badge', width: 12 -%}
+                    {%- else -%}
+                      {%- render 'icon' with 'media-video-badge', width: 12 -%}
+                    {%- endif -%}
                   </div>
-                {%- else -%}
-                  <div class="product-gallery__mobile-image-wrapper">
-                    <img src="{{ media | image_url: width: 600 }}"
-                         alt="{{ media.alt | escape }}"
-                         loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
-                         width="{{ media.width }}"
-                         height="{{ media.height }}"
-                         class="product-gallery__mobile-image">
-                  </div>
-                {%- endif -%}
+                {% endunless %}
+              </button>
+            {%- endfor -%}
+          {%- else -%}
+            {%- for i in (1..3) -%}
+              {%- capture placeholder_name -%}product-{% cycle '1', '2', '3', '4', '5' %}{%- endcapture -%}
 
-              {%- when 'video' -%}
-                <div class="product-gallery__mobile-video-wrapper">
-                  <video class="product-gallery__mobile-video"
-                         {% if enable_video_looping %}loop{% endif %}
-                         muted
-                         playsinline
-                         controls
-                         poster="{{ media.preview_image | image_url: width: 600 }}">
-                    {%- for source in media.sources -%}
-                      <source src="{{ source.url }}" type="{{ source.mime_type }}">
-                    {%- endfor -%}
-                  </video>
-                </div>
-
-              {%- when 'external_video' -%}
-                <div class="product-gallery__mobile-external-video">
-                  {{ media | external_video_tag: loading: 'lazy' }}
-                </div>
-
-              {%- when 'model' -%}
-                <div class="product-gallery__mobile-model-wrapper">
-                  {{ media | model_viewer_tag: image_size: "600x", toggleable: true }}
-                </div>
-            {%- endcase -%}
-          </div>
-        {%- endfor -%}
-      </div>
-    </div>
-
-    {%- if media_count > 1 -%}
-      <div class="product-gallery__bullets" data-bullets alt="{{ media.alt }}">
-        {%- for media in product.media -%}
-          <button type="button" 
-                  class="product-gallery__bullet{% if forloop.first %} product-gallery__bullet--active{% endif %}"
-                  data-bullet="{{ forloop.index0 }}"
-                  aria-label="Bild {{ forloop.index }} anzeigen">
-          </button>
-        {%- endfor -%}
-      </div>
-
-      {%- if mobile_controls != false -%}
-        <div class="product-gallery__mobile-controls">
-          <button type="button" 
-                  class="product-gallery__control product-gallery__control--prev"
-                  data-prev
-                  aria-label="Vorheriges Bild">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="15,18 9,12 15,6"></polyline>
-            </svg>
-          </button>
-          
-          <button type="button" 
-                  class="product-gallery__control product-gallery__control--next"
-                  data-next
-                  aria-label="Nächstes Bild">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="9,18 15,12 9,6"></polyline>
-            </svg>
-          </button>
-        </div>
-      {%- endif -%}
+              <button
+                type="button"
+                class="product-gallery__thumbnail"
+                aria-current="{% if forloop.first %}true{% else %}false{% endif %}"
+                aria-label="{{ 'general.accessibility.go_to_item' | t: index: forloop.index | escape }}"
+              >
+                {{- placeholder_name | placeholder_svg_tag: 'placeholder object-contain' -}}
+              </button>
+            {%- endfor -%}
+          {%- endif -%}
+        </product-gallery-navigation>
+      </safe-sticky>
     {%- endif -%}
-  </div>
-</div>
 
-<script>
-  document.addEventListener('DOMContentLoaded', function() {
-    const gallery = document.querySelector('.product-gallery');
-    if (!gallery) return;
-  
-    const productId = '{{ product.id }}';
-  
-    const mobileGallery = gallery.querySelector('.product-gallery__mobile');
-    if (!mobileGallery) return;
-  
-    const track   = mobileGallery.querySelector('[data-slider-track]');
-    const slides  = Array.from(mobileGallery.querySelectorAll('.product-gallery__slide'));
-    const bullets = mobileGallery.querySelectorAll('[data-bullet]');
-    const prevBtn = mobileGallery.querySelector('[data-prev]');
-    const nextBtn = mobileGallery.querySelector('[data-next]');
-  
-    let currentIndex = 0;
-  
-    const isHidden = (el) => {
-      if (!el) return true;
-      if (el.hidden) return true;
-      if (el.getAttribute && el.getAttribute('aria-hidden') === 'true') return true;
-      const cl = el.classList || { contains: () => false };
-      if (cl.contains('product-gallery__item--hidden') || cl.contains('is-hidden')) return true;
-      const cs = window.getComputedStyle(el);
-      if (cs.display === 'none' || cs.visibility === 'hidden') return true;
-      if (el.offsetParent === null && cs.position !== 'fixed') return true;
-      return false;
-    };
-  
-    const visibleOrder = () =>
-      slides.map((el, i) => (!isHidden(el) ? i : null)).filter(i => i !== null);
-  
-    const firstVisible = () => {
-      const vis = visibleOrder();
-      return vis.length ? vis[0] : null;
-    };
-  
-    const lastVisible = () => {
-      const vis = visibleOrder();
-      return vis.length ? vis[vis.length - 1] : null;
-    };
-  
-    const nextVisibleFrom = (domIdx) => {
-      for (let i = domIdx + 1; i < slides.length; i++) {
-        if (!isHidden(slides[i])) return i;
-      }
-      return null;
-    };
-  
-    const prevVisibleFrom = (domIdx) => {
-      for (let i = domIdx - 1; i >= 0; i--) {
-        if (!isHidden(slides[i])) return i;
-      }
-      return null;
-    };
-  
-    function getVisiblePos(domIdx) {
-      return visibleOrder().indexOf(domIdx);
-    }
-  
-    function clampToVisibleOrNearest(domIdx) {
-      if (domIdx != null && !isHidden(slides[domIdx])) return domIdx;
-      const n = domIdx != null ? nextVisibleFrom(domIdx) : null;
-      if (n != null) return n;
-      const p = domIdx != null ? prevVisibleFrom(domIdx) : null;
-      if (p != null) return p;
-      return firstVisible(); 
-    }
-  
-    function updateSlider() {
-      let pos = getVisiblePos(currentIndex);
-      if (pos === -1) {
-        const snapped = clampToVisibleOrNearest(currentIndex);
-        if (snapped == null) return;
-        currentIndex = snapped;
-        pos = getVisiblePos(currentIndex);
-        if (pos === -1) return;
-      }
-      const translateX = -(pos * 100);
-      track.style.transform = `translateX(${translateX}%)`;
+    {%- if mobile_controls == 'dots' or desktop_layout == 'carousel_dots' -%}
+      <carousel-navigation
+        class="page-dots align-self-center {% unless mobile_controls == 'dots' %}md-max:hidden{% endunless %} {% unless desktop_layout == 'carousel_dots' %}md:hidden{% endunless %}"
+        aria-controls="{{ product_gallery_carousel_id }}"
+      >
+        {%- if product != blank -%}
+          {%- for media in product.media -%}
+            {% case media.media_type %}
+              {% when 'image' %}
+                {% assign alt_text = media.alt %}
+                {% assign media_variants_json = null | json %}
+                {% assign render = true %}
+                {% if media.alt contains '|||' %}
+                  {% assign alt_text = media.alt | split: '|||' | first | split: ':::' | first %}
+                  {% assign media_variants = media.alt | split: '|||' | last | split: ',' %}
+                  {% assign media_variants_json = media_variants | json %}
+                  {% assign current_id = product.selected_or_first_available_variant.id | append: '' %}
+                  {% if media_variants contains current_id %}
+                    {% assign render = true %}
+                  {% else %}
+                    {% assign render = false %}
+                  {% endif %}
+                {% endif %}
 
-      bullets.forEach((bullet, index) => {
-        bullet.classList.toggle('product-gallery__bullet--active', index === currentIndex);
-      });
-
-    }
-  
-    function goToSlide(domIndex) {
-      const bounded = Math.max(0, Math.min(domIndex, slides.length - 1));
-      const target = clampToVisibleOrNearest(bounded);
-      if (target == null) return;
-      currentIndex = target;
-      updateSlider();
-    }
-  
-    function nextSlide() {
-      const next = nextVisibleFrom(currentIndex);
-      if (next == null) return;
-      currentIndex = next;
-      updateSlider();
-    }
-  
-    function prevSlide() {
-      const prev = prevVisibleFrom(currentIndex);
-      if (prev == null) return;
-      currentIndex = prev;
-      updateSlider();
-    }
-  
-    bullets.forEach((bullet, index) => {
-      bullet.addEventListener('click', () => goToSlide(index));
-    });
-  
-    if (nextBtn) nextBtn.addEventListener('click', nextSlide);
-    if (prevBtn) prevBtn.addEventListener('click', prevSlide);
-  
-    let touchStartX = 0;
-    track.addEventListener('touchstart', function(e) {
-      touchStartX = e.changedTouches[0].screenX;
-    });
-  
-    track.addEventListener('touchend', function(e) {
-      const diff = touchStartX - e.changedTouches[0].screenX;
-      if (Math.abs(diff) > 50) (diff > 0 ? nextSlide() : prevSlide());
-    });
-  
-    document.addEventListener('keydown', function(e) {
-      if (gallery.contains(e.target)) {
-        if (e.key === 'ArrowLeft')  prevSlide();
-        if (e.key === 'ArrowRight') nextSlide();
-      }
-    });
-  
-
-    window.updateMobileProductGallery = function() {
-      const snapped = clampToVisibleOrNearest(currentIndex);
-      if (snapped == null) return; 
-      currentIndex = snapped;
-      updateSlider();
-    };
-
-    document.addEventListener("custom:gallery:edited", () => {
-      window.updateMobileProductGallery();
-    })
-  
-    const initIdx = clampToVisibleOrNearest(0);
-    if (initIdx != null) currentIndex = initIdx;
-    updateSlider();
-  
-    if (window.Shopify && window.Shopify.loadFeatures) {
-      window.Shopify.loadFeatures([{ name: 'model-viewer-ui', version: '1.0' }]);
-    }
-  });
-</script>
-
-<style>
-.product-gallery {
-  width: 100%;
-  margin-bottom: 2rem;
-}
-
-.product-gallery__desktop {
-  display: block;
-}
-
-.product-gallery__mobile {
-  display: none;
-}
-
-.product-gallery__grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
-  margin-bottom: 1rem;
-}
-
-.product-gallery__item {
-  position: relative;
-  aspect-ratio: 1;
-  overflow: hidden;
-  border-radius: 8px;
-  background-color: #f5f5f5;
-  cursor: pointer;
-  transition: transform 0.3s ease, opacity 0.3s ease;
-}
-
-.product-gallery__item:hover {
-  transform: scale(1.02);
-}
-
-.product-gallery__item--hidden {
-  display: none;
-}
-
-.product-gallery__image-wrapper {
-  width: 100%;
-  height: 100%;
-  position: relative;
-}
-
-.product-gallery__image-button {
-  width: 100%;
-  height: 100%;
-  position: relative;
-  border: none;
-  background: none;
-  padding: 0;
-  cursor: pointer;
-  display: block;
-}
-
-.product-gallery__image,
-.product-gallery__video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.product-gallery__zoom-button {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  background: rgba(0, 0, 0, 0.7);
-  color: white;
-  padding: 8px;
-  border-radius: 50%;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
-}
-
-.product-gallery__item:hover .product-gallery__zoom-button {
-  opacity: 1;
-}
-
-.contents {
-  display: contents;
-}
-
-.circle-button {
-  border-radius: 50%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.circle-button--sm {
-  width: 32px;
-  height: 32px;
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-.icon {
-  pointer-events: none;
-}
-
-.product-gallery__play-button {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  background: rgba(0, 0, 0, 0.7);
-  color: white;
-  padding: 12px;
-  border-radius: 50%;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
-}
-
-.product-gallery__play-button:hover {
-  background: rgba(0, 0, 0, 0.9);
-}
-
-.product-gallery__show-more {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.75rem 1.5rem;
-  border: 1px solid #1C2B39;
-  background: #1C2B39;
-  color: white;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  font-size: 0.9rem;
-}
-
-.product-gallery__show-more:hover {
-  background: #2a3a4a;
-  border-color: #2a3a4a;
-}
-
-.product-gallery__show-more-icon {
-  transition: transform 0.3s ease;
-}
-
-/* Lightbox Styles */
-.lightbox-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.9);
-  z-index: 9999;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  cursor: zoom-out;
-}
-
-.lightbox-overlay.active {
-  display: flex;
-}
-
-.lightbox-content {
-  position: relative;
-  max-width: 90vw;
-  max-height: 90vh;
-  overflow: hidden;
-}
-
-.lightbox-image {
-  max-width: 100%;
-  max-height: 90vh;
-  object-fit: contain;
-  cursor: zoom-in;
-  transition: transform 0.3s ease;
-}
-
-.lightbox-image.zoomed {
-  cursor: grab;
-  transform-origin: center;
-}
-
-.lightbox-image.zoomed:active {
-  cursor: grabbing;
-}
-
-.lightbox-close {
-  position: absolute;
-  top: 20px;
-  right: 20px;
-  background: rgba(255, 255, 255, 0.2);
-  color: white;
-  border: none;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  cursor: pointer;
-  font-size: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.lightbox-controls {
-  position: absolute;
-  bottom: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 10px;
-  background: rgba(0, 0, 0, 0.5);
-  padding: 10px;
-  border-radius: 20px;
-}
-
-.lightbox-control {
-  background: transparent;
-  color: white;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  padding: 8px 12px;
-  border-radius: 15px;
-  cursor: pointer;
-  font-size: 12px;
-}
-
-.lightbox-control:hover {
-  background: rgba(255, 255, 255, 0.2);
-}
-
-@media (max-width: 768px) {
-  .product-gallery__desktop {
-    display: none;
-  }
-
-  .product-gallery__mobile {
-    display: block;
-  }
-
-  .product-gallery__slider {
-    position: relative;
-    width: 100%;
-    overflow: hidden;
-    border-radius: 8px;
-    background-color: #f5f5f5;
-  }
-
-  .product-gallery__slider-track {
-    display: flex;
-    transition: transform 0.3s ease;
-  }
-
-  .product-gallery__slide {
-    min-width: 100%;
-    aspect-ratio: 1;
-    position: relative;
-  }
-
-  .product-gallery__mobile-image-wrapper,
-  .product-gallery__mobile-video-wrapper,
-  .product-gallery__mobile-external-video,
-  .product-gallery__mobile-model-wrapper {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-  }
-
-  .product-gallery__mobile-image,
-  .product-gallery__mobile-video {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .product-gallery__bullets {
-    display: flex;
-    justify-content: center;
-    gap: 0.5rem;
-    margin-top: 1rem;
-    padding: 0 1rem;
-  }
-
-  .product-gallery__bullet {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    border: none;
-    background: #ccc;
-    cursor: pointer;
-    transition: all 0.3s ease;
-  }
-
-  .product-gallery__bullet--active {
-    background: #333;
-    transform: scale(1.25);
-  }
-
-  .product-gallery__mobile-controls {
-    position: absolute;
-    top: 50%;
-    left: 0;
-    right: 0;
-    transform: translateY(-50%);
-    display: flex;
-    justify-content: space-between;
-    padding: 0 1rem;
-    pointer-events: none;
-  }
-
-  .product-gallery__control {
-    background: rgba(0, 0, 0, 0.5);
-    color: white;
-    border: none;
-    padding: 12px;
-    border-radius: 50%;
-    cursor: pointer;
-    pointer-events: auto;
-    transition: background-color 0.3s ease;
-    opacity: 0.8;
-  }
-
-  .product-gallery__control:hover {
-    background: rgba(0, 0, 0, 0.7);
-    opacity: 1;
-  }
-}
-
-.product-gallery__image[loading="lazy"]:not([src]) {
-  background: #f0f0f0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .product-gallery__item,
-  .product-gallery__slider-track,
-  .product-gallery__show-more-icon,
-  .product-gallery__bullet,
-  .product-gallery__control {
-    transition: none;
-  }
-}
-
-.product-gallery__show-more:focus,
-.product-gallery__bullet:focus,
-.product-gallery__control:focus {
-  outline: 2px solid #007acc;
-  outline-offset: 2px;
-}
-</style>
+                {% assign media_options_json = null | json %}
+                {% if media.alt contains ':::' %}
+                  {% assign media_options = media.alt | split: ':::' | last | replace: ' ', '' | split: ',' %}
+                  {% assign media_options_json = media_options | json %}
+                  {% assign current_options = product.selected_or_first_available_variant.options %}
+                  {% assign render = false %}
+                  {% for option_val in current_options %}
+                    {% assign option_val_downcase = option_val | downcase %}
+                    {% if media_options contains option_val_downcase %}
+                      {% assign render = true %}
+                      {% break %}
+                    {% endif %}
+                  {% endfor %}
+                {% endif %}
+            {% endcase %}
+            <button
+              type="button"
+              class="tap-area"
+              {% if filtered_indexes contains media.position or render == false %}
+                hidden
+              {% endif %}
+              aria-current="{% if media == default_media %}true{% else %}false{% endif %}"
+            >
+              <span class="sr-only">{{ 'general.accessibility.go_to_item' | t: index: media.position }}</span>
+            </button>
+          {%- endfor -%}
+        {%- else -%}
+          {%- for i in (1..3) -%}
+            <button type="button" class="tap-area" aria-current="{% if forloop.first %}true{% else %}false{% endif %}">
+              <span class="sr-only">{{ 'general.accessibility.go_to_item' | t: index: forloop.index }}</span>
+            </button>
+          {%- endfor -%}
+        {%- endif -%}
+      </carousel-navigation>
+    {%- endif -%}
+  {%- endif -%}
+</product-gallery>

@@ -15,8 +15,8 @@
       "skip_to_content": "コンテンツへスキップ",
       "pagination": "パジネーション",
       "go_to_page": "ページに移動する {{page}}",
-      "go_to_item": "項目に移動する {{page}}",
-      "item_nth_of_count": "Item {{ index }} of {{ count }}",
+      "go_to_item": "項目に移動する {{index}}",
+      "item_nth_of_count": "{{ count }} 件中 {{ index }} 件目",
       "drag": "引っ張る",
       "close": "閉める",
       "next": "次へ",
@@ -56,8 +56,10 @@
       "subscribed_successfully": "メールマガジンへの登録が完了しました"
     },
     "localization": {
-      "country": "国\/地域",
-      "language": "言語"
+      "country": "国/地域",
+      "language": "言語",
+      "change_country_accessibility_text": "国または通貨を変更",
+      "change_language_accessibility_text": "言語を変更"
     },
     "privacy_banner": {
       "accept": "許可する",
@@ -84,10 +86,7 @@
       "cart": "カート",
       "primary_navigation": "プライマリナビゲーション",
       "secondary_navigation": "セカンダリナビゲーション",
-      "open_menu": "メニューを開く",
-      "open_search": "検索を開く",
-      "open_account": "アカウントページに移動する",
-      "open_cart": "カートを開く"
+      "menu": "メニュー"
     }
   },
   "product": {
@@ -100,6 +99,7 @@
       "choose_options": "オプションを選択",
       "view_details": "詳細を表示",
       "added_to_cart": "カートに追加されました！",
+      "added_to_cart_with_title": "{{ product_title }} がカートに追加されました。",
       "sold_out_badge": "売り切れ",
       "on_sale_badge": "セール",
       "discount_badge_html": "{{ savings }}オフ",
@@ -130,13 +130,22 @@
       "change_quantity": "数量を変更する",
       "increase_quantity": "数量を増やす",
       "decrease_quantity": "数量を減らす",
+      "minimum_of": "{{ min }}の最小",
+      "maximum_of": "{{ max }}の最大",
+      "increment_of": "{{ step }}の増分",
       "cannot_add_more": "これ以上追加できません"
+    },
+    "volume_pricing": {
+      "title": "量による価格",
+      "minimum": "{{ quantity }}個以上",
+      "price_at_each": "{{ price }}/ユニットで"
     },
     "rating_count": {
       "other": "{{ count }}件"
     },
     "inventory": {
       "in_stock": "在庫あり",
+      "low_stock": "残りわずかのユニットです",
       "in_stock_with_quantity_count": {
         "one": "在庫{{ count }}個",
         "other": "在庫{{ count }}個"
@@ -199,6 +208,7 @@
     },
     "post": {
       "written_by": "{{ author }}が執筆",
+      "visit_author_website": "著者のウェブサイトを見る",
       "share": "共有する",
       "tags": "タグ"
     },
@@ -341,9 +351,9 @@
       "weight": "重量",
       "subtotal": "小計",
       "total": "合計",
-      "taxes_and_shipping_policy_at_checkout_html": "税と<a href=\"{{ link }}\" class=\"link\">配送料<\/a>は購入手続き時に計算されます",
+      "taxes_and_shipping_policy_at_checkout_html": "税と<a href=\"{{ link }}\" class=\"link\">配送料</a>は購入手続き時に計算されます",
       "taxes_included_but_shipping_at_checkout": "税込みで、配送料は購入手続き時に計算されます",
-      "taxes_included_and_shipping_policy_html": "税込み。<a href=\"{{ link }}\" class=\"link\">配送料<\/a>は購入手続き時に計算されます。",
+      "taxes_included_and_shipping_policy_html": "税込み。<a href=\"{{ link }}\" class=\"link\">配送料</a>は購入手続き時に計算されます。",
       "taxes_and_shipping_at_checkout": "税と配送料は購入手続き時に計算されます",
       "add_order_note": "注文メモを追加",
       "edit_order_note": "注文メモを編集する",
@@ -359,7 +369,8 @@
       "product": "商品",
       "total": "合計",
       "quantity": "数量",
-      "remove": "削除"
+      "remove": "削除",
+      "remove_with_title": "{{ title }}を削除"
     },
     "free_shipping_bar": {
       "limit_unreached_html": "{{ remaining_amount }} 以上のお買い物で、送料が無料になります！",
@@ -375,6 +386,10 @@
       "one_result": "お客様のご住所には1つの配送料金が適用されます:",
       "multiple_results": "お客様のご住所に合わせて、複数の配送料金が選択できます:",
       "error": "配送料金の取得中に1つ以上のエラーが発生しました:"
+    },
+    "discount": {
+      "label": "割引コード",
+      "error": "有効な割引コードを入力してください"
     }
   },
   "404": {
@@ -447,7 +462,7 @@
   },
   "sections": {
     "before_after": {
-      "not_enough_blocks": "ビフォー\/アフターの比較を表示するには、セクションにブロックを追加してください。",
+      "not_enough_blocks": "ビフォー/アフターの比較を表示するには、セクションにブロックを追加してください。",
       "percentage_shown": "アフター写真の表示率",
       "cursor_accessibility_text": "左右の矢印キーを使用して、beforeとafterの写真を切り替えてください。"
     },
@@ -465,6 +480,29 @@
     "shop_the_look": {
       "view_products": "商品を見る",
       "view_product": "商品を見る"
+    },
+    "quick_order_list": {
+      "products": "商品",
+      "variants": "バリエーション",
+      "quantity": "数量",
+      "price": "価格",
+      "total": "合計",
+      "remove": "削除",
+      "quantity_rules": "数量ルール",
+      "volume_pricing": "ボリューム価格",
+      "volume_pricing_available": "ボリューム価格が利用可能",
+      "show_variants": "バリエーションを表示",
+      "minimum_of": "最小: {{ min }}",
+      "maximum_of": "最大: {{ max }}",
+      "increment_of": "増加: {{ step }}",
+      "view_cart": "カートを見る",
+      "remove_all": "すべて削除",
+      "item_count": {
+        "zero": "{{ count }} 点",
+        "one": "{{ count }} 点",
+        "other": "{{ count }} 点"
+      },
+      "product_subtotal": "商品小計"
     }
   }
 }

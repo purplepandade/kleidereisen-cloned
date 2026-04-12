@@ -11,31 +11,31 @@
   "type": "footer",
   "name": "Footer group",
   "sections": {
-    "1753078173e185caaf": {
-      "type": "apps",
-      "settings": {
-        "color_scheme": "scheme-1",
-        "separate_section_with_border": false,
-        "remove_vertical_spacing": true,
-        "remove_horizontal_spacing": true
-      }
-    },
-    "17006017382d601527": {
+    "1749117606e7c47371": {
       "type": "apps",
       "blocks": {
-        "91c001a3-a764-4e2b-b222-33b01f7da318": {
+        "klaviyo_email_marketing_sms_form_embed_block_DRKM3b": {
           "type": "shopify://apps/klaviyo-email-marketing-sms/blocks/form-embed-block/2632fe16-c075-4321-a88b-50b567f42507",
+          "name": "Sale | Klaviyo Embedded Form",
           "settings": {
-            "formId": ""
+            "formId": "{{ metaobjects.klaviyo_embed_forms[\"sale-embed\"].code.value }}"
+          }
+        },
+        "klaviyo_email_marketing_sms_form_embed_block_nbwJx3": {
+          "type": "shopify://apps/klaviyo-email-marketing-sms/blocks/form-embed-block/2632fe16-c075-4321-a88b-50b567f42507",
+          "name": "Non Sale | Klaviyo Embedded Form",
+          "disabled": true,
+          "settings": {
+            "formId": "{{ metaobjects.klaviyo_embed_forms[\"non-sale-embed\"].code.value }}"
           }
         }
       },
       "block_order": [
-        "91c001a3-a764-4e2b-b222-33b01f7da318"
+        "klaviyo_email_marketing_sms_form_embed_block_DRKM3b",
+        "klaviyo_email_marketing_sms_form_embed_block_nbwJx3"
       ],
-      "custom_css": [],
       "settings": {
-        "color_scheme": "scheme-4",
+        "color_scheme": "scheme-2",
         "separate_section_with_border": false,
         "remove_vertical_spacing": false,
         "remove_horizontal_spacing": false
@@ -44,7 +44,7 @@
     "footer": {
       "type": "footer",
       "blocks": {
-        "links_pKrBm9": {
+        "links_bYTp7n": {
           "type": "links",
           "settings": {
             "menu": "versand",
@@ -52,7 +52,7 @@
             "menu_title": ""
           }
         },
-        "5acf9faf-4807-46b0-853c-5046feac614e": {
+        "links_prLzD4": {
           "type": "links",
           "settings": {
             "menu": "kundenservice",
@@ -60,7 +60,7 @@
             "menu_title": ""
           }
         },
-        "footer-1": {
+        "links_YygF3z": {
           "type": "links",
           "settings": {
             "menu": "footer",
@@ -68,7 +68,7 @@
             "menu_title": ""
           }
         },
-        "links_8CH3Ti": {
+        "links_kwarWa": {
           "type": "links",
           "settings": {
             "menu": "produkte-schwarz",
@@ -76,7 +76,7 @@
             "menu_title": ""
           }
         },
-        "links_iUM33h": {
+        "links_REDaLp": {
           "type": "links",
           "settings": {
             "menu": "weitere-kollektionen",
@@ -84,7 +84,7 @@
             "menu_title": ""
           }
         },
-        "links_jcaLpA": {
+        "links_9NU7dh": {
           "type": "links",
           "settings": {
             "menu": "top-blog-artikel",
@@ -94,18 +94,19 @@
         }
       },
       "block_order": [
-        "links_pKrBm9",
-        "5acf9faf-4807-46b0-853c-5046feac614e",
-        "footer-1",
-        "links_8CH3Ti",
-        "links_iUM33h",
-        "links_jcaLpA"
+        "links_bYTp7n",
+        "links_prLzD4",
+        "links_YygF3z",
+        "links_kwarWa",
+        "links_REDaLp",
+        "links_9NU7dh"
       ],
       "settings": {
-        "color_scheme": "scheme-4",
+        "color_scheme": "",
         "separate_section_with_border": false,
         "show_social_media": true,
         "show_payment_icons": true,
+        "show_powered_by_shopify": true,
         "show_country_selector": true,
         "show_country_name": true,
         "show_country_flag": true,
@@ -114,8 +115,7 @@
     }
   },
   "order": [
-    "1753078173e185caaf",
-    "17006017382d601527",
+    "1749117606e7c47371",
     "footer"
   ]
 }

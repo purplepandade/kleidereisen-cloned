@@ -45,7 +45,12 @@
             {%- endcapture -%}
 
             {%- if block.settings.link != blank -%}
-              <a class="logo-list__item" href="{{ block.settings.link }}" style="{% render 'surface', background: section.settings.logo_item_background %}" {{ block.shopify_attributes }}>
+              <a
+                class="logo-list__item"
+                href="{{ block.settings.link }}"
+                style="{% render 'surface', background: section.settings.logo_item_background %}"
+                {{ block.shopify_attributes }}
+              >
                 {{- block_content -}}
               </a>
             {%- else -%}
@@ -150,6 +155,7 @@
   "presets": [
     {
       "name": "t:sections.logo_list.presets.logo_list.name",
+      "category": "t:global.categories.media",
       "blocks": [
         {
           "type": "logo"

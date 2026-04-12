@@ -11,36 +11,10 @@
   "sections": {
     "main": {
       "type": "main-cart",
-      "custom_css": [],
-      "settings": {
-        "color_scheme": "scheme-a1676d08-59f3-4c80-ac67-b359dad0e749",
-        "show_cart_note": true,
-        "show_order_weight": false,
-        "show_shipping_text": false,
-        "show_accelerated_buttons": false,
-        "show_shipping_estimator": false
-      }
-    },
-    "recently-viewed-products": {
-      "type": "recently-viewed-products",
-      "settings": {
-        "separate_section_with_border": true,
-        "color_scheme": "",
-        "hide_product_information": false,
-        "stack_products": false,
-        "products_count": 9,
-        "products_per_row_mobile": "2",
-        "products_per_row_desktop": 4,
-        "horizontal_spacing_factor": 1,
-        "vertical_spacing_factor": 1,
-        "subheading": "",
-        "title": "Zuletzt angesehen",
-        "content": ""
-      }
+      "settings": {}
     }
   },
   "order": [
-    "main",
-    "recently-viewed-products"
+    "main"
   ]
 }

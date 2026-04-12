@@ -57,7 +57,9 @@
     },
     "localization": {
       "country": "Kraj",
-      "language": "Język"
+      "language": "Język",
+      "change_country_accessibility_text": "Zmień kraj lub walutę",
+      "change_language_accessibility_text": "Zmień język"
     },
     "privacy_banner": {
       "accept": "Zgoda",
@@ -84,10 +86,7 @@
       "cart": "Koszyk",
       "primary_navigation": "Podstawowa nawigacja",
       "secondary_navigation": "Nawigacja pomocnicza",
-      "open_menu": "Otwórz menu nawigacji",
-      "open_search": "Otwórz wyszukiwarkę",
-      "open_account": "Otwórz stronę konta",
-      "open_cart": "Otwórz koszyk"
+      "menu": "Menu"
     }
   },
   "product": {
@@ -100,6 +99,7 @@
       "choose_options": "Wybierz opcje",
       "view_details": "Wyświetl szczegóły",
       "added_to_cart": "Dodano do koszyka!",
+      "added_to_cart_with_title": "{{ product_title }} został dodany do koszyka.",
       "sold_out_badge": "Wyprzedane",
       "on_sale_badge": "Wyprzedaż",
       "discount_badge_html": "Oszczędzasz {{ savings }}",
@@ -108,7 +108,7 @@
       "view_in_space": "Zobacz w przestrzeni",
       "taxes_included": "W tym podatek.",
       "taxes_excluded": "Bez podatku.",
-      "shipping_policy_html": "<a href=\"{{ link }}\" class=\"link\">Koszt dostawy<\/a> przy kasie",
+      "shipping_policy_html": "<a href=\"{{ link }}\" class=\"link\">Koszt dostawy</a> przy kasie",
       "size_chart": "Tabela rozmiarów",
       "available_colors_count": {
         "one": "{{ count }} dostępny kolor",
@@ -132,7 +132,15 @@
       "change_quantity": "Zmień ilość",
       "increase_quantity": "Zwiększ ilość",
       "decrease_quantity": "Zmniejsz ilość",
+      "minimum_of": "Minimum {{ min }}",
+      "maximum_of": "Maksimum {{ max }}",
+      "increment_of": "Przyrost o {{ step }}",
       "cannot_add_more": "Nie możesz dodać więcej."
+    },
+    "volume_pricing": {
+      "title": "Ceny zależne od wolumenu",
+      "minimum": "{{ quantity }}+",
+      "price_at_each": "{{ price }}/szt."
     },
     "rating_count": {
       "zero": "Brak opinii",
@@ -143,6 +151,7 @@
     },
     "inventory": {
       "in_stock": "W magazynie",
+      "low_stock": "Zostało tylko kilka sztuk",
       "in_stock_with_quantity_count": {
         "one": "{{ count }} szt. w magazynie",
         "other": "{{ count }} szt. w magazynie"
@@ -209,6 +218,7 @@
     },
     "post": {
       "written_by": "Autor: {{ author }}",
+      "visit_author_website": "Odwiedź stronę autora",
       "share": "Udostępnij",
       "tags": "Tagi"
     },
@@ -354,9 +364,9 @@
       "weight": "Waga",
       "subtotal": "Wartość produktów",
       "total": "Total",
-      "taxes_and_shipping_policy_at_checkout_html": "Podatki i koszty <a href=\"{{ link }}\" class=\"link\">wysyłki<\/a> obliczane przy realizacji zakupu",
+      "taxes_and_shipping_policy_at_checkout_html": "Podatki i koszty <a href=\"{{ link }}\" class=\"link\">wysyłki</a> obliczane przy realizacji zakupu",
       "taxes_included_but_shipping_at_checkout": "Podatek wliczony w cenę i koszty wysyłki obliczone przy realizacji zakupu",
-      "taxes_included_and_shipping_policy_html": "Z wliczonym podatkiem. <a href=\"{{ link }}\" class=\"link\">Koszt wysyłki<\/a> obliczony przy realizacji zakupu.",
+      "taxes_included_and_shipping_policy_html": "Z wliczonym podatkiem. <a href=\"{{ link }}\" class=\"link\">Koszt wysyłki</a> obliczony przy realizacji zakupu.",
       "taxes_and_shipping_at_checkout": "Podatki i koszty wysyłki obliczane przy realizacji zakupu",
       "add_order_note": "Dodaj uwagi do zamówienia",
       "edit_order_note": "Edytuj uwagi do zamówienia",
@@ -372,7 +382,8 @@
       "product": "Produkt",
       "total": "Łącznie",
       "quantity": "Ilość",
-      "remove": "Usuń"
+      "remove": "Usuń",
+      "remove_with_title": "Usuń {{ title }}"
     },
     "free_shipping_bar": {
       "limit_unreached_html": "Wydaj jeszcze {{ remaining_amount }}, aby uzyskać bezpłatną dostawę!",
@@ -388,6 +399,10 @@
       "one_result": "Dla podanego adresu dostępna jest jedna metoda dostawy:",
       "multiple_results": "Dla podanego adresu dostępne są poniższe metoda dostawy:",
       "error": "Wystąpił co najmniej jeden błąd podczas pobierania metod dostawy:"
+    },
+    "discount": {
+      "label": "Kod rabatowy",
+      "error": "Wprowadź poprawny kod rabatowy"
     }
   },
   "404": {
@@ -468,7 +483,7 @@
   },
   "sections": {
     "before_after": {
-      "not_enough_blocks": "Aby wyświetlić porównanie przed\/po, dodaj więcej bloków w sekcji.",
+      "not_enough_blocks": "Aby wyświetlić porównanie przed/po, dodaj więcej bloków w sekcji.",
       "percentage_shown": "Procent wyświetlanego zdjęcia „po”",
       "cursor_accessibility_text": "Użyj klawiszy strzałek w lewo i w prawo, aby nawigować między zdjęciami przed i po."
     },
@@ -486,6 +501,29 @@
     "shop_the_look": {
       "view_products": "Wyświetl produkty",
       "view_product": "Wyświetl produkt"
+    },
+    "quick_order_list": {
+      "products": "Produkty",
+      "variants": "Warianty",
+      "quantity": "Ilość",
+      "price": "Cena",
+      "total": "Razem",
+      "remove": "Usuń",
+      "quantity_rules": "Zasady ilości",
+      "volume_pricing": "Ceny hurtowe",
+      "volume_pricing_available": "Ceny hurtowe dostępne",
+      "show_variants": "Pokaż warianty",
+      "minimum_of": "Minimum: {{ min }}",
+      "maximum_of": "Maksimum: {{ max }}",
+      "increment_of": "Przyrost: {{ step }}",
+      "view_cart": "Zobacz koszyk",
+      "remove_all": "Usuń wszystko",
+      "item_count": {
+        "zero": "{{ count }} przedmiotów",
+        "one": "{{ count }} przedmiot",
+        "other": "{{ count }} przedmioty"
+      },
+      "product_subtotal": "Suma częściowa produktów"
     }
   }
 }

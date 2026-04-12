@@ -11,48 +11,35 @@
   "sections": {
     "main": {
       "type": "main-page",
+      "disabled": true,
+      "name": "Non Sale | Page",
       "settings": {
         "color_scheme": "",
         "show_title": true,
-        "page_width": "xs"
+        "page_width": "md"
       }
     },
-    "rich_text_f9CP7W": {
+    "rich_text_nMjiib": {
       "type": "rich-text",
       "blocks": {
-        "heading_QwdqTm": {
+        "heading_8cPCjt": {
           "type": "heading",
-          "disabled": true,
           "settings": {
-            "text": "<strong>{{ page.title }}</strong>",
+            "text": "{{ page.title }}",
             "heading_tag": "h1"
           }
         },
-        "subheading_WBykKU": {
-          "type": "subheading",
-          "settings": {
-            "text": ""
-          }
-        },
-        "richtext_UkhGr7": {
+        "richtext_HzcnYf": {
           "type": "richtext",
           "settings": {
-            "content": "<p>Du bist auf der Suche nach einem <strong>Kleidereisen Rabattcode?</strong> Den Besten Deal findest Du immer hier bei uns. Egal ob als <strong>Neukunde </strong>oder als begeisterter Vertreter des industrial Designs, in unserem Newsletter erhältst Du immer den Preis und bleibst auf dem Laufenden.</p>"
+            "content": "<h3><strong>Jetzt aktuelle Sale-Angebote sichern</strong></h3><p>Du suchst nach einem <strong>Kleidereisen Rabattcode</strong>, um bei deiner Bestellung zu sparen? Dann haben wir gute Nachrichten: <strong>Aktuell läuft ein großer Kleidereisen Sale</strong>, bei dem du dir viele Produkte bereits zu <strong>stark reduzierten Preisen</strong> sichern kannst.</p><p>Während unserer Sale-Aktionen sind die Artikel im Onlineshop bereits direkt rabattiert. Dadurch bekommst du den <strong>besten verfügbaren Preis sofort im Shop</strong>, ohne zusätzlichen Gutscheincode eingeben zu müssen.</p><p>Bitte beachte: Rabattcodes und Gutscheine sind während des Sales nicht auf bereits reduzierte Artikel anwendbar. Der Preisvorteil ist bereits im Angebotspreis enthalten – so erhältst du automatisch den maximalen Rabatt.</p><h4><strong>Warum sich eine Newsletter Anmeldung trotzdem lohnt:</strong></h4><ul><li>Early Access zu Sale Aktionen</li><li>Exklusive Rabattaktionen nur für Newsletter Abonnenten</li><li>Infos über neue Produkte und Kollektionen</li><li>Regelmäßige Styling Tipps und Inspiration</li></ul><p>Klicke einfach auf den Button unten und entdecke die <strong>aktuellen Kleidereisen Angebote</strong>, solange sie verfügbar sind.</p>"
           }
         },
-        "richtext_RAGFJj": {
-          "type": "richtext",
-          "disabled": true,
-          "settings": {
-            "content": "<p>Aktuell erhältst Du <strong>15% Rabatt auf alles</strong> in unserem großen <strong>Herbst Sale. </strong>Finde deine Lieblings Kleiderstange ganz einfach bei dem Link unten.</p><p>CODE: <strong>HERBST15</strong></p>"
-          }
-        },
-        "button_h9KPR4": {
+        "button_JUfWbP": {
           "type": "button",
-          "disabled": true,
           "settings": {
             "style": "solid",
-            "text": "15% sparen",
+            "text": "Zum Sale",
             "url": "shopify://collections/kleiderstange",
             "background": "",
             "text_color": ""
@@ -60,12 +47,11 @@
         }
       },
       "block_order": [
-        "heading_QwdqTm",
-        "subheading_WBykKU",
-        "richtext_UkhGr7",
-        "richtext_RAGFJj",
-        "button_h9KPR4"
+        "heading_8cPCjt",
+        "richtext_HzcnYf",
+        "button_JUfWbP"
       ],
+      "name": "Sale | Rich text",
       "settings": {
         "color_scheme": "",
         "separate_section_with_border": false,
@@ -74,72 +60,122 @@
         "remove_vertical_spacing": false
       }
     },
-    "16771472538ece2bd8": {
+    "174974768218391843": {
       "type": "apps",
       "blocks": {
-        "85c6c226-90f4-42c3-97d6-7970e7353a37": {
+        "klaviyo_email_marketing_sms_form_embed_block_4MeLaz": {
           "type": "shopify://apps/klaviyo-email-marketing-sms/blocks/form-embed-block/2632fe16-c075-4321-a88b-50b567f42507",
+          "name": "Sale | Klaviyo Embedded Form",
           "settings": {
-            "formId": ""
+            "formId": "{{ metaobjects.klaviyo_embed_forms[\"rabattpage-sale-embed\"].code.value }}"
+          }
+        },
+        "klaviyo_email_marketing_sms_form_embed_block_VBmnEq": {
+          "type": "shopify://apps/klaviyo-email-marketing-sms/blocks/form-embed-block/2632fe16-c075-4321-a88b-50b567f42507",
+          "name": "Non Sale | Klaviyo Embedded Form",
+          "disabled": true,
+          "settings": {
+            "formId": "{{ metaobjects.klaviyo_embed_forms[\"rabattpage-non-sale-embed\"].code.value }}"
           }
         }
       },
       "block_order": [
-        "85c6c226-90f4-42c3-97d6-7970e7353a37"
+        "klaviyo_email_marketing_sms_form_embed_block_4MeLaz",
+        "klaviyo_email_marketing_sms_form_embed_block_VBmnEq"
       ],
       "settings": {
-        "color_scheme": "scheme-2",
-        "separate_section_with_border": true,
+        "color_scheme": "",
+        "separate_section_with_border": false,
         "remove_vertical_spacing": false,
         "remove_horizontal_spacing": false
       }
     },
-    "faq_nan6LV": {
+    "featured_collections_HCyTMd": {
+      "type": "featured-collections",
+      "blocks": {
+        "collection_67d834": {
+          "type": "collection",
+          "settings": {
+            "collection": "kleiderstange",
+            "products_count": 8,
+            "title": "Produkte entdecken",
+            "link_url": "",
+            "link_text": ""
+          }
+        }
+      },
+      "block_order": [
+        "collection_67d834"
+      ],
+      "name": "t:sections.featured_collections.presets.featured_collections.name",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "hide_product_information": false,
+        "stack_products": false,
+        "products_per_row_mobile": "2",
+        "products_per_row_desktop": 4,
+        "horizontal_spacing_factor": 1,
+        "vertical_spacing_factor": 1,
+        "subheading": "",
+        "hide_collection_title": false
+      }
+    },
+    "faq_ENFa4P": {
       "type": "faq",
       "blocks": {
-        "question_TynH7T": {
+        "question_U364jg": {
           "type": "question",
           "settings": {
-            "question": "<strong>Kann ich Rabattcodes mit dem Sale kombinieren?</strong>",
-            "answer": "<p>Leider sind unsere Rabattcodes nicht für Sale Artikel zulässig. Gutscheine kannst Du aber selbstverständlich weiterhin einlösen.</p>"
+            "question": "Was tun, wenn mein Kleidereisen Rabattcode nicht per Mail geschickt wird?",
+            "answer": "<p>Schaue in diesem Fall bitte in deinem Spam Ordner nach, ob der Kleidereisen Rabattcode dort gelandet ist. Ist er nicht da? Dann melde dich bei unserem <a href=\"/pages/kontakt\" title=\"KONTAKT\">Kundenservice</a>, dort helfen wir dir schnell und freundlich weiter - denn es gibt keine Probleme, nur Lösungen.</p>"
           }
         },
-        "question_gFNUKW": {
+        "question_FGJ7AA": {
           "type": "question",
           "settings": {
-            "question": "<strong>Wie kann ich meinen KLEIDEREISEN Rabattcode einlösen?</strong>",
+            "question": "Kann ich meinen Rabattcode im Sale einlösen?",
+            "answer": "<p>Auf Sale Artikel können Rabattcodes leider nicht angewendet werden. Gutscheine können hingegen natürlich dauerhaft eingelöst werden.</p>"
+          }
+        },
+        "question_YBaDHX": {
+          "type": "question",
+          "settings": {
+            "question": "Wie kann ich meinen KLEIDEREISEN Rabattcode einlösen?",
             "answer": "<p>Du kannst deinen Rabattcode ganz bequem im Checkout eingeben und erhältst sofort deinen Rabatt.</p>"
           }
         },
-        "question_VK6FE7": {
+        "question_Ufxa4U": {
           "type": "question",
           "settings": {
-            "question": "<strong>Wie lange ist mein KLEIDEREISEN Rabattcode gültig?</strong>",
+            "question": "Wie lange ist mein KLEIDEREISEN Rabattcode gültig?",
             "answer": "<p>Rabattcodes sind unterschiedlich lang gültig. Wie lange Du ihn einlösen kannst steht immer daneben vermerkt damit Du auf jeden Fall rechtzeitig sparen kannst bevor er abläuft.</p>"
           }
         },
-        "question_hajNkJ": {
+        "question_R9MGGh": {
           "type": "question",
           "settings": {
-            "question": "<strong>Was ist der Unterschied zwischen einem KLEIDEREISEN Gutschein und einem KLEIDEREISEN Rabattcode?</strong>",
+            "question": "Was ist der Unterschied zwischen einem KLEIDEREISEN Gutschein und einem KLEIDEREISEN Rabattcode?",
             "answer": "<p>Unsere Gutscheine sind so lange gültig bis Du ihn einlöst. Diese verfallen nie, egal ob gewonnen, geschenkt oder gekauft. Unsere Rabattcodes für bestimmte Events können zeitlich begrenzt sein.</p>"
           }
         },
-        "question_mX9Ktb": {
+        "question_38zdRw": {
           "type": "question",
           "settings": {
-            "question": "<strong>Wie bekomme ich einen Rabattcode bei KLEIDEREISEN?</strong>",
+            "question": "Wie bekomme ich einen Rabattcode bei KLEIDEREISEN?",
             "answer": "<p>Als Neukunde erhältst Du deinen Rabattcode ganz bequem per EMail und kannst diesen bei deinem ersten Kauf einlösen. Abgesehen davon informieren wir dich immer auf unseren Social Media Kanälen sowie im Newsletter über Aktionen und Angebote. Abboniere und folge uns gerne, damit Du nichts mehr verpasst.</p>"
           }
         }
       },
       "block_order": [
-        "question_TynH7T",
-        "question_gFNUKW",
-        "question_VK6FE7",
-        "question_hajNkJ",
-        "question_mX9Ktb"
+        "question_U364jg",
+        "question_FGJ7AA",
+        "question_YBaDHX",
+        "question_Ufxa4U",
+        "question_R9MGGh",
+        "question_38zdRw"
       ],
+      "name": "t:sections.faq.presets.faq.name",
       "settings": {
         "color_scheme": "",
         "separate_section_with_border": false,
@@ -152,8 +188,9 @@
   },
   "order": [
     "main",
-    "rich_text_f9CP7W",
-    "16771472538ece2bd8",
-    "faq_nan6LV"
+    "rich_text_nMjiib",
+    "174974768218391843",
+    "featured_collections_HCyTMd",
+    "faq_ENFa4P"
   ]
 }

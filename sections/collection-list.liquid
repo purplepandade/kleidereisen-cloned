@@ -1,8 +1,8 @@
 {%- if section.blocks.size > 0 -%}
   {%- comment -%}
-  ------------------------------------------------------------------------------------------------------------------------
-  CSS
-  ------------------------------------------------------------------------------------------------------------------------
+    ------------------------------------------------------------------------------------------------------------------------
+    CSS
+    ------------------------------------------------------------------------------------------------------------------------
   {%- endcomment -%}
 
   {%- liquid
@@ -51,9 +51,9 @@
   </style>
 
   {%- comment -%}
-  ------------------------------------------------------------------------------------------------------------------------
-  LIQUID
-  ------------------------------------------------------------------------------------------------------------------------
+    ------------------------------------------------------------------------------------------------------------------------
+    LIQUID
+    ------------------------------------------------------------------------------------------------------------------------
   {%- endcomment -%}
 
   {%- assign remove_vertical_spacing = false -%}
@@ -149,7 +149,12 @@
               </button>
             </carousel-prev-button>
 
-            <scroll-carousel id="{{ carousel_id }}" group-cells allow-drag class="collection-list scroll-area {% if section.settings.show_text_outside %}collection-list--text-outside{% endif %} bleed lg:unbleed">
+            <scroll-carousel
+              id="{{ carousel_id }}"
+              group-cells
+              allow-drag
+              class="collection-list scroll-area {% if section.settings.show_text_outside %}collection-list--text-outside{% endif %} bleed lg:unbleed"
+            >
               {{ collection_list }}
             </scroll-carousel>
 
@@ -426,6 +431,7 @@
   "presets": [
     {
       "name": "t:sections.collection_list.presets.collection_list.name",
+      "category": "t:global.categories.collections",
       "blocks": [
         {
           "type": "collection"

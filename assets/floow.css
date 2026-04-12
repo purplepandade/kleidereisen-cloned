@@ -54,6 +54,11 @@
   max-height: calc(80vh - 32px);
 }
 
+.floow-modal-content:has(video) {
+  display: flex;
+  padding: 10px;
+}
+
 .floow-modal-close {
   position: absolute;
   right: 16px;
@@ -493,3 +498,10 @@ fieldset[name="Color/Pattern"] label,
   .product-image-main:has(.floow-info-bar-content) .product__photo-zoom {
     margin-bottom: 45.5px !important;
   }
+
+  .floow-image-badge {
+  display: flex !important;
+}
+.floow-video-popup {
+  display: block !important;
+}

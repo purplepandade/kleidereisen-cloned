@@ -18,10 +18,10 @@
 
         <div class="fieldset">
           <div class="fieldset-row">
-            {%- assign label  = 'contact.form.name' | t -%}
+            {%- assign label = 'contact.form.name' | t -%}
             {%- render 'input', type: 'text', name: 'contact[name]', label: label, value: customer.name, required: true, autocomplete: 'name' -%}
 
-            {%- assign label  = 'contact.form.email' | t -%}
+            {%- assign label = 'contact.form.email' | t -%}
             {%- render 'input', type: 'email', name: 'contact[email]', label: label, value: customer.email, required: true, autocomplete: 'email' -%}
           </div>
 
@@ -143,6 +143,7 @@
   "presets": [
     {
       "name": "t:sections.contact.presets.contact_form.name",
+      "category": "t:global.categories.call_to_action",
       "settings": {}
     }
   ]

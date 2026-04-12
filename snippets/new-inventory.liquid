@@ -1,0 +1,190 @@
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+      
+      <div class="center-pulse" id="reload">
+        <div id="reload-content">
+          {% if current_variant.inventory_quantity > 0 %}
+            {% if current_variant.inventory_quantity <= block.settings.inventory_low_stock_threshold %}
+              <div class="circle orange" style="display: inline-block !important;"></div>
+              
+              <span class="mnlc-item-wenig-avalilable">{{ block.settings.inventory_low_stock_text }}</span>
+              {% if block.settings.show_date_wenig %}
+              <!-- Datum hinzufügen -->
+              {% assign time_offset = 1 | times: 3600 %}
+              {% if is_dst %}
+                {% assign time_offset = 2 | times: 3600 %}
+              {% endif %}
+              
+              {% assign current_hour = 'now' | date: '%H' | plus: time_offset %}
+              {% assign current_minute = 'now' | date: '%M' %}
+              {% assign cest_offset_hours = block.settings.time_offset %}
+              {% assign days_to_add = block.settings.liefertage %}
+              {% assign current_timestamp = 'now' | date: '%s' %}
+              {% assign cest_offset_seconds = cest_offset_hours | times: 3600 %}
+              {% assign seconds_to_add = days_to_add | times: 86400 %}
+              {% assign new_timestamp = current_timestamp | plus: cest_offset_seconds | plus: seconds_to_add %}
+              {% assign formatted_date = new_timestamp | date: '%A, %d. %B' %}
+              {% assign wochentag = new_timestamp | date: '%A' %}
+              
+              {% if wochentag == 'Sunday' %}
+                {% assign new_timestamp = new_timestamp | plus: 86400 %}
+              {% endif %}
+              
+              {% assign formatted_date = new_timestamp | date: '%A, %d. %B' %}
+              
+              {% capture days_en %}Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday{% endcapture %}
+              {% capture days_de %}Sonntag,Montag,Dienstag,Mittwoch,Donnerstag,Freitag,Samstag{% endcapture %}
+              {% capture months_en %}January,February,March,April,May,June,July,August,September,October,November,December{% endcapture %}
+              {% capture months_de %}Januar,Februar,März,April,Mai,Juni,Juli,August,September,Oktober,November,Dezember{% endcapture %}
+              
+              {% assign days_en_array = days_en | split: ',' %}
+              {% assign days_de_array = days_de | split: ',' %}
+              {% assign months_en_array = months_en | split: ',' %}
+              {% assign months_de_array = months_de | split: ',' %}
+              
+              {% for i in (0..6) %}
+                {% assign day_en = days_en_array[i] %}
+                {% assign day_de = days_de_array[i] %}
+                {% assign formatted_date = formatted_date | replace: day_en, day_de %}
+              {% endfor %}
+              
+              {% for i in (0..11) %}
+                {% assign month_en = months_en_array[i] %}
+                {% assign month_de = months_de_array[i] %}
+                {% assign formatted_date = formatted_date | replace: month_en, month_de %}
+              {% endfor %}
+              <strong>{{ formatted_date }}</strong>
+              {%- endif -%}
+      
+            {% else %}
+              <div class="circle green" style="display: inline-block !important;"></div>
+              {% if block.settings.show_date %}
+               {% assign time_offset = 1 | times: 3600 %}
+                {% if is_dst %}
+                  {% assign time_offset = 2 | times: 3600 %}
+                {% endif %}
+                
+                {% assign current_hour = 'now' | date: '%H' | plus: time_offset %}
+                {% assign current_minute = 'now' | date: '%M' %}
+                {% assign cest_offset_hours = block.settings.time_offset %}
+                {% assign days_to_add = block.settings.liefertage %}
+                {% assign current_timestamp = 'now' | date: '%s' %}
+                {% assign cest_offset_seconds = cest_offset_hours | times: 3600 %}
+                {% assign seconds_to_add = days_to_add | times: 86400 %}
+                {% assign new_timestamp = current_timestamp | plus: cest_offset_seconds | plus: seconds_to_add %}
+                {% assign formatted_date = new_timestamp | date: '%A, %d. %B' %}
+                {% assign wochentag = new_timestamp | date: '%A' %}
+                
+                {% if wochentag == 'Sunday' %}
+                  {% assign new_timestamp = new_timestamp | plus: 86400 %}
+                {% endif %}
+                
+                {% assign formatted_date = new_timestamp | date: '%A, %d. %B' %}
+                
+                {% capture days_en %}Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday{% endcapture %}
+                {% capture days_de %}Sonntag,Montag,Dienstag,Mittwoch,Donnerstag,Freitag,Samstag{% endcapture %}
+                {% capture months_en %}January,February,March,April,May,June,July,August,September,October,November,December{% endcapture %}
+                {% capture months_de %}Januar,Februar,März,April,Mai,Juni,Juli,August,September,Oktober,November,Dezember{% endcapture %}
+                
+                {% assign days_en_array = days_en | split: ',' %}
+                {% assign days_de_array = days_de | split: ',' %}
+                {% assign months_en_array = months_en | split: ',' %}
+                {% assign months_de_array = months_de | split: ',' %}
+                
+                {% for i in (0..6) %}
+                  {% assign day_en = days_en_array[i] %}
+                  {% assign day_de = days_de_array[i] %}
+                  {% assign formatted_date = formatted_date | replace: day_en, day_de %}
+                {% endfor %}
+                
+                {% for i in (0..11) %}
+                  {% assign month_en = months_en_array[i] %}
+                  {% assign month_de = months_de_array[i] %}
+                  {% assign formatted_date = formatted_date | replace: month_en, month_de %}
+                {% endfor %}
+              {% endif %}
+              
+              <span class="mnlc-item-avalilable">{{ block.settings.inventory_available_text }}</span>&nbsp<strong>{{ formatted_date }}</strong>
+
+            {% endif %}
+          {% else %}
+            <div class="circle red" style="display: inline-block !important;"></div>
+            <span class="mnlc-item-not-avalilable">{{ block.settings.inventory_not_available_text }}</span>
+          {% endif %}
+        </div>
+      </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('input[type="radio"]').forEach(function(radio) {
+      radio.addEventListener('change', function() {
+        setTimeout(function() {
+          fetch(window.location.href)
+            .then(function(response) {
+              return response.text();
+            })
+            .then(function(html) {
+              var parser = new DOMParser();
+              var doc = parser.parseFromString(html, 'text/html');
+              var newContent = doc.querySelector('#reload');
+    
+              var container = document.querySelector('#reload');
+              if (container && newContent) {
+                container.innerHTML = newContent.innerHTML;
+              }
+            })
+            .catch(function(err) {
+              console.error('Fehler beim Aktualisieren des Inhalts: ', err);
+            });
+        }, 10);
+      });
+    });
+    });
+    </script>
+
+  <style>
+      div.center-pulse {
+          margin-bottom: {{ block.settings.new_inventory_margin_bottom  }}rem;
+          margin-top: {{ block.settings.new_inventory_margin_top }}rem;
+      }
+
+      .green {
+          background: {{ block.settings.new_inventory_auf_lager_color }};
+      }
+
+      .orange {
+          background: {{ block.settings.new_inventory_wenig_auf_lager_color }};
+      }
+
+      .red  {
+          background: {{ block.settings.new_inventory_nicht_auf_lager_color }};
+      }
+
+      .circle.green:before, .circle.green:after {
+          background-color: {{ block.settings.new_inventory_auf_lager_color }};
+        }
+        
+        .circle.orange:before, .circle.orange:after {
+          background-color: {{ block.settings.new_inventory_wenig_auf_lager_color }};
+        }
+        
+        .circle.red:before, .circle.red:after {
+          background-color: {{ block.settings.new_inventory_nicht_auf_lager_color }};
+        }
+
+    .mnlc-item-avalilable {
+      font-size: {{ block.settings.inventory_font_size }}px;
+    }
+    
+    .mnlc-item-wenig-avalilable {
+      font-size: {{ block.settings.inventory_font_size }}px;
+    }
+    
+    .mnlc-item-not-avalilable {
+      font-size: {{ block.settings.inventory_font_size }}px;
+    }
+
+    div.center-pulse {
+      justify-content: {{ block.settings.inventory_justify_content }};
+    }
+
+      </style>

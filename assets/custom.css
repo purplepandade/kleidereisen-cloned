@@ -65,14 +65,15 @@ div.center-pulse {
 }
 
 .circle {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 4px;
-  margin-right: 6px;
-  box-shadow: 0 0 0 4px rgb(var(--inventory-color) / 33%),
-    0 0 0 8px rgb(var(--inventory-color) / 15%);
-  animation: pulse 1s alternate infinite;
+    display: inline-block;
+      width: 8px;
+        height: 8px;
+          border-radius: 4px;
+            margin-right: 6px;
+              box-shadow: 0 0 0 4px rgb(var(--inventory-color) / 33%),
+                  0 0 0 8px rgb(var(--inventory-color) / 15%);
+                    animation: pulse 1s alternate infinite;
+                    }
 }
 
 @keyframes pulse {
@@ -94,3 +95,11 @@ div.center-pulse {
 .red {
   --inventory-color: 238 93 39;
 }
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(0.8);
+  }

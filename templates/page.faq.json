@@ -9,239 +9,193 @@
  */
 {
   "sections": {
-    "rich_text_YpXGen": {
-      "type": "rich-text",
-      "blocks": {
-        "heading_ngA7KW": {
-          "type": "heading",
-          "settings": {
-            "text": "<strong>{{ page.title }}</strong>",
-            "heading_tag": "h1"
-          }
-        }
-      },
-      "block_order": [
-        "heading_ngA7KW"
-      ],
-      "settings": {
-        "color_scheme": "",
-        "separate_section_with_border": false,
-        "content_width": "sm",
-        "text_position": "center",
-        "remove_vertical_spacing": false
-      }
-    },
     "faq": {
       "type": "faq",
       "blocks": {
         "category": {
           "type": "category",
           "settings": {
-            "title": "Versand",
-            "icon": "none",
+            "title": "<strong>Versand & Lieferung</strong>",
+            "icon": "picto-delivery-truck",
             "icon_width": 16
           }
         },
         "question-1": {
           "type": "question",
           "settings": {
-            "question": "<strong>Wann wird meine Bestellung versendet?</strong>",
+            "question": "Wann wird meine Bestellung versendet?",
             "answer": "<p>Wir versenden unsere Bestellungen täglich. Bestellungen bis 14 Uhr werden noch am gleichen Tag versendet. Spätere Bestellungen am nächsten Werktag. Nationale Bestellungen brauchen bei DHL in der Regel 1-3 Werktage bis sie Dich erreicht. Mehr dazu findest Du <a href=\"/pages/versandbedingungen\" target=\"_blank\" title=\"Versandbedingungen\">hier</a>.</p>"
           }
         },
         "question-2": {
           "type": "question",
           "settings": {
-            "question": "<strong>Wie wird mein Paket versendet?</strong>",
+            "question": "Wie wird mein Paket versendet?",
             "answer": "<p>Wir versenden unsere Produkte mit DHL. Solltest Du Zuhause nicht anzutreffen sein, wird das Paket in eine Filiale geliefert in der Du es sieben Tage lang abholen kannst.</p>"
           }
         },
         "question-3": {
           "type": "question",
           "settings": {
-            "question": "<strong>Wie viel kostet der Versand?</strong>",
+            "question": "Wie viel kostet der Versand?",
             "answer": "<p>Die Versandkosten sind abhängig von Deiner Lieferadresse. National versenden wir Deine Bestellung ab  69€ Bestellwert versandkostenfrei. Sollte der Bestellwert unter 69€ liegen, erheben wir Versandkosten in Höhe von 4,99€.</p>"
           }
         },
-        "question_ppcLii": {
+        "question_6ihQtx": {
           "type": "question",
           "settings": {
-            "question": "<strong>Mein Paket bewegt sich nicht mehr, was mache ich?</strong>",
+            "question": "Mein Paket bewegt sich nicht mehr, was mache ich?",
             "answer": "<p>In seltenen Fällen kann es dazu kommen, dass der letzte Scan der Sendungsverfolgung länger braucht. Kontaktiere uns hierfür gerne unter support@kleidereisen.de. Wir stellen dann einen Nachforschungsauftrag bei DHL. Beachte bitte, dass dies frühestens 10 Tage nach dem letzten Scan möglich ist.</p>"
           }
         },
-        "3ddf6b87-190f-47e0-8b15-448aa406b944": {
-          "type": "category",
-          "settings": {
-            "title": "Bestellung",
-            "icon": "none",
-            "icon_width": 16
-          }
-        },
-        "2b949e1e-cd91-4572-867c-1ebdf6c956be": {
-          "type": "question",
-          "disabled": true,
-          "settings": {
-            "question": "<strong>Ich habe die falschen Maße bestellt. Kann ich diese umtauschen?</strong>",
-            "answer": "<p>Natürlich kannst Du alle Maße umtauschen. Bevor Du die Kleiderstange zurückschickst, schreibe uns bitte über unser <a href=\"/pages/kontakt\" title=\"KONTAKT\">Kontaktformular</a>.</p>"
-          }
-        },
-        "e77e26b4-d8ee-483d-a877-24767e00493c": {
+        "question_Kycheq": {
           "type": "question",
           "settings": {
-            "question": "<strong>Kann ich meine Lieferadresse nachträglich ändern?</strong>",
-            "answer": "<p>Aufgrund der AGBs unserer Zahlungsdienstleister ist es uns leider nicht möglich eine Lieferadresse nachträglich zu ändern. Bitte gib dann eine neue Bestellung auf und storniere die falsche.</p>"
+            "question": "Von wo versendet Ihr?",
+            "answer": "<p>Wir versenden aus unserem Lager aus Aachen. </p>"
           }
         },
-        "d1c8e48c-d3ee-4a98-85b5-7569d6acd10f": {
+        "question_KwJr4C": {
           "type": "question",
           "settings": {
-            "question": "<strong>Teile meiner Bestellung fehlen. Was kann ich machen?</strong>",
-            "answer": "<p>Sollten Teile der Bestellung fehlen entschuldigen wir uns für die Unannehmlichkeiten. Dies sollte so natürlich nicht passieren. Bitte überprüfe Deine Versandemail ob Du bereits alle Pakete erhalten hast. Bei schweren Bestellungen müssen wir die Bestellungen auf mehrere Pakete aufteilen. Sollten Teile fehlen, schreibe uns gerne über unser <a href=\"/pages/kontakt\" title=\"KONTAKT\">Kontaktformular</a> und wir senden Dir die fehlenden Teile kostenlos nach.</p>"
-          }
-        },
-        "question_HjBjF9": {
-          "type": "question",
-          "settings": {
-            "question": "<strong>Ich habe die Falsche Lieferadresse angegeben. Was mache ich?</strong>",
-            "answer": "<p>Leider können wir aufgrund der AGBs der meisten Zahlungsanbieter die Lieferadresse nachträglich nicht mehr abändern. Bitte gib einfach eine neue Bestellung mit der geänderten Lieferadresse auf. Gerne stornieren wir Deine alte Bestellung. Benachrichtige uns dazu gerne einfach <a href=\"/pages/kontakt\" title=\"KONTAKT\">hier</a>.</p>"
-          }
-        },
-        "question_MmU7FD": {
-          "type": "question",
-          "settings": {
-            "question": "<strong>Ich kaufe für eine Behörde und benötige Kauf auf Rechnung</strong>",
-            "answer": "<p>Gerne kannst Du im Auftrag einer Behörde die Bestellung per Kauf auf Rechnung erhalten. Schreibe uns dafür gerne über unser Kontaktformular.</p>"
-          }
-        },
-        "question_4zEhQX": {
-          "type": "question",
-          "settings": {
-            "question": "<strong>Ich kann nicht per Paypal oder Klarna zahlen, bietet ihr auch etwas anderes an?</strong>",
-            "answer": "<p>Neben den auf der Produktseite angezeigten Zahlungsmethoden ist es immer möglich eine Bestellung per Email aufzugeben und per Banküberweisung zu bezahlen. Schreibe uns gerne hierfür eine Nachricht an support@kleidereisen.de. </p><p>Für Behörden bieten wir auch den Kauf auf Rechnung an.</p>"
-          }
-        },
-        "question_YxWj6E": {
-          "type": "question",
-          "settings": {
-            "question": "<strong>Wie bestelle ich an eine Packstation?</strong>",
-            "answer": "<p>Du kannst die normale Adresseingabe für eine Bestellung an eine Packstation nutzen. In dem Feld Straße gibst du \"Packstation\" ein und im Feld \"Hausnummer\" trägst du die Nummer der gewünschten Packstation ein.</p><p>Zusätzlich gibst du deine persönliche Postnummer im Feld \"Adresszusatz\" ein und natürlich noch den Ort und die Postleitzahl der Packstation.</p><p>Adresse: \"Packstation\"<br/>Hausnummer: \"Nummer der Packstation\"<br/>Adresszusatz: \"persönliche Postnummer\"<br/>PLZ: \"PLZ der Packstation\"<br/>Ort: \"Ort der Packstation\"</p>"
-          }
-        },
-        "category_GmiCKb": {
-          "type": "category",
-          "settings": {
-            "title": "Lieferung",
-            "icon": "none",
-            "icon_width": 16
-          }
-        },
-        "question_apYGPT": {
-          "type": "question",
-          "settings": {
-            "question": "<strong>Wo ist meine Bestellung?</strong>",
+            "question": "Wo ist meine Bestellung?",
             "answer": "<p>Per Email erhältst Du die Sendungsverfolgung sobald dein Paket versandt wurde. Darüber kannst Du den Status verfolgen.</p>"
           }
         },
-        "question_QPUxgh": {
+        "question_PRwEeE": {
           "type": "question",
           "settings": {
-            "question": "<strong>Ich wollte meine Bestellung stornieren aber sie wurde schon versandt. Was mache ich?</strong>",
-            "answer": "<p>Durch unsere schnellen Versandzeiten können Bestellungen leider nicht immer rechtzeitig storniert werden. Das einfachste ist es die Bestellung einfach anzulehnen. Dann wird dieses an uns zurückgesandt und Du erhältst deine Rückerstattung.</p>"
+            "question": "Ich wollte meine Bestellung stornieren aber sie wurde schon versandt. Was mache ich?",
+            "answer": "<p>Durch unsere schnellen Versandzeiten können Bestellungen leider nicht immer rechtzeitig storniert werden. Das einfachste ist es die Bestellung einfach abzulehnen. Dann wird diese an uns zurückgesandt und Du erhältst deine Rückerstattung.</p>"
           }
         },
-        "question_NVVMLb": {
+        "question_Rr3Wiq": {
           "type": "question",
           "settings": {
-            "question": "<strong>Mein Paket ist in einer Paketfiliale aber ich habe keinen Abholzettel?</strong>",
+            "question": "Mein Paket ist in einer Paketfiliale aber ich habe keinen Abholzettel?",
             "answer": "<p>Um dein Paket bei einer Postfiliale abzuholen benötigst Du KEINEN Abholzettel. Ein Ausweisdokument reicht vollkommen für die Abholung aus.</p>"
           }
         },
-        "634fbff5-dd47-4675-aa46-0f9f3832a60c": {
+        "category_GcbtB4": {
           "type": "category",
           "settings": {
-            "title": "Retoure",
-            "icon": "none",
+            "title": "<strong>Bestellung</strong>",
+            "icon": "picto-box",
             "icon_width": 16
           }
         },
-        "question_kTTt6b": {
+        "question_mk7gne": {
           "type": "question",
           "settings": {
-            "question": "<strong>Habe ich für eine Sonderanfertigung ein Rückgaberecht?</strong>",
+            "question": "Kann ich meine Lieferadresse nachträglich ändern?",
+            "answer": "<p>Aufgrund der AGBs unserer Zahlungsdienstleister ist es uns leider nicht möglich eine Lieferadresse nachträglich zu ändern. Bitte gib dann eine neue Bestellung auf und storniere die falsche.</p>"
+          }
+        },
+        "question_JUcfVT": {
+          "type": "question",
+          "settings": {
+            "question": "Teile meiner Bestellung fehlen. Was kann ich machen?",
+            "answer": "<p>Sollten Teile der Bestellung fehlen entschuldigen wir uns für die Unannehmlichkeiten. Dies sollte so natürlich nicht passieren. Bitte überprüfe Deine Versandemail ob Du bereits alle Pakete erhalten hast. Bei schweren Bestellungen müssen wir die Bestellungen auf mehrere Pakete aufteilen. Sollten Teile fehlen, schreibe uns gerne über unser <a href=\"/pages/kontakt\" title=\"KONTAKT\">Kontaktformular</a> und wir senden Dir die fehlenden Teile kostenlos nach.</p>"
+          }
+        },
+        "question_WhW6pT": {
+          "type": "question",
+          "settings": {
+            "question": "Ich habe die Falsche Lieferadresse angegeben. Was mache ich?",
+            "answer": "<p>Leider können wir aufgrund der AGBs der meisten Zahlungsanbieter die Lieferadresse nachträglich nicht mehr abändern. Bitte gib einfach eine neue Bestellung mit der geänderten Lieferadresse auf. Gerne stornieren wir Deine alte Bestellung. Benachrichtige uns dazu gerne einfach <a href=\"/pages/kontakt\" title=\"KONTAKT\">hier</a>.</p>"
+          }
+        },
+        "question_M4p3Tp": {
+          "type": "question",
+          "settings": {
+            "question": "Ich kaufe für eine Behörde und benötige Kauf auf Rechnung",
+            "answer": "<p>Gerne kannst Du im Auftrag einer Behörde die Bestellung per Kauf auf Rechnung erhalten. Schreibe uns dafür gerne über unser Kontaktformular.</p>"
+          }
+        },
+        "question_YanAJT": {
+          "type": "question",
+          "settings": {
+            "question": "Ich kann nicht per Paypal oder Klarna zahlen, bietet ihr auch etwas anderes an?",
+            "answer": "<p>Neben den auf der Produktseite angezeigten Zahlungsmethoden ist es immer möglich eine Bestellung per Email aufzugeben und per Banküberweisung zu bezahlen. Schreibe uns gerne hierfür eine Nachricht an support@kleidereisen.de. </p><p>Für Behörden bieten wir auch den Kauf auf Rechnung an.</p>"
+          }
+        },
+        "category_aXkxNn": {
+          "type": "category",
+          "settings": {
+            "title": "<strong>Retoure</strong>",
+            "icon": "picto-return",
+            "icon_width": 16
+          }
+        },
+        "question_gAqXkR": {
+          "type": "question",
+          "settings": {
+            "question": "Habe ich für eine Sonderanfertigung ein Rückgaberecht?",
             "answer": "<p>Unsere Modelle sind nach einem Baukastensystem zusammengestellt. Somit wird bei einer Sonderanfertigung nichts extra zugeschnitten sondern lediglich anders zusammengestellt, genau passend für dich. Dein Rückgaberecht wird dadurch nicht eingeschränkt und beträgt ganz normal 100 Tage.</p>"
           }
         },
-        "6e3bd130-9411-4d2c-9ede-2688fea6f92b": {
+        "question_ntUNTR": {
           "type": "question",
           "settings": {
-            "question": "<strong>Welches Rückgaberecht habe ich?</strong>",
+            "question": "Welches Rückgaberecht habe ich?",
             "answer": "<p>Wir möchten sicherstellen, dass Du absolut zufrieden bist. Darum kannst Du Deine Bestellung innerhalb von Deutschland 100 Tagen nach Erhalt zurücksenden.</p>"
           }
         },
-        "2fd21eb1-6576-4040-9b3c-37afd4e064e0": {
-          "type": "question",
-          "disabled": true,
-          "settings": {
-            "question": "<strong>Wie sende ich meine Bestellung zurück?</strong>",
-            "answer": "<p>Du kannst Deine Retoure ganz bequem <a href=\"https://kleidereisen.de/apps/returns\" target=\"_blank\" title=\"Retouren\">hier</a> anmelden. Wähle die Artikel aus die Du zurückschicken möchtest. Im Anschluss erhältst Du ein kostenfreies Retourenlabel für DHL. Bitte verpacke Deine Bestellung sorgfältig, damit diese beim Versand nicht beschädigt wird oder Teile verloren gehen.</p>"
-          }
-        },
-        "259cfefc-355e-4807-bc3f-0e2b929d3885": {
+        "question_qGKD7d": {
           "type": "question",
           "settings": {
-            "question": "<strong>Wann erhalte ich meine Rückerstattung?</strong>",
+            "question": "Wann erhalte ich meine Rückerstattung?",
             "answer": "<p>Nachdem die Rücksendung bei uns eingetroffen ist wird diese innerhalb von 7 Tagen bei uns bearbeitet. Deine Rückerstattung erhältst Du im Anschluss. In Ausnahmefällen kann die Bearbeitung bis zu 14 Tage in Anspruch nehmen.</p>"
           }
         },
-        "05632e74-cf54-441d-b3e3-4b8c383725f7": {
+        "category_PiUNjr": {
           "type": "category",
           "settings": {
-            "title": "Produkte",
-            "icon": "none",
+            "title": "<strong>Produkte</strong>",
+            "icon": "picto-success",
             "icon_width": 16
           }
         },
-        "6748c254-f919-4483-a028-575301278ff1": {
+        "question_D49epG": {
           "type": "question",
           "settings": {
-            "question": "<strong>Wie viel Gewicht halten die Stangen?</strong>",
+            "question": "Wie viel Gewicht halten die Stangen?",
             "answer": "<p>Unsere Kleiderstangen halten über 100kg aus, da sie aus stabilen Eisenrohren bestehen. Es ist jedoch wichtig, dass die Wände und Decken stabil genug sind (Gips oder Holzwände sind weniger stabil). Bei einer normalen Nutzung gibt es in der Regel aber keine Probleme. Unsere Kleiderstangen sind nicht als Fitnessgeräte geeignet.</p>"
           }
         },
-        "2b2ed2bd-0f30-4e36-9c05-1af7e87de366": {
+        "question_YgmxRD": {
           "type": "question",
           "settings": {
-            "question": "<strong>Ich brauche eine Spezialanfertigung.</strong>",
+            "question": "Ich brauche eine Spezialanfertigung, könnt ihr dabei helfen?",
             "answer": "<p>Unsere Produkte lassen sich alle miteinander kombinieren. Solltest Du Unterstützung für eine Spezialanfertigung brauchen schreibe uns gerne eine Email unter support@kleidereisen.de oder kontaktiere uns über unser <a href=\"/pages/kontakt\" title=\"KONTAKT\">Kontaktformular</a>. Wir unterstützen Dich so lange bis Du mit dem Ergebnis zufrieden bist.</p>"
           }
         },
-        "d9c7559b-561b-49d3-aaec-b2b5d5de6188": {
+        "question_RVV3Cf": {
           "type": "question",
           "settings": {
-            "question": "<strong>Ich bin Geschäftskunde</strong>",
+            "question": "Bietet Ihr auch Geschäftskundenkonditionen an?",
             "answer": "<p>Wir bieten Lösungen für Geschäftskunden an. Schreibe uns dafür gerne eine Email an support@kleidereisen.de oder kontaktiere uns über unser <a href=\"/pages/kontakt\" title=\"KONTAKT\">Kontaktformular</a>. Wir bieten auch innergemeinschaftliche Lieferungen innerhalb der EU an.</p>"
           }
         },
-        "question_tFrEUa": {
+        "question_XBWwnq": {
           "type": "question",
           "settings": {
-            "question": "<strong>Wo finde ich die Produktanleitung?</strong>",
+            "question": "Wo finde ich die Produktanleitung?",
             "answer": "<p>Alle Anleitungen findest Du in unsere <a href=\"/blogs/anleitungen\" title=\"Anleitungen\">Anleitungsarchiv</a>.</p>"
           }
         },
-        "67c3c11f-db7a-4256-9f5d-dc32b7fe5400": {
+        "category_GDC8aY": {
           "type": "category",
           "settings": {
-            "title": "Kleidereisen Aktionen",
-            "icon": "none",
+            "title": "<strong>Kleidereisen Aktionen</strong>",
+            "icon": "picto-coupon",
             "icon_width": 16
           }
         },
-        "32e186e4-ac02-44e6-8c51-4f02239a4db3": {
+        "question_UB7KJQ": {
           "type": "question",
           "settings": {
-            "question": "<strong>Ich habe eine Idee für eine Kleiderstange die Ihr so nicht anbietet</strong>",
+            "question": "Ich habe eine Idee für eine Kleiderstange die Ihr so nicht anbietet",
             "answer": "<p>Bei uns hast Du die Möglichkeit Deiner Kreativität freien Lauf zu lassen. Dir ist eine Idee für eine Kleiderstange gekommen welche wir noch nicht anbieten? Schicke uns gerne eine Nachricht über unser <a href=\"/pages/kontakt\" title=\"KONTAKT\">Kontaktformular</a>. Sollten wir die Kleiderstange in unser Sortiment aufnehmen erhältst Du Dein Modell von uns kostenlos.</p>"
           }
         }
@@ -251,46 +205,44 @@
         "question-1",
         "question-2",
         "question-3",
-        "question_ppcLii",
-        "3ddf6b87-190f-47e0-8b15-448aa406b944",
-        "2b949e1e-cd91-4572-867c-1ebdf6c956be",
-        "e77e26b4-d8ee-483d-a877-24767e00493c",
-        "d1c8e48c-d3ee-4a98-85b5-7569d6acd10f",
-        "question_HjBjF9",
-        "question_MmU7FD",
-        "question_4zEhQX",
-        "question_YxWj6E",
-        "category_GmiCKb",
-        "question_apYGPT",
-        "question_QPUxgh",
-        "question_NVVMLb",
-        "634fbff5-dd47-4675-aa46-0f9f3832a60c",
-        "question_kTTt6b",
-        "6e3bd130-9411-4d2c-9ede-2688fea6f92b",
-        "2fd21eb1-6576-4040-9b3c-37afd4e064e0",
-        "259cfefc-355e-4807-bc3f-0e2b929d3885",
-        "05632e74-cf54-441d-b3e3-4b8c383725f7",
-        "6748c254-f919-4483-a028-575301278ff1",
-        "2b2ed2bd-0f30-4e36-9c05-1af7e87de366",
-        "d9c7559b-561b-49d3-aaec-b2b5d5de6188",
-        "question_tFrEUa",
-        "67c3c11f-db7a-4256-9f5d-dc32b7fe5400",
-        "32e186e4-ac02-44e6-8c51-4f02239a4db3"
+        "question_6ihQtx",
+        "question_Kycheq",
+        "question_KwJr4C",
+        "question_PRwEeE",
+        "question_Rr3Wiq",
+        "category_GcbtB4",
+        "question_mk7gne",
+        "question_JUcfVT",
+        "question_WhW6pT",
+        "question_M4p3Tp",
+        "question_YanAJT",
+        "category_aXkxNn",
+        "question_gAqXkR",
+        "question_ntUNTR",
+        "question_qGKD7d",
+        "category_PiUNjr",
+        "question_D49epG",
+        "question_YgmxRD",
+        "question_RVV3Cf",
+        "question_XBWwnq",
+        "category_GDC8aY",
+        "question_UB7KJQ"
       ],
       "settings": {
         "color_scheme": "",
-        "separate_section_with_border": false,
+        "separate_section_with_border": true,
         "show_categories": false,
         "subheading": "",
-        "title": "",
-        "content": ""
+        "title": "<strong>FAQ: Häufig gestellte Fragen</strong>",
+        "content": "<p>Hier findest Du Antworten auf die häufigsten Fragen:</p>"
       }
     },
-    "3d944175-9fc6-4faa-916d-b906095851f1": {
+    "recently_viewed_products_GenBmr": {
       "type": "recently-viewed-products",
+      "name": "t:sections.recently_viewed_products.presets.recently_viewed_products.name",
       "settings": {
-        "separate_section_with_border": true,
-        "color_scheme": "scheme-a1676d08-59f3-4c80-ac67-b359dad0e749",
+        "separate_section_with_border": false,
+        "color_scheme": "",
         "hide_product_information": false,
         "stack_products": false,
         "products_count": 9,
@@ -299,14 +251,13 @@
         "horizontal_spacing_factor": 1,
         "vertical_spacing_factor": 1,
         "subheading": "",
-        "title": "Deine zuletzt angesehenen Produkte:",
+        "title": "Zuletzt angesehene Produkte",
         "content": ""
       }
     }
   },
   "order": [
-    "rich_text_YpXGen",
     "faq",
-    "3d944175-9fc6-4faa-916d-b906095851f1"
+    "recently_viewed_products_GenBmr"
   ]
 }

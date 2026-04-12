@@ -1,22 +1,22 @@
 {%- comment -%}
-----------------------------------------------------------------------------------------------------------------------
-VARIANT PICKER
-----------------------------------------------------------------------------------------------------------------------
+  ----------------------------------------------------------------------------------------------------------------------
+  VARIANT PICKER
+  ----------------------------------------------------------------------------------------------------------------------
 
-Render the variant picker option selectors.
+  Render the variant picker option selectors.
 
-********************************************
-Supported variables
-********************************************
+  ********************************************
+  Supported variables
+  ********************************************
 
-* product: the product for which to render the selector (required)
-* form_id: the ID of the form to which the variant picker belongs (required)
-* context: the context of the variant picker. Can be "main_product", "featured_product" or "quick_buy" (required)
-* hide_sold_out_variants: if set to true, the sold out or unavailable variants are hidden
-* selector_style: the selector style to use for the main selectors
-* swatch_selector_style: the selector style to use for the dedicated swatch selectors
-* variant_image_options: a list of option names for which to use the variant image selector mode
-* size_chart_page: the page to use for the size chart
+  * product: the product for which to render the selector (required)
+  * form_id: the ID of the form to which the variant picker belongs (required)
+  * context: the context of the variant picker. Can be "main_product", "featured_product" or "quick_buy" (required)
+  * hide_sold_out_variants: if set to true, the sold out or unavailable variants are hidden
+  * selector_style: the selector style to use for the main selectors
+  * swatch_selector_style: the selector style to use for the dedicated swatch selectors
+  * variant_image_options: a list of option names for which to use the variant image selector mode
+  * size_chart_page: the page to use for the size chart
 {%- endcomment -%}
 
 {%- liquid
@@ -30,9 +30,18 @@ Supported variables
 -%}
 
 {%- unless product.has_only_default_variant -%}
-  <variant-picker class="variant-picker v-stack gap-4" section-id="{{ section.id }}" form-id="{{ form_id }}" context="{{ context }}" handle="{{ product.handle }}" {% if context == 'main_product' %}update-url{% endif %}>
+  <variant-picker
+    class="variant-picker v-stack gap-4"
+    section-id="{{ section.id }}"
+    form-id="{{ form_id }}"
+    context="{{ context }}"
+    handle="{{ product.handle }}"
+    {% if context == 'main_product' %}
+      update-url
+    {% endif %}
+  >
     {%- comment -%}
-    The variant data is outputted as a JSON, which allows the theme to emit an event with the data when the variant changes. This must not be removed.
+      The variant data is outputted as a JSON, which allows the theme to emit an event with the data when the variant changes. This must not be removed.
     {%- endcomment -%}
     <script data-variant type="application/json">
       {{- product.selected_or_first_available_variant | json -}}
@@ -67,7 +76,7 @@ Supported variables
           <div class="h-stack gap-1">
             <legend>{{ option.name }}:</legend>
 
-            {%- if resolved_option_selector_style == 'swatch' or resolved_option_selector_style == 'variant_image' -%}
+            {%- if resolved_option_selector_style == 'swatch' or resolved_option_selector_style == 'swatch_underline' or resolved_option_selector_style == 'variant_image' -%}
               <span>{{ option.selected_value }}</span>
             {%- endif -%}
           </div>
@@ -125,7 +134,16 @@ Supported variables
                     {%- if is_main_product and option_value.product_url != blank -%}
                       <div class="popover__value-option">
                         {%- if option_value.selected -%}
-                          <input class="sr-only" type="radio" id="{{ param_name }}-{{ option_value.id }}" form="{{ form_id }}" name="{{ param_name }}" data-option-position="{{ option.position }}" value="{{ option_value.id }}" checked>
+                          <input
+                            class="sr-only"
+                            type="radio"
+                            id="{{ param_name }}-{{ option_value.id }}"
+                            form="{{ form_id }}"
+                            name="{{ param_name }}"
+                            data-option-position="{{ option.position }}"
+                            value="{{ option_value.id }}"
+                            checked
+                          >
                         {%- endif -%}
 
                         <a href="{{ option_value.variant.url | default: option_value.product_url }}" class="h-stack justify-between gap-2">
@@ -134,7 +152,21 @@ Supported variables
                       </div>
                     {%- else -%}
                       <label class="popover__value-option h-stack justify-between gap-2" for="{{ param_name }}-{{ option_value.id }}">
-                        <input class="sr-only" form="{{ form_id }}" type="radio" id="{{ param_name }}-{{ option_value.id }}" name="{{ param_name }}" {% if option_value.product_url != blank %}data-product-url="{{ option_value.product_url | escape }}"{% endif %} data-option-position="{{ option.position }}" value="{{ option_value.id }}" {% if option_value.selected %}checked{% endif %}>
+                        <input
+                          class="sr-only"
+                          form="{{ form_id }}"
+                          type="radio"
+                          id="{{ param_name }}-{{ option_value.id }}"
+                          name="{{ param_name }}"
+                          {% if option_value.product_url != blank %}
+                            data-product-url="{{ option_value.product_url | escape }}"
+                          {% endif %}
+                          data-option-position="{{ option.position }}"
+                          value="{{ option_value.id }}"
+                          {% if option_value.selected %}
+                            checked
+                          {% endif %}
+                        >
                         {{- option_markup -}}
                       </label>
                     {%- endif -%}
@@ -146,8 +178,11 @@ Supported variables
         {%- else -%}
           {%- liquid
             case resolved_option_selector_style
-              when 'swatch' or 'variant_image' or 'block' or 'block_swatch'
+              when 'swatch', 'swatch_underline', 'variant_image', 'block', 'block_swatch'
                 assign list_classes = 'h-stack gap-2.5 wrap'
+
+              when 'underline'
+                assign list_classes = 'h-stack gap-4 wrap'
 
               else
                 assign list_classes = ''
@@ -164,10 +199,14 @@ Supported variables
                     render 'option-value', type: 'thumbnail', form: form_id, option_value: option_value, param_name: name, option_position: option.position, hide_if_disabled: hide_sold_out_variants, reload_page_for_combined_products: is_main_product, id_prefix: forloop.index
                   when 'swatch'
                     render 'option-value', type: 'swatch', form: form_id, option_value: option_value, param_name: name, option_position: option.position, hide_if_disabled: hide_sold_out_variants, reload_page_for_combined_products: is_main_product, id_prefix: forloop.index
+                  when 'swatch_underline'
+                    render 'option-value', type: 'swatch_underline', form: form_id, option_value: option_value, param_name: name, option_position: option.position, hide_if_disabled: hide_sold_out_variants, reload_page_for_combined_products: is_main_product, id_prefix: forloop.index
                   when 'block'
                     render 'option-value', type: 'block', form: form_id, option_value: option_value, param_name: name, option_position: option.position, hide_if_disabled: hide_sold_out_variants, reload_page_for_combined_products: is_main_product, id_prefix: forloop.index
                   when 'block_swatch'
                     render 'option-value', type: 'block', form: form_id, option_value: option_value, param_name: name, option_position: option.position, show_swatch: true, hide_if_disabled: hide_sold_out_variants, reload_page_for_combined_products: is_main_product, id_prefix: forloop.index
+                  when 'underline'
+                    render 'option-value', type: 'underline', form: form_id, option_value: option_value, param_name: name, option_position: option.position, hide_if_disabled: hide_sold_out_variants, reload_page_for_combined_products: is_main_product, id_prefix: forloop.index
                 endcase
               endfor
             %}

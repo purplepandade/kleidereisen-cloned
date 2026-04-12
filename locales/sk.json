@@ -57,7 +57,9 @@
     },
     "localization": {
       "country": "Krajina",
-      "language": "Jazyk"
+      "language": "Jazyk",
+      "change_country_accessibility_text": "Zmeniť krajinu alebo menu",
+      "change_language_accessibility_text": "Zmeniť jazyk"
     },
     "privacy_banner": {
       "accept": "Potvrdiť",
@@ -84,10 +86,7 @@
       "cart": "Košík",
       "primary_navigation": "Primárna navigácia",
       "secondary_navigation": "Sekundárna navigácia",
-      "open_menu": "Otvoriť navigačné menu",
-      "open_search": "Otvoriť vyhľadávanie",
-      "open_account": "Otvoriť stránku účtu",
-      "open_cart": "Otvoriť košík"
+      "menu": "Menu"
     }
   },
   "product": {
@@ -100,6 +99,7 @@
       "choose_options": "Vyberte možnosti",
       "view_details": "Zobraziť podrobnosti",
       "added_to_cart": "Pridané do košíka!",
+      "added_to_cart_with_title": "{{ product_title }} bol pridaný do košíka.",
       "sold_out_badge": "Vypredané",
       "on_sale_badge": "Výpredaj",
       "discount_badge_html": "Ušetríte {{ savings }}",
@@ -133,7 +133,15 @@
       "change_quantity": "Zmeniť množstvo",
       "increase_quantity": "Zvýšiť množstvo",
       "decrease_quantity": "Znížiť množstvo",
+      "minimum_of": "Minimálne {{ min }}",
+      "maximum_of": "Maximálne {{ max }}",
+      "increment_of": "Prírastok {{ step }}",
       "cannot_add_more": "Nemôžete pridať ďalšie"
+    },
+    "volume_pricing": {
+      "title": "Objemové ceny",
+      "minimum": "{{ quantity }}+",
+      "price_at_each": "{{ price }}/kus"
     },
     "rating_count": {
       "zero": "Zatiaľ žiadne hodnotenia",
@@ -144,6 +152,7 @@
     },
     "inventory": {
       "in_stock": "Na sklade",
+      "low_stock": "Zostáva už len niekoľko kusov",
       "in_stock_with_quantity_count": {
         "one": "{{ count }} na sklade",
         "other": "{{ count }} na sklade"
@@ -212,6 +221,7 @@
     },
     "post": {
       "written_by": "Od {{ author }}",
+      "visit_author_website": "Navštívte webovú stránku autora",
       "share": "Zdieľať",
       "tags": "Štítky"
     },
@@ -376,7 +386,8 @@
       "product": "Produkt",
       "total": "Celkom",
       "quantity": "Množstvo",
-      "remove": "Odstrániť"
+      "remove": "Odstrániť",
+      "remove_with_title": "Odstrániť {{ title }}"
     },
     "free_shipping_bar": {
       "limit_unreached_html": "Nakúpte ešte za {{ remaining_amount }} a získajte dopravu zdarma!",
@@ -392,6 +403,10 @@
       "one_result": "Pre vašu adresu platí jedna sadzba za dopravu:",
       "multiple_results": "Pre vašu adresu existuje niekoľko sadzieb prepravy:",
       "error": "Pri načítavaní prepravných sadzieb došlo k jednej alebo viacerým chybám:"
+    },
+    "discount": {
+      "label": "Zľavový kód",
+      "error": "Zadajte platný zľavový kód"
     }
   },
   "404": {
@@ -472,7 +487,7 @@
   },
   "sections": {
     "before_after": {
-      "not_enough_blocks": "Ak chcete zobraziť porovnanie pred\/po, pridajte do sekcie ďalšie bloky.",
+      "not_enough_blocks": "Ak chcete zobraziť porovnanie pred/po, pridajte do sekcie ďalšie bloky.",
       "percentage_shown": "Percento zobrazenej fotografie po",
       "cursor_accessibility_text": "Použite ľavé a pravé šípky na navigáciu medzi pred a po fotografiách."
     },
@@ -490,6 +505,29 @@
     "shop_the_look": {
       "view_products": "Zobraziť produkty",
       "view_product": "Zobraziť produkt"
+    },
+    "quick_order_list": {
+      "products": "Produkty",
+      "variants": "Varianty",
+      "quantity": "Množstvo",
+      "price": "Cena",
+      "total": "Celkom",
+      "remove": "Odstrániť",
+      "quantity_rules": "Pravidlá množstva",
+      "volume_pricing": "Hromadné ceny",
+      "volume_pricing_available": "Hromadné ceny dostupné",
+      "show_variants": "Zobraziť varianty",
+      "minimum_of": "Minimálne: {{ min }}",
+      "maximum_of": "Maximálne: {{ max }}",
+      "increment_of": "Prírastok: {{ step }}",
+      "view_cart": "Zobraziť košík",
+      "remove_all": "Odstrániť všetko",
+      "item_count": {
+        "zero": "{{ count }} položiek",
+        "one": "{{ count }} položka",
+        "other": "{{ count }} položiek"
+      },
+      "product_subtotal": "Medzisúčet produktov"
     }
   }
 }
