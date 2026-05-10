@@ -13,6 +13,7 @@
   "sections": {
     "countdown_condensed_CxiDPQ": {
       "type": "countdown-condensed",
+      "disabled": true,
       "settings": {
         "color_scheme": "scheme-1",
         "content": "Ostersale -<strong> bis zu 30% Rabatt</strong>",

@@ -17,6 +17,7 @@
         "klaviyo_email_marketing_sms_form_embed_block_DRKM3b": {
           "type": "shopify://apps/klaviyo-email-marketing-sms/blocks/form-embed-block/2632fe16-c075-4321-a88b-50b567f42507",
           "name": "Sale | Klaviyo Embedded Form",
+          "disabled": true,
           "settings": {
             "formId": "{{ metaobjects.klaviyo_embed_forms[\"sale-embed\"].code.value }}"
           }
@@ -24,7 +25,6 @@
         "klaviyo_email_marketing_sms_form_embed_block_nbwJx3": {
           "type": "shopify://apps/klaviyo-email-marketing-sms/blocks/form-embed-block/2632fe16-c075-4321-a88b-50b567f42507",
           "name": "Non Sale | Klaviyo Embedded Form",
-          "disabled": true,
           "settings": {
             "formId": "{{ metaobjects.klaviyo_embed_forms[\"non-sale-embed\"].code.value }}"
           }

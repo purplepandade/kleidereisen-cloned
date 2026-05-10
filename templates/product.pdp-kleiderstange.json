@@ -259,7 +259,7 @@
           "settings": {
             "inventory_available_text": "Auf Lager | in 1-3 Werktagen bei dir!",
             "inventory_low_stock_text": "Nur noch wenige vorhanden",
-            "inventory_not_available_text": "Aktuell nicht auf Lager",
+            "inventory_not_available_text": "{{ product.metafields.custom.lieferdatum.value }}",
             "show_date": true,
             "show_date_wenig": true,
             "time_offset": "1",
@@ -427,7 +427,7 @@
         "image_RTLftG": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/Deutsches_Startup_1.webp",
+            "image": "shopify://shop_images/Team_3.webp",
             "alignment": "center",
             "width_mode": "full_width",
             "max_width": 300,

@@ -9,68 +9,27 @@
  */
 {
   "sections": {
-    "collection-banner": {
-      "type": "collection-banner",
-      "disabled": true,
-      "custom_css": [],
-      "settings": {
-        "color_scheme": "scheme-1",
-        "image": "{{ collection.metafields.custom.seo_banner_desktop_2000x900.value }}",
-        "mobile_image": "{{ collection.metafields.custom.seo_banner_mobile_1100x1500.value }}",
-        "image_size": "xs",
-        "allow_transparent_header": true,
-        "show_image": true,
-        "reveal": true,
-        "enable_parallax": true,
-        "show_collection_title": true,
-        "show_collection_description": false,
-        "show_breadcrumb": true,
-        "content_width": "xs",
-        "text_alignment": "center",
-        "overlay_color": "#000000",
-        "overlay_opacity": 0
-      }
-    },
-    "image_with_text_overlay_wG97Bd": {
-      "type": "image-with-text-overlay",
+    "rich_text_AewCw3": {
+      "type": "rich-text",
       "blocks": {
-        "heading_BGjkxx": {
+        "heading_xnGGar": {
           "type": "heading",
           "settings": {
             "text": "<strong>{{ collection.title }}</strong>",
             "heading_tag": "h1"
           }
-        },
-        "richtext_tFD4Rr": {
-          "type": "richtext",
-          "settings": {
-            "content": "<p>{{ collection.metafields.custom.seo_image_text | metafield_tag }}</p>"
-          }
         }
       },
       "block_order": [
-        "heading_BGjkxx",
-        "richtext_tFD4Rr"
+        "heading_xnGGar"
       ],
-      "custom_css": [
-        ".h1 {font-size: 1.6rem;}",
-        "@media (min-width: 768px) {.h1 {font-size: 3rem; }}",
-        "@media (min-width: 1200px) {.h1 {font-size: 4rem; }}"
-      ],
-      "name": "t:sections.image_with_text_overlay.presets.image_with_text_overlay.name",
+      "name": "t:sections.rich_text.presets.rich_text.name",
       "settings": {
         "color_scheme": "",
-        "image_size": "auto",
-        "image": "{{ collection.metafields.custom.seo_banner_desktop_2000x900.value }}",
-        "mobile_image": "{{ collection.metafields.custom.seo_banner_mobile_1100x1500.value }}",
-        "allow_transparent_header": false,
-        "reveal_on_scroll": true,
-        "remove_vertical_spacing": true,
-        "content_width": "lg",
-        "mobile_text_position": "place-self-center text-center",
-        "desktop_text_position": "sm:place-self-center-start sm:text-start",
-        "overlay_color": "#ffffff",
-        "overlay_opacity": 0
+        "separate_section_with_border": true,
+        "content_width": "sm",
+        "text_position": "center",
+        "remove_vertical_spacing": false
       }
     },
     "ss_circle_menu_WPXUKn": {
@@ -277,6 +236,71 @@
         "margin_bottom_subheading": 8
       }
     },
+    "collection-banner": {
+      "type": "collection-banner",
+      "disabled": true,
+      "custom_css": [],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "image": "{{ collection.metafields.custom.seo_banner_desktop_2000x900.value }}",
+        "mobile_image": "{{ collection.metafields.custom.seo_banner_mobile_1100x1500.value }}",
+        "image_size": "xs",
+        "allow_transparent_header": true,
+        "show_image": true,
+        "reveal": true,
+        "enable_parallax": true,
+        "show_collection_title": true,
+        "show_collection_description": false,
+        "show_breadcrumb": true,
+        "content_width": "xs",
+        "text_alignment": "center",
+        "overlay_color": "#000000",
+        "overlay_opacity": 0
+      }
+    },
+    "image_with_text_overlay_wG97Bd": {
+      "type": "image-with-text-overlay",
+      "blocks": {
+        "heading_BGjkxx": {
+          "type": "heading",
+          "settings": {
+            "text": "<strong>{{ collection.title }}</strong>",
+            "heading_tag": "h1"
+          }
+        },
+        "richtext_tFD4Rr": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>{{ collection.metafields.custom.seo_image_text | metafield_tag }}</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_BGjkxx",
+        "richtext_tFD4Rr"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".h1 {font-size: 1.6rem;}",
+        "@media (min-width: 768px) {.h1 {font-size: 3rem; }}",
+        "@media (min-width: 1200px) {.h1 {font-size: 4rem; }}"
+      ],
+      "name": "t:sections.image_with_text_overlay.presets.image_with_text_overlay.name",
+      "settings": {
+        "color_scheme": "",
+        "image_size": "auto",
+        "image": "{{ collection.metafields.custom.seo_banner_desktop_2000x900.value }}",
+        "mobile_image": "{{ collection.metafields.custom.seo_banner_mobile_1100x1500.value }}",
+        "allow_transparent_header": false,
+        "reveal_on_scroll": true,
+        "remove_vertical_spacing": true,
+        "content_width": "lg",
+        "mobile_text_position": "place-self-center text-center",
+        "desktop_text_position": "sm:place-self-center-start sm:text-start",
+        "overlay_color": "#ffffff",
+        "overlay_opacity": 0
+      }
+    },
     "main": {
       "type": "main-collection",
       "settings": {
@@ -382,6 +406,12 @@
     "rich_text_Mwi6j3": {
       "type": "rich-text",
       "blocks": {
+        "richtext_Mbf9bP": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>{{ collection.metafields.custom.seo_image_text | metafield_tag }}</p>"
+          }
+        },
         "richtext_a9YWXP": {
           "type": "richtext",
           "settings": {
@@ -390,6 +420,7 @@
         }
       },
       "block_order": [
+        "richtext_Mbf9bP",
         "richtext_a9YWXP"
       ],
       "settings": {
@@ -457,10 +488,11 @@
     }
   },
   "order": [
-    "collection-banner",
-    "image_with_text_overlay_wG97Bd",
+    "rich_text_AewCw3",
     "ss_circle_menu_WPXUKn",
     "floow_filter_nkCJBV",
+    "collection-banner",
+    "image_with_text_overlay_wG97Bd",
     "main",
     "recently_viewed_products_X9eKF7",
     "text_with_icons_xeQPXQ",
