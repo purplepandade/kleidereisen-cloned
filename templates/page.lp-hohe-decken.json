@@ -1,0 +1,924 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "",
+        "show_title": true,
+        "page_width": "xs"
+      }
+    },
+    "ss_hero_16_7n4NCp": {
+      "type": "ss-hero-16",
+      "blocks": {
+        "review_xnYkxU": {
+          "type": "review",
+          "settings": {
+            "review_padding_horizontal": 14,
+            "review_padding_horizontal_mobile": 14,
+            "review_padding_vertical": 14,
+            "review_padding_vertical_mobile": 14,
+            "review_radius": 10,
+            "review_bg_opacity": 0.4,
+            "review_mt": 16,
+            "review_mt_mobile": 10,
+            "stars_count": 4.5,
+            "stars_size": 18,
+            "stars_size_mobile": 14,
+            "review": "<p><strong>4.5</strong> <strong>Sterne </strong>| 15,000+ Kunden</p>",
+            "review_custom": false,
+            "review_font": "josefin_sans_n4",
+            "review_size": 16,
+            "review_size_mobile": 12,
+            "review_height": 130,
+            "review_color": "#000000",
+            "stars_color": "#ffffff",
+            "stars_bg_color": "#00b67a",
+            "review_bg_color": "#ffffff"
+          }
+        },
+        "heading_XchCfC": {
+          "type": "heading",
+          "settings": {
+            "heading": "<p><strong>Nutze die Höhe die du schon hast</strong></p>",
+            "heading_custom": false,
+            "heading_font": "josefin_sans_n4",
+            "heading_size": 56,
+            "heading_size_mobile": 28,
+            "heading_height": 130,
+            "heading_mt": 18,
+            "heading_mt_mobile": 0,
+            "heading_color": "#000000"
+          }
+        },
+        "text_tghtC4": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Schluss mit Chaos am Boden und verschenkter Wandfläche. Unsere Kleiderstange macht jede Deckenhöhe sofort nutzbar.<br/><br/></p>",
+            "text_custom": false,
+            "text_font": "josefin_sans_n4",
+            "text_size": 18,
+            "text_size_mobile": 16,
+            "text_height": 150,
+            "text_mt": 16,
+            "text_mt_mobile": 10,
+            "text_color": "#000000"
+          }
+        },
+        "button_UDpxte": {
+          "type": "button",
+          "settings": {
+            "button": "Zur Kleiderstange",
+            "url": "shopify://products/kleiderstange-frieda-schwarz",
+            "button_custom": false,
+            "button_font": "josefin_sans_n4",
+            "button_size": 16,
+            "button_size_mobile": 14,
+            "button_height": 100,
+            "button_padding_horizontal": 62,
+            "button_padding_horizontal_mobile": 62,
+            "button_padding_vertical": 26,
+            "button_padding_vertical_mobile": 26,
+            "button_radius": 0,
+            "button_border_thickness": 1,
+            "button_mt": 0,
+            "button_mt_mobile": 0,
+            "button_style": "non_outline_arrow",
+            "button_color": "#ffffff",
+            "button_hover_color": "#ffffff",
+            "button_bg_color": "#1c2b39",
+            "button_bg_hover_color": "#1c2b39",
+            "button_border_color": "#000000",
+            "button_border_hover_color": "#000000"
+          }
+        },
+        "feature_j3Ha8p": {
+          "type": "feature",
+          "settings": {
+            "feature_gap": 12,
+            "feature_gap_mobile": 12,
+            "feature_mt": 30,
+            "feature_mt_mobile": 30,
+            "hide_mobile": false,
+            "icon": "atc",
+            "custom_icon": "shopify://shop_images/Checkbox_Icon_3082f201-3c70-4b5d-9202-9a56c3a9387c.png",
+            "icon_size": 20,
+            "icon_size_mobile": 16,
+            "text": "Volle Raumhöhe nutzen",
+            "text_custom": false,
+            "text_font": "josefin_sans_n4",
+            "text_size": 16,
+            "text_size_mobile": 14,
+            "text_height": 100,
+            "icon_color": "#000000",
+            "text_color": "#000000"
+          }
+        },
+        "feature_jW9g6K": {
+          "type": "feature",
+          "settings": {
+            "feature_gap": 12,
+            "feature_gap_mobile": 12,
+            "feature_mt": 14,
+            "feature_mt_mobile": 14,
+            "hide_mobile": false,
+            "icon": "chat-dots",
+            "custom_icon": "shopify://shop_images/Checkbox_Icon_3082f201-3c70-4b5d-9202-9a56c3a9387c.png",
+            "icon_size": 20,
+            "icon_size_mobile": 16,
+            "text": "Stabil genug für deinen Alltag",
+            "text_custom": false,
+            "text_font": "josefin_sans_n4",
+            "text_size": 16,
+            "text_size_mobile": 14,
+            "text_height": 100,
+            "icon_color": "#000000",
+            "text_color": "#000000"
+          }
+        },
+        "feature_npxHQr": {
+          "type": "feature",
+          "settings": {
+            "feature_gap": 12,
+            "feature_gap_mobile": 12,
+            "feature_mt": 14,
+            "feature_mt_mobile": 14,
+            "hide_mobile": false,
+            "icon": "atc",
+            "custom_icon": "shopify://shop_images/Checkbox_Icon_3082f201-3c70-4b5d-9202-9a56c3a9387c.png",
+            "icon_size": 20,
+            "icon_size_mobile": 16,
+            "text": "Visuelle Ruhe in hohen Räumen",
+            "text_custom": false,
+            "text_font": "josefin_sans_n4",
+            "text_size": 16,
+            "text_size_mobile": 14,
+            "text_height": 100,
+            "icon_color": "#000000",
+            "text_color": "#000000"
+          }
+        },
+        "feature_MAiFnL": {
+          "type": "feature",
+          "settings": {
+            "feature_gap": 12,
+            "feature_gap_mobile": 12,
+            "feature_mt": 14,
+            "feature_mt_mobile": 14,
+            "hide_mobile": false,
+            "icon": "atc",
+            "custom_icon": "shopify://shop_images/Checkbox_Icon_3082f201-3c70-4b5d-9202-9a56c3a9387c.png",
+            "icon_size": 20,
+            "icon_size_mobile": 16,
+            "text": "49 verschiedene Maße verfügbar",
+            "text_custom": false,
+            "text_font": "josefin_sans_n4",
+            "text_size": 16,
+            "text_size_mobile": 14,
+            "text_height": 100,
+            "icon_color": "#000000",
+            "text_color": "#000000"
+          }
+        }
+      },
+      "block_order": [
+        "review_xnYkxU",
+        "heading_XchCfC",
+        "text_tghtC4",
+        "button_UDpxte",
+        "feature_j3Ha8p",
+        "feature_jW9g6K",
+        "feature_npxHQr",
+        "feature_MAiFnL"
+      ],
+      "name": "SS - Hero #16",
+      "settings": {
+        "hero_height": "auto",
+        "hero_fixed_height": 600,
+        "body_layout": "text_image",
+        "body_layout_mobile": "image_text",
+        "body_gap": 52,
+        "body_gap_mobile": 24,
+        "content_align": "left",
+        "content_align_mobile": "center",
+        "content_vertical_align": "center",
+        "image": "shopify://shop_images/Unbenannt-6.webp",
+        "image_mobile": "shopify://shop_images/Frieda_Landingpage_hohe_Decken_Hero_mobil.webp",
+        "image_width": 40,
+        "image_ratio_mobile": "square",
+        "image_radius": 0,
+        "background_overlay": 0,
+        "background_color": "#ffffff",
+        "background_overlay_color": "#000000",
+        "background_gradient": "",
+        "border_color": "#000000",
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "margin_horizontal": 0,
+        "margin_horizontal_mobile": 0,
+        "padding_top": 64,
+        "padding_bottom": 64,
+        "padding_horizontal": 5,
+        "padding_horizontal_mobile": 1.5,
+        "full_width": false,
+        "content_width": 1200,
+        "border_thickness": 0,
+        "section_radius": 0,
+        "lazy": true
+      }
+    },
+    "17737369894a09f3f6": {
+      "type": "apps",
+      "blocks": {
+        "loox_reviews_loox_card_carousel_section_mPjfqr": {
+          "type": "shopify://apps/loox-reviews/blocks/loox-card-carousel-section/5c3b337f-fd14-4df5-b1d6-80ec13e6e28e",
+          "settings": {
+            "maxWidth": 1100,
+            "borderRadius": 8,
+            "itemsPerView": 4,
+            "mobileItemsPerView": 1,
+            "maxNumberOfCharacters": 100,
+            "imageRatio": "0.72",
+            "reviewerNameColor": "#000000",
+            "textColor": "#000000",
+            "itemBackgroundColor": "#ffffff",
+            "starsColor": "",
+            "starsBackgroundColor": "#ffffff",
+            "arrows_backgroundColor": "#ffffff",
+            "arrows_iconColor": "#9a9a9a",
+            "shadow": "offset-dark",
+            "border_active": false,
+            "border_width": 2,
+            "border_color": "#000000",
+            "productIds": "kleiderstange-frieda-schwarz"
+          }
+        }
+      },
+      "block_order": [
+        "loox_reviews_loox_card_carousel_section_mPjfqr"
+      ],
+      "settings": {
+        "color_scheme": "scheme-2",
+        "separate_section_with_border": false,
+        "remove_vertical_spacing": true,
+        "remove_horizontal_spacing": false
+      }
+    },
+    "link_icons_8MYY8Y": {
+      "type": "link-icons",
+      "blocks": {
+        "link_icon_gAxYdh": {
+          "type": "link_icon",
+          "settings": {
+            "code": "",
+            "link_klarna": false,
+            "link_paypal": false,
+            "icon": "picto-award-gift",
+            "icon_width": 24,
+            "mobile_icon_width": 24,
+            "text": "",
+            "url": ""
+          }
+        },
+        "link_icon_m8kYTP": {
+          "type": "link_icon",
+          "settings": {
+            "code": "",
+            "link_klarna": false,
+            "link_paypal": false,
+            "icon": "picto-award-gift",
+            "icon_width": 24,
+            "mobile_icon_width": 24,
+            "text": "Kostenloser Versand ab 69€",
+            "url": ""
+          }
+        },
+        "link_icon_7PC4Gt": {
+          "type": "link_icon",
+          "settings": {
+            "code": "",
+            "link_klarna": false,
+            "link_paypal": false,
+            "icon": "picto-award-gift",
+            "icon_width": 24,
+            "mobile_icon_width": 24,
+            "text": "100 Tage Rückgaberecht",
+            "url": ""
+          }
+        }
+      },
+      "block_order": [
+        "link_icon_gAxYdh",
+        "link_icon_m8kYTP",
+        "link_icon_7PC4Gt"
+      ],
+      "disabled": true,
+      "name": "Link Icons | PP",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "separate_section_with_border": false,
+        "remove_vertical_spacing": false,
+        "remove_horizontal_spacing": false
+      }
+    },
+    "image_with_text_AHwcKh": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_zinQaD": {
+          "type": "heading",
+          "settings": {
+            "text": "Nutze deine Höhe - statt sie leer zu lassen",
+            "heading_tag": "h1"
+          }
+        },
+        "richtext_qYQmHN": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>Hohe Decken schaffen Raum – aber oft auch leere Flächen, die unfertig wirken.<br/><br/>Unsere Garderobe nutzt genau diesen Raum und verwandelt ihn in funktionalen Stauraum, der sich natürlich in dein Zuhause einfügt.</p><p>Du gewinnst nicht nur Platz – sondern ein stimmiges Gesamtbild.</p>"
+          }
+        },
+        "button_VPRfPF": {
+          "type": "button",
+          "settings": {
+            "style": "solid",
+            "text": "Jetzt Raum verwandeln",
+            "url": "",
+            "background": "",
+            "text_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "heading_zinQaD",
+        "richtext_qYQmHN",
+        "button_VPRfPF"
+      ],
+      "custom_css": [],
+      "name": "t:sections.image_with_text.presets.image_with_text.name",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "image": "shopify://shop_images/Untitled_design_41.webp",
+        "mobile_image": "shopify://shop_images/Untitled_design_40_1.webp",
+        "reveal_on_scroll": true,
+        "image_position": "start",
+        "content_width": "md",
+        "remove_vertical_spacing": true
+      }
+    },
+    "image_with_text_mieBL3": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_MkYMgG": {
+          "type": "heading",
+          "settings": {
+            "text": "Eine Garderobe, die zu deiner Wohnung passt",
+            "heading_tag": "h1"
+          }
+        },
+        "richtext_Hjf79N": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>Standardlösungen wirken in hohen Räumen oft zu klein und verloren.<br/><br/>Diese Garderobe greift die Höhe bewusst auf – und sorgt dafür, dass deine Wand nicht mehr leer, sondern durchdacht wirkt.</p><p>Das Ergebnis: mehr Ruhe, bessere Proportionen und ein Raum, der sich richtig anfühlt.</p>"
+          }
+        },
+        "button_d6EPPP": {
+          "type": "button",
+          "settings": {
+            "style": "solid",
+            "text": "Jetzt passende Lösung entdecken",
+            "url": "",
+            "background": "",
+            "text_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "heading_MkYMgG",
+        "richtext_Hjf79N",
+        "button_d6EPPP"
+      ],
+      "name": "t:sections.image_with_text.presets.image_with_text.name",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "image": "shopify://shop_images/Untitled_design_37_1.webp",
+        "mobile_image": "shopify://shop_images/Untitled_design_38.webp",
+        "reveal_on_scroll": true,
+        "image_position": "end",
+        "content_width": "md",
+        "remove_vertical_spacing": true
+      }
+    },
+    "image_with_text_xde9Gi": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_q3XxrD": {
+          "type": "heading",
+          "settings": {
+            "text": "Stabil genug für deinen Alltag",
+            "heading_tag": "h1"
+          }
+        },
+        "richtext_jzfwF9": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>Hohe Lösungen müssen mehr können als nur gut aussehen. Unsere Garderoben sind so konstruiert, dass sie auch bei voller Nutzung sicher und stabil bleibt – ohne zu wackeln oder kompliziert zu werden.</p><p>Damit Du so viel aufhängen kannst wie du möchtest.</p>"
+          }
+        },
+        "button_9kpVGB": {
+          "type": "button",
+          "settings": {
+            "style": "solid",
+            "text": "Jetzt Garderobe ansehen",
+            "url": "",
+            "background": "",
+            "text_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "heading_q3XxrD",
+        "richtext_jzfwF9",
+        "button_9kpVGB"
+      ],
+      "name": "t:sections.image_with_text.presets.image_with_text.name",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "image": "shopify://shop_images/Untitled_design_36.webp",
+        "mobile_image": "shopify://shop_images/Untitled_design_35.webp",
+        "reveal_on_scroll": true,
+        "image_position": "start",
+        "content_width": "md",
+        "remove_vertical_spacing": true
+      }
+    },
+    "multi_column_JdV33g": {
+      "type": "multi-column",
+      "blocks": {
+        "image_with_text_G8TK74": {
+          "type": "image_with_text",
+          "settings": {
+            "image": "shopify://shop_images/Frieda_Landingpage_hohe_Decken_Hero_mobil_4.webp",
+            "title": "<strong>Hält, was deine Höhe verspricht</strong>",
+            "heading_tag": "h3",
+            "content": "<p>Gefertigt aus massivem Eisen für maximale Stabilität – auch bei hoher Montage.<br/></p><p>Du kannst dich darauf verlassen, dass alles sicher bleibt, egal wie du es nutzt.</p>",
+            "link_url": "",
+            "link_text": ""
+          }
+        },
+        "image_with_text_7x9Gt9": {
+          "type": "image_with_text",
+          "settings": {
+            "image": "shopify://shop_images/Frieda_Landingpage_hohe_Decken_Hero_mobil_2.webp",
+            "title": "<strong>Schnell montiert, sofort nutzbar</strong>",
+            "heading_tag": "h3",
+            "content": "<p>Keine komplizierten Systeme oder Spezialwerkzeuge.</p><p>Du installierst deine Garderobe einfach selbst und nutzt sie direkt.</p>",
+            "link_url": "",
+            "link_text": ""
+          }
+        },
+        "image_with_text_83GGXJ": {
+          "type": "image_with_text",
+          "settings": {
+            "image": "shopify://shop_images/Frieda_Landingpage_hohe_Decken_Hero_mobil_3.webp",
+            "title": "<strong>Geschützt im Alltag</strong>",
+            "heading_tag": "h3",
+            "content": "<p>Die widerstandsfähige Oberfläche schützt vor Kratzern und Abnutzung.</p><p>So sieht deine Garderobe auch nach langer Nutzung noch hochwertig aus.</p>",
+            "link_url": "",
+            "link_text": ""
+          }
+        },
+        "image_with_text_3HMnGg": {
+          "type": "image_with_text",
+          "settings": {
+            "image": "shopify://shop_images/Frieda_Landingpage_hohe_Decken_Hero_mobil_5.webp",
+            "title": "<strong>Wächst mit deinem Bedarf</strong>",
+            "heading_tag": "h3",
+            "content": "<p>Dank des modularen Systems kannst du deine Garderobe jederzeit erweitern oder anpassen.</p><p>Ob mehr Platz oder neue Anforderungen – du baust einfach weiter, statt neu anzufangen.</p>",
+            "link_url": "",
+            "link_text": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_with_text_G8TK74",
+        "image_with_text_7x9Gt9",
+        "image_with_text_83GGXJ",
+        "image_with_text_3HMnGg"
+      ],
+      "name": "t:sections.multi_column.presets.multi_column.name",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "separate_section_with_border": false,
+        "columns_per_row": 4,
+        "stack_on_mobile": false,
+        "overlap_image": false,
+        "content_alignment": "start",
+        "text_alignment": "start",
+        "spacing": "md",
+        "subheading": "",
+        "title": "Der Kleidereisen Vorteil:",
+        "content": ""
+      }
+    },
+    "ss_how_it_works_QyqRyq": {
+      "type": "ss-how-it-works",
+      "blocks": {
+        "heading_rxHrn9": {
+          "type": "heading",
+          "settings": {
+            "heading": "<h2>Passt das auch bei mir?</h2>",
+            "heading_custom": false,
+            "heading_font": "josefin_sans_n4",
+            "heading_size": 30,
+            "heading_size_mobile": 26,
+            "heading_advanced": false,
+            "heading_height": 130,
+            "heading_mt": 24,
+            "heading_mt_mobile": 24,
+            "heading_color": "#121212"
+          }
+        },
+        "text_niDHmm": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Häufig gestellte Fragen</p>",
+            "text_custom": false,
+            "text_font": "josefin_sans_n4",
+            "text_size": 18,
+            "text_size_mobile": 18,
+            "text_advanced": false,
+            "text_height": 150,
+            "text_mt": 16,
+            "text_mt_mobile": 16,
+            "text_color": "#121212"
+          }
+        },
+        "accordion_row_jzN3VY": {
+          "type": "accordion_row",
+          "settings": {
+            "question": "Funktioniert das auch bei meiner Deckenhöhe?",
+            "answer": "<p>Ja, unsere Garderobe ist extra für hohe Decken konzipiert. Du kannst aus 49 verschiedenen Maßen direkt auswählen. Sollte trotzdem keine Variante zu deiner Wohnung passen kontaktiere uns gerne und wir finden gemeinsam eine passende Lösung individuell für dich.</p>"
+          }
+        },
+        "accordion_row_BTMcqG": {
+          "type": "accordion_row",
+          "settings": {
+            "question": "Hält das auch wirklich stabil?",
+            "answer": "<p>Unsere Kleiderstangen sind aus massivem Eisen und halten pro Stange über 100kg. Die Grundlage dafür ist jedoch eine stabile Wand. Die mitgelieferten Schrauben und Dübel sind ausgelegt für Beton- & Ziegelwände.</p>"
+          }
+        },
+        "accordion_row_EwNr34": {
+          "type": "accordion_row",
+          "settings": {
+            "question": "Ist die Montage kompliziert?",
+            "answer": "<p>Nein. Durch das leichte Schraubsystem von Rohrmöbeln kann die Kleiderstange kinderleicht zusammengeschraubt werden. Für die Montage an der Wand brauchst du lediglich eine Bohrmaschine.</p>"
+          }
+        },
+        "accordion_row_z6wR4q": {
+          "type": "accordion_row",
+          "settings": {
+            "question": "Passt das zu meiner Wand?",
+            "answer": "<p>Das Montagezubehör der Kleiderstange ist für Beton und Ziegelwände geeignet. Für Hohlwände müssen eigene Schrauben und Dübel nachgerüstet werden.</p>"
+          }
+        },
+        "accordion_row_DNGYRP": {
+          "type": "accordion_row",
+          "settings": {
+            "question": "Wirkt das nicht zu ,,hoch\" oder leer?",
+            "answer": "<p>Im Gegenteil. Die Höhe wird bewusst genutzt und sorgt für ein stimmiges Gesamtbild. </p>"
+          }
+        },
+        "button_qm7AaU": {
+          "type": "button",
+          "settings": {
+            "button": "Zum Produkt",
+            "url": "shopify://products/kleiderstange-frieda-schwarz",
+            "open_in_new_tab": false,
+            "button_style": "non_outline",
+            "button_custom": false,
+            "button_font": "josefin_sans_n4",
+            "button_size": 16,
+            "button_size_mobile": 16,
+            "button_advanced": false,
+            "button_height": 100,
+            "button_padding_horizontal": 24,
+            "button_padding_horizontal_mobile": 24,
+            "button_padding_vertical": 16,
+            "button_padding_vertical_mobile": 16,
+            "button_radius": 0,
+            "button_border_thickness": 1,
+            "button_mt": 32,
+            "button_mt_mobile": 24,
+            "button_color": "#ffffff",
+            "button_hover_color": "#ffffff",
+            "button_bg_color": "#1c2b39",
+            "button_bg_hover_color": "#1c2b39",
+            "button_border_color": "#121212",
+            "button_border_hover_color": "#121212"
+          }
+        }
+      },
+      "block_order": [
+        "heading_rxHrn9",
+        "text_niDHmm",
+        "accordion_row_jzN3VY",
+        "accordion_row_BTMcqG",
+        "accordion_row_EwNr34",
+        "accordion_row_z6wR4q",
+        "accordion_row_DNGYRP",
+        "button_qm7AaU"
+      ],
+      "name": "SS - How it works",
+      "settings": {
+        "content_max_width": 80,
+        "content_align": "center",
+        "content_align_mobile": "center",
+        "layout": "media_faq",
+        "layout_mobile": "media_faq",
+        "layout_advanced": false,
+        "layout_gap": 40,
+        "layout_gap_mobile": 24,
+        "layout_mt": 60,
+        "layout_mt_mobile": 36,
+        "media_type": "image",
+        "image": "shopify://shop_images/Frieda_Landingpage_hohe_Decken_Hero_mobil_1.webp",
+        "source": "uploaded",
+        "video_url": "",
+        "controls": true,
+        "loop": true,
+        "autoplay": true,
+        "media_border_thickness": 0,
+        "media_radius": 0,
+        "media_ratio": "square",
+        "media_ratio_mobile": "square",
+        "open_first": false,
+        "item_border_thickness": 0,
+        "item_radius": 0,
+        "item_advanced": false,
+        "item_padding_horizontal": 20,
+        "item_padding_horizontal_mobile": 20,
+        "item_padding_vertical": 20,
+        "item_padding_vertical_mobile": 20,
+        "item_mt": 8,
+        "item_mt_mobile": 8,
+        "number_custom": false,
+        "number_font": "josefin_sans_n4",
+        "number_size": 12,
+        "number_size_mobile": 12,
+        "number_height": 130,
+        "number_radius": 0,
+        "question_custom": false,
+        "question_font": "josefin_sans_n4",
+        "question_size": 18,
+        "question_size_mobile": 16,
+        "question_height": 130,
+        "icon_size": 16,
+        "icon_size_mobile": 16,
+        "answer_custom": false,
+        "answer_font": "josefin_sans_n4",
+        "answer_size": 16,
+        "answer_size_mobile": 16,
+        "answer_height": 150,
+        "answer_padding_top": 16,
+        "question_color": "#121212",
+        "question_active_color": "#121212",
+        "icon_color": "#121212",
+        "answer_color": "#121212",
+        "item_bg_color": "#efefef",
+        "item_border_color": "#121212",
+        "number_color": "#121212",
+        "number_active_color": "#121212",
+        "number_bg_color": "#efefef",
+        "number_active_bg_color": "#ffffff",
+        "media_border_color": "#121212",
+        "background_style": "solid",
+        "background_color": "#ffffff",
+        "background_gradient": "linear-gradient(180deg, #FFFFFF 0%, #F2F2F2 100%)",
+        "border_color": "#121212",
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "margin_horizontal": 0,
+        "margin_horizontal_mobile": 0,
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "padding_horizontal": 5,
+        "padding_horizontal_mobile": 1.5,
+        "width": "page",
+        "content_width": 1200,
+        "border_thickness": 0,
+        "section_radius": 0,
+        "lazy": true
+      }
+    },
+    "text_with_icons_NVzLVg": {
+      "type": "text-with-icons",
+      "blocks": {
+        "item_yUHCW3": {
+          "type": "item",
+          "settings": {
+            "icon": "picto-return",
+            "custom_icon": "shopify://shop_images/Return_icon_1.png",
+            "icon_width": 40,
+            "mobile_icon_width": 32,
+            "title": "<strong>100 Tage risikofrei testen</strong>",
+            "content": "<p>Du kannst alle unsere Produkte 100 Tage risikofrei testen. Wenn es dir nicht gefällt kannst du es unkompliziert zurücksenden.</p>"
+          }
+        },
+        "item_3Xm6bt": {
+          "type": "item",
+          "settings": {
+            "icon": "picto-customer-support",
+            "custom_icon": "shopify://shop_images/shipping_Icon_d83f3f82-88fa-4393-988b-6fa1f6efe367.png",
+            "icon_width": 40,
+            "mobile_icon_width": 32,
+            "title": "<strong>Kostenloser Versand ab 69€</strong>",
+            "content": "<p>Ab 69€ Warenkorbwert ist der Versand für dich kostenlos. Innerhalb von 24h aus unserem Lager in Aachen.</p>"
+          }
+        },
+        "item_kCKp8w": {
+          "type": "item",
+          "settings": {
+            "icon": "picto-shield",
+            "custom_icon": "shopify://shop_images/CUSTOMER_SATIFACTORY_GUARANTEE_002_128X128_a2244752-1062-4e29-ae61-0c4205e0a3be.png",
+            "icon_width": 40,
+            "mobile_icon_width": 32,
+            "title": "<strong>Persönlicher Kundenservice</strong>",
+            "content": "<p>Wir helfen dir gerne und persönlich weiter. Egal ob du eine Frage hast oder Beratung bei einem individuellen Projekt hast.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "item_yUHCW3",
+        "item_3Xm6bt",
+        "item_kCKp8w"
+      ],
+      "custom_css": [
+        ".h6 {font-size: 16px;}",
+        ".prose {font-size: 14px;}"
+      ],
+      "name": "t:sections.text_with_icons.presets.text_with_icons.name",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "separate_section_with_border": false,
+        "stack_on_mobile": false,
+        "icon_color": "",
+        "text_color": "",
+        "text_alignment": "center"
+      }
+    },
+    "featured_product_Dg3zVY": {
+      "type": "featured-product",
+      "blocks": {
+        "title_yhqXxh": {
+          "type": "title",
+          "settings": {
+            "heading_tag": "h3"
+          }
+        },
+        "badges_hcY6P3": {
+          "type": "badges",
+          "settings": {}
+        },
+        "price_Uet6kk": {
+          "type": "price",
+          "settings": {
+            "show_taxes_notice": false
+          }
+        },
+        "payment_terms_Vtamgc": {
+          "type": "payment_terms",
+          "settings": {}
+        },
+        "separator_3NqE3q": {
+          "type": "separator",
+          "settings": {}
+        },
+        "variant_picker_3H4ByD": {
+          "type": "variant_picker",
+          "settings": {
+            "hide_sold_out_variants": false,
+            "selector_style": "block",
+            "swatch_selector_style": "swatch",
+            "variant_image_options": "",
+            "size_chart_page": ""
+          }
+        },
+        "quantity_selector_LqPdAk": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "accordion_7Pcb9K": {
+          "type": "accordion",
+          "settings": {
+            "icon": "none",
+            "title": "Title",
+            "content": "",
+            "liquid": "",
+            "page": ""
+          }
+        },
+        "buy_buttons_dnVypr": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_payment_button": false,
+            "show_gift_card_recipient": false,
+            "atc_button_background": "",
+            "atc_button_text_color": "",
+            "payment_button_background": "",
+            "payment_button_text_color": ""
+          }
+        },
+        "pickup_availability_bxtCyx": {
+          "type": "pickup_availability",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "title_yhqXxh",
+        "badges_hcY6P3",
+        "price_Uet6kk",
+        "payment_terms_Vtamgc",
+        "separator_3NqE3q",
+        "variant_picker_3H4ByD",
+        "quantity_selector_LqPdAk",
+        "accordion_7Pcb9K",
+        "buy_buttons_dnVypr",
+        "pickup_availability_bxtCyx"
+      ],
+      "name": "t:sections.featured_product.presets.featured_product.name",
+      "settings": {
+        "color_scheme": "",
+        "product": "kleiderstange-frieda-schwarz",
+        "separate_section_with_border": true,
+        "container_size": "lg",
+        "product_info_size": 45,
+        "center_basic_info": false,
+        "desktop_media_layout": "carousel_thumbnails_bottom",
+        "desktop_media_grid_gap": 30,
+        "mobile_controls": "dots",
+        "enable_media_autoplay": false,
+        "enable_video_looping": true,
+        "enable_image_zoom": false,
+        "max_image_zoom_level": 3,
+        "subheading": "",
+        "title": "Die Lösung für hohe Decken",
+        "content": ""
+      }
+    },
+    "177406183349bcd13f": {
+      "type": "apps",
+      "blocks": {
+        "loox_reviews_loox_agg_section_DwYBC9": {
+          "type": "shopify://apps/loox-reviews/blocks/loox-agg-section/5c3b337f-fd14-4df5-b1d6-80ec13e6e28e",
+          "settings": {
+            "reviews_to_display": "product_reviews_only",
+            "default_tab": "automatic",
+            "only_photos": false,
+            "hide_thumbnails": false,
+            "product_handle": "kleiderstange-frieda-schwarz",
+            "aggregated": false,
+            "data-limit": 5,
+            "maxwidth": 1080,
+            "is_sample": true
+          }
+        }
+      },
+      "block_order": [
+        "loox_reviews_loox_agg_section_DwYBC9"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "remove_vertical_spacing": false,
+        "remove_horizontal_spacing": false
+      }
+    }
+  },
+  "order": [
+    "main",
+    "ss_hero_16_7n4NCp",
+    "17737369894a09f3f6",
+    "link_icons_8MYY8Y",
+    "image_with_text_AHwcKh",
+    "image_with_text_mieBL3",
+    "image_with_text_xde9Gi",
+    "multi_column_JdV33g",
+    "ss_how_it_works_QyqRyq",
+    "text_with_icons_NVzLVg",
+    "featured_product_Dg3zVY",
+    "177406183349bcd13f"
+  ]
+}

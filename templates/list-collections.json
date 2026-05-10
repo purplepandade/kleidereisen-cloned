@@ -11,18 +11,7 @@
   "sections": {
     "main": {
       "type": "main-list-collections",
-      "settings": {
-        "color_scheme": "scheme-a1676d08-59f3-4c80-ac67-b359dad0e749",
-        "show_title": true,
-        "collections": [],
-        "collections_per_row_mobile": "1",
-        "collections_per_row_desktop": 3,
-        "image_size": "auto",
-        "content_position": "place-self-end-start text-start",
-        "text_color": "#ffffff",
-        "overlay_color": "#000000",
-        "overlay_opacity": 30
-      }
+      "settings": {}
     }
   },
   "order": [

@@ -1,0 +1,197 @@
+<div id="lb-pdp-benefits" style="display: none; height: 0px; overflow: hidden;">
+{% for block in section.blocks %}
+{% if block.settings.text != blank %}
+{% assign field = 'true' %}
+{% endif %}
+{% endfor %}
+{% if field == 'true' %}
+<div class="lb-pdp-benefits">
+{% for block in section.blocks %}
+<div>
+<img src="{{ block.settings.icon | img_url: '70x' }}"/><p>{{ block.settings.text }}</p>
+</div>
+{% endfor %}
+</div>
+<style>
+.lb-pdp-benefits {
+margin: {{ section.settings.margintop }}px 0px {{ section.settings.marginbottom }}px 0px!important;/* Änderung Oben, Rechts, Unten, Links */
+display: block;
+}
+.lb-pdp-benefits div {
+line-height: 18px !important; /* Änderung der Schrifthöhe */
+margin-bottom: {{ section.settings.elementdistance }}px!important;
+display: flex !important;
+align-items:center !important;
+overflow: hidden !important;
+}
+.lb-pdp-benefits img {
+max-width: {{ section.settings.iconsize }}px !important;
+margin-right: 9px !important;
+background: {{ section.settings.backgroundcolor }};
+padding: {{ section.settings.iconpadding }}px!important;
+border-radius: {{ section.settings.iconradius }}px!important;
+}
+.lb-pdp-benefits p {
+font-size: {{ section.settings.fontsize }}!important;
+width: 100%!important;
+display: block!important;
+margin: 0px!important;
+}
+</style>
+{% endif %}
+</div>
+{% schema %}
+{
+  "name": "lb buybox benefits",
+  "settings": [
+  {
+      "type": "header",
+      "content": "Badge Abstände"
+    },
+    {
+      "type": "range",
+      "id": "margintop",
+      "min": -30,
+      "max": 30,
+      "default": 0,
+      "label": "Abstand Oben"
+    },
+    {
+      "type": "range",
+      "id": "marginbottom",
+      "min": -30,
+      "max": 30,
+      "default": 0,
+      "label": "Abstand Unten"
+    },
+    {
+      "type": "header",
+      "content": "."
+    },
+    {
+      "type": "header",
+      "content": "Badge Design"
+    },
+    {
+      "type": "color",
+      "id": "fontcolor",
+      "label": "Schriftfarbe",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "elementdistance",
+      "min": 0,
+      "max": 30,
+      "default": 6,
+      "label": "Element Abstand nach unten"
+    },
+   {
+      "type": "select",
+      "id": "fontsize",
+      "label": "Schriftgröße",
+      "options": [
+        {
+          "value": "10px",
+          "label": "10px"
+        },
+        {
+          "value": "12px",
+          "label": "12px"
+        },
+        {
+          "value": "13px",
+          "label": "13px"
+        },
+        {
+          "value": "14px",
+          "label": "14px"
+        },
+        {
+          "value": "15px",
+          "label": "15px"
+        },
+        {
+          "value": "16px",
+          "label": "16px"
+        },
+        {
+          "value": "17px",
+          "label": "17px"
+        },
+        {
+          "value": "18px",
+          "label": "18px"
+        }
+      ],
+      "default": "16px"
+    },
+    {
+      "type": "range",
+      "id": "iconsize",
+      "min": 12,
+      "max": 40,
+      "default": 20,
+      "label": "Icon Größe"
+    },
+    {
+      "type": "range",
+      "id": "iconradius",
+      "min": 0,
+      "max": 60,
+      "default": 0,
+      "label": "Icon Border Radius"
+    },
+    {
+      "type": "range",
+      "id": "iconpadding",
+      "min": 0,
+      "max": 18,
+      "default": 0,
+      "label": "Icon abstand"
+    },
+    {
+      "type": "color",
+      "id": "backgroundcolor",
+      "label": "Icon Background color",
+      "default": "#ffffff"
+    },
+  ],
+  "blocks": [
+    {
+      "name": "Benefit",
+      "type": "block",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "default": "Benefit",
+          "label": "Text",
+          "info": "Erstelle in Deinen Metafeldern Zeileinumbrüche mit <br> und fettgedrucktes mit <b>FETT</b>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "lb buybox benefits",
+      "blocks": [
+        {
+          "type": "block"
+        },
+        {
+          "type": "block"
+        },
+        {
+          "type": "block"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

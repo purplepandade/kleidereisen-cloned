@@ -21,15 +21,17 @@
 </div>
 
 {% when 'list' %}
-  {% for block in section.blocks %}
-        {% assign bs = block.settings %}
-        <div class="list-item-{{ si }}">
-          <img class="icon-{{ si }}" src="{% if bs.icon != blank %}{{ bs.icon | image_url: width: 40 }}{% else %}{{ ss.icon | image_url: width: 40 }}{% endif %}" loading="lazy">
-          <div class="usp-{{ si }}">
-            {{ bs.text }}
-          </div>
+  <div class="list-wrapper-{{ si }}">
+    {% for block in section.blocks %}
+      {% assign bs = block.settings %}
+      <div class="list-item-{{ si }}">
+        <img class="icon-{{ si }}" src="{% if bs.icon != blank %}{{ bs.icon | image_url: width: 40 }}{% else %}{{ ss.icon | image_url: width: 40 }}{% endif %}" loading="lazy">
+        <div class="usp-{{ si }}">
+          {{ bs.text }}
         </div>
-      {%- endfor -%}
+      </div>
+    {%- endfor -%}
+  </div>
 {% endcase %}
 
 <script>
@@ -57,6 +59,11 @@
     display: none;
   }  
 
+  .list-wrapper-{{ si }} {
+  padding-left: {{ ss.list_padding }}px;
+  padding-right: {{ ss.list_padding }}px;
+  }
+
   .list-item-{{ si }} {
     display: flex;
     align-items: center;
@@ -68,7 +75,8 @@
   }
 
   .icon-{{ si }} {
-    height: 16px;
+  height: {{ ss.icon_size }}px;
+  width: auto;
   }
 
   .marquee-{{ si }} {
@@ -89,7 +97,7 @@
     border-radius: 999px;
     padding: 2px 10px;
     background-color: {{ ss.backgroundColor }};
-    font-size: small;
+    font-size: 14px;
     width: fit-content;
     align-items: center;
     gap: 4px;
@@ -98,7 +106,13 @@
     {% if ss.fontColor contains '#' %}
     color: {{ ss.fontColor }};
     {% endif %}
-    font-size: small;
+    font-size: {{ ss.font_size_desktop }}px;
+}
+
+@media (max-width: {{ ss.mobile_breakpoint }}px) {
+  .usp-marquee__item-text-{{ si }}, .usp-{{ si }} {
+    font-size: {{ ss.font_size_mobile }}px;
+  }
   }
 
   .marquee-{{section.id}} {
@@ -188,6 +202,26 @@
       "default": "#15803d"
     },
     {
+      "type": "range",
+      "id": "font_size_desktop",
+      "min": 10,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "label": "Font Size Desktop",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "font_size_mobile",
+      "min": 10,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "label": "Font Size Mobile",
+      "default": 12
+    },
+    {
       "type": "color",
       "id": "backgroundColor",
       "label": "Background Color",
@@ -201,6 +235,16 @@
     },
     {
       "type": "range",
+      "id": "icon_size",
+      "min": 12,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "label": "Icon Size",
+      "default": 16
+    },
+    {
+      "type": "range",
       "id": "gap",
       "min": 0,
       "max": 16,
@@ -208,6 +252,16 @@
       "unit": "px",
       "label": "Gap",
       "default": 12
+    },
+    {
+      "type": "range",
+      "id": "list_padding",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "label": "List Side Padding",
+      "default": 20
     },
     {
       "type": "range",

@@ -1,5 +1,8 @@
 {%- liquid
   assign has_content_below_gallery = false
+  assign allow_transparent_header = section.settings.allow_transparent_header
+  assign desktop_media_layout = section.settings.desktop_media_layout
+  assign product_info_size = section.settings.product_info_size
 
   for block in section.blocks
     if block.type == 'complementary_products'
@@ -19,49 +22,66 @@
       break
     endif
   endfor
+
+  if allow_transparent_header
+    assign desktop_media_layout = 'grid_2x_highlighted'
+    assign product_info_size = 50
+  endif
 -%}
 
 <style>
+  {%- if section.settings.allow_transparent_header and section.settings.transparent_header_use_primary_colors -%}
+    {%- comment -%}
+    When this setting is enabled, we use the transparent header, but we force the header to use the primary colors and primary logo.
+    {%- endcomment -%}
+
+    .header {
+      --header-show-transparent-logo: 0 !important;
+      --header-transparent-header-text-color: initial;
+    }
+  {%- endif -%}
+
   #shopify-section-{{ section.id }} {
     --product-grid: "product-gallery" "product-info" {% if has_content_below_gallery %}"product-content"{% endif %} / minmax(0, 1fr);
+
+    {%- if allow_transparent_header -%}
+      --product-gallery-zoom-button-inset-block-start: calc(var(--sticky-area-height, 0px) + 1.25rem); /* 1.25rem is the default block padding, we want the zoom button to be at least 1.25rem away from the sticky header */
+    {%- endif -%}
   }
 
   @media screen and (min-width: 1000px) {
     #shopify-section-{{ section.id }} {
       {%- if has_content_below_gallery -%}
-        --product-grid: "product-gallery product-info" auto "product-content product-info" minmax(0, 1fr) / minmax(0, {{ 100.0 | minus: section.settings.product_info_size | divided_by: 100.0 }}fr) minmax(0, {{ section.settings.product_info_size | divided_by: 100.0 }}fr);
+        --product-grid: "product-gallery product-info" auto "product-content product-info" minmax(0, 1fr) / minmax(0, {{ 100.0 | minus: product_info_size | divided_by: 100.0 }}fr) minmax(0, {{ product_info_size | divided_by: 100.0 }}fr);
       {%- else -%}
-        --product-grid: "product-gallery product-info" / minmax(0, {{ 100.0 | minus: section.settings.product_info_size | divided_by: 100.0 }}fr) minmax(0, {{ section.settings.product_info_size | divided_by: 100.0 }}fr);
+        --product-grid: "product-gallery product-info" / minmax(0, {{ 100.0 | minus: product_info_size | divided_by: 100.0 }}fr) minmax(0, {{ product_info_size | divided_by: 100.0 }}fr);
       {%- endif -%}
     }
   }
 </style>
 
-{%- assign color_scheme_hash = section.settings.color_scheme.settings.background_gradient
-  | default: section.settings.color_scheme.settings.background
-  | md5
--%}
+{%- assign color_scheme_hash = section.settings.color_scheme.settings.background_gradient | default: section.settings.color_scheme.settings.background | md5 -%}
 {%- capture product_form_id -%}product-form-main-{{ product.id }}-{{ section.id }}{%- endcapture -%}
 
-<div class="section-spacing section-spacing--tight color-scheme color-scheme--{{ section.settings.color_scheme.id }} color-scheme--bg-{{ color_scheme_hash }}">
+<div
+  class="section-spacing section-spacing--tight color-scheme color-scheme--{{ section.settings.color_scheme.id }} color-scheme--bg-{{ color_scheme_hash }}"
+  {% if allow_transparent_header %}
+    allow-transparent-header
+  {% endif %}
+>
   <div class="container {% unless section.settings.container_size == 'full' %}container--{{ section.settings.container_size }}{% endunless %}">
-    <product-rerender
-      id="product-info-{{ product.id }}-{{ section.id }}"
-      observe-form="{{ product_form_id }}"
-      allow-partial-rerender
-    >
+    <product-rerender id="product-info-{{ product.id }}-{{ section.id }}" observe-form="{{ product_form_id }}" allow-partial-rerender>
       <div class="product">
         {%- if product.media.size > 0 -%}
           {%- render 'product-gallery',
             product: product,
             product_form_id: product_form_id,
-            desktop_layout: section.settings.desktop_media_layout,
+            desktop_layout: desktop_media_layout,
             mobile_controls: section.settings.mobile_controls,
             enable_media_autoplay: section.settings.enable_media_autoplay,
             enable_video_looping: section.settings.enable_video_looping,
             enable_image_zoom: section.settings.enable_image_zoom,
-            max_image_zoom_level: section.settings.max_image_zoom_level,
-            ss: section.settings
+            max_image_zoom_level: section.settings.max_image_zoom_level
           -%}
         {%- endif -%}
 
@@ -86,13 +106,7 @@
                   {%- if product.description != blank -%}
                     {%- if block.settings.collapse_content -%}
                       {%- assign accordion_title = 'product.general.description' | t -%}
-                      {%- render 'accordion',
-                        title: accordion_title,
-                        content: product.description,
-                        prose_content: true,
-                        size: 'lg',
-                        block: block
-                      -%}
+                      {%- render 'accordion', title: accordion_title, content: product.description, prose_content: true, size: 'lg', block: block -%}
                     {%- else -%}
                       <div class="product-content-below-gallery__description prose">
                         {{- product.description -}}
@@ -102,13 +116,59 @@
 
                 {%- when 'accordion' -%}
                   {%- liquid
-                    assign accordion_title = block.settings.page.title | default: block.settings.title
+                    assign accordion_title = block.settings.title | default: block.settings.page.title
                     assign accordion_content = block.settings.page.content | default: block.settings.liquid | default: block.settings.content
 
                     if accordion_title != blank and accordion_content != blank
                       render 'accordion', title: accordion_title, content: accordion_content, size: 'lg', prose_content: true, icon: block.settings.icon, custom_icon: block.settings.custom_icon, block: block
                     endif
                   -%}
+
+                {%- when 'accordion_contact' -%}
+                {% capture accordion_content %}
+                  {% form 'contact' %}
+                    {%- if form.posted_successfully? -%}
+                      {%- assign content = 'contact.form.success_message' | t -%}
+                      {%- render 'banner', status: 'success', content: content -%}
+                    {%- endif -%}
+            
+                    {%- if form.errors -%}
+                      {%- capture content -%}{{ form.errors.translated_fields[form.errors.first] | capitalize }} {{ form.errors.messages[form.errors.first] }}{%- endcapture -%}
+                      {%- render 'banner', status: 'error', content: content -%}
+                    {%- endif -%}
+                  
+                    <div class="v-stack gap-2">
+
+                      {% if block.settings.text != blank %}
+                          <div class="prose">
+                            {{ block.settings.text }}
+                          </div>
+                      {% endif %}
+
+                      <div class="fieldset-row">
+                      {%- assign label  = 'contact.form.name' | t -%}
+                      {%- render 'input', type: 'text', name: 'contact[name]', label: label, value: customer.name, required: true, autocomplete: 'name' -%}
+                      </div>
+                      {%- assign label  = 'contact.form.email' | t -%}
+                      {%- render 'input', type: 'text', name: 'contact[email]', label: label, value: customer.email, required: true, autocomplete: 'email' -%}
+
+                      {%- assign label  = 'contact.form.message' | t -%}
+                      {%- render 'input', type: 'text', name: 'contact[message]', label: label, required: true, multiline: 4-%}
+
+                      <input type="hidden" name="contact[product]" value="{{ product.url }}">
+
+                    </div>
+                    <div class="" style="padding-top: 1rem">
+                    {% render 'button', type: "submit", content: "Absenden" %}
+                    </div>
+                  {% endform %}
+                  {% endcapture %}
+                {%- liquid
+                  assign accordion_title = block.settings.title | default: block.settings.page.title
+                  if accordion_title != blank and accordion_content != blank
+                    render 'accordion', title: accordion_title, content: accordion_content, size: 'lg', icon: block.settings.icon, custom_icon: block.settings.custom_icon, block: block
+                  endif
+                -%}
 
                 {%- when 'complementary_products' -%}
                   {%- render 'complementary-products', product: product, block: block -%}
@@ -127,25 +187,15 @@
       <div class="product-sticky-bar__info sm-max:hidden">
         <div class="h-stack gap-6">
           {%- if product.media.size > 0 -%}
-            {%- assign default_media = product.selected_or_first_available_variant.featured_media
-              | default: product.featured_media
-            -%}
-            {{-
-              default_media
-              | image_url: width: default_media.width
-              | image_tag: loading: 'lazy', sizes: '60px', widths: '60,120,180'
-            -}}
+            {%- assign default_media = product.selected_or_first_available_variant.featured_media | default: product.featured_media -%}
+            {{- default_media | image_url: width: default_media.width | image_tag: loading: 'lazy', sizes: '60px', widths: '60,120,180' -}}
           {%- endif -%}
 
           <div class="v-stack">
             <span class="h6">{{ product.title }}</span>
 
             {%- if product.selected_or_first_available_variant != null -%}
-              {%- render 'price-list',
-                variant: product.selected_or_first_available_variant,
-                hide_unit_price: true,
-                context: 'card'
-              -%}
+              {%- render 'price-list', variant: product.selected_or_first_available_variant, hide_unit_price: true, context: 'card' -%}
             {%- endif -%}
           </div>
         </div>
@@ -173,13 +223,7 @@
           endif
         -%}
 
-        {%- render 'button',
-          content: button_content,
-          style: button_style,
-          type: 'submit',
-          form: product_form_id,
-          disabled: button_disabled
-        -%}
+        {%- render 'button', content: button_content, style: button_style, type: 'submit', form: product_form_id, disabled: button_disabled -%}
       </buy-buttons>
     </product-sticky-bar>
   </product-rerender>
@@ -220,8 +264,23 @@
       "default": "scheme-1"
     },
     {
+      "type": "checkbox",
+      "id": "allow_transparent_header",
+      "label": "t:global.section.allow_transparent_header",
+      "info": "t:global.section.allow_transparent_header_info",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "transparent_header_use_primary_colors",
+      "visible_if": "{{ section.settings.allow_transparent_header }}",
+      "label": "t:global.section.transparent_header_use_primary_colors",
+      "default": false
+    },
+    {
       "type": "select",
       "id": "container_size",
+      "visible_if": "{{ section.settings.allow_transparent_header == false }}",
       "label": "t:global.sizes.section_width",
       "options": [
         {
@@ -242,6 +301,7 @@
     {
       "type": "range",
       "id": "product_info_size",
+      "visible_if": "{{ section.settings.allow_transparent_header == false }}",
       "label": "t:sections.main_product.product_info_size",
       "info": "t:sections.main_product.product_info_size_info",
       "min": 30,
@@ -271,6 +331,7 @@
     {
       "type": "select",
       "id": "desktop_media_layout",
+      "visible_if": "{{ section.settings.allow_transparent_header == false }}",
       "label": "t:sections.main_product.desktop_media_layout",
       "options": [
         {
@@ -356,60 +417,21 @@
     {
       "type": "range",
       "id": "max_image_zoom_level",
+      "visible_if": "{{ section.settings.enable_image_zoom }}",
       "min": 1,
       "max": 4,
       "step": 0.5,
       "label": "t:sections.main_product.image_zoom_max_level",
       "default": 3
-    },
-    {
-      "type": "text",
-      "id": "info_bar_title_1",
-      "label": "Info bar title 1"
-    },
-    {
-      "type": "text",
-      "id": "info_bar_text_1",
-      "label": "Info bar text 1"
-    },
-    {
-      "type": "text",
-      "id": "info_bar_title_2",
-      "label": "Info bar title 2"
-    },
-    {
-      "type": "text",
-      "id": "info_bar_text_2",
-      "label": "Info bar text 2"
-    },
-    {
-      "type": "text",
-      "id": "info_bar_title_3",
-      "label": "Info bar title 3"
-    },
-    {
-      "type": "text",
-      "id": "info_bar_text_3",
-      "label": "Info bar text 3"
-    },
-    {
-      "type": "text",
-      "id": "info_bar_title_4",
-      "label": "Info bar title 4"
-    },
-    {
-      "type": "text",
-      "id": "info_bar_text_4",
-      "label": "Info bar text 4"
     }
   ],
   "blocks": [
     {
       "type": "@app"
     },
-    {
-      "type": "floow-buybox-garantie",
-      "name": "Floow Buybox Garantie",
+     {
+      "type": "floow-usp-marquee",
+      "name": "Floow USP Marquee",
       "settings": [
         {
           "type": "range",
@@ -433,15 +455,16 @@
         }
       ]
     },
-    {
-      "type": "floow-inventory-status",
-      "name": "Floow Inventory Status",
+
+        {
+      "type": "floow-product-benefits",
+      "name": "Floow Product Benefits",
       "settings": [
         {
           "type": "range",
           "id": "margin_top",
           "min": -20,
-          "max": 20,
+          "max": 40,
           "step": 1,
           "unit": "px",
           "label": "Margin top",
@@ -451,7 +474,7 @@
           "type": "range",
           "id": "margin_bottom",
           "min": -20,
-          "max": 20,
+          "max": 40,
           "step": 1,
           "unit": "px",
           "label": "Margin bottom",
@@ -460,32 +483,246 @@
       ]
     },
     {
-      "type": "floow-single-upsell",
-      "name": "Floow Single Upsell",
+  "type": "ke-pdp-benefit",
+  "name": "Kleidereisen PDP Benefit",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "Dein Benefit Text"
+    },
+    {
+      "type": "image_picker",
+      "id": "icon",
+      "label": "Icon"
+    },
+    {
+      "type": "range",
+      "id": "padding_left_desktop",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding left desktop",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_right_desktop",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding right desktop",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_left_mobile",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding left mobile",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_right_mobile",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding right mobile",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "icon_size_desktop",
+      "min": 12,
+      "max": 48,
+      "step": 1,
+      "unit": "px",
+      "label": "Icon size desktop",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "icon_size_mobile",
+      "min": 12,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "label": "Icon size mobile",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "gap_desktop",
+      "min": 0,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Gap desktop",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "gap_mobile",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Gap mobile",
+      "default": 8
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#111111"
+    },
+    {
+      "type": "range",
+      "id": "font_size_desktop",
+      "min": 10,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "label": "Font size desktop",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "font_size_mobile",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Font size mobile",
+      "default": 13
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "min": -20,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "label": "Margin top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "spacing_adjustment",
+      "min": -30,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "label": "Spacing adjustment",
+      "default": -10
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "min": -20,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "label": "Margin bottom",
+      "default": 0
+    }
+  ]
+},
+    {
+      "type": "floow-image-badge",
+      "name": "Floow Image Badge",
       "settings": [
         {
-          "type": "range",
-          "id": "margin_top",
-          "min": -20,
-          "max": 20,
-          "step": 1,
-          "unit": "px",
-          "label": "Margin top",
-          "default": 0
+          "type": "checkbox",
+          "id": "show_only_in_editor",
+          "label": "Show Only In Editor"
+        },
+        {
+          "type": "metaobject",
+          "label": "Image Badges Metaobject",
+          "id": "image_badges",
+          "metaobject_type": "image_badges"
         },
         {
           "type": "range",
-          "id": "margin_bottom",
-          "min": -20,
-          "max": 20,
+          "id": "image_height",
+          "label": "Image Height",
+          "min": 0,
+          "max": 50,
           "step": 1,
           "unit": "px",
-          "label": "Margin bottom",
-          "default": 0
+          "default": 15
+        },
+        {
+          "type": "header",
+          "content": "Color"
+        },
+        {
+          "type": "color",
+          "id": "font_color",
+          "label": "Font Color",
+          "default": "#000"
+        },
+        {
+          "type": "color",
+          "id": "bg_color",
+          "label": "Background Color",
+          "default": "#fff"
+        },
+        {
+          "type": "header",
+          "content": "Padding"
+        },
+        {
+          "type": "range",
+          "id": "padding_top",
+          "label": "Top",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "default": 1
+        },
+        {
+          "type": "range",
+          "id": "padding_bottom",
+          "label": "Bottom",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "default": 1
+        },
+        {
+          "type": "range",
+          "id": "padding_right",
+          "label": "Right",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "default": 6
+        },
+        {
+          "type": "range",
+          "id": "padding_left",
+          "label": "Left",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "default": 6
         }
       ]
     },
-    {
+        {
       "type": "floow-benefits-bar",
       "name": "Floow Benefits Bar",
       "settings": [
@@ -512,474 +749,44 @@
       ]
     },
     {
-      "type": "floow-support-popup",
-      "name": "Floow Support Popup",
+      "type": "floow-video-popup",
+      "name": "Floow Video Popup",
       "settings": [
         {
-          "type": "range",
-          "id": "margin_top",
-          "min": -20,
-          "max": 20,
-          "step": 1,
-          "unit": "px",
-          "label": "Margin top",
-          "default": 0
+          "type": "checkbox",
+          "id": "show_only_in_editor",
+          "label": "Show Only In Editor"
+        },
+        {
+          "type": "video",
+          "label": "Video",
+          "id": "video"
         },
         {
           "type": "range",
-          "id": "margin_bottom",
-          "min": -20,
-          "max": 20,
-          "step": 1,
+          "id": "video_height_desktop",
+          "label": "Video Height Desktop",
+          "min": 0,
+          "max": 150,
+          "step": 2,
           "unit": "px",
-          "label": "Margin bottom",
-          "default": 0
+          "default": 80
+        },
+        {
+          "type": "range",
+          "id": "video_height_mobile",
+          "label": "Video Height Mobile",
+          "min": 0,
+          "max": 150,
+          "step": 2,
+          "unit": "px",
+          "default": 60
         }
       ]
     },
     {
-      "type": "floow-alt-product",
-      "name": "Floow alt product",
-      "settings": [
-        {
-          "type": "range",
-          "id": "margin_top",
-          "min": -20,
-          "max": 20,
-          "step": 1,
-          "unit": "px",
-          "label": "Margin top",
-          "default": 0
-        },
-        {
-          "type": "range",
-          "id": "margin_bottom",
-          "min": -20,
-          "max": 20,
-          "step": 1,
-          "unit": "px",
-          "label": "Margin bottom",
-          "default": 0
-        }
-      ]
-    },
-    {
-      "type": "floow-quantity-discount",
-      "name": "Floow quantity discount",
-      "settings": [
-        {
-          "type": "range",
-          "id": "margin_top",
-          "min": -20,
-          "max": 20,
-          "step": 1,
-          "unit": "px",
-          "label": "Margin top",
-          "default": 0
-        },
-        {
-          "type": "range",
-          "id": "margin_bottom",
-          "min": -20,
-          "max": 20,
-          "step": 1,
-          "unit": "px",
-          "label": "Margin bottom",
-          "default": 0
-        }
-      ]
-    },
-    {
-      "type": "floow-paypal-text",
-      "name": "Floow PayPal Text",
-      "settings": [
-        {
-          "type": "range",
-          "id": "margin_top",
-          "min": -20,
-          "max": 20,
-          "step": 1,
-          "unit": "px",
-          "label": "Margin top",
-          "default": 0
-        },
-        {
-          "type": "range",
-          "id": "margin_bottom",
-          "min": -20,
-          "max": 20,
-          "step": 1,
-          "unit": "px",
-          "label": "Margin bottom",
-          "default": 0
-        }
-      ]
-    },
-    {
-      "type": "floow-bought-x-times",
-      "name": "Floow Bought X Times",
-      "settings": [
-        {
-          "type": "range",
-          "id": "margin_top",
-          "min": -20,
-          "max": 20,
-          "step": 1,
-          "unit": "px",
-          "label": "Margin top",
-          "default": 0
-        },
-        {
-          "type": "range",
-          "id": "margin_bottom",
-          "min": -20,
-          "max": 20,
-          "step": 1,
-          "unit": "px",
-          "label": "Margin bottom",
-          "default": 0
-        }
-      ]
-    },
-    {
-      "type": "floow-delivery-time",
-      "name": "Floow Delivery Time",
-      "settings": [
-        {
-          "type": "range",
-          "id": "margin_top",
-          "min": -20,
-          "max": 20,
-          "step": 1,
-          "unit": "px",
-          "label": "Margin top",
-          "default": 0
-        },
-        {
-          "type": "range",
-          "id": "margin_bottom",
-          "min": -20,
-          "max": 20,
-          "step": 1,
-          "unit": "px",
-          "label": "Margin bottom",
-          "default": 0
-        }
-      ]
-    },
-    {
-      "type": "floow-buybox-reviews",
-      "name": "Floow Buybox Reviews",
-      "settings": [
-        {
-          "type": "range",
-          "id": "margin_top",
-          "min": -20,
-          "max": 20,
-          "step": 1,
-          "unit": "px",
-          "label": "Margin top",
-          "default": 0
-        },
-        {
-          "type": "range",
-          "id": "margin_bottom",
-          "min": -20,
-          "max": 20,
-          "step": 1,
-          "unit": "px",
-          "label": "Margin bottom",
-          "default": 0
-        }
-      ]
-    },
-    {
-      "type": "floow-buybox-countdown",
-      "name": "Floow Buybox Countdown",
-      "settings": [
-        {
-          "type": "range",
-          "id": "margin_top",
-          "min": -20,
-          "max": 20,
-          "step": 1,
-          "unit": "px",
-          "label": "Margin top",
-          "default": 0
-        },
-        {
-          "type": "range",
-          "id": "margin_bottom",
-          "min": -20,
-          "max": 20,
-          "step": 1,
-          "unit": "px",
-          "label": "Margin bottom",
-          "default": 0
-        }
-      ]
-    },
-    {
-      "type": "floow-buybox-tabs",
-      "name": "Floow Buybox Tabs",
-      "settings": [
-        {
-          "type": "range",
-          "id": "margin_top",
-          "min": -20,
-          "max": 20,
-          "step": 1,
-          "unit": "px",
-          "label": "Margin top",
-          "default": 0
-        },
-        {
-          "type": "range",
-          "id": "margin_bottom",
-          "min": -20,
-          "max": 20,
-          "step": 1,
-          "unit": "px",
-          "label": "Margin bottom",
-          "default": 0
-        }
-      ]
-    },
-    {
-      "type": "floow-divider",
-      "name": "Floow Divider",
-      "settings": [
-        {
-          "type": "range",
-          "id": "margin_top",
-          "min": -20,
-          "max": 20,
-          "step": 1,
-          "unit": "px",
-          "label": "Margin top",
-          "default": 0
-        },
-        {
-          "type": "range",
-          "id": "margin_bottom",
-          "min": -20,
-          "max": 20,
-          "step": 1,
-          "unit": "px",
-          "label": "Margin bottom",
-          "default": 0
-        },
-        {
-          "type": "select",
-          "id": "thickness",
-          "label": "Divider thickness",
-          "options": [
-            {
-              "value": "1px",
-              "label": "1px"
-            },
-            {
-              "value": "2px",
-              "label": "2px"
-            }
-          ],
-          "default": "1px"
-        },
-        {
-          "type": "color",
-          "id": "background",
-          "label": "Divider color",
-          "default": "#f7f7f7"
-        }
-      ]
-    },
-    {
-      "type": "floow-delivery-steps",
-      "name": "Floow Delivery Steps",
-      "settings": [
-        {
-          "type": "range",
-          "id": "margin_top",
-          "min": -20,
-          "max": 20,
-          "step": 1,
-          "unit": "px",
-          "label": "Margin top",
-          "default": 0
-        },
-        {
-          "type": "range",
-          "id": "margin_bottom",
-          "min": -20,
-          "max": 20,
-          "step": 1,
-          "unit": "px",
-          "label": "Margin bottom",
-          "default": 0
-        }
-      ]
-    },
-    {
-      "type": "floow-top-deal",
-      "name": "Floow Top Deal",
-      "settings": [
-        {
-          "type": "range",
-          "id": "margin_top",
-          "min": -20,
-          "max": 20,
-          "step": 1,
-          "unit": "px",
-          "label": "Margin top",
-          "default": 0
-        },
-        {
-          "type": "range",
-          "id": "margin_bottom",
-          "min": -20,
-          "max": 20,
-          "step": 1,
-          "unit": "px",
-          "label": "Margin bottom",
-          "default": 0
-        }
-      ]
-    },
-    {
-      "type": "floow-sellout-risk",
-      "name": "Floow Sellout Risk",
-      "settings": [
-        {
-          "type": "range",
-          "id": "margin_top",
-          "min": -20,
-          "max": 20,
-          "step": 1,
-          "unit": "px",
-          "label": "Margin top",
-          "default": 0
-        },
-        {
-          "type": "range",
-          "id": "margin_bottom",
-          "min": -20,
-          "max": 20,
-          "step": 1,
-          "unit": "px",
-          "label": "Margin bottom",
-          "default": 0
-        }
-      ]
-    },
-    {
-      "type": "floow-selling-quickly",
-      "name": "Floow Selling Quickly",
-      "settings": [
-        {
-          "type": "range",
-          "id": "margin_top",
-          "min": -20,
-          "max": 20,
-          "step": 1,
-          "unit": "px",
-          "label": "Margin top",
-          "default": 0
-        },
-        {
-          "type": "range",
-          "id": "margin_bottom",
-          "min": -20,
-          "max": 20,
-          "step": 1,
-          "unit": "px",
-          "label": "Margin bottom",
-          "default": 0
-        }
-      ]
-    },
-
-    {
-      "type": "floow-discount-timer",
-      "name": "Floow Discount Timer",
-      "settings": [
-        {
-          "type": "range",
-          "id": "margin_top",
-          "min": -20,
-          "max": 20,
-          "step": 1,
-          "unit": "px",
-          "label": "Margin top",
-          "default": 0
-        },
-        {
-          "type": "range",
-          "id": "margin_bottom",
-          "min": -20,
-          "max": 20,
-          "step": 1,
-          "unit": "px",
-          "label": "Margin bottom",
-          "default": 0
-        }
-      ]
-    },
-    {
-      "type": "floow-usp-marquee",
-      "name": "Floow USP Marquee",
-      "settings": [
-        {
-          "type": "range",
-          "id": "margin_top",
-          "min": -20,
-          "max": 20,
-          "step": 1,
-          "unit": "px",
-          "label": "Margin top",
-          "default": 0
-        },
-        {
-          "type": "range",
-          "id": "margin_bottom",
-          "min": -20,
-          "max": 20,
-          "step": 1,
-          "unit": "px",
-          "label": "Margin bottom",
-          "default": 0
-        }
-      ]
-    },
-    {
-      "type": "floow-shipping-hint",
-      "name": "Floow Shipping Hint",
-      "limit": 1,
-      "settings": [
-        {
-          "type": "range",
-          "id": "margin_top",
-          "min": -20,
-          "max": 20,
-          "step": 1,
-          "unit": "px",
-          "label": "Margin top",
-          "default": 0
-        },
-        {
-          "type": "range",
-          "id": "margin_bottom",
-          "min": -20,
-          "max": 20,
-          "step": 1,
-          "unit": "px",
-          "label": "Margin bottom",
-          "default": 0
-        }
-      ]
-    },
-    {
-      "type": "floow-payment-methods",
-      "name": "Floow Payment Methods",
+      "type": "floow-audio-file",
+      "name": "Floow Audio File",
       "settings": [
         {
           "type": "range",
@@ -1005,7 +812,7 @@
     },
     {
       "type": "floow-influencer-trust",
-      "name": "Floow Influencer Hint",
+      "name": "Floow Influencer Trust",
       "settings": [
         {
           "type": "range",
@@ -1030,132 +837,160 @@
       ]
     },
     {
-      "type": "floow-inventory",
-      "name": "Floow Inventory",
+      "type": "new-inventory",
+      "name": "Inventar",
+      "limit": 1,
       "settings": [
         {
-          "type": "range",
-          "id": "margin_top",
-          "min": -20,
-          "max": 20,
-          "step": 1,
-          "unit": "px",
-          "label": "Margin top",
-          "default": 0
+          "type": "header",
+          "content": "Texte"
+        },
+        {
+          "type": "text",
+          "id": "inventory_available_text",
+          "label": "Auf Lager",
+          "default": "Auf Lager | in 1-3 Werktagen bei dir!"
+        },
+        {
+          "type": "text",
+          "id": "inventory_low_stock_text",
+          "label": "Wenig auf Lager",
+          "default": "Nur noch wenige vorhanden"
+        },
+        {
+          "type": "text",
+          "id": "inventory_not_available_text",
+          "label": "Nicht auf Lager",
+          "default": "Aktuell nicht auf Lager"
+        },
+        {
+          "type": "header",
+          "content": "Lieferdatum"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_date",
+          "label": "Lieferdatum anzeigen",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_date_wenig",
+          "label": "Lieferdatum anzeigen",
+          "default": true,
+          "info": "Für wenig auf Lager"
+        },
+        {
+          "type": "select",
+          "id": "time_offset",
+          "label": "Zeitzone",
+          "options": [
+            {
+              "value": "1",
+              "label": "Winterzeit"
+            },
+            {
+              "value": "2",
+              "label": "Sommerzeit"
+            }
+          ],
+          "default": "1"
         },
         {
           "type": "range",
-          "id": "margin_bottom",
-          "min": -20,
+          "id": "liefertage",
+          "label": "Liefertage",
+          "min": 1,
           "max": 20,
           "step": 1,
-          "unit": "px",
-          "label": "Margin bottom",
-          "default": 0
-        }
-      ]
-    },
-    {
-      "type": "floow-icon-boxes",
-      "name": "Floow Icon Boxes",
-      "settings": [
+          "unit": "day",
+          "default": 3
+        },
         {
-          "type": "range",
-          "id": "margin_top",
-          "min": -20,
-          "max": 20,
-          "step": 1,
-          "unit": "px",
-          "label": "Margin top",
-          "default": 0
+          "type": "header",
+          "content": "Generelle Settings"
         },
         {
           "type": "range",
-          "id": "margin_bottom",
-          "min": -20,
+          "id": "inventory_font_size",
+          "label": "Schriftgröße",
+          "min": 10,
           "max": 20,
-          "step": 1,
-          "unit": "px",
-          "label": "Margin bottom",
-          "default": 0
-        }
-      ]
-    },
-    {
-      "type": "floow-accordions",
-      "name": "Floow Accordions",
-      "settings": [
+          "step": 0.5,
+          "default": 14,
+          "unit": "px"
+        },
         {
-          "type": "range",
-          "id": "margin_top",
-          "min": -20,
-          "max": 20,
-          "step": 1,
-          "unit": "px",
-          "label": "Margin top",
-          "default": 0
+          "type": "select",
+          "id": "inventory_justify_content",
+          "label": "Positionierung",
+          "options": [
+            {
+              "value": "flex-start",
+              "label": "Links"
+            },
+            {
+              "value": "center",
+              "label": "Mitte"
+            },
+            {
+              "value": "flex-end",
+              "label": "Rechts"
+            }
+          ],
+          "default": "flex-start"
         },
         {
           "type": "range",
-          "id": "margin_bottom",
-          "min": -20,
-          "max": 20,
+          "id": "inventory_low_stock_threshold",
+          "label": "Wenig auf Lager",
+          "info": "Diese Zahl bestimmt, ab wann der Low Stock angezeigt wird",
+          "min": 0,
+          "max": 100,
           "step": 1,
-          "unit": "px",
-          "label": "Margin bottom",
-          "default": 0
-        }
-      ]
-    },
-    {
-      "type": "floow-upselling",
-      "name": "Floow Upselling",
-      "settings": [
-        {
-          "type": "range",
-          "id": "margin_top",
-          "min": -20,
-          "max": 20,
-          "step": 1,
-          "unit": "px",
-          "label": "Margin top",
-          "default": 0
+          "default": 35
         },
         {
           "type": "range",
-          "id": "margin_bottom",
-          "min": -20,
-          "max": 20,
-          "step": 1,
-          "unit": "px",
-          "label": "Margin bottom",
-          "default": 0
-        }
-      ]
-    },
-    {
-      "type": "floow-review-slider",
-      "name": "Floow Review Slider",
-      "settings": [
-        {
-          "type": "range",
-          "id": "margin_top",
-          "min": -20,
-          "max": 20,
-          "step": 1,
-          "unit": "px",
-          "label": "Margin top",
-          "default": 0
+          "id": "new_inventory_margin_top",
+          "label": "Abstand oben",
+          "min": -5,
+          "max": 10,
+          "unit": "rem",
+          "step": 0.5,
+          "default": 1
         },
         {
           "type": "range",
-          "id": "margin_bottom",
-          "min": -20,
-          "max": 20,
-          "step": 1,
-          "unit": "px",
-          "label": "Margin bottom",
-          "default": 0
+          "id": "new_inventory_margin_bottom",
+          "label": "Abstand unten",
+          "min": -5,
+          "max": 10,
+          "unit": "rem",
+          "step": 0.5,
+          "default": 1
+        },
+        {
+          "type": "header",
+          "content": "Farb Einstellungen"
+        },
+        {
+          "type": "color",
+          "id": "new_inventory_auf_lager_color",
+          "label": "Auf Lager",
+          "default": "#74D2B4"
+        },
+        {
+          "type": "color",
+          "id": "new_inventory_wenig_auf_lager_color",
+          "label": "Wenig auf Lager",
+          "default": "#FFA500"
+        },
+        {
+          "type": "color",
+          "id": "new_inventory_nicht_auf_lager_color",
+          "label": "Nicht auf Lager",
+          "default": "#FF4500"
         }
       ]
     },
@@ -1322,6 +1157,10 @@
             {
               "value": "dropdown",
               "label": "t:sections.main_product.blocks.variant_picker.selector_style_options.dropdown"
+            },
+            {
+              "value": "underline",
+              "label": "t:sections.main_product.blocks.variant_picker.selector_style_options.underline"
             }
           ],
           "default": "block"
@@ -1335,6 +1174,10 @@
             {
               "value": "swatch",
               "label": "t:sections.main_product.blocks.variant_picker.swatch_selector_style_options.swatch"
+            },
+            {
+              "value": "swatch_underline",
+              "label": "t:sections.main_product.blocks.variant_picker.swatch_selector_style_options.swatch_underline"
             },
             {
               "value": "block_swatch",
@@ -1403,6 +1246,10 @@
             {
               "value": "swatch",
               "label": "t:sections.main_product.blocks.variant_picker.swatch_selector_style_options.swatch"
+            },
+            {
+              "value": "swatch_underline",
+              "label": "t:sections.main_product.blocks.variant_picker.swatch_selector_style_options.swatch_underline"
             },
             {
               "value": "variant_image",
@@ -2413,6 +2260,329 @@
           "id": "page",
           "label": "t:sections.main_product.blocks.collapsible_text.page",
           "info": "t:sections.main_product.blocks.collapsible_text.page_info"
+        }
+      ]
+    },
+    {
+      "type": "accordion_contact",
+      "name": "Contact Accordion | PP",
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_below_gallery",
+          "label": "t:sections.main_product.blocks.collapsible_text.show_below_gallery",
+          "default": true
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "t:global.icons.icon",
+          "options": [
+            {
+              "value": "none",
+              "label": "t:global.icons.none"
+            },
+            {
+              "value": "picto-award-gift",
+              "label": "t:global.icons.award_gift",
+              "group": "t:global.icons.shop_category"
+            },
+            {
+              "value": "picto-bag-handle",
+              "label": "t:global.icons.bag_handle",
+              "group": "t:global.icons.shop_category"
+            },
+            {
+              "value": "picto-building",
+              "label": "t:global.icons.building",
+              "group": "t:global.icons.shop_category"
+            },
+            {
+              "value": "picto-coupon",
+              "label": "t:global.icons.coupon",
+              "group": "t:global.icons.shop_category"
+            },
+            {
+              "value": "picto-gift",
+              "label": "t:global.icons.gift",
+              "group": "t:global.icons.shop_category"
+            },
+            {
+              "value": "picto-info",
+              "label": "t:global.icons.info",
+              "group": "t:global.icons.shop_category"
+            },
+            {
+              "value": "picto-love",
+              "label": "t:global.icons.love",
+              "group": "t:global.icons.shop_category"
+            },
+            {
+              "value": "picto-percent",
+              "label": "t:global.icons.percent",
+              "group": "t:global.icons.shop_category"
+            },
+            {
+              "value": "picto-star",
+              "label": "t:global.icons.star",
+              "group": "t:global.icons.shop_category"
+            },
+            {
+              "value": "picto-box",
+              "label": "t:global.icons.box",
+              "group": "t:global.icons.shipping_category"
+            },
+            {
+              "value": "picto-delivery-truck",
+              "label": "t:global.icons.delivery_truck",
+              "group": "t:global.icons.shipping_category"
+            },
+            {
+              "value": "picto-pin",
+              "label": "t:global.icons.pin",
+              "group": "t:global.icons.shipping_category"
+            },
+            {
+              "value": "picto-plane",
+              "label": "t:global.icons.plane",
+              "group": "t:global.icons.shipping_category"
+            },
+            {
+              "value": "picto-return",
+              "label": "t:global.icons.return",
+              "group": "t:global.icons.shipping_category"
+            },
+            {
+              "value": "picto-credit-card",
+              "label": "t:global.icons.credit_card",
+              "group": "t:global.icons.payment_and_security_category"
+            },
+            {
+              "value": "picto-lock",
+              "label": "t:global.icons.lock",
+              "group": "t:global.icons.payment_and_security_category"
+            },
+            {
+              "value": "picto-money",
+              "label": "t:global.icons.money",
+              "group": "t:global.icons.payment_and_security_category"
+            },
+            {
+              "value": "picto-secure-profile",
+              "label": "t:global.icons.secure_profile",
+              "group": "t:global.icons.payment_and_security_category"
+            },
+            {
+              "value": "picto-shield",
+              "label": "t:global.icons.shield",
+              "group": "t:global.icons.payment_and_security_category"
+            },
+            {
+              "value": "picto-earth",
+              "label": "t:global.icons.earth",
+              "group": "t:global.icons.ecology_category"
+            },
+            {
+              "value": "picto-leaf",
+              "label": "t:global.icons.leaf",
+              "group": "t:global.icons.ecology_category"
+            },
+            {
+              "value": "picto-recycle",
+              "label": "t:global.icons.recycle",
+              "group": "t:global.icons.ecology_category"
+            },
+            {
+              "value": "picto-tree",
+              "label": "t:global.icons.tree",
+              "group": "t:global.icons.ecology_category"
+            },
+            {
+              "value": "picto-at-sign",
+              "label": "t:global.icons.at_sign",
+              "group": "t:global.icons.tech_category"
+            },
+            {
+              "value": "picto-bluetooth",
+              "label": "t:global.icons.bluetooth",
+              "group": "t:global.icons.tech_category"
+            },
+            {
+              "value": "picto-camera",
+              "label": "t:global.icons.camera",
+              "group": "t:global.icons.tech_category"
+            },
+            {
+              "value": "picto-printer",
+              "label": "t:global.icons.printer",
+              "group": "t:global.icons.tech_category"
+            },
+            {
+              "value": "picto-smart-watch",
+              "label": "t:global.icons.smart_watch",
+              "group": "t:global.icons.tech_category"
+            },
+            {
+              "value": "picto-wifi",
+              "label": "t:global.icons.wifi",
+              "group": "t:global.icons.tech_category"
+            },
+            {
+              "value": "picto-avatar",
+              "label": "t:global.icons.avatar",
+              "group": "t:global.icons.communication_category"
+            },
+            {
+              "value": "picto-chat",
+              "label": "t:global.icons.chat",
+              "group": "t:global.icons.communication_category"
+            },
+            {
+              "value": "picto-calendar",
+              "label": "t:global.icons.calendar",
+              "group": "t:global.icons.communication_category"
+            },
+            {
+              "value": "picto-comment",
+              "label": "t:global.icons.comment",
+              "group": "t:global.icons.communication_category"
+            },
+            {
+              "value": "picto-customer-support",
+              "label": "t:global.icons.customer_support",
+              "group": "t:global.icons.communication_category"
+            },
+            {
+              "value": "picto-happy-face",
+              "label": "t:global.icons.happy_face",
+              "group": "t:global.icons.communication_category"
+            },
+            {
+              "value": "picto-mailbox",
+              "label": "t:global.icons.mailbox",
+              "group": "t:global.icons.communication_category"
+            },
+            {
+              "value": "picto-mobile-phone",
+              "label": "t:global.icons.mobile_phone",
+              "group": "t:global.icons.communication_category"
+            },
+            {
+              "value": "picto-operator",
+              "label": "t:global.icons.operator",
+              "group": "t:global.icons.communication_category"
+            },
+            {
+              "value": "picto-phone",
+              "label": "t:global.icons.phone",
+              "group": "t:global.icons.communication_category"
+            },
+            {
+              "value": "picto-send",
+              "label": "t:global.icons.send",
+              "group": "t:global.icons.communication_category"
+            },
+            {
+              "value": "picto-user",
+              "label": "t:global.icons.user",
+              "group": "t:global.icons.communication_category"
+            },
+            {
+              "value": "picto-burger",
+              "label": "t:global.icons.burger",
+              "group": "t:global.icons.food_category"
+            },
+            {
+              "value": "picto-beer",
+              "label": "t:global.icons.beer",
+              "group": "t:global.icons.food_category"
+            },
+            {
+              "value": "picto-coffee",
+              "label": "t:global.icons.coffee",
+              "group": "t:global.icons.food_category"
+            },
+            {
+              "value": "picto-pizza",
+              "label": "t:global.icons.pizza",
+              "group": "t:global.icons.food_category"
+            },
+            {
+              "value": "picto-bottle",
+              "label": "t:global.icons.bottle",
+              "group": "t:global.icons.food_category"
+            },
+            {
+              "value": "picto-document",
+              "label": "t:global.icons.document",
+              "group": "t:global.icons.other_category"
+            },
+            {
+              "value": "picto-error",
+              "label": "t:global.icons.error",
+              "group": "t:global.icons.other_category"
+            },
+            {
+              "value": "picto-file",
+              "label": "t:global.icons.file",
+              "group": "t:global.icons.other_category"
+            },
+            {
+              "value": "picto-jewelry",
+              "label": "t:global.icons.jewelry",
+              "group": "t:global.icons.other_category"
+            },
+            {
+              "value": "picto-mask",
+              "label": "t:global.icons.mask",
+              "group": "t:global.icons.other_category"
+            },
+            {
+              "value": "picto-music",
+              "label": "t:global.icons.music",
+              "group": "t:global.icons.other_category"
+            },
+            {
+              "value": "picto-not-allowed",
+              "label": "t:global.icons.not_allowed",
+              "group": "t:global.icons.other_category"
+            },
+            {
+              "value": "picto-target",
+              "label": "t:global.icons.target",
+              "group": "t:global.icons.other_category"
+            },
+            {
+              "value": "picto-timer",
+              "label": "t:global.icons.timer",
+              "group": "t:global.icons.other_category"
+            },
+            {
+              "value": "picto-success",
+              "label": "t:global.icons.success",
+              "group": "t:global.icons.other_category"
+            }
+          ],
+          "default": "none"
+        },
+        {
+          "type": "image_picker",
+          "id": "custom_icon",
+          "label": "t:global.icons.custom_icon",
+          "info": "t:global.icons.custom_icon_info"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "title",
+          "label": "t:global.text.title",
+          "default": "Title"
+        },
+
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text above Field",
+          "default": "<p>Du hast Fragen zum Produkt?</p>"
         }
       ]
     },

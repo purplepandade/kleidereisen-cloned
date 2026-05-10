@@ -1,0 +1,508 @@
+{% assign si = section.id %}
+{% assign ss = section.settings %}
+
+<div class="content-{{ si }} floow-filter">
+  <div class="filter-wrapper-{{ si }}">
+    {% case ss.functionality %}
+      {% when 'filter' %}
+        {% for filter in collection.filters %}
+          {% for filter_value in filter.values %}
+            {% for block in section.blocks %}
+              {% assign bs = block.settings %}
+              {% if bs.filter_value == filter_value.value %}
+                {% case ss.filter_type %}
+                  {% when 'instagram' %}
+                    <div
+                      class="instagram-value-{{ si }}"
+                      onclick="instaNavigation(this, '{{ filter_value.label | replace: " ", "+" }}')"
+                      {{ block.shopify_attributes }}
+                    >
+                      <div class="value-wrapper-{{ si }} border-{{ block.id }}">
+                        <img class="image-{{ si }}" src="{{ bs.image |  image_url: height: 160 }}" loading="lazy">
+                      </div>
+                      <div class="instagram-text-{{ si }}">{{ bs.filter_value }}</div>
+                    </div>
+                  {% when 'button' %}
+                    <div
+                      class="button-value-{{ si }}"
+                      onclick="instaNavigation(this, '{{ filter_value.label | replace: " ", "+" }}')"
+                      {{ block.shopify_attributes }}
+                    >
+                      <div class="button-{{ si }} border-{{ block.id }}">{{ bs.filter_value }}</div>
+                    </div>
+                {% endcase %}
+                {% if bs.use_gradient == true %}
+                  <style>
+                    .border-{{ block.id }}:before { background: {{ ss.color_background_circle_border }} !important }
+                  </style>
+                {% endif %}
+              {% endif %}
+            {% endfor %}
+          {% endfor %}
+        {% endfor %}
+      {% when 'categories' %}
+        {% for block in section.blocks %}
+          {% assign bs = block.settings %}
+          <a href="{{ bs.link.url }}">
+            {% case ss.filter_type %}
+              {% when 'instagram' %}
+                <div class="instagram-value-{{ si }}" {{ block.shopify_attributes }}>
+                  <div class="value-wrapper-{{ si }} border-{{ block.id }}">
+                    <img class="image-{{ si }}" src="{{ bs.image |  image_url: height: 160 }}" loading="lazy">
+                  </div>
+                  <div class="instagram-text-{{ si }}">{{ bs.filter_value }}</div>
+                </div>
+              {% when 'button' %}
+                <div class="button-value-{{ si }}" {{ block.shopify_attributes }}>
+                  <div class="button-{{ si }} border-{{ block.id }}">{{ bs.filter_value }}</div>
+                </div>
+            {% endcase %}
+          </a>
+          {% if bs.use_gradient == true %}
+            <style>
+              .border-{{ block.id }}:before { background: {{ ss.color_background_circle_border }} !important }
+            </style>
+          {% endif %}
+        {% endfor %}
+    {% endcase %}
+  </div>
+</div>
+
+<style>
+    {% if section.settings.show_only_in_editor %}
+        .floow-filter {
+            display: none;
+            {% if request.design_mode %}
+                display: block;
+            {% endif %}
+        }
+    {% endif %}
+
+    #shopify-section-{{ si }} {
+          width: 100%;
+          background: {{ ss.color_section }};
+          padding: {{ ss.margin_top_bottom_desktop }}px {{ ss.section_margin }}px;
+             @media (max-width: 800px) {
+             padding: {{ ss.margin_top_bottom_mobile }}px {{ ss.section_margin }}px;
+            }
+            line-height: 1;
+     {% if ss.functionality == 'filter' %} display: none;{% endif %}
+        }
+
+        .content-{{ si }} {
+          overflow-x: clip;
+          transform: rotate(0deg);
+          width: 100%;
+          margin: auto;
+          background: {{ ss.color_content }};
+          border-radius: 20px;
+          {% if ss.box_layout %}
+          max-width: {{ ss.section_width }}px;
+          box-shadow: 5px 5px 25px #e8e8e8;
+          {% endif %}
+      }
+
+      .filter-wrapper-{{ si }} {
+          display: flex;
+          gap: {{ ss.spacing_values }}px;
+          overflow: auto;
+          padding: 24px 48px;
+         -ms-overflow-style: none;
+    scrollbar-width: none;
+          @media (max-width: 800px) {
+              padding: 24px 24px;
+          }
+      }
+
+    .filter-wrapper-{{ si }} a {
+      text-decoration: none !important;
+    }
+
+
+  .filter-wrapper-{{ si }}::-webkit-scrollbar {
+    display: none;
+  }
+
+
+      .instagram-value-{{ si }} {
+          margin: {{ ss.border_width }}px;
+          cursor: pointer;
+          transition: scale 0.3s ease;
+
+          @media(min-width: 500px) {
+            &:hover {
+              scale: 1.1;
+              position: relative;
+          }
+          }
+      }
+
+      .value-wrapper-{{ si }} {
+          --padding: {{ ss.image_gap }}px;
+          --height: {{ ss.image_height }}px;
+          padding: var(--padding);
+          height: var(--height);
+          width: var(--height);
+          background: {{ ss.color_image_button }};
+          display: grid;
+          place-content: center;
+          border-radius: 999px;
+          position: relative;
+          margin: auto;
+
+          &:before {
+              content: '';
+              position: absolute;
+              top: 0;
+              left: 0;
+              bottom: 0;
+              right: 0;
+              z-index: -1;
+              margin: -{{ ss.border_width }}px;
+              border-radius: inherit;
+              background: {{ ss.color_circle_border }};
+          }
+      }
+
+      .instagram-text-{{ si }} {
+          text-align: center;
+          color: {{ ss.color_font }};
+          font-size: small;
+          margin-top: 12px;
+          hyphens: auto;
+          text-align: center;
+          max-width: {{ ss.image_height | plus: 20 }}px;
+          line-height: 1.5;
+      }
+
+      .image-{{ si }} {
+          height: calc(var(--height) - 2 * var(--padding));
+          aspect-ratio: 1 / 1;
+          border-radius: 999px;
+          object-fit: cover;
+      }
+
+      .button-{{ si }} {
+          padding: 8px 16px;
+          border-radius: {{ ss.radius_button }}px;
+          background: {{ ss.color_image_button }};
+          color: {{ ss.color_font }};
+          position: relative;
+          font-size: small;
+          white-space: nowrap;
+
+          &:before {
+              content: '';
+              position: absolute;
+              top: 0;
+              left: 0;
+              bottom: 0;
+              right: 0;
+              z-index: -1;
+              margin: -{{ ss.border_width }}px;
+              border-radius: calc({{ ss.radius_button }}px + {{ ss.border_width }}px);
+              background: {{ ss.color_circle_border }};
+          }
+      }
+
+      .button-value-{{ si }} {
+          margin: {{ ss.border_width }}px;
+          transition: scale 0.3s ease;
+          cursor: pointer;
+
+          &:hover {
+              scale: 1.1;
+              position: relative;
+          }
+      }
+</style>
+
+<script>
+  function instaNavigation(element, val) {
+    let origin = window.location.origin + window.location.pathname;
+    let sectionId = '{{ ss.main_collection_id | remove: "shopify-section-" }}';
+
+    let url = `${origin}?sort_by=best-selling&filter.p.tag=${val}&section_id=${sectionId}`;
+
+    fetch(url)
+      .then((response) => response.text())
+      .then((responseText) => {
+        const new_html = new DOMParser()
+          .parseFromString(responseText, 'text/html')
+          .getElementById('{{ ss.main_collection_id }}').innerHTML;
+
+        document.getElementById('{{ ss.main_collection_id }}').innerHTML = new_html;
+      });
+    document.getElementById('{{ ss.main_collection_id }}').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    const content = document.querySelector('.content-{{ si }}');
+    const slider = document.querySelector('.filter-wrapper-{{ si }}');
+    const filterElementsCount = slider.children.length;
+
+    if (filterElementsCount > 1) {
+      document.querySelector('#shopify-section-{{ si}}').style.display = 'block';
+    } else {
+      return;
+    }
+
+    if (content.offsetWidth === slider.scrollWidth) slider.style.justifyContent = 'center';
+
+    content.addEventListener('wheel', (event) => {
+      if (event.deltaY > 0) {
+        if (slider.scrollLeft + slider.offsetWidth > slider.scrollWidth - 10) return;
+        slider.scrollBy({
+          left: 32,
+        });
+      } else {
+        if (slider.scrollLeft === 0) return;
+        slider.scrollBy({
+          left: -32,
+        });
+      }
+      event.preventDefault();
+    });
+  });
+</script>
+{% schema %}
+{
+  "name": "Floow Filter",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_only_in_editor",
+      "label": "Show Only In Editor?"
+    },
+    {
+      "type": "text",
+      "id": "main_collection_id",
+      "label": "Main collection ID",
+      "info": "Example: shopify-section-template--18143052824825__product-grid"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "functionality",
+      "label": "Functionality",
+      "options": [
+        {
+          "value": "filter",
+          "label": "Filter"
+        },
+        {
+          "value": "categories",
+          "label": "Categories"
+        }
+      ],
+      "default": "filter"
+    },
+    {
+      "type": "select",
+      "id": "filter_type",
+      "label": "Filter type",
+      "options": [
+        {
+          "value": "instagram",
+          "label": "Instagram Circle"
+        },
+        {
+          "value": "button",
+          "label": "Text Buttons"
+        }
+      ],
+      "default": "instagram"
+    },
+    {
+      "type": "range",
+      "id": "spacing_values",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "unit": "px",
+      "label": "Value spacing",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "image_height",
+      "min": 48,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Image height",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "image_gap",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "unit": "px",
+      "label": "Image gap",
+      "default": 3
+    },
+    {
+      "type": "header",
+      "content": "Borders"
+    },
+    {
+      "type": "range",
+      "id": "radius_button",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "label": "Button Radius",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "border_width",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "unit": "px",
+      "label": "Width",
+      "default": 2
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "color_section",
+      "label": "Section",
+      "default": "#f7f7f7"
+    },
+    {
+      "type": "color",
+      "id": "color_content",
+      "label": "Content"
+    },
+    {
+      "type": "color",
+      "id": "color_image_button",
+      "label": "Image/Button"
+    },
+    {
+      "type": "color",
+      "id": "color_font",
+      "label": "Text"
+    },
+    {
+      "type": "color",
+      "id": "color_circle_border",
+      "label": "Circle/Button border",
+      "default": "#f7f7f7"
+    },
+    {
+      "type": "color_background",
+      "id": "color_background_circle_border",
+      "label": "Circle/Button border Gradient",
+      "default": "linear-gradient(115deg,#f9ce34,#ee2a7b,#6228d7)",
+      "info": "Instagram gradient: linear-gradient(115deg,#f9ce34,#ee2a7b,#6228d7)"
+    },
+
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "checkbox",
+      "id": "box_layout",
+      "label": "Box Layout",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "section_width",
+      "min": 700,
+      "max": 1700,
+      "step": 10,
+      "unit": "px",
+      "label": "Maximum content width",
+      "default": 1000
+    },
+    {
+      "type": "range",
+      "id": "section_margin",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "label": "Left/Right content margin",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "margin_top_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top/Bottom Margin Desktop",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "margin_top_bottom_mobile",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "unit": "px",
+      "label": "Top/Bottom Margin Mobile",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_subheading",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Margin under subheading",
+      "default": 8
+    }
+  ],
+  "blocks": [
+    {
+      "type": "value",
+      "name": "Value",
+      "settings": [
+        {
+          "type": "text",
+          "id": "filter_value",
+          "label": "Filter Value"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "link"
+        },
+        {
+          "type": "checkbox",
+          "id": "use_gradient",
+          "label": "Use gradient",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Floow Filter"
+    }
+  ]
+}
+{% endschema %}

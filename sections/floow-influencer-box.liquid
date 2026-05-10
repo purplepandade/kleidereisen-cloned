@@ -1,0 +1,372 @@
+{% assign si = section.id %}
+{% assign ss = section.settings %}
+{% capture trust_icon %}
+<img class="trust-icon-{{ si }}" loading="lazy" src="{{ ss.trust_icon | image_url: height: 24 }}">
+{% endcapture %}
+
+<div class="influencer-box-{{ si }}">
+  <div class="image-container-{{ si }}">
+    {% for block in section.blocks %}
+      <img class="image-{{ si }}" src="{{ block.settings.image | image_url: height: 60 }}">
+    {% endfor %}
+  </div>
+  <div class="text-container-{{ si }}">
+    <div class="text-{{ si }}">
+      {{ ss.text | replace: 'icon', trust_icon }}
+    </div>
+  </div>
+</div>
+
+<style>
+  {% if section.settings.show_only_in_editor %}
+    #floow-influencer-trust {
+      display: none;
+      {% if request.design_mode %}
+        display: block;
+      {% endif %}
+    }
+  {% endif %}
+
+  #shopify-section-{{ si }} {
+    display: none;
+  }
+
+  .influencer-box-{{ si }} {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    {% if ss.box_background contains '#' %}
+      background: {{ ss.box_background }};
+    {% else %}
+      background: {{ ss.box_gradient }};
+    {% endif %}
+    {% if ss.show_box_shadow %}
+    box-shadow: 0px 0px 15px 2px {{ ss.shadow_color_box }};
+    {% endif %}
+    border-radius: 15px 15px {% if ss.round_all_borders == false %}0px 0px{% endif %};
+    {% if ss.font_color contains '#' %}
+      color: {{ ss.font_color }};
+    {% endif %}
+    {% if ss.inherit_padding %}
+      padding: {{ ss.inner_spacing_top_bottom }}px {{ ss.increase_width_desktop }}px;
+      @media(max-width: {{ ss.mobile_breakpoint }}px) {
+        padding: {{ ss.inner_spacing_top_bottom }}px {{ ss.increase_width_mobile }}px;
+      }
+    {% else %}
+      padding: {{ ss.inner_spacing_top_bottom }}px {{ ss.inner_spacing_left_right }}px;
+    {% endif %}
+    margin: 0 -{{ ss.increase_width_desktop }}px;
+    margin-top: -{{ ss.increase_width_desktop }}px;
+
+    @media(max-width: {{ ss.mobile_breakpoint }}px) {
+      margin: 0 -{{ ss.increase_width_mobile }}px;
+      margin-top: -{{ ss.increase_width_mobile }}px;
+    }
+  }
+
+  .image-container-{{ si }} {
+    display: flex;
+    align-items: center;
+    margin-right: {{ ss.gap_image | remove: '-' }}px;
+    filter: drop-shadow(0px 2px 4px {{ ss.shadow_color_image }});
+  }
+
+  .image-{{ si }} {
+    margin-right: {{ ss.gap_image }}px;
+    border-radius: 100px;
+    border: {{ ss.border_width_image }}px solid {{ ss.border_color_image }};
+    object-fit: cover;
+    height: {{ ss.size_image }}px;
+    width: {{ ss.size_image }}px;
+  }
+
+  .text-container-{{ si }} {
+    flex: 1;
+    display: flex;
+    align-items: center;
+  }
+
+  .text-{{ si }} {
+    {% if ss.font_color contains '#' %}
+      color: {{ ss.font_color }};
+    {% endif %}
+    font-size: {{ ss.font_size }}px;
+
+  }
+
+  .trust-icon-{{ si }} {
+    transform: translateX(-2px);
+    margin-right: -2px;
+    height: {{ ss.font_size }}px;
+    display: inline;
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const section = document.querySelector('#shopify-section-{{ si }}').innerHTML;
+    const block = document.querySelector('#floow-influencer-trust');
+    if (block) {
+      block.innerHTML = section;
+    }
+
+    document.addEventListener('shopify:section:load', function () {
+      const updatedSection = document.querySelector('#shopify-section-{{ si }}').innerHTML;
+      if (block && updatedSection) {
+        block.innerHTML = updatedSection;
+      }
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Floow Influencer Box",
+  "presets": [
+    {
+      "name": "Floow Influencer Box",
+      "blocks": [
+        {
+          "type": "image"
+        },
+        {
+          "type": "image"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_only_in_editor",
+      "label": "Show Only In Editor"
+    },
+    {
+      "type": "checkbox",
+      "id": "round_all_borders",
+      "label": "Round all borders?"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_box_shadow",
+      "label": "Show box shadow?",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Settings"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<b>XY</b> icon gefällt unser Produkt",
+      "info": "Type icon to display the trust icon"
+    },
+    {
+      "type": "image_picker",
+      "id": "trust_icon",
+      "label": "Trust icon"
+    },
+    {
+      "type": "range",
+      "id": "size_image",
+      "label": "Image size",
+      "min": 20,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "gap_image",
+      "label": "Image gap",
+      "min": -30,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "default": -10
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "inner_spacing_top_bottom",
+      "label": "Inner padding top/bottom",
+      "min": 5,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "inner_spacing_left_right",
+      "label": "Inner padding left/right",
+      "min": 5,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "mobile_breakpoint",
+      "label": "Mobile breakpoint",
+      "min": 400,
+      "max": 1000,
+      "step": 10,
+      "unit": "px",
+      "default": 500
+    },
+    {
+      "type": "range",
+      "id": "increase_width_desktop",
+      "label": "Negative margin desktop",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "increase_width_mobile",
+      "label": "Negative margin mobile",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "checkbox",
+      "id": "inherit_padding",
+      "label": "Adjust padding to content width",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "label": "Font size",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "header",
+      "content": "Background"
+    },
+    {
+      "type": "color",
+      "id": "box_background",
+      "label": "Box",
+      "default": "#f7f7f7"
+    },
+    {
+      "type": "color_background",
+      "id": "box_gradient",
+      "label": "Box gradient"
+    },
+    {
+      "type": "header",
+      "content": "Font color"
+    },
+    {
+      "type": "color",
+      "id": "font_color",
+      "label": "Text"
+    },
+    {
+      "type": "header",
+      "content": "Border Color"
+    },
+    {
+      "type": "color",
+      "id": "border_color_image",
+      "label": "Image",
+      "default": "#f7f7f7"
+    },
+    {
+      "type": "color",
+      "id": "border_color_box",
+      "label": "Box",
+      "default": "#dddddd"
+    },
+    {
+      "type": "range",
+      "id": "border_width_image",
+      "label": "Border width image",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "unit": "px",
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "border_width_box",
+      "label": "Border width box",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "unit": "px",
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "border_radius_image",
+      "label": "Border radius image",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "border_radius_box",
+      "label": "Border radius box",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "header",
+      "content": "Shadow Colors"
+    },
+    {
+      "type": "color",
+      "id": "shadow_color_image",
+      "label": "Images",
+      "default": "#c2c2c2"
+    },
+    {
+      "type": "color",
+      "id": "shadow_color_box",
+      "label": "Box",
+      "default": "#dddddd"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "Image",
+      "type": "image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "image"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

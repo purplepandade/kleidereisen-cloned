@@ -57,7 +57,9 @@
     },
     "localization": {
       "country": "Land",
-      "language": "Sprache"
+      "language": "Sprache",
+      "change_country_accessibility_text": "Land oder Währung ändern",
+      "change_language_accessibility_text": "Sprache ändern"
     },
     "privacy_banner": {
       "accept": "Akzeptieren",
@@ -84,22 +86,20 @@
       "cart": "Warenkorb",
       "primary_navigation": "Hauptnavigation",
       "secondary_navigation": "Sekundäre Navigation",
-      "open_menu": "Navigationsmenü öffnen",
-      "open_search": "Suche öffnen",
-      "open_account": "Kundenkontoseite öffnen",
-      "open_cart": "Warenkorb öffnen"
+      "menu": "Menü"
     }
   },
   "product": {
     "general": {
       "description": "Beschreibung",
       "add_to_cart_button": "In den Warenkorb",
-      "pre_order_button": "Jetzt Vorbestellen",
+      "pre_order_button": "Vorbestellen",
       "sold_out_button": "Ausverkauft",
       "unavailable_button": "Nicht verfügbar",
       "choose_options": "Optionen auswählen",
       "view_details": "Details anzeigen",
       "added_to_cart": "Zum Warenkorb hinzugefügt!",
+      "added_to_cart_with_title": "{{ product_title }} wurde dem Warenkorb hinzugefügt.",
       "sold_out_badge": "Ausverkauft",
       "on_sale_badge": "Sale",
       "discount_badge_html": "Spare {{ savings }}",
@@ -108,7 +108,7 @@
       "view_in_space": "In deinem Bereich ansehen",
       "taxes_included": "inkl. MwSt.",
       "taxes_excluded": "zzgl. MwSt.",
-      "shipping_policy_html": "",
+      "shipping_policy_html": " ",
       "size_chart": "Größentabelle",
       "available_colors_count": {
         "one": "{{ count }} Farbe verfügbar",
@@ -130,7 +130,15 @@
       "change_quantity": "Anzahl ändern",
       "increase_quantity": "Anzahl erhöhen",
       "decrease_quantity": "Anzahl verringern",
+      "minimum_of": "Minimum von {{ min }}",
+      "maximum_of": "Maximum von {{ max }}",
+      "increment_of": "Schritt von {{ step }}",
       "cannot_add_more": "Sie können nicht mehr hinzufügen"
+    },
+    "volume_pricing": {
+      "title": "Volumenabhängige Preisgestaltung",
+      "minimum": "{{ quantity }}+",
+      "price_at_each": "bei {{ price }}/Stück"
     },
     "rating_count": {
       "zero": "Keine Bewertungen",
@@ -138,13 +146,14 @@
       "other": "{{ count }} Bewertungen"
     },
     "inventory": {
-      "in_stock": "- In 5-7 Werktagen in deiner Wohnung",
+      "in_stock": "Auf Lager",
+      "low_stock": "Nur noch wenige Einheiten übrig",
       "in_stock_with_quantity_count": {
         "one": "{{ count }} auf Lager",
         "other": "{{ count }} auf Lager"
       },
-      "out_of_stock": "Ausverkauft",
-      "oversell_stock": "In 5-7 Werktagen in deiner Wohnung",
+      "out_of_stock": "Nicht auf Lager",
+      "oversell_stock": "Ware im Zulauf",
       "incoming_stock": "Ware erwartet am {{ next_incoming_date }}",
       "low_stock_with_quantity_count": {
         "one": "Nur noch {{count}} Artikel",
@@ -202,6 +211,7 @@
     },
     "post": {
       "written_by": "Von {{ author }}",
+      "visit_author_website": "Webseite des Autors besuchen",
       "share": "Teilen",
       "tags": "Tags"
     },
@@ -339,7 +349,7 @@
   },
   "cart": {
     "general": {
-      "title": "Dein Warenkorb",
+      "title": "Warenkorb",
       "empty": "Dein Warenkorb ist leer",
       "continue_shopping": "Weiter einkaufen",
       "weight": "Gewicht",
@@ -356,19 +366,19 @@
       "note_placeholder": "Wie können wir Ihnen helfen?",
       "update_cart": "Warenkorb aktualisieren",
       "view_cart": "Warenkorb ansehen",
-      "checkout": "Jetzt sicher zur Kasse",
-      "we_accept": "Wir akzeptieren",
-      "shop_more": "Weiter einkaufen"
+      "checkout": "Zur Kasse",
+      "we_accept": "Wir akzeptieren"
     },
     "order": {
       "product": "Produkt",
       "total": "Summe",
       "quantity": "Anzahl",
-      "remove": "X"
+      "remove": "Entfernen",
+      "remove_with_title": "Entfernen {{ title }}"
     },
     "free_shipping_bar": {
-      "limit_unreached_html": "Nur noch <strong>{{ amount }}</strong> bis zum kostenlosen Versand :",
-      "limit_reached_html": "Super Auswahl! Hier sind deine Produkte:"
+      "limit_unreached_html": "Füge deiner Bestellung Artikel im Wert von {{ remaining_amount }} hinzu und erhalte kostenlosen Versand!",
+      "limit_reached_html": "Deine Bestellung ist für kostenlosen Versand qualizifiert."
     },
     "shipping_estimator": {
       "estimate_shipping": "Versandkosten berechnen",
@@ -380,6 +390,10 @@
       "one_result": "Für deine Adresse gibt es einen Versandtarif:",
       "multiple_results": "Für deine Adresse gibt es mehrere Versandtarife:",
       "error": "Beim Berechnen der Versandkosten ist ein Fehler aufgetreten:"
+    },
+    "discount": {
+      "label": "Rabattcode",
+      "error": "Bitte einen gültigen Rabattcode eingeben"
     }
   },
   "404": {
@@ -472,51 +486,29 @@
     "shop_the_look": {
       "view_products": "Produkte anzeigen",
       "view_product": "Produkt anzeigen"
-    }
-  },
-  "shopify": {
-    "checkout": {
-      "general": {
-        "pay_now_button_label": "Jetzt bestellen",
-        "cart": "Dein Warenkorb"
+    },
+    "quick_order_list": {
+      "products": "Produkte",
+      "variants": "Varianten",
+      "quantity": "Menge",
+      "price": "Preis",
+      "total": "Gesamt",
+      "remove": "Entfernen",
+      "quantity_rules": "Mengenvorschriften",
+      "volume_pricing": "Mengenpreise",
+      "volume_pricing_available": "Mengenpreise verfügbar",
+      "show_variants": "Varianten anzeigen",
+      "minimum_of": "Minimum: {{ min }}",
+      "maximum_of": "Maximum: {{ max }}",
+      "increment_of": "Schritt: {{ step }}",
+      "view_cart": "Warenkorb ansehen",
+      "remove_all": "Alle entfernen",
+      "item_count": {
+        "zero": "{{ count }} Artikel",
+        "one": "{{ count }} Artikel",
+        "other": "{{ count }} Artikel"
       },
-      "contact": {
-        "email_placeholder": "Deine E-Mail",
-        "email_label": "E-Mail",
-        "contact_method_title": "Deine E-Mail"
-      },
-      "order_summary": {
-        "apply_discount_button_label": "Einlösen",
-        "shopping_cart_label": "Dein Warenkorb",
-        "cart_does_not_meet_discount_requirements_notice": "Der Rabattcode <strong style=\"text-transform:uppercase\">{{ code }}</strong> ist für die Artikel (z.B. Sale Artikel) im Warenkorb nicht gültig"
-      },
-      "shipping": {
-        "delivery_title": "Deine Lieferadresse:"
-      },
-      "payment": {
-        "card_security_notice": "Alle Transaktionen sind sicher und SSL verschlüsselt.",
-        "same_billing_address_label": "Lieferadresse",
-        "different_billing_address_label": "Andere Rechnungsadresse"
-      },
-      "thank_you": {
-        "login": "Kundenkonto"
-      },
-      "customer_account": {
-        "sign_in_link_label": "Kundenkonto"
-      },
-      "marketing": {
-        "accept_marketing_checkbox_label": "Einzigartige Rabatte und Sonderkonditionen nur hier erhalten"
-      },
-      "alternative_payment_method_banner": {
-        "express_checkout": "Alle Bezahlmöglichkeiten am Ende der Seite",
-        "or": "Wie versenden aus Aachen (NRW)"
-      },
-      "shipping_errors": {
-        "empty_state": "Versandkostenfrei ab 69€ Warenkorbwert. (Lieferadresse eingeben um Optionen zu sehen)"
-      },
-      "payment_gateway": {
-        "bank_deposit_label": "Vorkasse (Banküberweisung)"
-      }
+      "product_subtotal": "Zwischensumme der Produkte"
     }
   }
 }

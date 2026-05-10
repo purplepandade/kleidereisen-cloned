@@ -57,7 +57,9 @@
     },
     "localization": {
       "country": "国家\/地区",
-      "language": "语言"
+      "language": "语言",
+      "change_country_accessibility_text": "更改国家或货币",
+      "change_language_accessibility_text": "更改语言"
     },
     "privacy_banner": {
       "accept": "接受",
@@ -84,10 +86,7 @@
       "cart": "购物车",
       "primary_navigation": "主导航",
       "secondary_navigation": "次导航",
-      "open_menu": "打开导航菜单",
-      "open_search": "打开搜索",
-      "open_account": "打开账户页面",
-      "open_cart": "打开购物车"
+      "menu": "菜单"
     }
   },
   "product": {
@@ -100,6 +99,7 @@
       "choose_options": "选择选项",
       "view_details": "查看详细信息",
       "added_to_cart": "已添加到购物车！",
+      "added_to_cart_with_title": "{{ product_title }} 已加入购物车。",
       "sold_out_badge": "已售罄",
       "on_sale_badge": "特价",
       "discount_badge_html": "节省 {{ savings }}",
@@ -129,7 +129,15 @@
       "change_quantity": "更改数量",
       "increase_quantity": "增加数量",
       "decrease_quantity": "减少数量",
+      "minimum_of": "最小值 {{ min }}",
+      "maximum_of": "最大值 {{ max }}",
+      "increment_of": "增量 {{ step }}",
       "cannot_add_more": "无法添加更多"
+    },
+    "volume_pricing": {
+      "title": "批量定价",
+      "minimum": "{{ quantity }}+",
+      "price_at_each": "{{ price }}/件"
     },
     "rating_count": {
       "zero": "无评价",
@@ -137,6 +145,7 @@
     },
     "inventory": {
       "in_stock": "现货",
+      "low_stock": "仅剩少量库存",
       "in_stock_with_quantity_count": {
         "one": "{{ count }} 个库存",
         "other": "{{ count }} 个库存"
@@ -199,6 +208,7 @@
     },
     "post": {
       "written_by": "作者：{{ author }}",
+      "visit_author_website": "访问作者网站",
       "share": "分享",
       "tags": "标签"
     },
@@ -359,7 +369,8 @@
       "product": "产品",
       "total": "合计",
       "quantity": "数量",
-      "remove": "移除"
+      "remove": "移除",
+      "remove_with_title": "移除{{ title }}"
     },
     "free_shipping_bar": {
       "limit_unreached_html": "再消费 {{ remaining_amount }} 可包邮！",
@@ -375,6 +386,10 @@
       "one_result": "您的地址有一种运费：",
       "multiple_results": "您的地址有多种运费：",
       "error": "检索运费时出现一个或多个错误："
+    },
+    "discount": {
+      "label": "折扣码",
+      "error": "请输入有效的折扣码"
     }
   },
   "404": {
@@ -447,7 +462,7 @@
   },
   "sections": {
     "before_after": {
-      "not_enough_blocks": "若要显示之前\/之后的比较，请在该版块中添加更多内容。",
+      "not_enough_blocks": "若要显示之前/之后的比较，请在该版块中添加更多内容。",
       "percentage_shown": "显示的之后照片的百分比",
       "cursor_accessibility_text": "使用左右箭头键在 before 和 after 图片之间导航。"
     },
@@ -465,6 +480,29 @@
     "shop_the_look": {
       "view_products": "查看商品",
       "view_product": "查看商品"
+    },
+    "quick_order_list": {
+      "products": "产品",
+      "variants": "变体",
+      "quantity": "数量",
+      "price": "价格",
+      "total": "总计",
+      "remove": "移除",
+      "quantity_rules": "数量规则",
+      "volume_pricing": "批量定价",
+      "volume_pricing_available": "可用批量定价",
+      "show_variants": "显示变体",
+      "minimum_of": "最少：{{ min }}",
+      "maximum_of": "最多：{{ max }}",
+      "increment_of": "增量：{{ step }}",
+      "view_cart": "查看购物车",
+      "remove_all": "移除所有",
+      "item_count": {
+        "zero": "{{ count }} 件",
+        "one": "{{ count }} 件",
+        "other": "{{ count }} 件"
+      },
+      "product_subtotal": "产品小计"
     }
   }
 }

@@ -23,15 +23,19 @@
                 {%- when 'category' -%}
                   {%- if block.settings.title != blank -%}
                     <p id="block-{{ block.id }}" class="faq__category h4" {{ block.shopify_attributes }}>
-                    {%- if block.settings.custom_icon != blank -%}
-                      {%- capture sizes -%}{{ block.settings.icon_width }}px{%- endcapture -%}
-                      {%- capture widths -%}{{ block.settings.icon_width }}, {{ block.settings.icon_width | times: 2 | at_most: block.settings.custom_icon.width }}{%- endcapture -%}
-                      {%- capture style -%}--image-max-width: {{ block.settings.icon_width }}px{%- endcapture -%}
+                      {%- if block.settings.custom_icon != blank -%}
+                        {%- capture sizes -%}{{ block.settings.icon_width }}px{%- endcapture -%}
+                        {%- capture widths -%}{{ block.settings.icon_width }}, {{ block.settings.icon_width | times: 2 | at_most: block.settings.custom_icon.width }}{%- endcapture -%}
+                        {%- capture style -%}--image-max-width: {{ block.settings.icon_width }}px{%- endcapture -%}
 
-                      {{- block.settings.custom_icon | image_url: width: block.settings.custom_icon.width | image_tag: sizes: sizes, widths: widths, class: 'constrained-image', style: style -}}
-                    {%- elsif block.settings.icon != 'none' -%}
-                      {%- render 'icon' with block.settings.icon, width: block.settings.icon_width -%}
-                    {%- endif -%}
+                        {{-
+                          block.settings.custom_icon
+                          | image_url: width: block.settings.custom_icon.width
+                          | image_tag: sizes: sizes, widths: widths, class: 'constrained-image', style: style
+                        -}}
+                      {%- elsif block.settings.icon != 'none' -%}
+                        {%- render 'icon' with block.settings.icon, width: block.settings.icon_width -%}
+                      {%- endif -%}
 
                       {{- block.settings.title -}}
                     </p>
@@ -70,7 +74,7 @@
             "name": {{ block.settings.question | json }},
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": {{ block.settings.answer | json }}
+              "text": {{ block.settings.answer | strip_html | json }}
             }
           }{% unless forloop.last %},{% endunless %}
         {%- endfor -%}
@@ -470,6 +474,7 @@
   "presets": [
     {
       "name": "t:sections.faq.presets.faq.name",
+      "category": "t:global.categories.trust_social",
       "blocks": [
         {
           "type": "category",

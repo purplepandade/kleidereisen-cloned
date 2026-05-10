@@ -15,11 +15,11 @@
       "type": "countdown-condensed",
       "disabled": true,
       "settings": {
-        "color_scheme": "scheme-4a6fee9d-5334-48b0-842f-ed96cbde1cbd",
-        "content": "Herbstsale <strong>15% auf alles - CODE: HERBST15</strong>",
+        "color_scheme": "scheme-1",
+        "content": "Ostersale -<strong> bis zu 30% Rabatt</strong>",
         "link_text": "Zum Sale",
         "link_url": "shopify://collections/kleiderstange",
-        "expiration_date": "2025-10-19 23:59",
+        "expiration_date": "2026-04-12 23:59",
         "expiration_behavior": "hide",
         "desktop_justification": "center"
       }
@@ -78,88 +78,22 @@
     },
     "header": {
       "type": "header",
-      "blocks": {
-        "mega_menu_UhhkqM": {
-          "type": "mega_menu",
-          "settings": {
-            "menu_item": "Produkte",
-            "images_position": "right",
-            "image_1": "shopify://shop_images/KasparDoubleSchwarzTitelbild_9e593ffb-d9f1-44df-bb1c-4907c6064d9d.png",
-            "image_1_heading": "<strong>KASPAR Double</strong>",
-            "image_1_text": "Kleiderstange",
-            "image_1_link": "shopify://products/kaspar-double-schwarz",
-            "image_2_heading": "",
-            "image_2_text": "",
-            "image_2_link": "",
-            "products_heading": "<a href=\"/collections/all\" title=\"Alle Produkte\"><strong>Alle Produkte ansehen</strong></a>",
-            "products": [
-              "kleiderstange-lasse-iii-schwarz",
-              "kleiderstange-frieda-schwarz",
-              "kleiderstange-karl-schwarz"
-            ]
-          }
-        },
-        "mega_menu_YxpfhU": {
-          "type": "mega_menu",
-          "settings": {
-            "menu_item": "Zubehör",
-            "images_position": "right",
-            "image_1": "shopify://shop_images/1_11zon.webp",
-            "image_1_heading": "<strong>S-Haken 5er Set</strong>",
-            "image_1_text": "Aus Aluminium",
-            "image_1_link": "shopify://products/s-haken",
-            "image_2_heading": "",
-            "image_2_text": "",
-            "image_2_link": "shopify://collections/zubehoer",
-            "products_heading": "<a href=\"/collections/zubehoer\" title=\"ZUBEHÖR\"><strong>Alle Zubehör Produkte</strong></a>",
-            "products": [
-              "pin-erweiterung",
-              "regal-halterung",
-              "kleiderbuegel-schwarz"
-            ]
-          }
-        },
-        "mega_menu_XzFyfC": {
-          "type": "mega_menu",
-          "settings": {
-            "menu_item": "Inspiration",
-            "images_position": "right",
-            "image_1": "shopify://shop_images/5_11zon_3.webp",
-            "image_1_heading": "Kleiderstange Elias",
-            "image_1_text": "Jetzt ansehen",
-            "image_1_link": "shopify://products/kleiderstange-elisa-iii-schwarz",
-            "image_2_heading": "",
-            "image_2_text": "",
-            "image_2_link": "",
-            "products_heading": "<a href=\"/pages/inspiration-raume-kleidereisen\" title=\"INSPIRATION\"><strong>Lasse dich Inspirieren</strong></a>",
-            "products": [
-              "kleiderstange-elisa-iii-schwarz",
-              "schuhregal-amy-schwarz",
-              "kleiderstange-jack-schwarz"
-            ]
-          }
-        }
-      },
-      "block_order": [
-        "mega_menu_UhhkqM",
-        "mega_menu_YxpfhU",
-        "mega_menu_XzFyfC"
-      ],
       "custom_css": [
         ".block {font-weight: bold; font-size: 15px;}",
         ".h6 {font-weight: bold; font-size: 15px;}"
       ],
       "settings": {
         "color_scheme": "scheme-1",
-        "enable_sticky": false,
+        "enable_sticky": true,
         "hide_on_scroll": false,
         "show_separation_border": false,
-        "reduce_padding": false,
+        "reduce_padding": true,
         "logo": "{{ shop.brand.logo }}",
-        "logo_max_width": 130,
-        "logo_mobile_max_width": 125,
+        "logo_max_width": 95,
+        "logo_mobile_max_width": 100,
         "menu": "desktop-r-ume-befestigungsart-startseite",
         "sidebar_menu": "mobile-live",
+        "customer_account_menu": "customer-account-main-menu",
         "menu_open_trigger": "hover",
         "menu_text_font": "heading",
         "enable_search": true,
@@ -167,7 +101,7 @@
         "sidebar_text_font": "heading",
         "sidebar_show_dividers": true,
         "sidebar_open_second_level_menus": false,
-        "layout": "logo_left_navigation_center",
+        "layout": "logo_left_navigation_inline",
         "show_icons": true,
         "show_country_selector": false,
         "show_country_name": false,
@@ -176,11 +110,280 @@
         "transparent_header_text_color": "#000000",
         "transparent_logo": "{{ shop.brand.logo }}"
       }
+    },
+    "floow_1046_cart_drawer_qzYdCb": {
+      "type": "floow-1046-cart-drawer",
+      "blocks": {
+        "rec_products_4Uw3dn": {
+          "type": "rec_products",
+          "settings": {
+            "heading": "Für dich vorgeschlagen",
+            "add_to_cart_text": "Hinzufügen",
+            "add_to_cart_text_sold_out": "Ausverkauft",
+            "rec_products": [],
+            "use_recommended": false,
+            "font_heading": "",
+            "font_card_arrows": "",
+            "background_slider": "#f8f8f8",
+            "background_card_arrows": "#f9f9f9",
+            "background_button": "#17404d",
+            "shadow_product_card": "",
+            "alpha_product_card": 1,
+            "radius_product_card": 8,
+            "radius_product_image": 8
+          }
+        },
+        "free_shipping_and_gifts_b7rpwx": {
+          "type": "free_shipping_and_gifts",
+          "settings": {
+            "mode": "cart_value",
+            "gifts_at_checkout": false,
+            "auto_add_gifts": true,
+            "shipping_fee": 499,
+            "free_shipping_value": 6900,
+            "shipping_text": "Versandkosten in country",
+            "shipping_free_text": "Kostenlos",
+            "freeshipping_icon": "shopify://shop_images/kostenloser-versand_1.png",
+            "free_shipping_not_reached": "Nur noch value bis zum kostenlosen Versand!",
+            "free_shipping_reached": "Deine Bestellung ist Versandkostenfrei",
+            "first_present": "",
+            "first_present_not_reached": "Nur noch value bis zu deinem ersten Geschenk",
+            "first_gift_text": "Geschenk 1:",
+            "second_present": "",
+            "second_present_not_reached": "Nur noch value bis zu deinem zweiten Geschenk",
+            "everything_reached": "Dein Warenkorb ist für den kostenlosen Versand qualifiziert! 🎉",
+            "second_gift_text": "Geschenk 2:",
+            "remaining_text_suffix": "Artikel",
+            "gift_badge_text": "Geschenk",
+            "select_variant_text": "Auswählen",
+            "gifts_removed_text": "Dein Warenkorb ist leider nicht mehr für eines deiner Geschenke qualifiziert.",
+            "add_to_cart_text": "Hinzufügen",
+            "close_text": "Schließen",
+            "background_container": "#f9f9f9",
+            "background_progress_bar": "#dddddd",
+            "border_bubbles": "#000000",
+            "rewards_reached_color": "#27b97e",
+            "font_text": "",
+            "radius_container": 8
+          }
+        },
+        "empty_cart_collections_YVHjd4": {
+          "type": "empty_cart_collections",
+          "settings": {
+            "collections": [
+              "kleiderstange",
+              "kleiderstange-deckenmontage",
+              "freistehend",
+              "wandmontiert",
+              "kleiderstange-ueber-eck",
+              "zubehoer"
+            ],
+            "navigation": "produkte-schwarz",
+            "heading": "Noch nicht sicher? Schau mal hier:",
+            "background_collections": "#f9f9f9",
+            "font_heading": "",
+            "font_collections": "",
+            "radius_collections": 8
+          }
+        },
+        "payment_icons_GA8DHw": {
+          "type": "payment_icons",
+          "settings": {
+            "show_all_icons": false,
+            "payment_icons": "klarna.svg, paypal.svg, master.svg, visa.svg, american_express.svg, apple_pay.svg"
+          }
+        },
+        "positive_message_JKmcJY": {
+          "type": "positive_message",
+          "settings": {
+            "text": "Gute Wahl",
+            "color_icon_text": "#ffffff",
+            "background_box": "#a6cec6",
+            "radius_box": 4
+          }
+        },
+        "icon_text_EdaDm8": {
+          "type": "icon_text",
+          "settings": {
+            "icon": "shopify://shop_images/logo-white_1.svg",
+            "text": "<strong>4.6/5</strong> Sterne bei <strong>Trustpilot</strong>",
+            "background_container": "#f8f8f8",
+            "background_icon": "#1c2b39",
+            "font_color": "",
+            "icon_height": 32,
+            "radius_container": 8
+          }
+        }
+      },
+      "block_order": [
+        "rec_products_4Uw3dn",
+        "free_shipping_and_gifts_b7rpwx",
+        "empty_cart_collections_YVHjd4",
+        "payment_icons_GA8DHw",
+        "positive_message_JKmcJY",
+        "icon_text_EdaDm8"
+      ],
+      "name": "Floow Cart Drawer",
+      "settings": {
+        "show_section": true,
+        "cart_heading": "Dein Warenkorb",
+        "empty_cart": "Dein Warenkorb ist leer",
+        "empty_cart_button": "Produkte entdecken",
+        "empty_cart_button_link": "",
+        "more_variants_text": "Weitere Varianten",
+        "subtotal_text": "Zwischensumme",
+        "discount_text": "Rabatt",
+        "checkout_button_text": "Jetzt sicher zur Kasse",
+        "remove_text": "X",
+        "old_cart": "cart-drawer",
+        "button_class": ".button",
+        "cart_icon_class": "[aria-controls=\"cart-drawer\"]",
+        "cart_count_bubble_class": "",
+        "add_to_cart_class": "buy-buttons button",
+        "drawer_width": 600,
+        "drawer_width_mobile": 100,
+        "background_header_footer": "",
+        "background_main": "",
+        "background_product_card": "#f8f8f8",
+        "background_circle_button": "#17404d",
+        "background_inputs": "#ffffff",
+        "font_header_footer": "",
+        "font_product_card": "",
+        "font_circle_button": "",
+        "font_compare_at_price": "#cb2b2b",
+        "font_free_shipping": "#27b97e",
+        "font_inputs": "",
+        "border_header_footer": "#eeeeee",
+        "shadow_header_footer": "",
+        "alpha_header_footer": 1,
+        "shadow_product_card": "",
+        "alpha_product_card": 1,
+        "radius_cart": 0,
+        "radius_header_footer": 0,
+        "radius_product_card": 8,
+        "radius_product_image": 8,
+        "radius_inputs": 8
+      }
+    },
+    "floow_mobile_menu_zeNNbF": {
+      "type": "floow-mobile-menu",
+      "blocks": {
+        "bestseller_HJHKgd": {
+          "type": "bestseller",
+          "settings": {
+            "bestseller_collection": "mobile-navigation-menu",
+            "heading": "Bestseller"
+          }
+        },
+        "menu_item_zcVDFx": {
+          "type": "menu_item",
+          "settings": {
+            "menu_item_name": "Wandmontiert",
+            "custom_icon": "shopify://shop_images/wandmontiert_menue.png",
+            "subtext": "",
+            "collection_bestseller": []
+          }
+        },
+        "menu_item_TE9nrK": {
+          "type": "menu_item",
+          "settings": {
+            "menu_item_name": "Deckenmontiert",
+            "custom_icon": "shopify://shop_images/deckenmontiert_menue.png",
+            "subtext": "",
+            "collection_bestseller": []
+          }
+        },
+        "menu_item_FmdkQN": {
+          "type": "menu_item",
+          "settings": {
+            "menu_item_name": "Freistehend",
+            "custom_icon": "shopify://shop_images/freistehend_menue.png",
+            "subtext": "",
+            "collection_bestseller": []
+          }
+        },
+        "menu_item_ratN78": {
+          "type": "menu_item",
+          "settings": {
+            "menu_item_name": "Über Eck",
+            "custom_icon": "shopify://shop_images/ueber_eck_menue.png",
+            "subtext": "",
+            "collection_bestseller": []
+          }
+        },
+        "menu_item_6jyUhc": {
+          "type": "menu_item",
+          "settings": {
+            "menu_item_name": "Mit Ablage",
+            "custom_icon": "shopify://shop_images/mit_ablage_menue.png",
+            "subtext": "",
+            "collection_bestseller": []
+          }
+        },
+        "menu_item_Cnmqcw": {
+          "type": "menu_item",
+          "settings": {
+            "menu_item_name": "Einzelteile - DIY",
+            "custom_icon": "shopify://shop_images/einzelteile_menue.png",
+            "subtext": "",
+            "collection_bestseller": []
+          }
+        },
+        "menu_item_aK8pHp": {
+          "type": "menu_item",
+          "settings": {
+            "menu_item_name": "Zubehör",
+            "custom_icon": "shopify://shop_images/zubehoer_menue.png",
+            "subtext": "Praktisches Zubehör und Erweiterungsmöglichkeiten",
+            "collection_bestseller": []
+          }
+        },
+        "menu_item_KePQTB": {
+          "type": "menu_item",
+          "settings": {
+            "menu_item_name": "Inspiration",
+            "custom_icon": "shopify://shop_images/Navigation_Image.png",
+            "subtext": "Verschiedene Ideen für deine Einrichtung",
+            "collection_bestseller": []
+          }
+        }
+      },
+      "block_order": [
+        "bestseller_HJHKgd",
+        "menu_item_zcVDFx",
+        "menu_item_TE9nrK",
+        "menu_item_FmdkQN",
+        "menu_item_ratN78",
+        "menu_item_6jyUhc",
+        "menu_item_Cnmqcw",
+        "menu_item_aK8pHp",
+        "menu_item_KePQTB"
+      ],
+      "name": "Floow Mobile Menu",
+      "settings": {
+        "show_only_in_editor": false,
+        "menu": "floow-mobile-men-a-b-test-2026",
+        "logo": "shopify://shop_images/kleidereisen-font-logo22_d2907246-5613-40fd-8458-c03313eac9c1.png",
+        "logo_width": 110,
+        "submenu_product_count": 6,
+        "back_text": "Zurück",
+        "main_menu_heading": "Übersicht",
+        "submenu_heading": "Kollektionsprodukte",
+        "menu_icon_class": "nav.header__primary-nav svg",
+        "header_bg_color": "",
+        "menu_bg_color": "#ffffff",
+        "menu_text_color": "#000000",
+        "divider_color": "#f0f0f0",
+        "navigation_symbols_bg_color": "#f0f0f0",
+        "navigation_sybols_color": "#333333"
+      }
     }
   },
   "order": [
     "countdown_condensed_CxiDPQ",
     "announcement-bar",
-    "header"
+    "header",
+    "floow_1046_cart_drawer_qzYdCb",
+    "floow_mobile_menu_zeNNbF"
   ]
 }

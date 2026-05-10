@@ -84,11 +84,20 @@
             {%- endcapture -%}
 
             {%- if block.settings.link_url -%}
-              <a href="{{ block.settings.link_url }}" class="media-grid__item" style="--media-grid-item-column-span: {{ block.settings.column_count }}; --media-grid-item-row-span: {{ block.settings.row_count }}" {{ block.shopify_attributes }}>
+              <a
+                href="{{ block.settings.link_url }}"
+                class="media-grid__item {% if block.settings.add_padding %}media-grid__item--padded{% endif %}"
+                style="--media-grid-item-column-span: {{ block.settings.column_count }}; --media-grid-item-row-span: {{ block.settings.row_count }}"
+                {{ block.shopify_attributes }}
+              >
                 {{- block_content -}}
               </a>
             {%- else -%}
-              <div class="media-grid__item" style="--media-grid-item-column-span: {{ block.settings.column_count }}; --media-grid-item-row-span: {{ block.settings.row_count }}" {{ block.shopify_attributes }}>
+              <div
+                class="media-grid__item {% if block.settings.add_padding %}media-grid__item--padded{% endif %}"
+                style="--media-grid-item-column-span: {{ block.settings.column_count }}; --media-grid-item-row-span: {{ block.settings.row_count }}"
+                {{ block.shopify_attributes }}
+              >
                 {{- block_content -}}
               </div>
             {%- endif -%}
@@ -271,6 +280,12 @@
           "label": "t:sections.media_grid.blocks.image.row_count",
           "info": "t:sections.media_grid.blocks.image.row_count_info",
           "default": 2
+        },
+        {
+          "type": "checkbox",
+          "id": "add_padding",
+          "label": "t:sections.media_grid.blocks.image.add_padding",
+          "default": false
         },
         {
           "type": "header",
@@ -481,6 +496,12 @@
           "default": 2
         },
         {
+          "type": "checkbox",
+          "id": "add_padding",
+          "label": "t:sections.media_grid.blocks.image.add_padding",
+          "default": false
+        },
+        {
           "type": "header",
           "content": "t:global.text.content"
         },
@@ -626,6 +647,7 @@
   "presets": [
     {
       "name": "t:sections.media_grid.presets.media_grid.name",
+      "category": "t:global.categories.media",
       "blocks": [
         {
           "type": "image",

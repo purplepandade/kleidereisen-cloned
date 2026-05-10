@@ -9,26 +9,27 @@
  */
 {
   "sections": {
-    "collection-banner": {
-      "type": "collection-banner",
-      "custom_css": [],
+    "rich_text_AewCw3": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_xnGGar": {
+          "type": "heading",
+          "settings": {
+            "text": "<strong>{{ collection.title }}</strong>",
+            "heading_tag": "h1"
+          }
+        }
+      },
+      "block_order": [
+        "heading_xnGGar"
+      ],
+      "name": "t:sections.rich_text.presets.rich_text.name",
       "settings": {
-        "color_scheme": "scheme-1",
-        "image": "{{ collection.metafields.custom.seo_banner_desktop_2000x900.value }}",
-        "mobile_image": "{{ collection.metafields.custom.seo_banner_mobile_1100x1500.value }}",
-        "image_size": "xs",
-        "padding_top": 40,
-        "padding_bottom": 0,
-        "allow_transparent_header": false,
-        "show_image": false,
-        "reveal": true,
-        "enable_parallax": true,
-        "show_collection_title": true,
-        "show_collection_description": true,
-        "show_breadcrumb": true,
-        "content_width": "xs",
-        "overlay_color": "#000000",
-        "overlay_opacity": 0
+        "color_scheme": "",
+        "separate_section_with_border": true,
+        "content_width": "sm",
+        "text_position": "center",
+        "remove_vertical_spacing": false
       }
     },
     "ss_circle_menu_WPXUKn": {
@@ -37,65 +38,43 @@
         "image_pGqHpr": {
           "type": "Image",
           "settings": {
-            "bubble_img": "shopify://shop_images/lasse.webp",
-            "bubble_text": "Wandmontage",
-            "bubble_link": "shopify://collections/wandmontiert"
+            "bubble_text": "Collection",
+            "bubble_link": ""
           }
         },
         "image_yab86B": {
           "type": "Image",
           "settings": {
-            "bubble_img": "shopify://shop_images/Frieda.webp",
-            "bubble_text": "Deckenmontage",
-            "bubble_link": "shopify://collections/kleiderstange-deckenmontage"
+            "bubble_text": "Collection",
+            "bubble_link": ""
           }
         },
         "image_mHM9T4": {
           "type": "Image",
           "settings": {
-            "bubble_img": "shopify://shop_images/Paula.webp",
-            "bubble_text": "Freistehend",
-            "bubble_link": "shopify://collections/freistehend"
+            "bubble_text": "Collection",
+            "bubble_link": ""
           }
         },
         "image_6k6EUE": {
           "type": "Image",
           "settings": {
-            "bubble_img": "shopify://shop_images/rick_1f22ff30-3614-4545-bba2-fcb97879e297.webp",
-            "bubble_text": "Über Eck",
-            "bubble_link": "shopify://collections/kleiderstange-ueber-eck"
+            "bubble_text": "Collection",
+            "bubble_link": ""
           }
         },
         "image_nP6t9f": {
           "type": "Image",
           "settings": {
-            "bubble_img": "shopify://shop_images/Elias_1.webp",
-            "bubble_text": "Mit Ablage",
-            "bubble_link": "shopify://collections/kleiderstange-mit-ablage"
-          }
-        },
-        "image_yTNyzn": {
-          "type": "Image",
-          "settings": {
-            "bubble_img": "shopify://shop_images/Pipe.webp",
-            "bubble_text": "Einzelteile",
-            "bubble_link": "shopify://collections/diy"
+            "bubble_text": "Collection",
+            "bubble_link": ""
           }
         },
         "image_F3h4A3": {
           "type": "Image",
           "settings": {
-            "bubble_img": "shopify://shop_images/Pin.webp",
-            "bubble_text": "Erweiterungssets",
-            "bubble_link": "shopify://collections/erweiterungssets"
-          }
-        },
-        "image_G9yeth": {
-          "type": "Image",
-          "settings": {
-            "bubble_img": "shopify://shop_images/S-hook.webp",
-            "bubble_text": "Zubehör",
-            "bubble_link": "shopify://collections/zubehoer"
+            "bubble_text": "Collection",
+            "bubble_link": ""
           }
         }
       },
@@ -105,16 +84,15 @@
         "image_mHM9T4",
         "image_6k6EUE",
         "image_nP6t9f",
-        "image_yTNyzn",
-        "image_F3h4A3",
-        "image_G9yeth"
+        "image_F3h4A3"
       ],
+      "disabled": true,
       "settings": {
         "slider_width": 100,
         "slider_gap": 16,
         "slider_gap_mobile": 16,
-        "icon_size": 110,
-        "icon_size_mobile": 100,
+        "icon_size": 108,
+        "icon_size_mobile": 74,
         "icon_space": 4,
         "icon_space_mobile": 4,
         "icon_border_thickness": 2,
@@ -147,30 +125,293 @@
         "hide_desktop": false
       }
     },
+    "floow_filter_nkCJBV": {
+      "type": "floow-filter",
+      "blocks": {
+        "value_qqfMjX": {
+          "type": "value",
+          "settings": {
+            "filter_value": "Wandmontiert",
+            "image": "shopify://shop_images/wandmontiert_collection.png",
+            "link": "shopify://collections/wandmontiert",
+            "use_gradient": false
+          }
+        },
+        "value_BTBPL3": {
+          "type": "value",
+          "settings": {
+            "filter_value": "Deckenmontiert",
+            "image": "shopify://shop_images/deckenmontiert_collection.png",
+            "link": "shopify://collections/kleiderstange-deckenmontage",
+            "use_gradient": false
+          }
+        },
+        "value_mMCAxe": {
+          "type": "value",
+          "settings": {
+            "filter_value": "Freistehend",
+            "image": "shopify://shop_images/freistehend_collection.png",
+            "link": "shopify://collections/freistehend",
+            "use_gradient": false
+          }
+        },
+        "value_E6pLpN": {
+          "type": "value",
+          "settings": {
+            "filter_value": "Über Ecke",
+            "image": "shopify://shop_images/ueber_eck_collection.png",
+            "link": "shopify://collections/kleiderstange-ueber-eck",
+            "use_gradient": false
+          }
+        },
+        "value_6GFyQG": {
+          "type": "value",
+          "settings": {
+            "filter_value": "Mit Ablage",
+            "image": "shopify://shop_images/mit_ablage_collection.png",
+            "link": "shopify://collections/kleiderstange-mit-ablage",
+            "use_gradient": false
+          }
+        },
+        "value_JcdRwW": {
+          "type": "value",
+          "settings": {
+            "filter_value": "Erweiterungssets",
+            "image": "shopify://shop_images/erweiterungssets_collection.png",
+            "link": "shopify://collections/erweiterungssets",
+            "use_gradient": false
+          }
+        },
+        "value_AyKRJC": {
+          "type": "value",
+          "settings": {
+            "filter_value": "Einzelteile",
+            "image": "shopify://shop_images/einzelteile_collection.png",
+            "link": "shopify://collections/diy",
+            "use_gradient": false
+          }
+        },
+        "value_gLTUy3": {
+          "type": "value",
+          "settings": {
+            "filter_value": "Zubehör",
+            "image": "shopify://shop_images/zubehoer_collection.png",
+            "link": "shopify://collections/zubehoer",
+            "use_gradient": false
+          }
+        }
+      },
+      "block_order": [
+        "value_qqfMjX",
+        "value_BTBPL3",
+        "value_mMCAxe",
+        "value_E6pLpN",
+        "value_6GFyQG",
+        "value_JcdRwW",
+        "value_AyKRJC",
+        "value_gLTUy3"
+      ],
+      "name": "Floow Filter",
+      "settings": {
+        "show_only_in_editor": false,
+        "main_collection_id": "",
+        "functionality": "categories",
+        "filter_type": "instagram",
+        "spacing_values": 16,
+        "image_height": 100,
+        "image_gap": 3,
+        "radius_button": 12,
+        "border_width": 2,
+        "color_section": "#f7f7f7",
+        "color_content": "",
+        "color_image_button": "",
+        "color_font": "",
+        "color_circle_border": "#f7f7f7",
+        "color_background_circle_border": "linear-gradient(115deg, rgba(249, 206, 52, 1), rgba(238, 42, 123, 1) 50%, rgba(98, 40, 215, 1) 100%)",
+        "box_layout": false,
+        "section_width": 1000,
+        "section_margin": 15,
+        "margin_top_bottom_desktop": 0,
+        "margin_top_bottom_mobile": 0,
+        "margin_bottom_subheading": 8
+      }
+    },
+    "collection-banner": {
+      "type": "collection-banner",
+      "disabled": true,
+      "custom_css": [],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "image": "{{ collection.metafields.custom.seo_banner_desktop_2000x900.value }}",
+        "mobile_image": "{{ collection.metafields.custom.seo_banner_mobile_1100x1500.value }}",
+        "image_size": "xs",
+        "allow_transparent_header": true,
+        "show_image": true,
+        "reveal": true,
+        "enable_parallax": true,
+        "show_collection_title": true,
+        "show_collection_description": false,
+        "show_breadcrumb": true,
+        "content_width": "xs",
+        "text_alignment": "center",
+        "overlay_color": "#000000",
+        "overlay_opacity": 0
+      }
+    },
+    "image_with_text_overlay_wG97Bd": {
+      "type": "image-with-text-overlay",
+      "blocks": {
+        "heading_BGjkxx": {
+          "type": "heading",
+          "settings": {
+            "text": "<strong>{{ collection.title }}</strong>",
+            "heading_tag": "h1"
+          }
+        },
+        "richtext_tFD4Rr": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>{{ collection.metafields.custom.seo_image_text | metafield_tag }}</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_BGjkxx",
+        "richtext_tFD4Rr"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".h1 {font-size: 1.6rem;}",
+        "@media (min-width: 768px) {.h1 {font-size: 3rem; }}",
+        "@media (min-width: 1200px) {.h1 {font-size: 4rem; }}"
+      ],
+      "name": "t:sections.image_with_text_overlay.presets.image_with_text_overlay.name",
+      "settings": {
+        "color_scheme": "",
+        "image_size": "auto",
+        "image": "{{ collection.metafields.custom.seo_banner_desktop_2000x900.value }}",
+        "mobile_image": "{{ collection.metafields.custom.seo_banner_mobile_1100x1500.value }}",
+        "allow_transparent_header": false,
+        "reveal_on_scroll": true,
+        "remove_vertical_spacing": true,
+        "content_width": "lg",
+        "mobile_text_position": "place-self-center text-center",
+        "desktop_text_position": "sm:place-self-center-start sm:text-start",
+        "overlay_color": "#ffffff",
+        "overlay_opacity": 0
+      }
+    },
     "main": {
       "type": "main-collection",
       "settings": {
-        "color_scheme": "scheme-1",
+        "color_scheme": "",
         "hide_product_information": false,
-        "products_per_page": 50,
+        "products_per_page": 48,
         "products_per_row_mobile": "2",
         "products_size_desktop": "medium",
-        "show_grid_mode_selector": false,
+        "show_grid_mode_selector": true,
         "horizontal_spacing_factor": 1,
         "vertical_spacing_factor": 1,
         "filter_layout": "sidebar",
         "quick_links_menu": "",
-        "show_sort_by": false,
-        "show_filters": false,
-        "show_results_count": false,
+        "show_sort_by": true,
+        "show_filters": true,
+        "show_results_count": true,
         "show_filter_group_name": false,
-        "show_filter_values_count": false,
+        "show_filter_values_count": true,
         "open_filters_by_default": false
+      }
+    },
+    "recently_viewed_products_X9eKF7": {
+      "type": "recently-viewed-products",
+      "name": "t:sections.recently_viewed_products.presets.recently_viewed_products.name",
+      "settings": {
+        "separate_section_with_border": false,
+        "color_scheme": "",
+        "hide_product_information": false,
+        "stack_products": false,
+        "products_count": 9,
+        "products_per_row_mobile": "2",
+        "products_per_row_desktop": 4,
+        "horizontal_spacing_factor": 1,
+        "vertical_spacing_factor": 1,
+        "subheading": "",
+        "title": "Zuletzt angesehene Produkte",
+        "content": ""
+      }
+    },
+    "text_with_icons_xeQPXQ": {
+      "type": "text-with-icons",
+      "blocks": {
+        "item_DH89iG": {
+          "type": "item",
+          "settings": {
+            "icon": "picto-delivery-truck",
+            "custom_icon": "shopify://shop_images/FREE_DELIVERY_002_128X128_1d66fb87-0e68-417b-b63f-d8880ceff54d.png",
+            "icon_width": 40,
+            "mobile_icon_width": 36,
+            "title": "<strong>Klimaneutraler Versand</strong>",
+            "content": "<p>Ab 69€ erhältst Du bei uns nationalen kostenlosen Versand. Wir versenden klimaneutral mit DHL Go Green.</p>"
+          }
+        },
+        "item_ctGkMM": {
+          "type": "item",
+          "settings": {
+            "icon": "picto-customer-support",
+            "custom_icon": "shopify://shop_images/CUSTOMER_SATIFACTORY_GUARANTEE_002_128X128_a2244752-1062-4e29-ae61-0c4205e0a3be.png",
+            "icon_width": 40,
+            "mobile_icon_width": 36,
+            "title": "<strong>100 Tage risikofrei testen</strong>",
+            "content": "<p>Deine Zufriedenheit ist das wichtigste für uns. Darum geben wir Dir 100 Tage Zeit um dich von der Qualität zu überzeugen.</p>"
+          }
+        },
+        "item_iXNWUL": {
+          "type": "item",
+          "settings": {
+            "icon": "picto-shield",
+            "custom_icon": "shopify://shop_images/Untitled_design_26.png",
+            "icon_width": 40,
+            "mobile_icon_width": 28,
+            "title": "<strong>Kratzfeste Beschichtung</strong>",
+            "content": "<p>Alle unsere Teile sind kratzfest beschichtet. Auch nach vielen Jahren Kleiderbügel verrücken bleibt diese intakt.</p>"
+          }
+        },
+        "item_dq4h6K": {
+          "type": "item",
+          "settings": {
+            "icon": "picto-award-gift",
+            "custom_icon": "shopify://shop_images/Untitled_design_27.png",
+            "icon_width": 40,
+            "mobile_icon_width": 36,
+            "title": "<strong>Extreme Belastbarkeit</strong>",
+            "content": "<p>Unsere Einzelteile sind aus massivem Gusseisen welches über 100 kg trägt. Du kannst so viel aufhängen wie Du möchtest.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "item_DH89iG",
+        "item_ctGkMM",
+        "item_iXNWUL",
+        "item_dq4h6K"
+      ],
+      "settings": {
+        "color_scheme": "scheme-2",
+        "separate_section_with_border": false,
+        "stack_on_mobile": false,
+        "icon_color": "",
+        "text_color": "",
+        "text_alignment": "center"
       }
     },
     "rich_text_Mwi6j3": {
       "type": "rich-text",
       "blocks": {
+        "richtext_Mbf9bP": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>{{ collection.metafields.custom.seo_image_text | metafield_tag }}</p>"
+          }
+        },
         "richtext_a9YWXP": {
           "type": "richtext",
           "settings": {
@@ -179,14 +420,15 @@
         }
       },
       "block_order": [
+        "richtext_Mbf9bP",
         "richtext_a9YWXP"
       ],
       "settings": {
         "color_scheme": "",
         "separate_section_with_border": false,
         "content_width": "sm",
-        "text_position": "start",
-        "remove_vertical_spacing": true
+        "text_position": "center",
+        "remove_vertical_spacing": false
       }
     },
     "faq_tQgN8q": {
@@ -246,9 +488,14 @@
     }
   },
   "order": [
-    "collection-banner",
+    "rich_text_AewCw3",
     "ss_circle_menu_WPXUKn",
+    "floow_filter_nkCJBV",
+    "collection-banner",
+    "image_with_text_overlay_wG97Bd",
     "main",
+    "recently_viewed_products_X9eKF7",
+    "text_with_icons_xeQPXQ",
     "rich_text_Mwi6j3",
     "faq_tQgN8q"
   ]

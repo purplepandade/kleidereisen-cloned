@@ -1,0 +1,174 @@
+{% comment %}
+  Usage:
+
+  inside main-product:
+    {
+      "type": "floow-image-badge",
+      "name": "Floow Image Badge",
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_only_in_editor",
+          "label": "Show Only In Editor"
+        },
+        {
+          "type": "metaobject",
+          "label": "Image Badges Metaobject",
+          "id": "image_badges",
+          "metaobject_type": "image_badges"
+        },
+        {
+          "type": "range",
+          "id": "image_height",
+          "label": "Image Height",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "unit": "px",
+          "default": 15
+        },
+        {
+          "type": "header",
+          "content": "Color"
+        },
+        {
+          "type": "color",
+          "id": "font_color",
+          "label": "Font Color",
+          "default": "#000"
+        },
+        {
+          "type": "color",
+          "id": "bg_color",
+          "label": "Background Color",
+          "default": "#fff"
+        },
+        {
+          "type": "header",
+          "content": "Padding"
+        },
+        {
+          "type": "range",
+          "id": "padding_top",
+          "label": "Top",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "default": 1
+        },
+        {
+          "type": "range",
+          "id": "padding_bottom",
+          "label": "Bottom",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "default": 1
+        },
+        {
+          "type": "range",
+          "id": "padding_right",
+          "label": "Right",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "default": 6
+        },
+        {
+          "type": "range",
+          "id": "padding_left",
+          "label": "Left",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "default": 6
+        }
+      ]
+    },
+
+  underneath the product media:
+  {% for block in section.blocks %}
+    {% if block.type == 'floow-image-badge' %}
+        {% render 'floow-image-badge', media_loop_index0: forloop.parentloop.index0, block: block %}
+    {% endif %}
+  {% endfor %}
+{% endcomment %}
+
+{% for image in block.settings.image_badges.images.value %}
+  {% if forloop.index0 == media_loop_index0 %}
+    {% assign badge_image = image %}
+  {% endif %}
+{% endfor %}
+
+{% assign texts_raw = block.settings.image_badges.texts
+  | remove: '['
+  | remove: ']'
+  | replace: '","', '||'
+  | remove: '\'
+  | replace_first: '"', ''
+  | replace_last: '"', ''
+  | remove: '_'
+%}
+{% assign texts = texts_raw | split: '||' %}
+{% for text in texts %}
+  {% if forloop.index0 == media_loop_index0 %}
+    {% assign badge_text = text %}
+  {% endif %}
+{% endfor %}
+
+{% if badge_text != blank %}
+  <div class="floow-image-badge">
+    <div
+      class="content-wrapper-{{ block.id }}"
+      {{ block.shopify_attributes }}
+    >
+      {% if badge_image %}
+        <img
+          class="image-{{ block.id }}"
+          src="{{ badge_image | image_url }}"
+          loading="lazy"
+          height="auto"
+          width="auto"
+        >
+      {% endif %}
+      {{ badge_text }}
+    </div>
+  </div>
+{% endif %}
+
+{% style %}
+  {% if block.settings.show_only_in_editor %}
+    .floow-image-badge {
+      display: none;
+      {% if request.design_mode %}
+        display: flex;
+      {% endif %}
+    }
+  {% endif %}
+
+  .content-wrapper-{{ block.id }} {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: small;
+    position: absolute;
+    top: 7px;
+    left: 7px;
+    color: {{ block.settings.font_color }};
+    background: {{ block.settings.bg_color }};
+    padding: {{ block.settings.padding_top }}px {{ block.settings.padding_right }}px {{ block.settings.padding_bottom }}px {{ block.settings.padding_left }}px;
+    border-radius: 5px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    cursor: auto;
+  }
+  .image-{{ block.id }} {
+    height: {{ block.settings.image_height }}px !important;
+    width: auto !important;
+    opacity: 1 !important;
+    position: static !important;
+  }
+{% endstyle %}

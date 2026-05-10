@@ -3,7 +3,7 @@
     "name": "theme_info",
     "theme_name": "Prestige",
     "theme_author": "Maestrooo",
-    "theme_version": "10.9.0",
+    "theme_version": "11.0.0",
     "theme_documentation_url": "https://support.maestrooo.com/",
     "theme_support_url": "https://support.maestrooo.com/article/203-contact-us"
   },
@@ -402,6 +402,12 @@
       },
       {
         "type": "checkbox",
+        "id": "show_page_transition",
+        "label": "t:theme_settings.animation.show_page_transition",
+        "default": true
+      },
+      {
+        "type": "checkbox",
         "id": "show_button_transition",
         "label": "t:theme_settings.animation.show_button_transition",
         "default": true
@@ -541,6 +547,26 @@
           }
         ],
         "default": "heading"
+      },
+      {
+        "type": "select",
+        "id": "product_card_text_casing",
+        "label": "t:theme_settings.product_card.text_casing",
+        "options": [
+          {
+            "value": "inherit",
+            "label": "t:theme_settings.product_card.text_casing_options.inherit"
+          },
+          {
+            "value": "uppercase",
+            "label": "t:theme_settings.product_card.text_casing_options.uppercase"
+          },
+          {
+            "value": "lowercase",
+            "label": "t:theme_settings.product_card.text_casing_options.lowercase"
+          },
+        ],
+        "default": "inherit"
       },
       {
         "type": "select",

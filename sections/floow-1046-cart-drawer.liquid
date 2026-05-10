@@ -84,7 +84,7 @@
     <div class="cart-background-{{ si }}" onclick="floowCloseCart()"></div>
 
     <!-- Cart Container -->
-    <div class="cart-{{ si }}">
+    <div class="cart-{{ si }}" style="max-width: 100%;">
       <form style="height: 100%;" action="{{ routes.cart_url }}" novalidate method="post">
         <!-- Order Note -->
         {% for block in order_note %}
@@ -1406,8 +1406,6 @@ function floowUpdateCart(section, errorText) {
     if (document.querySelector("[floow-second-gift-in-cart]") && document.querySelector("[floow-second-gift].reward-color-{{ si }}")) floowAddToCart({{ bs.second_present.first_available_variant.id }}, 1, document.querySelector('.cart-content-{{ si }}'));
   {% endif %}
   {% endfor %}
-  
-  updateBundles();  
 }
 
 // Add to Cart

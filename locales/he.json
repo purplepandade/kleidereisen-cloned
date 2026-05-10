@@ -57,7 +57,9 @@
     },
     "localization": {
       "country": "מדינה",
-      "language": "שפה"
+      "language": "שפה",
+      "change_country_accessibility_text": "שנה מדינה או מטבע ",
+      "change_language_accessibility_text": "שנה שפה "
     },
     "privacy_banner": {
       "accept": "אשר",
@@ -84,10 +86,7 @@
       "cart": "עגלת קניות",
       "primary_navigation": "ניווט ראשי",
       "secondary_navigation": "ניווט משני",
-      "open_menu": "פתח תפריט ניווט",
-      "open_search": "פתח חיפוש",
-      "open_account": "פתח דף חשבון",
-      "open_cart": "פתח עגלת קניות"
+      "menu": "תפריט"
     }
   },
   "product": {
@@ -98,6 +97,7 @@
       "sold_out_button": "אזל מהמלאי",
       "unavailable_button": "לא זמין",
       "added_to_cart": "התווסף לעגלת הקניות שלך!",
+      "added_to_cart_with_title": "{{ product_title }} נוסף לעגלת הקניות.",
       "choose_options": "בחר אפשרויות",
       "view_details": "הצג פרטים",
       "sold_out_badge": "אזל מהמלאי",
@@ -130,7 +130,15 @@
       "change_quantity": "שינוי כמות",
       "increase_quantity": "הגדלת הכמות",
       "decrease_quantity": "הקטנת הכמות",
+      "minimum_of": "מינימום של {{ min }}",
+      "maximum_of": "מקסימום של {{ max }}",
+      "increment_of": "הגדלה של {{ step }}",
       "cannot_add_more": "לא ניתן להוסיף"
+    },
+    "volume_pricing": {
+      "title": "תמחור לפי כמות",
+      "minimum": "{{ minimum_quantity }}+",
+      "price_at_each": "{{ price }}/ליחידה"
     },
     "rating_count": {
       "zero": "אין ביקורות",
@@ -139,6 +147,7 @@
     },
     "inventory": {
       "in_stock": "קיים במלאי",
+      "low_stock": "נותרו רק כמה יחידות",
       "in_stock_with_quantity_count": {
         "one": "{{ count }} במלאי",
         "other": "{{ count }} במלאי"
@@ -203,6 +212,7 @@
     },
     "post": {
       "written_by": "בידי {{ author }}",
+      "visit_author_website": "בקר באתר של המחבר",
       "share": "שיתוף",
       "tags": "קטגוריות"
     },
@@ -365,7 +375,8 @@
       "product": "מוצר",
       "total": "סה\"כ",
       "quantity": "כמות",
-      "remove": "הסרה"
+      "remove": "הסרה",
+      "remove_with_title": "הסר {{ title }}"
     },
     "free_shipping_bar": {
       "limit_unreached_html": "קנה בעוד {{ remaining_amount }} ותיהנה ממשלוח חינם!",
@@ -381,6 +392,10 @@
       "one_result": "יש תעריף משלוח אחד עבור הכתובת שלך:",
       "multiple_results": "יש כמה תעריפי משלוח עבור הכתובת שלך:",
       "error": "אירעה שגיאה אחת או יותר בעת אחזור תעריפי המשלוח:"
+    },
+    "discount": {
+      "label": "קוד הנחה",
+      "error": "הזן קוד הנחה תקף"
     }
   },
   "404": {
@@ -457,7 +472,7 @@
   },
   "sections": {
     "before_after": {
-      "not_enough_blocks": "להצגה לפני\/אחרי ההשוואה, נא להוסיף בלוקים נוספים בסעיף.",
+      "not_enough_blocks": "להצגה לפני/אחרי ההשוואה, נא להוסיף בלוקים נוספים בסעיף.",
       "percentage_shown": "אחוז המוצג מהתמונה שאחרי",
       "cursor_accessibility_text": " השתמש במקשי החץ שמאלה וימינה כדי לנווט בין התמונות לפני ואחר"
     },
@@ -475,6 +490,29 @@
     "shop_the_look": {
       "view_products": "הצג מוצרים",
       "view_product": "הצג מוצר"
+    },
+    "quick_order_list": {
+      "products": "מוצרים",
+      "variants": "וריאציות",
+      "quantity": "כמות",
+      "price": "מחיר",
+      "total": "סך הכל",
+      "remove": "הסר",
+      "quantity_rules": "כללי כמות",
+      "volume_pricing": "תמחור לפי נפח",
+      "volume_pricing_available": "תמחור לפי נפח זמין",
+      "show_variants": "הצג וריאציות",
+      "minimum_of": "מינימום: {{ min }}",
+      "maximum_of": "מקסימום: {{ max }}",
+      "increment_of": "עלייה: {{ step }}",
+      "view_cart": "הצג עגלה",
+      "remove_all": "הסר הכל",
+      "item_count": {
+        "zero": "{{ count }} פריטים",
+        "one": "{{ count }} פריט",
+        "other": "{{ count }} פריטים"
+      },
+      "product_subtotal": "סכום ביניים למוצרים"
     }
   }
 }

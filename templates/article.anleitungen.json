@@ -12,7 +12,7 @@
     "main": {
       "type": "main-article",
       "settings": {
-        "color_scheme": "scheme-a1676d08-59f3-4c80-ac67-b359dad0e749",
+        "color_scheme": "",
         "show_image": false,
         "enable_parallax": true,
         "image_size": "medium",
@@ -20,42 +20,42 @@
         "show_date": false,
         "show_category": false,
         "show_author": false,
-        "show_share_buttons": true,
+        "show_share_buttons": false,
         "show_sticky_bar": true,
-        "toolbar_color_scheme": "scheme-3"
+        "toolbar_color_scheme": ""
       }
     },
-    "299c3d1c-d345-4648-8206-557f286d39ce": {
+    "featured_product_z6XgQA": {
       "type": "featured-product",
       "blocks": {
-        "template--18472604631304__299c3d1c-d345-4648-8206-557f286d39ce-title-1": {
+        "title_6UDRmH": {
           "type": "title",
           "settings": {
             "heading_tag": "h3"
           }
         },
-        "template--18472604631304__299c3d1c-d345-4648-8206-557f286d39ce-badges-1": {
+        "badges_iLjN44": {
           "type": "badges",
           "settings": {}
         },
-        "template--18472604631304__299c3d1c-d345-4648-8206-557f286d39ce-price-1": {
+        "price_49Qj9E": {
           "type": "price",
           "settings": {
             "show_taxes_notice": false
           }
         },
-        "template--18472604631304__299c3d1c-d345-4648-8206-557f286d39ce-rating-1": {
+        "rating_i7dcxd": {
           "type": "rating",
           "settings": {
             "show_empty": true,
             "rating_mode": "rating"
           }
         },
-        "template--18472604631304__299c3d1c-d345-4648-8206-557f286d39ce-separator-1": {
+        "separator_9qCV4K": {
           "type": "separator",
           "settings": {}
         },
-        "template--18472604631304__299c3d1c-d345-4648-8206-557f286d39ce-variant_picker-1": {
+        "variant_picker_AafdL7": {
           "type": "variant_picker",
           "settings": {
             "hide_sold_out_variants": false,
@@ -65,11 +65,11 @@
             "size_chart_page": ""
           }
         },
-        "template--18472604631304__299c3d1c-d345-4648-8206-557f286d39ce-quantity_selector-1": {
+        "quantity_selector_UUQbTW": {
           "type": "quantity_selector",
           "settings": {}
         },
-        "template--18472604631304__299c3d1c-d345-4648-8206-557f286d39ce-buy_buttons-1": {
+        "buy_buttons_xAHJip": {
           "type": "buy_buttons",
           "settings": {
             "show_payment_button": false,
@@ -80,21 +80,11 @@
             "payment_button_text_color": ""
           }
         },
-        "template--18472604631304__299c3d1c-d345-4648-8206-557f286d39ce-pickup_availability-1": {
+        "pickup_availability_VdVa9m": {
           "type": "pickup_availability",
           "settings": {}
         },
-        "ab42e86c-ab78-4ffb-876d-961d07f6ab10": {
-          "type": "accordion",
-          "settings": {
-            "icon": "none",
-            "title": "",
-            "content": "<p>Share some content to your customers about your products.<\/p>",
-            "liquid": "",
-            "page": ""
-          }
-        },
-        "cb1664a2-624d-4827-aef1-5e8027261888": {
+        "accordion_Hbe3Pi": {
           "type": "accordion",
           "settings": {
             "icon": "none",
@@ -104,7 +94,7 @@
             "page": ""
           }
         },
-        "beaa9dff-df33-4710-840e-1e2c06456cd3": {
+        "accordion_HKVfTB": {
           "type": "accordion",
           "settings": {
             "icon": "none",
@@ -114,47 +104,36 @@
             "page": ""
           }
         },
-        "d07fd558-5d55-44aa-a9b6-fcd61992cae6": {
+        "accordion_yE7XNw": {
           "type": "accordion",
           "settings": {
             "icon": "none",
             "title": "Versand",
-            "content": "",
-            "liquid": "",
-            "page": ""
-          }
-        },
-        "916d3f04-a58a-45b7-826b-27bc53098900": {
-          "type": "accordion",
-          "settings": {
-            "icon": "none",
-            "title": "FAQ",
-            "content": "{{ section.settings.product.metafields.custom.text_faq_rich | metafield_tag }}",
+            "content": "{{ section.settings.product.metafields.custom.versand_metafield | metafield_tag }}",
             "liquid": "",
             "page": ""
           }
         }
       },
       "block_order": [
-        "template--18472604631304__299c3d1c-d345-4648-8206-557f286d39ce-title-1",
-        "template--18472604631304__299c3d1c-d345-4648-8206-557f286d39ce-badges-1",
-        "template--18472604631304__299c3d1c-d345-4648-8206-557f286d39ce-price-1",
-        "template--18472604631304__299c3d1c-d345-4648-8206-557f286d39ce-rating-1",
-        "template--18472604631304__299c3d1c-d345-4648-8206-557f286d39ce-separator-1",
-        "template--18472604631304__299c3d1c-d345-4648-8206-557f286d39ce-variant_picker-1",
-        "template--18472604631304__299c3d1c-d345-4648-8206-557f286d39ce-quantity_selector-1",
-        "template--18472604631304__299c3d1c-d345-4648-8206-557f286d39ce-buy_buttons-1",
-        "template--18472604631304__299c3d1c-d345-4648-8206-557f286d39ce-pickup_availability-1",
-        "ab42e86c-ab78-4ffb-876d-961d07f6ab10",
-        "cb1664a2-624d-4827-aef1-5e8027261888",
-        "beaa9dff-df33-4710-840e-1e2c06456cd3",
-        "d07fd558-5d55-44aa-a9b6-fcd61992cae6",
-        "916d3f04-a58a-45b7-826b-27bc53098900"
+        "title_6UDRmH",
+        "badges_iLjN44",
+        "price_49Qj9E",
+        "rating_i7dcxd",
+        "separator_9qCV4K",
+        "variant_picker_AafdL7",
+        "quantity_selector_UUQbTW",
+        "buy_buttons_xAHJip",
+        "pickup_availability_VdVa9m",
+        "accordion_Hbe3Pi",
+        "accordion_HKVfTB",
+        "accordion_yE7XNw"
       ],
+      "name": "t:sections.featured_product.presets.featured_product.name",
       "settings": {
-        "color_scheme": "scheme-1",
+        "color_scheme": "",
         "product": "{{ article.metafields.custom.blog_manuals_products.value }}",
-        "separate_section_with_border": true,
+        "separate_section_with_border": false,
         "container_size": "lg",
         "product_info_size": 45,
         "center_basic_info": false,
@@ -174,20 +153,21 @@
       "type": "prev-next-blog-posts",
       "disabled": true,
       "settings": {
-        "color_scheme": "scheme-3",
+        "color_scheme": "",
         "separate_section_with_border": false,
         "subheading": "",
-        "title": "Mehr erfahren",
+        "title": "Read more",
         "show_category": true,
         "show_excerpt": true,
         "show_read_more": true
       }
     },
-    "ee495583-45cf-4f73-a0b9-74588cc11d8d": {
+    "recently_viewed_products_LignFn": {
       "type": "recently-viewed-products",
+      "name": "t:sections.recently_viewed_products.presets.recently_viewed_products.name",
       "settings": {
         "separate_section_with_border": true,
-        "color_scheme": "scheme-2",
+        "color_scheme": "",
         "hide_product_information": false,
         "stack_products": false,
         "products_count": 9,
@@ -196,15 +176,15 @@
         "horizontal_spacing_factor": 1,
         "vertical_spacing_factor": 1,
         "subheading": "",
-        "title": "Deine zuletzt angesehenen Produkte:",
+        "title": "Zuletzt angesehene Produkte:",
         "content": ""
       }
     }
   },
   "order": [
     "main",
-    "299c3d1c-d345-4648-8206-557f286d39ce",
+    "featured_product_z6XgQA",
     "prev-next-blog-posts",
-    "ee495583-45cf-4f73-a0b9-74588cc11d8d"
+    "recently_viewed_products_LignFn"
   ]
 }

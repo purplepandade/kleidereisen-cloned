@@ -1,0 +1,685 @@
+<style>
+  .section-wrapper-{{ section.id }} {
+    background: {{ section.settings.bg }};
+    display: flex;
+    {% if section.settings.show_only_in_editor %}
+      display: none;
+      {% if request.design_mode %}
+        display: flex;
+      {% endif %}
+    {% endif %}
+  }
+
+  .content-wrapper-{{ section.id }} {
+    {% if section.settings.max_width != 2000 %}
+      max-width: {{ section.settings.max_width }}px;
+    {% endif %}
+    padding: 20px;
+    margin: {{ section.settings.vertical_margin_desktop }}px auto;
+    @media(max-width: 768px) {
+      margin: {{ section.settings.vertical_margin_mobile }}px auto;
+    }
+    display: none;
+    @media(max-width: {{ section.settings.max_width_to_show_section }}px) {
+      display: block;
+    }
+  }
+
+  .heading-{{ section.id }} {
+    text-align: center;
+    padding: 0 !important;
+    margin: 0 0 30px 0 !important;
+    font-size: {{ section.settings.heading_font_size_desktop }}px !important;
+    line-height: 1.2;
+    {% if section.settings.color_heading contains '#' %}
+        color: {{ section.settings.color_heading }} !important;
+    {% endif %}
+  }
+
+  @media(max-width: 768px) {
+    .heading-{{ section.id }} {
+      font-size: {{ section.settings.heading_font_size_mobile }}px !important;
+      margin-bottom: 20px !important;
+    }
+  }
+
+  .bundle-wrapper-{{ section.id }} {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: {{ section.settings.bg_content | default: '#fff' }};
+    overflow: hidden;
+  }
+
+  .bundle-products-{{ section.id }} {
+    display: flex;
+    flex-direction: row;
+    position: relative;
+  }
+
+  .bundle-product-{{ section.id }} {
+    flex: 1;
+    padding: 20px 30px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    position: relative;
+  }
+
+  .bundle-product-{{ section.id }}:not(:last-child) {
+    border-right: 1px solid #ddd;
+  }
+
+  .bundle-product-{{ section.id }}:not(:last-child)::after {
+    content: '+';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translate(50%, -50%);
+    width: 32px;
+    height: 32px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 18px;
+    color: #000;
+    z-index: 2;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  }
+
+  .product-link-{{ section.id }} {
+    width: 35%;
+    flex-shrink: 0;
+  }
+
+  .product-link-{{ section.id }} img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    border-radius: {{ section.settings.image_border_radius }}px;
+  }
+
+  .product-details-{{ section.id }} {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-left: 0;
+  }
+
+  .bundle-product-{{ section.id }} h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .option-selectors-{{ section.id }} {
+    width: 100%;
+  }
+
+  .option-selectors-{{ section.id }} label {
+    font-size: 0.85rem;
+    margin-bottom: 3px;
+    display: block;
+  }
+
+  .bundle-option-selector-{{ section.id }} {
+    width: 100%;
+    margin-bottom: 8px;
+    padding: 10px 12px;
+    font-size: 0.95rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background-color: #fff;
+    cursor: pointer;
+    color: #333;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23333%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px top 50%;
+    background-size: 10px auto;
+    padding-right: 30px;
+  }
+
+  .bundle-option-selector-{{ section.id }}:focus {
+    outline: none;
+    border-color: #000;
+  }
+
+  .bundle-footer-{{ section.id }} {
+    padding: 20px;
+    display: flex;
+    gap: 3px;
+    flex-direction: column;
+    align-items: center;
+    border-top: 1px solid #ddd;
+  }
+
+  {% if section.settings.button_class == blank %}
+    #bundle-add-to-cart-{{ section.id }} {
+      width: 100%;
+      padding: 15px 40px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      background: #000;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      transition: opacity 0.2s;
+    }
+    #bundle-add-to-cart-{{ section.id }}:hover:not(:disabled) {
+      opacity: 0.9;
+    }
+  {% endif %}
+
+  #bundle-add-to-cart-{{ section.id }}:disabled {
+    background: #e0e0e0;
+    color: #999;
+    cursor: not-allowed;
+    border: none;
+  }
+
+  .stock-error-{{ section.id }} {
+    color: #d0021b;
+    font-size: 0.85rem;
+    margin-top: 5px;
+    display: none;
+    font-weight: 500;
+  }
+
+  .price-{{ section.id }} {
+    color:  {{ section.settings.price_color }};
+  }
+
+  .compare-at-price-{{ section.id }} {
+    text-decoration: line-through;
+  }
+
+  .total-sum-text-{{ section.id }} {
+    display: none;
+  }
+  .total-sum-text-{{ section.id }}:has(+ span:not(:empty)) {
+    display: inline;
+  }
+  .price-wrapper-{{ section.id }} {
+    margin-bottom: 5px;
+  }
+
+  @media(max-width: 768px) {
+    .bundle-products-{{ section.id }} {
+      flex-direction: column;
+    }
+
+    .bundle-product-{{ section.id }}:not(:last-child) {
+      border-right: none;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .bundle-product-{{ section.id }}:not(:last-child)::after {
+      right: 50%;
+      top: 100%;
+      transform: translate(50%, -50%);
+    }
+
+    .bundle-product-{{ section.id }} {
+      padding: 20px 15px;
+    }
+  }
+</style>
+
+{% assign single_handle_array = product.handle | split: ',' %}
+{% assign list_handles = section.settings.products | map: 'handle' %}
+{% if section.settings.include_current_product %}
+  {% assign all_handles = single_handle_array | concat: list_handles %}
+{% else %}
+  {% assign all_handles = list_handles %}
+{% endif %}
+
+<section class="section-wrapper-{{ section.id }} floow-bundle">
+  <div class="content-wrapper-{{ section.id }}">
+    {% unless section.settings.heading == blank %}
+      <{{ section.settings.heading_type }} class="heading-{{ section.id }} {% unless section.settings.heading_type == 'div' %}{{ section.settings.heading_type }}{% endunless %}">
+        {{ section.settings.heading }}
+      </{{ section.settings.heading_type }}>
+    {% endunless %}
+    <div class="bundle-wrapper-{{ section.id }}">
+      <div class="bundle-products-{{ section.id }}">
+        {% for handle in all_handles limit: section.settings.product_limit %}
+          {% assign bundle_product = all_products[handle] %}
+
+          {% if bundle_product.available %}
+            <div
+              class="bundle-product-{{ section.id }}"
+              data-variants="{{ bundle_product.variants | json | escape }}"
+            >
+              <a class="product-link-{{ section.id }}" href="{{ bundle_product.url }}">
+                <div class="product-image-container-{{ section.id }} default-product-image-{{ section.id }}">
+                  {{
+                    bundle_product.featured_image
+                    | image_url:
+                      width: bundle_product.featured_image.width,
+                      height: bundle_product.featured_image.height
+                    | image_tag: loading: 'lazy'
+                  }}
+                </div>
+                {% for variant in bundle_product.variants %}
+                  {% if variant.featured_image %}
+                    <div
+                      class="product-image-container-{{ section.id }}"
+                      data-variant-id="{{ variant.id }}"
+                      style="display: none;"
+                    >
+                      {{
+                        variant.featured_image
+                        | image_url: width: variant.featured_image.width, height: variant.featured_image.height
+                        | image_tag: loading: 'lazy'
+                      }}
+                    </div>
+                  {% endif %}
+                {% endfor %}
+              </a>
+              <div class="product-details-{{ section.id }}">
+                <h3>{{ bundle_product.title }}</h3>
+                {% for variant in bundle_product.variants %}
+                  <div
+                    class="variant-price-container-{{ section.id }}"
+                    data-variant-id="{{ variant.id }}"
+                    {% unless bundle_product.variants.size == 1 %}
+                      style="display: none;"
+                    {% endunless %}
+                  >
+                    <span class="price-{{ section.id }}">{{ variant.price | money }}</span>
+                    {% if variant.compare_at_price > variant.price %}
+                      <span class="compare-at-price-{{ section.id }}">{{ variant.compare_at_price | money }}</span>
+                    {% endif %}
+                  </div>
+                {% endfor %}
+
+                {% unless bundle_product.has_only_default_variant %}
+                  <div class="option-selectors-{{ section.id }}">
+                    {% for option in bundle_product.options_with_values %}
+                      <label>
+                        {{ option.name }}
+                        <select
+                          class="bundle-option-selector-{{ section.id }}"
+                          onchange="updateVariantInBundle(this.closest('.bundle-product-{{ section.id }}'))"
+                        >
+                          {% unless bundle_product.variants.size == 1 %}
+                            <option value="" disabled selected hidden>
+                              {{ option.name }}
+                              {{ section.settings.variant_selection_text }}
+                            </option>
+                          {% endunless %}
+
+                          {% for value in option.values %}
+                            <option
+                              value="{{ value }}"
+                              {% if bundle_product.variants.size == 1 %}
+                                selected
+                              {% endif %}
+                            >
+                              {{ value }}
+                            </option>
+                          {% endfor %}
+                        </select>
+                      </label>
+                    {% endfor %}
+                  </div>
+                  <span class="stock-error-{{ section.id }}">{{ section.settings.sold_out_text }}</span>
+                {% endunless %}
+                <input
+                  type="hidden"
+                  class="selected-variant-id-{{ section.id }}"
+                  name="bundle-{{ bundle_product.id }}-{{ section.id }}"
+                  value="{% if bundle_product.variants.size == 1 %}{{ bundle_product.variants.first.id }}{% endif %}"
+                >
+              </div>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      <div class="bundle-footer-{{ section.id }}">
+        <div class="price-wrapper-{{ section.id }}">
+          <span class="total-sum-text-{{ section.id }}">{{ section.settings.total_sum_text }}</span>
+          <span class="total-sum-price-{{ section.id }} price-{{ section.id }}"></span>
+          <span class="total-sum-compare-at-price-{{ section.id }} compare-at-price-{{ section.id }}"></span>
+        </div>
+        <button
+          class="{{ section.settings.button_class | replace: '.', ' ' }}"
+          type="button"
+          id="bundle-add-to-cart-{{ section.id }}"
+          onclick="addBundleToCart()"
+          disabled
+        >
+          {{ section.settings.button_disabled_text }}
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  updateButtonAndTotalSum('{{ section.id }}');
+
+  function updateVariantInBundle(productCard) {
+    const variants = JSON.parse(productCard.dataset.variants);
+    const selectors = productCard.querySelectorAll('.bundle-option-selector-{{ section.id }}');
+    const hiddenInput = productCard.querySelector('.selected-variant-id-{{ section.id }}');
+    const errorMsg = productCard.querySelector('.stock-error-{{ section.id }}');
+
+    if (errorMsg) errorMsg.style.display = 'none';
+
+    let selectedOptions = [];
+    selectors.forEach((select) => {
+      selectedOptions.push(select.value);
+    });
+
+    const matchedVariant = variants.find(
+      (variant) => JSON.stringify(variant.options) === JSON.stringify(selectedOptions)
+    );
+
+    if (matchedVariant && selectors.length === selectedOptions.length) {
+      if (matchedVariant.available) {
+        hiddenInput.value = matchedVariant.id;
+      } else {
+        hiddenInput.value = '';
+        if (errorMsg) errorMsg.style.display = 'block';
+      }
+    } else {
+      hiddenInput.value = '';
+    }
+
+    if (matchedVariant) {
+      updateImageInBundle(productCard, matchedVariant.id);
+      updatePriceInBundle(productCard, matchedVariant.id);
+    }
+    updateButtonAndTotalSum();
+  }
+
+  function updateImageInBundle(productCard, variantId) {
+    const allImages = productCard.querySelectorAll('.product-image-container-{{ section.id }}');
+    const defaultImage = productCard.querySelector('.default-product-image-{{ section.id }}');
+
+    allImages.forEach((el) => (el.style.display = 'none'));
+
+    const targetImage = productCard.querySelector(
+      `.product-image-container-{{ section.id }}[data-variant-id="${variantId}"]`
+    );
+
+    if (targetImage) {
+      targetImage.style.display = '';
+    } else {
+      defaultImage.style.display = '';
+    }
+  }
+
+  function updatePriceInBundle(productCard, variantId) {
+    productCard.querySelectorAll('.variant-price-container-{{ section.id }}').forEach((el) => {
+      el.style.display = el.dataset.variantId == variantId ? '' : 'none';
+    });
+  }
+
+  function updateButtonAndTotalSum() {
+    const inputs = Array.from(document.querySelectorAll('.selected-variant-id-{{ section.id }}'));
+    const allSelected = inputs.every((s) => s.value !== '');
+    const btn = document.getElementById('bundle-add-to-cart-{{ section.id }}');
+    const totalPriceDisplay = document.querySelector('.total-sum-price-{{ section.id }}');
+    const totalComparePriceDisplay = document.querySelector('.total-sum-compare-at-price-{{ section.id }}');
+
+    btn.disabled = !allSelected;
+
+    if (!allSelected) {
+      btn.innerText = '{{ section.settings.button_disabled_text | strip_html }}';
+      return;
+    }
+
+    btn.innerText = '{{ section.settings.atc_button_text | strip_html }}';
+
+    let totalCents = 0;
+    let totalCompareCents = 0;
+    document.querySelectorAll('.bundle-product-{{ section.id }}').forEach((card) => {
+      const variants = JSON.parse(card.dataset.variants);
+      const selectedId = parseInt(card.querySelector('.selected-variant-id-{{ section.id }}').value);
+      const variant = variants.find((v) => v.id === selectedId);
+      totalCents += variant.price;
+      if (variant.compare_at_price) {
+        totalCompareCents += variant.compare_at_price;
+      } else {
+        totalCompareCents += variant.price;
+      }
+    });
+
+    totalPriceDisplay.innerText = formatMoney(totalCents);
+    if (totalCompareCents > totalCents) {
+      totalComparePriceDisplay.innerText = formatMoney(totalCompareCents);
+    } else {
+      totalComparePriceDisplay.style.display = 'none';
+    }
+  }
+
+  function formatMoney(cents) {
+    const formatted = new Intl.NumberFormat('{{ request.locale.iso_code }}', {
+      style: 'currency',
+      currency: '{{ shop.currency }}',
+    }).format(cents / 100);
+    return formatted;
+  }
+
+  function addBundleToCart() {
+    const items = Array.from(document.querySelectorAll('.selected-variant-id-{{ section.id }}')).map((s) => ({
+      id: parseInt(s.value),
+      quantity: 1,
+    }));
+
+    fetch(window.Shopify.routes.root + 'cart/add.js', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ items: items }),
+    })
+      .then(() => {
+        const cartSectionId = document.querySelector('#floow-cart-drawer').getAttribute('section-id');
+        floowRequestSection(`?section_id=${cartSectionId}`).then((section) => {
+          floowUpdateCart(section);
+          floowOpenCart();
+        });
+      })
+      .catch((error) => {
+        console.error('Error: ', error);
+      });
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Floow Bundle",
+  "settings": [
+    { "type": "checkbox", "id": "show_only_in_editor", "label": "Show Only In Editor?" },
+    { "type": "checkbox", "id": "include_current_product", "label": "Include Current Product?", "default": true },
+    { "type": "product_list", "id": "products", "label": "Products" },
+    { "type": "range", "id": "product_limit", "label": "Product Limit", "default": 3, "min": 1, "max": 10, "step": 1 },
+    {
+      "type": "number",
+      "id": "max_width_to_show_section",
+      "label": "Max width to show section",
+      "info": "Only when the viewport width is smaller than this number, the section will be shown",
+      "default": 1000
+    },
+    { "type": "header", "content": "Selectors" },
+    { "type": "text", "id": "button_class", "label": "Button Class", "default": ".button" },
+    { "type": "header", "content": "Text" },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Im Bundle kaufen und sparen:"
+    },
+    {
+      "type": "select",
+      "id": "heading_type",
+      "label": "Heading type",
+      "options": [
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        },
+        {
+          "value": "h5",
+          "label": "H5"
+        },
+        {
+          "value": "h6",
+          "label": "H6"
+        },
+        {
+          "value": "div",
+          "label": "div"
+        }
+      ],
+      "default": "h2",
+      "visible_if": "{{ section.settings.heading != blank }}"
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size_desktop",
+      "min": 12,
+      "max": 64,
+      "step": 2,
+      "unit": "px",
+      "label": "Heading Font Size Desktop",
+      "default": 24,
+      "visible_if": "{{ section.settings.heading != blank }}"
+    },
+
+    {
+      "type": "range",
+      "id": "heading_font_size_mobile",
+      "min": 12,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Heading Font Size Mobile",
+      "default": 18,
+      "visible_if": "{{ section.settings.heading != blank }}"
+    },
+    { "type": "inline_richtext", "label": "ATC Button", "id": "atc_button_text", "default": "In den Warenkorb" },
+    {
+      "type": "inline_richtext",
+      "label": "Disabled Button Text",
+      "id": "button_disabled_text",
+      "default": "Bitte eine Variante wählen"
+    },
+    { "type": "text", "label": "Variant Selection", "id": "variant_selection_text", "default": "wählen" },
+    {
+      "type": "inline_richtext",
+      "label": "Sold Out Text",
+      "id": "sold_out_text",
+      "default": "Diese Auswahl ist leider ausverkauft."
+    },
+    {
+      "type": "inline_richtext",
+      "label": "Total Sum Text",
+      "id": "total_sum_text",
+      "default": "Zwischensumme:"
+    },
+    { "type": "header", "content": "Color" },
+    { "type": "color", "label": "Section Background", "id": "bg" },
+    { "type": "color", "label": "Content Background", "id": "bg_content" },
+    {
+      "type": "color",
+      "id": "color_heading",
+      "label": "Heading",
+      "visible_if": "{{ section.settings.heading != blank }}"
+    },
+    {
+      "type": "color",
+      "id": "price_color",
+      "label": "Price Color",
+      "default": "#008a11"
+    },
+    { "type": "header", "content": "Border Radius" },
+    {
+      "type": "range",
+      "label": "Content",
+      "id": "content_border_radius",
+      "default": 20,
+      "unit": "px",
+      "step": 1,
+      "max": 100,
+      "min": 0
+    },
+    {
+      "type": "range",
+      "label": "Image Border Radius",
+      "id": "image_border_radius",
+      "default": 10,
+      "unit": "px",
+      "step": 1,
+      "max": 100,
+      "min": 0
+    },
+    {
+      "type": "header",
+      "content": "Sizing + Spacing"
+    },
+    {
+      "type": "range",
+      "label": "Content Max Width",
+      "id": "max_width",
+      "default": 1200,
+      "min": 600,
+      "max": 2000,
+      "step": 20,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "label": "Top/Bottom Margin Desktop",
+      "id": "vertical_margin_desktop",
+      "default": 30,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "label": "Top/Bottom Margin Mobile",
+      "id": "vertical_margin_mobile",
+      "default": 20,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Floow Bundle"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,375 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "slideshow_EhiFqB": {
+      "type": "slideshow",
+      "blocks": {
+        "image_FAGmR9": {
+          "type": "image",
+          "settings": {
+            "subheading": "",
+            "title": "Kleidereisen - unsere story",
+            "mobile_text_position": "place-self-center text-center",
+            "desktop_text_position": "sm:place-self-center sm:text-center",
+            "content_max_width": 780,
+            "button_1_text": "",
+            "button_1_link": "",
+            "button_1_style": "solid",
+            "button_1_background": "#ffffff",
+            "button_1_text_color": "#000000",
+            "button_2_text": "",
+            "button_2_link": "",
+            "button_2_style": "outline",
+            "button_2_background": "#ffffff",
+            "button_2_text_color": "#000000",
+            "background": "",
+            "background_opacity": 50,
+            "text_color": "#ffffff",
+            "border_color": "",
+            "gradient_overlay": "linear-gradient(180deg, rgba(54, 54, 54, 0.2), rgba(4, 4, 4, 0.65) 100%)"
+          }
+        }
+      },
+      "block_order": [
+        "image_FAGmR9"
+      ],
+      "name": "t:sections.slideshow.presets.slideshow.name",
+      "settings": {
+        "allow_transparent_header": true,
+        "show_next_section_button": true,
+        "media_size": "auto",
+        "show_initial_transition": false,
+        "autoplay": true,
+        "autoplay_pause_on_video": true,
+        "cycle_speed": 5,
+        "background": "#000000",
+        "controls_color": "#ffffff"
+      }
+    },
+    "media_grid_J4m4nc": {
+      "type": "media-grid",
+      "blocks": {
+        "image_CN3VDE": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "scheme-3",
+            "image": "shopify://shop_images/Team_Mario.webp",
+            "column_count": "6",
+            "row_count": 2,
+            "title": "<strong>Mario </strong>-CEO",
+            "heading_tag": "h4",
+            "content": "<p>Sorgt dafür dass alles läuft</p>",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_position": "place-self-end-center text-center",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        },
+        "image_yLfHmj": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "scheme-3",
+            "image": "shopify://shop_images/Ueber_uns_-_Felix_b5a535a0-8c17-4c99-a455-075b3b8d88a0.jpg",
+            "column_count": "6",
+            "row_count": 2,
+            "title": "<strong>Felix</strong> - Marketing",
+            "heading_tag": "h4",
+            "content": "<p>Sorgt dafür, dass Du hier landest :)</p>",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_position": "place-self-end-center text-center",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        }
+      },
+      "block_order": [
+        "image_CN3VDE",
+        "image_yLfHmj"
+      ],
+      "name": "t:sections.media_grid.presets.media_grid.name",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "separate_section_with_border": true,
+        "desktop_row_height": 290,
+        "mobile_row_height": 180,
+        "section_width": "lg",
+        "spacing": "md",
+        "subheading": "",
+        "title": "Media grid",
+        "content": ""
+      }
+    },
+    "media_grid_7KQUPx": {
+      "type": "media-grid",
+      "blocks": {
+        "image_mGyJ6e": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "scheme-3",
+            "image": "shopify://shop_images/Lisa_Team.webp",
+            "column_count": "6",
+            "row_count": 2,
+            "title": "<strong>Lisa </strong>- Marketing",
+            "heading_tag": "h4",
+            "content": "<p>Unsere Content und Social Media Maus</p>",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_position": "place-self-end-center text-center",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        },
+        "image_yXUmMd": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "scheme-3",
+            "image": "shopify://shop_images/Michelle_Team_800_x_800_px.webp",
+            "column_count": "6",
+            "row_count": 2,
+            "title": "<strong>Michelle</strong> - Content Marketing",
+            "heading_tag": "h4",
+            "content": "<p>Hat die kreativen Ideen</p>",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "outline",
+            "text_position": "place-self-end-center text-center",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        }
+      },
+      "block_order": [
+        "image_mGyJ6e",
+        "image_yXUmMd"
+      ],
+      "name": "t:sections.media_grid.presets.media_grid.name",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "desktop_row_height": 290,
+        "mobile_row_height": 180,
+        "section_width": "lg",
+        "spacing": "md",
+        "subheading": "",
+        "title": "Unser Team:",
+        "content": ""
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "color_scheme": "",
+        "show_title": true,
+        "page_width": "md"
+      }
+    },
+    "timeline_4JtfCr": {
+      "type": "timeline",
+      "blocks": {
+        "item_TkqNQD": {
+          "type": "item",
+          "settings": {
+            "label": "01 | 2022",
+            "subheading": "",
+            "title": "Der Startschuss",
+            "content": "<p>Am 01.01.2022 wird Kleidereisen in München gegründet und eine Idee in die Tat umgesetzt.</p>",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "mobile_text_color": "#ffffff"
+          }
+        },
+        "item_HTTjKe": {
+          "type": "item",
+          "settings": {
+            "label": "03 | 2022",
+            "subheading": "",
+            "title": "Onlineshop",
+            "content": "<p>Unser Onlineshop öffnet seine Tore. Ab jetzt können unsere Kleiderstangen ganz offiziell im Kleidereisen Shop gekauft werden.</p>",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "mobile_text_color": "#ffffff"
+          }
+        },
+        "item_BDMLg6": {
+          "type": "item",
+          "settings": {
+            "label": "09 | 2022",
+            "subheading": "",
+            "title": "Umzug",
+            "content": "<p>Wir ziehen in ein 400qm großes Lager um und verpacken und versenden dort alle Bestellungen selbst.</p>",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "mobile_text_color": "#ffffff"
+          }
+        },
+        "item_PiT74c": {
+          "type": "item",
+          "settings": {
+            "label": "06 | 2023",
+            "subheading": "",
+            "title": "Klopf auf Holz",
+            "content": "<p>Ab jetzt haben wir auch Kleiderstangen mit Holzregalen im Angebot.</p>",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "mobile_text_color": "#ffffff"
+          }
+        },
+        "item_yhrT6e": {
+          "type": "item",
+          "settings": {
+            "label": "02 | 2024",
+            "subheading": "",
+            "title": "Versand",
+            "content": "<p>Ab sofort werden alle Pakete von einem großen Versanddienstleister verschickt und das deutlich schneller als davor.</p>",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "mobile_text_color": "#ffffff"
+          }
+        },
+        "item_kaG6Lf": {
+          "type": "item",
+          "settings": {
+            "label": "09 | 2024",
+            "subheading": "",
+            "title": "Fotostudio",
+            "content": "<p>Wir mieten ein kleines Fotostudio in Erfurt um noch bessere Bilder machen zu können.</p>",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "mobile_text_color": "#ffffff"
+          }
+        },
+        "item_UEfCcc": {
+          "type": "item",
+          "settings": {
+            "label": "04 | 2025",
+            "subheading": "",
+            "title": "Auszeichnung",
+            "content": "<p>Wir werden vom deutschen Innovations Institut als <strong>Unternehmen der Zukunft</strong> ausgezeichnet.</p>",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "mobile_text_color": "#ffffff"
+          }
+        }
+      },
+      "block_order": [
+        "item_TkqNQD",
+        "item_HTTjKe",
+        "item_BDMLg6",
+        "item_PiT74c",
+        "item_yhrT6e",
+        "item_kaG6Lf",
+        "item_UEfCcc"
+      ],
+      "name": "t:sections.timeline.presets.timeline.name",
+      "settings": {
+        "color_scheme": "",
+        "item_color_scheme": "",
+        "separate_section_with_border": false
+      }
+    },
+    "multi_column_EAKWPz": {
+      "type": "multi-column",
+      "blocks": {
+        "image_with_text_aAFXqH": {
+          "type": "image_with_text",
+          "settings": {
+            "title": "<strong>Modulare Produkte</strong>",
+            "heading_tag": "h3",
+            "content": "<p>Schluss mit Fast Furniture. Unsere Produkte sind unendlich erweiterbar. Damit brauchst Du nie wieder einen anderen Kleiderschrank. Bau deine Kleiderstange einfach um und ergänze so viel du willst.</p>",
+            "link_url": "",
+            "link_text": ""
+          }
+        },
+        "image_with_text_pfcXLF": {
+          "type": "image_with_text",
+          "settings": {
+            "title": "<strong>Zweite Chance</strong>",
+            "heading_tag": "h3",
+            "content": "<p>Wir stehen zu der Qualität unserer Produkte. Darum kommen 96% unserer Retouren wieder in den Verkauf. Lediglich Produktionsfehler oder durch starke Gewalteinwirkung beschädigte Stangen werden recyceled.</p>",
+            "link_url": "",
+            "link_text": ""
+          }
+        },
+        "image_with_text_a9jCFL": {
+          "type": "image_with_text",
+          "settings": {
+            "title": "<strong>Klimaneutraler Versand</strong>",
+            "heading_tag": "h3",
+            "content": "<p>Alle unsere Pakete werden mit DHL Go-Green klimaneutral versandt. Damit gleichen wir den durch das Paket erzeugten CO2 Abdruck wieder aus.</p>",
+            "link_url": "",
+            "link_text": ""
+          }
+        },
+        "image_with_text_EJaxCz": {
+          "type": "image_with_text",
+          "settings": {
+            "title": "<strong>100% Homeoffice</strong>",
+            "heading_tag": "h3",
+            "content": "<p>Wir sind überzeugt von einer gesunden Work-Life-Balance. Darum arbeiten wir komplett aus dem Homeoffice und haben keine Büroräumlichkeiten. Auch der Arbeitsweg fällt damit weg. </p>",
+            "link_url": "",
+            "link_text": ""
+          }
+        },
+        "image_with_text_jJLc9g": {
+          "type": "image_with_text",
+          "settings": {
+            "title": "<strong>Papierlos</strong>",
+            "heading_tag": "h3",
+            "content": "<p>Vollständig digital arbeiten wir ohne eine Papierwirtschaft. Auch deshalb versenden wir unsere Anleitungen mehrfach digital und legen diese nicht in Papierform bei.</p>",
+            "link_url": "",
+            "link_text": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_with_text_aAFXqH",
+        "image_with_text_pfcXLF",
+        "image_with_text_a9jCFL",
+        "image_with_text_EJaxCz",
+        "image_with_text_jJLc9g"
+      ],
+      "name": "t:sections.multi_column.presets.multi_column.name",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "columns_per_row": 3,
+        "stack_on_mobile": false,
+        "overlap_image": false,
+        "content_alignment": "start",
+        "text_alignment": "start",
+        "spacing": "md",
+        "subheading": "Nachhaltigkeit",
+        "title": "<strong>Unser Beitrag zur Umwelt</strong>",
+        "content": ""
+      }
+    }
+  },
+  "order": [
+    "slideshow_EhiFqB",
+    "media_grid_J4m4nc",
+    "media_grid_7KQUPx",
+    "main",
+    "timeline_4JtfCr",
+    "multi_column_EAKWPz"
+  ]
+}

@@ -8,41 +8,95 @@
  * ------------------------------------------------------------
  */
 {
-  "type": "custom.floow",
   "name": "Floow Buy Box",
+  "type": "custom.floow",
   "sections": {
-    "floow_1010_influencer_hinweis_jGA6Mj": {
-      "type": "floow-1010-influencer-hinweis",
+    "floow_bb_audio_file_D8KJDE": {
+      "type": "floow-bb-audio-file",
+      "name": "Floow Audio File",
+      "settings": {
+        "show_only_in_editor": true,
+        "audio_file_metaobject_secondary": "allgemeine-audio-file",
+        "volume": 0.2,
+        "heading": "Unsere Produkte einfach erklärt:",
+        "bg_color": "#ffffff"
+      }
+    },
+    "floow_1050_usps_fiRWxz": {
+      "type": "floow-1050-usps",
       "blocks": {
-        "image_fWxCQ7": {
-          "type": "image",
+        "usp_kKKqPc": {
+          "type": "usp",
           "settings": {
-            "image": "shopify://shop_images/c1eaff2c81600dc23e785526d828acd0.jpg"
-          }
-        },
-        "image_g9RfPc": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/527209624_18521529250004592_2651449974494845954_n.jpg"
+            "text": "<strong>Test</strong>",
+            "icon": "shopify://shop_images/Checkbox_Icon_3082f201-3c70-4b5d-9202-9a56c3a9387c.png"
           }
         }
       },
       "block_order": [
-        "image_fWxCQ7",
-        "image_g9RfPc"
+        "usp_kKKqPc"
+      ],
+      "custom_css": [
+        ".usp-sections--28353339130120__floow_1050_usps_fiRWxz {font-size: 100px;}"
+      ],
+      "name": "Floow USPs",
+      "settings": {
+        "mode": "list",
+        "slide_speed": 60,
+        "fontColor": "#000000",
+        "font_size_desktop": 16,
+        "font_size_mobile": 14,
+        "backgroundColor": "#cb2b2b",
+        "borderColor": "#15803d",
+        "icon_size": 18,
+        "gap": 8,
+        "mobile_breakpoint": 500,
+        "negativeMargin": 30,
+        "mobileNegativeMargin": 20
+      }
+    },
+    "floow_influencer_box_3LgyND": {
+      "type": "floow-influencer-box",
+      "blocks": {
+        "image_bJDPTz": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/73x73.png"
+          }
+        },
+        "image_BmdDey": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/mar.yund.lou_2d53dbd9-2144-4911-bd5d-3bdc89c35f67.jpg"
+          }
+        },
+        "image_qeBVXL": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/envato-labs-image-edit_14.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_bJDPTz",
+        "image_BmdDey",
+        "image_qeBVXL"
       ],
       "name": "Floow Influencer Box",
       "settings": {
-        "text": "<strong>kays_impressions </strong>icon, <strong>selaypskn</strong> icon und <strong>+8643</strong> weitere lieben unsere Produkte",
-        "trust_icon": "shopify://shop_images/instagram_1_2_1.png",
+        "show_only_in_editor": true,
+        "round_all_borders": true,
+        "show_box_shadow": true,
+        "text": "Mehr als <strong>5.400</strong> Kunden vertrauen uns",
+        "trust_icon": "shopify://shop_images/instagram_1_2_3_1.png",
         "size_image": 40,
         "gap_image": -10,
         "inner_spacing_top_bottom": 10,
         "inner_spacing_left_right": 10,
-        "mobile_breakpoint": 700,
-        "increase_width_desktop": 16,
-        "increase_width_mobile": 8,
-        "inherit_padding": true,
+        "mobile_breakpoint": 500,
+        "increase_width_desktop": 0,
+        "increase_width_mobile": 0,
+        "inherit_padding": false,
         "font_size": 12,
         "box_background": "#f7f7f7",
         "box_gradient": "",
@@ -51,237 +105,115 @@
         "border_color_box": "#dddddd",
         "border_width_image": 1,
         "border_width_box": 1,
-        "border_radius_image": 0,
-        "border_radius_box": 0,
+        "border_radius_image": 12,
+        "border_radius_box": 12,
         "shadow_color_image": "#c2c2c2",
-        "shadow_color_box": "rgba(0,0,0,0)"
+        "shadow_color_box": "#dddddd"
       }
     },
-    "floow_1131_buybox_reviews_QaiCw3": {
-      "type": "floow-1131-buybox-reviews",
-      "disabled": true,
-      "name": "Floow Buybox Reviews",
-      "settings": {
-        "rating": 4.5,
-        "text": "<strong>4.5</strong> (380+ Bewertungen)",
-        "color_star": "#ed8a00",
-        "color_star_empty": "#f7f7f7"
-      }
-    },
-    "floow_1057_shipping_hint_CGJ7DY": {
-      "type": "floow-1057-shipping-hint",
-      "name": "Floow Shipping Hint",
-      "settings": {
-        "text_a": "inkl. Mwst & KOSTENLOSER Versand ab 69 €",
-        "text_b": "inkl. Mwst & KOSTENLOSER Versand!",
-        "threshold": 69
-      }
-    },
-    "floow_1026_payment_methods_LpMXwL": {
-      "type": "floow-1026-payment-methods",
-      "name": "Floow Payment Methods",
-      "settings": {
-        "show_all": false,
-        "icons": "klarna.svg, paypal.svg, master.svg, visa.svg, american_express.svg, apple_pay.svg"
-      }
-    },
-    "floow_1149_single_upsell_ptYjGe": {
-      "type": "floow-1149-single-upsell",
-      "name": "Floow Single Upsell",
-      "settings": {
-        "product": "anti-bruch-garantie",
-        "heading": "Jetzt absichern",
-        "title": "",
-        "price_text": "Einmalig",
-        "button_text": "Hinzufügen",
-        "button_selector": ".button",
-        "icon_info_text": "Mehr Info",
-        "info_text": "",
-        "color_heading": "",
-        "color_font": "#ffffff",
-        "color_price": "#307a07",
-        "background_box": "#a6cec6",
-        "radius_box": 0
-      }
-    },
-    "floow_1037_upselling_bTgHUg": {
-      "type": "floow-1037-upselling",
-      "name": "Floow Upselling",
-      "settings": {
-        "show_only_in_editor": false,
-        "show_when_sold_out": true,
-        "product_source": "metafield",
-        "rec_products": [],
-        "metafield": "upselling",
-        "heading": "Wie wäre es alternativ hiermit",
-        "select_variant_text": "Wähle eine Variante",
-        "button_text": "Hinzufügen",
-        "button_selector": ".button",
-        "background_slider": "",
-        "background_box": "#f8f8f8",
-        "background_button": "",
-        "background_input": "",
-        "font_heading": "",
-        "font_title": "",
-        "font_price": "",
-        "font_compare_at_price": "",
-        "font_input": "",
-        "font_button": "",
-        "radius_box": 0,
-        "radius_image": 0,
-        "radius_input": 0,
-        "shadow_box": "",
-        "alpha_box": 1,
-        "shadow_image": "",
-        "alpha_image": 1,
-        "mobile_breakpoint": 500,
-        "negativeMargin": 30,
-        "mobileNegativeMargin": 20
-      }
-    },
-    "floow_bb_paypal_text_kwWQAD": {
-      "type": "floow-bb-paypal-text",
-      "name": "Floow Paypal Text",
-      "settings": {
-        "image": "shopify://shop_images/Klarna_Payment_Badge.svg",
-        "url-text-color": "",
-        "text": "Bezahle nach 30 Tagen mit <b>Klarna</b>",
-        "url_text": "",
-        "url": "",
-        "image_size": 21
-      }
-    },
-    "floow_1056_icon_boxes_F67TKf": {
-      "type": "floow-1056-icon-boxes",
+    "floow_community_feedback_rfFfgb": {
+      "type": "floow-community-feedback",
       "blocks": {
-        "box_mX9A7z": {
-          "type": "box",
+        "bar_zJpPAr": {
+          "type": "bar",
           "settings": {
-            "icon_static": "shopify://shop_images/Kratzfeste_Beschichtung.webp",
-            "icon_file_name": "check_circle_line",
-            "text_1": "Material hält Jahrzehnte",
-            "text_2": ""
+            "title": "Stabilität / Tragkraft",
+            "ranking": 88,
+            "labels": "Leicht belastbar | Stabil | Sehr belastbar"
           }
         },
-        "box_XUcqcp": {
-          "type": "box",
+        "bar_AtXBF8": {
+          "type": "bar",
           "settings": {
-            "icon_static": "shopify://shop_images/Uhr.webp",
-            "icon_file_name": "heart_line",
-            "text_1": "In 5 Min. aufgebaut, einfaches System",
-            "text_2": ""
+            "title": "Montage",
+            "ranking": 92,
+            "labels": "Schwer | Einfach | Kinderleicht"
+          }
+        },
+        "bar_8BQc3x": {
+          "type": "bar",
+          "settings": {
+            "title": "Qualität / Verarbeitung",
+            "ranking": 91,
+            "labels": "Schlecht | Okay | Gute Verarbeitung"
           }
         }
       },
       "block_order": [
-        "box_mX9A7z",
-        "box_XUcqcp"
+        "bar_zJpPAr",
+        "bar_AtXBF8",
+        "bar_8BQc3x"
       ],
-      "name": "Floow Icon Boxes",
+      "disabled": true,
+      "name": "Floow Community Feedback",
       "settings": {
-        "columns": 2,
-        "container_breakpoint": 370,
-        "icon_speed": 0.4,
-        "icon_hover": false,
-        "column_gap": 6,
-        "vertical_padding": 4,
-        "horizontal_padding": 8,
-        "font_size": 12,
-        "icon_size": 24,
-        "color_font": "",
-        "color_background": "#f7f7f7",
-        "color_border": "#e7e7e7",
-        "border_radius": 4
+        "show_only_in_editor": true,
+        "text_align_mobile": "center",
+        "heading": "Feedback aus unserer Community",
+        "font_size_desktop": 24,
+        "font_size_mobile": 18,
+        "number": "4.6",
+        "rating": 4.5,
+        "rating_text": "(125) Bewertungen",
+        "background_content": "#f2f0ea",
+        "alpha_content": 1,
+        "alpha_content_opacity": 1,
+        "background_bar": "#e3dfd9",
+        "background_dot": "#000000",
+        "color_star": "#facb4f",
+        "color_star_empty": "#f7f7f7",
+        "show_button": true,
+        "button_text": "Alle Reviews lesen",
+        "button_class": ".button",
+        "button_scroll_to": ".shopify-section--apps:has(#looxReviews)",
+        "button_link": "",
+        "font_color": "",
+        "radius_content": 0,
+        "box_layout": true,
+        "section_width": 1250,
+        "section_margin": 0,
+        "margin_top_bottom_desktop": 0,
+        "margin_top_bottom_mobile": 0
       }
     },
-    "floow_1145_support_popup_cPWTUx": {
-      "type": "floow-1145-support-popup",
-      "name": "Floow Support Popup",
-      "settings": {
-        "button_icon": "shopify://shop_images/Team_Mario_1.jpg",
-        "button_icon_height": 60,
-        "button_icon_height_mobile": 60,
-        "button_text": "Beratung anfordern",
-        "button_selector": ".button",
-        "background_button_icon": "#a6cec6",
-        "popup_icon": "shopify://shop_images/phone_line_2.svg",
-        "popup_icon_height": 32,
-        "popup_icon_text": "ANDERE GRÖSSE BENÖTIGT?",
-        "popup_text": "<p>Du brauchst andere Maße oder Hilfe bei einem ganz anderen Modell? Schreibe uns gerne eine Nachricht und wir helfen gerne weiter. Völlig unverbindlich und kostenlos!</p><p>Gerne kannst du uns auch unter 089 244110400 (Mo.-Fr. 10-16 Uhr) anrufen.</p>",
-        "radius_popup": 16,
-        "background_modal": "rgba(0,0,0,0)",
-        "color_modal": ""
-      }
-    },
-    "floow_1146_buybox_garantie_A7fkTM": {
-      "type": "floow-1146-buybox-garantie",
-      "name": "Floow Buybox garantie",
-      "settings": {
-        "icon": "shopify://shop_images/Kratzfeste_Beschichtung.png",
-        "icon_width": 20,
-        "heading": "<strong>100 Tage Rückgaberecht</strong>",
-        "heading_type": "h2",
-        "heading_color": "#333333",
-        "heading_background_color": "#fedaa5",
-        "body_text": "Deine Zufriedenheit ist das wichtigste für uns. Darum geben wir Dir 100 Tage Zeit um dich von der Qualität zu überzeugen.",
-        "body_text_color": "#515151",
-        "border_color": "#f6bc68",
-        "border_width": 1
-      }
-    },
-    "floow_bb_delivery_time_1093_7jphtU": {
-      "type": "floow-bb-delivery-time-1093",
-      "name": "Floow Delivery Time",
+    "floow_benefits_bar_LHLmU7": {
+      "type": "floow-benefits-bar",
+      "blocks": {
+        "benefit_xkQYXt": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shopify://shop_images/klarna.svg",
+            "text": "Klarna Rechnung",
+            "description": "Shoppe jetzt. Bezahlte in bis zu 30 Tagen."
+          }
+        },
+        "benefit_e8cgqe": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shopify://shop_images/paypal_3.svg",
+            "text": "PayPal Käuferschutz",
+            "description": "Sicher sofort oder in 30 Tagen bezahlen mit Käuferschutz"
+          }
+        }
+      },
+      "block_order": [
+        "benefit_xkQYXt",
+        "benefit_e8cgqe"
+      ],
+      "custom_css": [],
+      "name": "Floow BB Benefits Bar",
       "settings": {
         "show_only_in_editor": false,
-        "sold_out_metafield": "lieferdatum",
-        "inventory_quantity_threshold": 70,
-        "low_inventory_color": "#ff6b00",
-        "low_inventory_text": "Lieferung am <strong>delivery_date</strong>, wenn Bestellung innerhalb remaining_time.",
-        "oversold_color": "#ff0000",
-        "oversold_text": "Lieferung am <strong>delivery_date</strong>, wenn Bestellung innerhalb remaining_time.",
-        "allow_saturday_delivery": true,
-        "least_days": "2",
-        "least_days_metafield": "least_days_to_deliver",
-        "most_days": "3",
-        "most_days_metafield": "most_days_to_deliver",
-        "text": "Lieferung am <strong>delivery_date</strong>, wenn Bestellung innerhalb remaining_time.",
-        "url": "shopify://pages/versandbedingungen",
-        "url_text": "Details",
-        "time_hours": 15,
-        "time_min": 0,
-        "remaining_time_color": "#308d2a",
-        "url_color": "#587aa7",
-        "font_size": 14
-      }
-    },
-    "floow_inventory_status_xgJizL": {
-      "type": "floow-inventory-status",
-      "name": "Floow Inventory Status",
-      "settings": {
-        "show_only_in_editor": false,
-        "threshold": 100,
-        "status_color": "#e91d1d",
-        "status_text": "Nur noch wenige von der ausgewählten Variante verfügbar.",
-        "point_size": 8,
-        "font_size": 14,
-        "margin_top": 0,
-        "margin_bottom": 0
+        "image_height": 23,
+        "image_height_mobile": 26
       }
     }
   },
   "order": [
-    "floow_1010_influencer_hinweis_jGA6Mj",
-    "floow_1131_buybox_reviews_QaiCw3",
-    "floow_1057_shipping_hint_CGJ7DY",
-    "floow_1026_payment_methods_LpMXwL",
-    "floow_1149_single_upsell_ptYjGe",
-    "floow_1037_upselling_bTgHUg",
-    "floow_bb_paypal_text_kwWQAD",
-    "floow_1056_icon_boxes_F67TKf",
-    "floow_1145_support_popup_cPWTUx",
-    "floow_1146_buybox_garantie_A7fkTM",
-    "floow_bb_delivery_time_1093_7jphtU",
-    "floow_inventory_status_xgJizL"
+    "floow_bb_audio_file_D8KJDE",
+    "floow_1050_usps_fiRWxz",
+    "floow_influencer_box_3LgyND",
+    "floow_community_feedback_rfFfgb",
+    "floow_benefits_bar_LHLmU7"
   ]
 }

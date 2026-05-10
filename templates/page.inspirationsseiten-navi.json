@@ -9,122 +9,122 @@
  */
 {
   "sections": {
-    "rich_text_p3wUd7": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "color_scheme": "",
+        "show_title": true,
+        "page_width": "xs"
+      }
+    },
+    "rich_text_7Hyk9z": {
       "type": "rich-text",
       "blocks": {
-        "heading_CkFdH6": {
-          "type": "heading",
-          "settings": {
-            "text": "{{ page.title }}",
-            "heading_tag": "h1"
-          }
-        },
-        "richtext_tWpKHm": {
+        "richtext_PYpL6k": {
           "type": "richtext",
           "settings": {
-            "content": "<p>Du bist auf der Suche nach Inspiration für deine Wohnung? Dann bist Du hier genau richtig. Entdecke verschiedene Einrichtungskonzepte von anderen Kleidereisen Liebhabern.<\/p>"
+            "content": "<p>Du bist auf der Suche nach Inspiration für deine Wohnung? Dann bist Du hier genau richtig. Entdecke verschiedene Einrichtungskonzepte von anderen Kleidereisen Liebhabern.</p>"
           }
         }
       },
       "block_order": [
-        "heading_CkFdH6",
-        "richtext_tWpKHm"
+        "richtext_PYpL6k"
       ],
       "name": "t:sections.rich_text.presets.rich_text.name",
       "settings": {
         "color_scheme": "",
-        "separate_section_with_border": true,
-        "content_width": "sm",
+        "separate_section_with_border": false,
+        "content_width": "md",
         "text_position": "center",
         "remove_vertical_spacing": false
       }
     },
-    "media_grid_mKFyNG": {
+    "media_grid_cRVKUY": {
       "type": "media-grid",
       "blocks": {
-        "image_CTVR96": {
+        "image_VgYrXh": {
           "type": "image",
           "settings": {
             "color_scheme": "",
-            "image": "shopify:\/\/shop_images\/5_11zon_3.webp",
+            "image": "shopify://shop_images/5_11zon_3.webp",
             "column_count": "6",
             "row_count": 2,
             "title": "",
             "heading_tag": "h4",
             "content": "",
             "link_text": "Schlafzimmer Inspiration",
-            "link_url": "shopify:\/\/pages\/schlafzimmer-inspiration",
+            "link_url": "shopify://pages/schlafzimmer-inspiration",
             "link_style": "solid",
-            "text_position": "place-self-end-start text-start",
+            "text_position": "place-self-end-center text-center",
             "overlay_color": "#000000",
             "overlay_opacity": 0
           }
         },
-        "image_7YMbPD": {
+        "image_H78k83": {
           "type": "image",
           "settings": {
             "color_scheme": "",
-            "image": "shopify:\/\/shop_images\/1_11zon_5.webp",
+            "image": "shopify://shop_images/1_11zon_5.webp",
             "column_count": "6",
             "row_count": 2,
             "title": "",
             "heading_tag": "h4",
             "content": "",
             "link_text": "Flur Inspiration",
-            "link_url": "shopify:\/\/pages\/flur-inspiration",
+            "link_url": "shopify://pages/flur-inspiration",
             "link_style": "solid",
-            "text_position": "place-self-end-start text-start",
+            "text_position": "place-self-end-center text-center",
             "overlay_color": "#000000",
             "overlay_opacity": 0
           }
         },
-        "image_LnCq8R": {
+        "image_JFbUND": {
           "type": "image",
           "settings": {
             "color_scheme": "",
-            "image": "shopify:\/\/shop_images\/3_11zon_2.webp",
+            "image": "shopify://shop_images/3_11zon_2.webp",
             "column_count": "6",
             "row_count": 2,
             "title": "",
             "heading_tag": "h4",
             "content": "",
             "link_text": "DIY Inspiration",
-            "link_url": "shopify:\/\/pages\/diy-inspiration",
+            "link_url": "shopify://pages/diy-inspiration",
             "link_style": "solid",
-            "text_position": "place-self-end-start text-start",
+            "text_position": "place-self-end-center text-center",
             "overlay_color": "#000000",
             "overlay_opacity": 0
           }
         },
-        "image_CMM8rt": {
+        "image_qregQ9": {
           "type": "image",
           "settings": {
             "color_scheme": "",
-            "image": "shopify:\/\/shop_images\/2_11zon_3.webp",
+            "image": "shopify://shop_images/2_11zon_3.webp",
             "column_count": "6",
             "row_count": 2,
             "title": "",
             "heading_tag": "h4",
             "content": "",
             "link_text": "Wohnzimmer Inspiration",
-            "link_url": "shopify:\/\/pages\/wohnzimmer-inspiration",
+            "link_url": "shopify://pages/wohnzimmer-inspiration",
             "link_style": "solid",
-            "text_position": "place-self-end-start text-start",
+            "text_position": "place-self-end-center text-center",
             "overlay_color": "#000000",
             "overlay_opacity": 0
           }
         }
       },
       "block_order": [
-        "image_CTVR96",
-        "image_7YMbPD",
-        "image_LnCq8R",
-        "image_CMM8rt"
+        "image_VgYrXh",
+        "image_H78k83",
+        "image_JFbUND",
+        "image_qregQ9"
       ],
       "name": "t:sections.media_grid.presets.media_grid.name",
       "settings": {
         "color_scheme": "",
-        "separate_section_with_border": true,
+        "separate_section_with_border": false,
         "desktop_row_height": 290,
         "mobile_row_height": 180,
         "section_width": "lg",
@@ -134,11 +134,11 @@
         "content": ""
       }
     },
-    "recently_viewed_products_dr4kUE": {
+    "recently_viewed_products_aQmzRd": {
       "type": "recently-viewed-products",
       "name": "t:sections.recently_viewed_products.presets.recently_viewed_products.name",
       "settings": {
-        "separate_section_with_border": true,
+        "separate_section_with_border": false,
         "color_scheme": "",
         "hide_product_information": false,
         "stack_products": false,
@@ -151,43 +151,12 @@
         "title": "Zuletzt angesehene Produkte",
         "content": ""
       }
-    },
-    "main": {
-      "type": "main-page",
-      "disabled": true,
-      "settings": {
-        "color_scheme": "",
-        "show_title": true,
-        "page_width": "xs"
-      }
-    },
-    "16771472538ece2bd8": {
-      "type": "apps",
-      "blocks": {
-        "85c6c226-90f4-42c3-97d6-7970e7353a37": {
-          "type": "shopify:\/\/apps\/klaviyo-email-marketing-sms\/blocks\/form-embed-block\/2632fe16-c075-4321-a88b-50b567f42507",
-          "disabled": true,
-          "settings": {
-            "formId": "<div class=\"klaviyo-form-RKEtRZ\"><\/div>"
-          }
-        }
-      },
-      "block_order": [
-        "85c6c226-90f4-42c3-97d6-7970e7353a37"
-      ],
-      "settings": {
-        "color_scheme": "",
-        "separate_section_with_border": true,
-        "remove_vertical_spacing": false,
-        "remove_horizontal_spacing": false
-      }
     }
   },
   "order": [
-    "rich_text_p3wUd7",
-    "media_grid_mKFyNG",
-    "recently_viewed_products_dr4kUE",
     "main",
-    "16771472538ece2bd8"
+    "rich_text_7Hyk9z",
+    "media_grid_cRVKUY",
+    "recently_viewed_products_aQmzRd"
   ]
 }

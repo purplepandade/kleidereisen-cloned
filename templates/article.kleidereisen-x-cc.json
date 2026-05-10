@@ -9,32 +9,33 @@
  */
 {
   "sections": {
-    "image_with_text_overlay_n8Xrah": {
+    "image_with_text_overlay_w3UGGA": {
       "type": "image-with-text-overlay",
       "blocks": {
-        "heading_QBCGpi": {
+        "heading_MUAJ9K": {
           "type": "heading",
           "settings": {
             "text": "{{ article.title }}",
             "heading_tag": "h1"
           }
         },
-        "richtext_pwLzwr": {
+        "richtext_emigUx": {
           "type": "richtext",
           "settings": {
-            "content": "<p>Wenn zwei kreative Welten aufeinandertreffen, entstehen oft die spannendsten Projekte. Genau das ist bei der Kooperation zwischen uns und dem <strong>Creators Club<\/strong> in Wuppertal passiert. Für den Creativen Workspace wurde der Unterbau für eine Tischplatte benötigt. Kriterien: Helles Design, absolut stabil und passend für die bereits gekaufte Holzplatte. Mit unseren Einzelteilen ist das ganze natürlich kein Problem. Also haben wir kurzerhand etwas entworfen.<\/p><p>Lass dich inspirieren und entdecke die Möglichkeiten das ganze auch für deine Wohnung umzusetzen!<\/p><p><\/p><p>Ganz unten findest Du einen genauen Aufbau des Tisches für dieses Projekt.<\/p>"
+            "content": "<p>Wenn zwei kreative Welten aufeinandertreffen, entstehen oft die spannendsten Projekte. Genau das ist bei der Kooperation zwischen uns und dem <strong>Creators Club</strong> in Wuppertal passiert. Für den Creativen Workspace wurde der Unterbau für eine Tischplatte benötigt. Kriterien: Helles Design, absolut stabil und passend für die bereits gekaufte Holzplatte. Mit unseren Einzelteilen ist das ganze natürlich kein Problem. Also haben wir kurzerhand etwas entworfen.</p><p>Lass dich inspirieren und entdecke die Möglichkeiten das ganze auch für deine Wohnung umzusetzen!</p><p></p><p>Ganz unten findest Du einen genauen Aufbau des Tisches für dieses Projekt.</p>"
           }
         }
       },
       "block_order": [
-        "heading_QBCGpi",
-        "richtext_pwLzwr"
+        "heading_MUAJ9K",
+        "richtext_emigUx"
       ],
+      "name": "t:sections.image_with_text_overlay.presets.image_with_text_overlay.name",
       "settings": {
         "color_scheme": "scheme-3",
         "image_size": "lg",
-        "image": "shopify:\/\/shop_images\/Untitled_design_7.webp",
-        "mobile_image": "shopify:\/\/shop_images\/Herobanner_Blog_Tisch_selber_bauen_Mobile.webp",
+        "image": "shopify://shop_images/Untitled_design_7.webp",
+        "mobile_image": "shopify://shop_images/Herobanner_Blog_Tisch_selber_bauen_Mobile.webp",
         "allow_transparent_header": false,
         "reveal_on_scroll": false,
         "remove_vertical_spacing": true,
@@ -45,30 +46,31 @@
         "overlay_opacity": 30
       }
     },
-    "rich_text_TnQWkq": {
+    "rich_text_caP9jy": {
       "type": "rich-text",
       "blocks": {
-        "richtext_MQgKVR": {
+        "richtext_djGPNw": {
           "type": "richtext",
           "settings": {
-            "content": "<h2>Die Idee hinter der Kooperation<\/h2><p>Der Creators Club ist ein Zusammenschluss kreativer Köpfe, die Design, Funktionalität und DIY lieben. Als wir die Anfrage bekamen ob ein Tischunterbau möglich ist war sofort klar, JA! Und zwar nicht irgendeinen, sondern einen <strong>modularen DIY Tisch<\/strong>, der sich perfekt für individuelle Anforderungen und Raumkonzepte eignet.<\/p><p>Unsere <a href=\"\/products\/industrielles-wasserrohr-6-100-cm-3-4-zoll\" title=\"Industrielles Wasserrohr 6-100 cm - 3\/4\">gusseisernen Wasserrohre<\/a> bieten die perfekte Grundlage für stabile, langlebige und stilvolle Möbel.  Durch die Vielzahl an <a href=\"\/collections\/diy\" title=\"DIY\">Verbindungsteilen<\/a>, Längen und Formen sind deiner Kreativität keine Grenzen gesetzt. So kannst du deinen <strong>Tisch selber bauen<\/strong>, genau so wie du ihn brauchst. Falls Du Hilfe benötigst melde dich gerne!<\/p>"
+            "content": "<h2>Die Idee hinter der Kooperation</h2><p>Der Creators Club ist ein Zusammenschluss kreativer Köpfe, die Design, Funktionalität und DIY lieben. Als wir die Anfrage bekamen ob ein Tischunterbau möglich ist war sofort klar, JA! Und zwar nicht irgendeinen, sondern einen <strong>modularen DIY Tisch</strong>, der sich perfekt für individuelle Anforderungen und Raumkonzepte eignet.</p><p>Unsere <a href=\"/products/industrielles-wasserrohr-6-100-cm-3-4-zoll\" title=\"Industrielles Wasserrohr 6-100 cm - 3/4\">gusseisernen Wasserrohre</a> bieten die perfekte Grundlage für stabile, langlebige und stilvolle Möbel.  Durch die Vielzahl an <a href=\"/collections/diy\" title=\"DIY\">Verbindungsteilen</a>, Längen und Formen sind deiner Kreativität keine Grenzen gesetzt. So kannst du deinen <strong>Tisch selber bauen</strong>, genau so wie du ihn brauchst. Falls Du Hilfe benötigst melde dich gerne!</p>"
           }
         },
-        "button_hYmDU8": {
+        "button_4KeE9m": {
           "type": "button",
           "settings": {
             "style": "solid",
-            "text": "Kontakt aufnehmen",
-            "url": "shopify:\/\/pages\/kontakt",
+            "text": "Kontakt Aufnehmen",
+            "url": "shopify://pages/kontakt",
             "background": "",
             "text_color": ""
           }
         }
       },
       "block_order": [
-        "richtext_MQgKVR",
-        "button_hYmDU8"
+        "richtext_djGPNw",
+        "button_4KeE9m"
       ],
+      "name": "t:sections.rich_text.presets.rich_text.name",
       "settings": {
         "color_scheme": "",
         "separate_section_with_border": false,
@@ -77,98 +79,83 @@
         "remove_vertical_spacing": false
       }
     },
-    "main": {
-      "type": "main-article",
-      "disabled": true,
-      "settings": {
-        "color_scheme": "scheme-1",
-        "show_image": false,
-        "enable_parallax": true,
-        "image_size": "medium",
-        "content_width": "lg",
-        "show_date": false,
-        "show_category": false,
-        "show_author": false,
-        "show_share_buttons": true,
-        "show_sticky_bar": true,
-        "toolbar_color_scheme": "scheme-14f5bd78-93ad-4f23-b43c-2ed46920dc38"
-      }
-    },
-    "rich_text_pdTtgj": {
+    "rich_text_Un9qjR": {
       "type": "rich-text",
       "blocks": {
-        "richtext_6MX97L": {
+        "richtext_tU3Dne": {
           "type": "richtext",
           "settings": {
-            "content": "<h2>Warum ein Tisch aus Wasserrohren?<\/h2><p>Ein Tisch ist viel mehr als nur eine Arbeitsfläche. Er ist Mittelpunkt, Treffpunkt, Werkbank und Kreativinsel. Mit einem <strong>selbstgebauten Tisch aus Wasserrohren<\/strong> vereinst du Robustheit mit Design. Hier sind einige Vorteile auf einen Blick:<\/p>"
+            "content": "<h2>Warum ein Tisch aus Wasserrohren?</h2><p>Ein Tisch ist viel mehr als nur eine Arbeitsfläche. Er ist Mittelpunkt, Treffpunkt, Werkbank und Kreativinsel. Mit einem <strong>selbstgebauten Tisch aus Wasserrohren</strong> vereinst du Robustheit mit Design. Hier sind einige Vorteile auf einen Blick:</p>"
           }
         }
       },
       "block_order": [
-        "richtext_6MX97L"
+        "richtext_tU3Dne"
       ],
+      "name": "t:sections.rich_text.presets.rich_text.name",
       "settings": {
         "color_scheme": "",
-        "separate_section_with_border": true,
+        "separate_section_with_border": false,
         "content_width": "lg",
         "text_position": "center",
         "remove_vertical_spacing": false
       }
     },
-    "text_with_icons_8H89Vb": {
+    "text_with_icons_NxgBDx": {
       "type": "text-with-icons",
       "blocks": {
-        "item_Tb7Vc8": {
+        "item_DY4PNA": {
           "type": "item",
           "settings": {
             "icon": "picto-delivery-truck",
-            "custom_icon": "shopify:\/\/shop_images\/Belastbar.png",
+            "custom_icon": "shopify://shop_images/Belastbar.png",
             "icon_width": 40,
             "mobile_icon_width": 28,
-            "title": "<strong>Hohe Stabilität<\/strong>",
-            "content": "<p>Unsere Wasserrohre tragen problemlos schwere Tischplatten, egal ob Massivholz oder recyceltes Material.<\/p>"
+            "title": "<strong>Hohe Stabilität</strong>",
+            "content": "<p>Unsere Wasserrohre tragen problemlos schwere Tischplatten, egal ob Massivholz oder recyceltes Material.</p>"
           }
         },
-        "item_pDUJan": {
+        "item_RCn4mz": {
           "type": "item",
           "settings": {
             "icon": "picto-customer-support",
-            "custom_icon": "shopify:\/\/shop_images\/Design.png",
+            "custom_icon": "shopify://shop_images/Design.png",
             "icon_width": 40,
             "mobile_icon_width": 28,
-            "title": "<strong>Industrieller Look<\/strong>",
-            "content": "<p>Perfekt für moderne Lofts, Ateliers und Wohnungen mit Charakter.<\/p>"
+            "title": "<strong>Industrieller Look</strong>",
+            "content": "<p>Perfekt für moderne Lofts, Ateliers und Wohnungen mit Charakter.</p>"
           }
         },
-        "item_wYMzCX": {
+        "item_9i3Qmd": {
           "type": "item",
           "settings": {
             "icon": "picto-shield",
-            "custom_icon": "shopify:\/\/shop_images\/Hoehenverstellbar_ae3ef825-bb0f-433b-9917-d69848e0346f.png",
+            "custom_icon": "shopify://shop_images/Hoehenverstellbar_ae3ef825-bb0f-433b-9917-d69848e0346f.png",
             "icon_width": 40,
             "mobile_icon_width": 28,
-            "title": "<strong>Maximale Flexibilität<\/strong>",
-            "content": "<p>Du bestimmst Maße, Höhe und Design.<\/p>"
+            "title": "<strong>Maximale Flexibilität</strong>",
+            "content": "<p>Du bestimmst Maße, Höhe und Design.</p>"
           }
         },
-        "item_JGTeaC": {
+        "item_rCVmKg": {
           "type": "item",
           "settings": {
             "icon": "picto-award-gift",
-            "custom_icon": "shopify:\/\/shop_images\/Uhr.png",
+            "custom_icon": "shopify://shop_images/Uhr.png",
             "icon_width": 40,
             "mobile_icon_width": 28,
-            "title": "<strong>Schneller  Auf- und Abbau<\/strong>",
-            "content": "<p>Die Einzelteile lassen sich leicht demontieren und neu zusammensetzen, ganz wie Du es brauchst.<\/p>"
+            "title": "<strong>Schneller  Auf- und Abbau</strong>",
+            "content": "<p>Die Einzelteile lassen sich leicht demontieren und neu zusammensetzen, ganz wie Du es brauchst.</p>"
           }
         }
       },
       "block_order": [
-        "item_Tb7Vc8",
-        "item_pDUJan",
-        "item_wYMzCX",
-        "item_JGTeaC"
+        "item_DY4PNA",
+        "item_RCn4mz",
+        "item_9i3Qmd",
+        "item_rCVmKg"
       ],
+      "name": "t:sections.text_with_icons.presets.text_with_icons.name",
       "settings": {
         "color_scheme": "",
         "separate_section_with_border": false,
@@ -178,30 +165,20 @@
         "text_alignment": "center"
       }
     },
-    "rich_text_TaHVnQ": {
+    "rich_text_EdXTmT": {
       "type": "rich-text",
       "blocks": {
-        "richtext_jAy6cQ": {
+        "richtext_KpcFeD": {
           "type": "richtext",
           "settings": {
-            "content": "<h2><strong>Schritt für Schritt: Deinen DIY Tisch selber bauen<\/strong><\/h2><h3><strong>1. Planung<\/strong><\/h3><p>Bevor es losgeht, überlege dir, welchen Tisch du bauen willst. Soll es ein <strong>Esstisch<\/strong> sein? Ein <strong>Holztisch<\/strong> fürs Wohnzimmer? Oder ein kompakter Schreibtisch für dein Homeoffice?<\/p><p>Fragen, die du dir stellen solltest:<\/p><ul><li>Wie viel Platz hast du zur Verfügung?<\/li><li>Wie groß ist die Tischplatte?<\/li><li>Wie hoch soll der Tisch sein, damit Du entspannt darunter sitzen kannst (wir empfehlen mindestens 60cm Höhe)<\/li><\/ul><h3><strong>2. Materialwahl<\/strong><\/h3><p>Für den Tischunterbau kannst du aus unserem breiten Sortiment an Wasserrohren auswählen. Gusseiserne Rohre in verschiedenen Längen, Verbindungselemente wie <a href=\"\/products\/t-stuck-verbindungsstuck-3-4\" title=\"T-Stück Verbindungsstück - 3\/4&quot;\">T-Stücke<\/a>, <a href=\"\/products\/winkelstuck-90-innengewinde-3-4-zoll\" title=\"Winkelstück 90° Innengewinde - 3\/4&quot;\">Winkel<\/a> oder <a href=\"\/products\/flansch-fur-wandmontage-3-4\" title=\"Flansch 3\/4&quot;\">Flansche<\/a> machen dein DIY-Projekt zum Baukasten-Erlebnis.<\/p><p>Für die Tischplatte empfehlen wir Massivholz, Altholz oder beschichtete Holzplatten – je nach Look. Wichtig: Die Platte sollte stabil genug sein, um mit wenigen Auflagepunkten auszukommen.<\/p><h3><strong>3. Aufbau<\/strong><\/h3><p>Die Montage deines DIY Tischs ist einfacher, als du denkst:<\/p><ul><li>Baue zuerst den Rahmen des Tischgestells mit unseren Verbindungsstücken.<\/li><li>Schraube die <a href=\"\/products\/flansch-fur-wandmontage-3-4\" title=\"Flansch 3\/4&quot;\">Flansche<\/a> als Füße an.<\/li><li>Richte alles aus und befestige dann die Tischplatte von unten mit Schrauben.<\/li><\/ul><p>Et voila: Dein selbstgebauter Tisch steht stabil, sieht gut aus und ist ein echtes Unikat.<\/p>"
-          }
-        },
-        "button_txUEVq": {
-          "type": "button",
-          "settings": {
-            "style": "solid",
-            "text": "kostenlose unterstützung erhalten",
-            "url": "shopify:\/\/pages\/kontakt",
-            "background": "",
-            "text_color": ""
+            "content": "<h2><strong>Schritt für Schritt: Deinen DIY Tisch selber bauen</strong></h2><h3><strong>1. Planung</strong></h3><p>Bevor es losgeht, überlege dir, welchen Tisch du bauen willst. Soll es ein <strong>Esstisch</strong> sein? Ein <strong>Holztisch</strong> fürs Wohnzimmer? Oder ein kompakter Schreibtisch für dein Homeoffice?</p><p>Fragen, die du dir stellen solltest:</p><ul><li>Wie viel Platz hast du zur Verfügung?</li><li>Wie groß ist die Tischplatte?</li><li>Wie hoch soll der Tisch sein, damit Du entspannt darunter sitzen kannst (wir empfehlen mindestens 60cm Höhe)</li></ul><h3><strong>2. Materialwahl</strong></h3><p>Für den Tischunterbau kannst du aus unserem breiten Sortiment an Wasserrohren auswählen. Gusseiserne Rohre in verschiedenen Längen, Verbindungselemente wie <a href=\"/products/t-stuck-verbindungsstuck-3-4\" title=\"T-Stück Verbindungsstück - 3/4&quot;\">T-Stücke</a>, <a href=\"/products/winkelstuck-90-innengewinde-3-4-zoll\" title=\"Winkelstück 90° Innengewinde - 3/4&quot;\">Winkel</a> oder <a href=\"/products/flansch-fur-wandmontage-3-4\" title=\"Flansch 3/4&quot;\">Flansche</a> machen dein DIY-Projekt zum Baukasten-Erlebnis.</p><p>Für die Tischplatte empfehlen wir Massivholz, Altholz oder beschichtete Holzplatten – je nach Look. Wichtig: Die Platte sollte stabil genug sein, um mit wenigen Auflagepunkten auszukommen.</p><h3><strong>3. Aufbau</strong></h3><p>Die Montage deines DIY Tischs ist einfacher, als du denkst:</p><ul><li>Baue zuerst den Rahmen des Tischgestells mit unseren Verbindungsstücken.</li><li>Schraube die <a href=\"/products/flansch-fur-wandmontage-3-4\" title=\"Flansch 3/4&quot;\">Flansche</a> als Füße an.</li><li>Richte alles aus und befestige dann die Tischplatte von unten mit Schrauben.</li></ul><p>Et voila: Dein selbstgebauter Tisch steht stabil, sieht gut aus und ist ein echtes Unikat.</p>"
           }
         }
       },
       "block_order": [
-        "richtext_jAy6cQ",
-        "button_txUEVq"
+        "richtext_KpcFeD"
       ],
+      "name": "t:sections.rich_text.presets.rich_text.name",
       "settings": {
         "color_scheme": "",
         "separate_section_with_border": false,
@@ -210,59 +187,60 @@
         "remove_vertical_spacing": false
       }
     },
-    "image_with_text_U6Dfmy": {
+    "image_with_text_bnYDTw": {
       "type": "image-with-text",
       "blocks": {
-        "heading_73QLrL": {
+        "heading_BeTjbL": {
           "type": "heading",
           "settings": {
             "text": "Tisch Projektaufbau:",
             "heading_tag": "h1"
           }
         },
-        "richtext_az73X7": {
+        "richtext_XKhBba": {
           "type": "richtext",
           "settings": {
-            "content": "<p>Der Tisch sollte 74cm hoch, 150cm breit und 70cm tief werden. Die Maße sind inkl aller verbauten Verbindungsteile wie <a href=\"\/products\/t-stuck-verbindungsstuck-3-4\" title=\"T-Stück Verbindungsstück - 3\/4&quot;\">T-Stücke<\/a>. Hierfür wurden die Teile wie folgt verbaut.<\/p><p><\/p><p><strong>A:<\/strong> An den Enden der vertikalen Füße wurde jeweils ein <a href=\"\/products\/flansch-fur-wandmontage-3-4\" title=\"Flansch 3\/4&quot;\">Flansch<\/a> verbaut. Oben wird dieser in die Tischplatte geschraubt, unten ein <a href=\"\/products\/anti-rutsch-filz-pads\" title=\"Anti Rutsch Pad\">Anti-Rutsch Pad<\/a> daruntergelegt.<strong><br\/>B.1: <\/strong>Hier wurde eine <a href=\"\/products\/industrielles-wasserrohr-6-100-cm-3-4-zoll\" title=\"Industrielles Wasserrohr 6-100 cm - 3\/4\">40cm Stange<\/a> verbaut<strong><br\/>B.2:<\/strong> Hier wurde eine <a href=\"\/products\/industrielles-wasserrohr-6-100-cm-3-4-zoll\" title=\"Industrielles Wasserrohr 6-100 cm - 3\/4\">30cm Stange<\/a> verbaut.<strong><br\/>C: <\/strong>Hier wurden überall fest verschraubte <a href=\"\/products\/t-stuck-verbindungsstuck-3-4\" title=\"T-Stück Verbindungsstück - 3\/4&quot;\">T-Stücke verbaut<\/a>.<strong><br\/>D: <\/strong>Hier wurden <a href=\"\/products\/industrielles-wasserrohr-6-100-cm-3-4-zoll\" title=\"Industrielles Wasserrohr 6-100 cm - 3\/4\">30cm Stangen<\/a> verbaut.<strong><br\/>F:<\/strong> Hier wurden <a href=\"\/products\/industrielles-wasserrohr-6-100-cm-3-4-zoll\" title=\"Industrielles Wasserrohr 6-100 cm - 3\/4\">70cm Stangen<\/a> verbaut.<\/p>"
+            "content": "<p>Der Tisch sollte 74cm hoch, 150cm breit und 70cm tief werden. Die Maße sind inkl aller verbauten Verbindungsteile wie <a href=\"/products/t-stuck-verbindungsstuck-3-4\" title=\"T-Stück Verbindungsstück - 3/4&quot;\">T-Stücke</a>. Hierfür wurden die Teile wie folgt verbaut.</p><p></p><p><strong>A:</strong> An den Enden der vertikalen Füße wurde jeweils ein <a href=\"/products/flansch-fur-wandmontage-3-4\" title=\"Flansch 3/4&quot;\">Flansch</a> verbaut. Oben wird dieser in die Tischplatte geschraubt, unten ein <a href=\"/products/anti-rutsch-filz-pads\" title=\"Anti Rutsch Pad\">Anti-Rutsch Pad</a> daruntergelegt.<strong><br/>B.1: </strong>Hier wurde eine <a href=\"/products/industrielles-wasserrohr-6-100-cm-3-4-zoll\" title=\"Industrielles Wasserrohr 6-100 cm - 3/4\">40cm Stange</a> verbaut<strong><br/>B.2:</strong> Hier wurde eine <a href=\"/products/industrielles-wasserrohr-6-100-cm-3-4-zoll\" title=\"Industrielles Wasserrohr 6-100 cm - 3/4\">30cm Stange</a> verbaut.<strong><br/>C: </strong>Hier wurden überall fest verschraubte <a href=\"/products/t-stuck-verbindungsstuck-3-4\" title=\"T-Stück Verbindungsstück - 3/4&quot;\">T-Stücke verbaut</a>.<strong><br/>D: </strong>Hier wurden <a href=\"/products/industrielles-wasserrohr-6-100-cm-3-4-zoll\" title=\"Industrielles Wasserrohr 6-100 cm - 3/4\">30cm Stangen</a> verbaut.<strong><br/>F:</strong> Hier wurden <a href=\"/products/industrielles-wasserrohr-6-100-cm-3-4-zoll\" title=\"Industrielles Wasserrohr 6-100 cm - 3/4\">70cm Stangen</a> verbaut.</p>"
           }
         }
       },
       "block_order": [
-        "heading_73QLrL",
-        "richtext_az73X7"
+        "heading_BeTjbL",
+        "richtext_XKhBba"
       ],
       "name": "t:sections.image_with_text.presets.image_with_text.name",
       "settings": {
         "color_scheme": "",
-        "separate_section_with_border": true,
-        "image": "shopify:\/\/shop_images\/CC_Blog_Skizze_1.webp",
-        "mobile_image": "shopify:\/\/shop_images\/CC_Blog_Skizze_Mobile_1.webp",
+        "separate_section_with_border": false,
+        "image": "shopify://shop_images/CC_Blog_Skizze.webp",
+        "mobile_image": "shopify://shop_images/CC_Blog_Skizze_Mobile.webp",
         "reveal_on_scroll": true,
         "image_position": "start",
         "content_width": "sm",
         "remove_vertical_spacing": true
       }
     },
-    "featured_collections_QGattH": {
+    "featured_collections_9NqiFx": {
       "type": "featured-collections",
       "blocks": {
-        "collection_XE4X66": {
+        "collection_RnpMaV": {
           "type": "collection",
           "settings": {
             "collection": "diy",
             "products_count": 8,
             "title": "Unsere Einzelteile",
-            "link_url": "shopify:\/\/collections\/diy",
+            "link_url": "shopify://collections/diy",
             "link_text": "alle DIY Teile"
           }
         }
       },
       "block_order": [
-        "collection_XE4X66"
+        "collection_RnpMaV"
       ],
+      "name": "t:sections.featured_collections.presets.featured_collections.name",
       "settings": {
         "color_scheme": "",
-        "separate_section_with_border": true,
+        "separate_section_with_border": false,
         "hide_product_information": false,
         "stack_products": false,
         "products_per_row_mobile": "2",
@@ -272,126 +250,71 @@
         "subheading": ""
       }
     },
-    "faq_G3UXb6": {
+    "faq_4jQRiX": {
       "type": "faq",
       "blocks": {
-        "question_6BMwLM": {
+        "question_KbWy6P": {
           "type": "question",
           "settings": {
             "question": "Sind alle eure Einzelteile miteinander kompatibel?",
-            "answer": "<p>Ja! Alle <a href=\"\/collections\/diy\" title=\"DIY\">Einzelteile<\/a> die Du im Shop findest können miteinander verschraubt werden.<\/p>"
+            "answer": "<p>Ja! Alle <a href=\"/collections/diy\" title=\"DIY\">Einzelteile</a> die Du im Shop findest können miteinander verschraubt werden.</p>"
           }
         },
-        "question_EzGNei": {
+        "question_LEr6jM": {
           "type": "question",
           "settings": {
             "question": "Könnt Ihr mich bei einem Projekt unterstützen?",
-            "answer": "<p>Definitiv! Wir unterstützen dich gerne und kostenlos dabei, dein Wunschprojekt umzusetzen. Stelle gerne <a href=\"\/pages\/kontakt\" title=\"KONTAKT\">hier<\/a> eine Anfrage.<\/p>"
+            "answer": "<p>Definitiv! Wir unterstützen dich gerne und kostenlos dabei, dein Wunschprojekt umzusetzen. Stelle gerne <a href=\"/pages/kontakt\" title=\"KONTAKT\">hier</a> eine Anfrage.</p>"
           }
         },
-        "question_HzHgDq": {
+        "question_VmwG4V": {
           "type": "question",
           "settings": {
             "question": "Kann ich bei meinem DIY Tisch alle Tischplatten verwenden?",
-            "answer": "<p>Prinzipiell ja. Es sollte aber möglich sein, das Gestell in der Platte zu verschrauben. Daher nutze am Besten Holzplatten und keine Steinplatten.<\/p>"
+            "answer": "<p>Prinzipiell ja. Es sollte aber möglich sein, das Gestell in der Platte zu verschrauben. Daher nutze am Besten Holzplatten und keine Steinplatten.</p>"
           }
         }
       },
       "block_order": [
-        "question_6BMwLM",
-        "question_EzGNei",
-        "question_HzHgDq"
+        "question_KbWy6P",
+        "question_LEr6jM",
+        "question_VmwG4V"
       ],
+      "name": "t:sections.faq.presets.faq.name",
       "settings": {
         "color_scheme": "",
-        "separate_section_with_border": true,
+        "separate_section_with_border": false,
         "show_categories": false,
         "subheading": "",
         "title": "Häufig gestellte Fragen:",
         "content": ""
       }
     },
-    "slideshow_UgeYg4": {
-      "type": "slideshow",
-      "blocks": {
-        "image_cyHz8d": {
-          "type": "image",
-          "settings": {
-            "image": "{{ article.metafields.custom.vorlage_slideshow_1_desktop_format_3200x1200.value }}",
-            "mobile_image": "{{ article.metafields.custom.vorlage_slideshow_1_mobile_format_1200x1600.value }}",
-            "subheading": "",
-            "title": "",
-            "mobile_text_position": "place-self-center text-center",
-            "desktop_text_position": "sm:place-self-center sm:text-center",
-            "content_max_width": 780,
-            "button_1_text": "",
-            "button_1_link": "",
-            "button_1_style": "solid",
-            "button_1_background": "#ffffff",
-            "button_1_text_color": "#000000",
-            "button_2_text": "",
-            "button_2_link": "",
-            "button_2_style": "outline",
-            "button_2_background": "#ffffff",
-            "button_2_text_color": "#000000",
-            "background": "",
-            "background_opacity": 50,
-            "text_color": "#ffffff",
-            "border_color": "",
-            "gradient_overlay": "linear-gradient(180deg, rgba(54, 54, 54, 0.2), rgba(4, 4, 4, 0.65) 100%)"
-          }
-        },
-        "image_3nDD3P": {
-          "type": "image",
-          "settings": {
-            "subheading": "Tell your story",
-            "title": "Slide 2",
-            "mobile_text_position": "place-self-center text-center",
-            "desktop_text_position": "sm:place-self-center sm:text-center",
-            "content_max_width": 780,
-            "button_1_text": "",
-            "button_1_link": "",
-            "button_1_style": "solid",
-            "button_1_background": "#ffffff",
-            "button_1_text_color": "#000000",
-            "button_2_text": "",
-            "button_2_link": "",
-            "button_2_style": "outline",
-            "button_2_background": "#ffffff",
-            "button_2_text_color": "#000000",
-            "background": "",
-            "background_opacity": 50,
-            "text_color": "#ffffff",
-            "border_color": "",
-            "gradient_overlay": "linear-gradient(180deg, rgba(54, 54, 54, 0.2), rgba(4, 4, 4, 0.65) 100%)"
-          }
-        }
-      },
-      "block_order": [
-        "image_cyHz8d",
-        "image_3nDD3P"
-      ],
+    "main": {
+      "type": "main-article",
       "disabled": true,
       "settings": {
-        "allow_transparent_header": true,
-        "show_next_section_button": true,
-        "media_size": "auto",
-        "show_initial_transition": false,
-        "autoplay": true,
-        "autoplay_pause_on_video": true,
-        "cycle_speed": 5,
-        "background": "#000000",
-        "controls_color": "#ffffff"
+        "color_scheme": "",
+        "show_image": true,
+        "enable_parallax": true,
+        "image_size": "medium",
+        "content_width": "xs",
+        "show_date": true,
+        "show_category": true,
+        "show_author": true,
+        "show_share_buttons": true,
+        "show_sticky_bar": true,
+        "toolbar_color_scheme": ""
       }
     },
     "prev-next-blog-posts": {
       "type": "prev-next-blog-posts",
       "disabled": true,
       "settings": {
-        "color_scheme": "scheme-1",
+        "color_scheme": "",
         "separate_section_with_border": false,
         "subheading": "",
-        "title": "Mehr erfahren",
+        "title": "Read more",
         "show_category": true,
         "show_excerpt": true,
         "show_read_more": true
@@ -399,16 +322,15 @@
     }
   },
   "order": [
-    "image_with_text_overlay_n8Xrah",
-    "rich_text_TnQWkq",
+    "image_with_text_overlay_w3UGGA",
+    "rich_text_caP9jy",
+    "rich_text_Un9qjR",
+    "text_with_icons_NxgBDx",
+    "rich_text_EdXTmT",
+    "image_with_text_bnYDTw",
+    "featured_collections_9NqiFx",
+    "faq_4jQRiX",
     "main",
-    "rich_text_pdTtgj",
-    "text_with_icons_8H89Vb",
-    "rich_text_TaHVnQ",
-    "image_with_text_U6Dfmy",
-    "featured_collections_QGattH",
-    "faq_G3UXb6",
-    "slideshow_UgeYg4",
     "prev-next-blog-posts"
   ]
 }

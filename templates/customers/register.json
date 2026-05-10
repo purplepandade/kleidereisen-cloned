@@ -12,15 +12,13 @@
     "main": {
       "type": "main-customers-register",
       "blocks": {
-        "8c1bd97f-1880-4b50-aff4-c942ad5c3847": {
+        "fields": {
           "type": "fields",
-          "settings": {
-            "show_marketing_consent": true
-          }
+          "settings": {}
         }
       },
       "block_order": [
-        "8c1bd97f-1880-4b50-aff4-c942ad5c3847"
+        "fields"
       ],
       "settings": {}
     }

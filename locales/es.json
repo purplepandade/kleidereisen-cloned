@@ -57,7 +57,9 @@
     },
     "localization": {
       "country": "País",
-      "language": "Idioma"
+      "language": "Idioma",
+      "change_country_accessibility_text": "Cambiar país o moneda",
+      "change_language_accessibility_text": "Cambiar idioma"
     },
     "privacy_banner": {
       "accept": "Aceptar",
@@ -84,10 +86,7 @@
       "cart": "Cesta",
       "primary_navigation": "Navegación principal",
       "secondary_navigation": "Navegación secundaria",
-      "open_menu": "Abrir menú de navegación",
-      "open_search": "Abrir búsqueda",
-      "open_account": "Abrir página de la cuenta",
-      "open_cart": "Abrir cesta"
+      "menu": "Menú"
     }
   },
   "product": {
@@ -100,6 +99,7 @@
       "choose_options": "Elige opciones",
       "view_details": "Ver detalles",
       "added_to_cart": "Añadido a la cesta",
+      "added_to_cart_with_title": "{{ product_title }} se ha añadido al carrito.",
       "sold_out_badge": "Agotado",
       "on_sale_badge": "Oferta",
       "discount_badge_html": "Ahorra {{ savings }}",
@@ -130,7 +130,15 @@
       "change_quantity": "Cambiar cantidad",
       "increase_quantity": "Aumentar cantidad",
       "decrease_quantity": "Reducir cantidad",
+      "minimum_of": "Mínimo de {{ min }}",
+      "maximum_of": "Máximo de {{ max }}",
+      "increment_of": "Incremento de {{ step }}",
       "cannot_add_more": "No puedes añadir más"
+    },
+    "volume_pricing": {
+      "title": "Precios por volumen",
+      "minimum": "Más de {{ quantity }}",
+      "price_at_each": "a {{ price }} por unidad"
     },
     "rating_count": {
       "zero": "No hay reseñas",
@@ -139,6 +147,7 @@
     },
     "inventory": {
       "in_stock": "Disponible",
+      "low_stock": "Solo quedan unas pocas unidades",
       "in_stock_with_quantity_count": {
         "one": "{{ count }} disponible",
         "other": "{{ count }} disponibles"
@@ -203,6 +212,7 @@
     },
     "post": {
       "written_by": "De {{ author }}",
+      "visit_author_website": "Visitar el sitio web del autor",
       "share": "Compartir",
       "tags": "Etiquetas"
     },
@@ -347,9 +357,9 @@
       "weight": "Peso",
       "subtotal": "Subtotal",
       "total": "Total",
-      "taxes_and_shipping_policy_at_checkout_html": "Los impuestos y <a href=\"{{ link }}\" class=\"link\">gastos de envío<\/a> se calculan en la pantalla de pago",
+      "taxes_and_shipping_policy_at_checkout_html": "Los impuestos y <a href=\"{{ link }}\" class=\"link\">gastos de envío</a> se calculan en la pantalla de pago",
       "taxes_included_but_shipping_at_checkout": "Impuesto incluido y los gastos de envío se calculan en la pantalla de pago",
-      "taxes_included_and_shipping_policy_html": "Impuesto incluido. Los <a href=\"{{ link }}\" class=\"link\">gastos de envío<\/a> se calculan en la pantalla de pago.",
+      "taxes_included_and_shipping_policy_html": "Impuesto incluido. Los <a href=\"{{ link }}\" class=\"link\">gastos de envío</a> se calculan en la pantalla de pago.",
       "taxes_and_shipping_at_checkout": "Los impuestos y gastos de envío se calculan en la pantalla de pago",
       "add_order_note": "Añadir nota al pedido",
       "edit_order_note": "Editar nota del pedido",
@@ -365,7 +375,8 @@
       "product": "Producto",
       "total": "Total",
       "quantity": "Cantidad",
-      "remove": "Quitar"
+      "remove": "Quitar",
+      "remove_with_title": "Eliminar {{ title }}"
     },
     "free_shipping_bar": {
       "limit_unreached_html": "¡Gasta {{ remaining_amount }} más y consigue envío gratuito!",
@@ -381,6 +392,10 @@
       "one_result": "Hay una tarifa de gastos de envío para tu dirección:",
       "multiple_results": "Hay varias tarifas de gastos de envío para tu dirección:",
       "error": "Se produjo un error al recuperar las tarifas de gastos de envío:"
+    },
+    "discount": {
+      "label": "Código de descuento",
+      "error": "Introduce un código de descuento válido"
     }
   },
   "404": {
@@ -475,6 +490,29 @@
     "shop_the_look": {
       "view_products": "Ver productos",
       "view_product": "Ver producto"
+    },
+    "quick_order_list": {
+      "products": "Productos",
+      "variants": "Variantes",
+      "quantity": "Cantidad",
+      "price": "Precio",
+      "total": "Total",
+      "remove": "Eliminar",
+      "quantity_rules": "Reglas de cantidad",
+      "volume_pricing": "Precios por volumen",
+      "volume_pricing_available": "Precios por volumen disponibles",
+      "show_variants": "Mostrar variantes",
+      "minimum_of": "Mínimo: {{ min }}",
+      "maximum_of": "Máximo: {{ max }}",
+      "increment_of": "Incremento: {{ step }}",
+      "view_cart": "Ver carrito",
+      "remove_all": "Eliminar todo",
+      "item_count": {
+        "zero": "{{ count }} artículos",
+        "one": "{{ count }} artículo",
+        "other": "{{ count }} artículos"
+      },
+      "product_subtotal": "Subtotal de productos"
     }
   }
 }

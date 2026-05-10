@@ -9,6 +9,17 @@
  */
 {
   "global": {
+    "categories": {
+      "banners": "Banners",
+      "collections": "Collections",
+      "call_to_action": "Call to action",
+      "layout": "Layout",
+      "products": "Products",
+      "media": "Media",
+      "storytelling": "Storytelling",
+      "content": "Content",
+      "trust_social": "Trust & social proof"
+    },
     "colors": {
       "category": "Colors",
       "scheme": "Color scheme",
@@ -29,6 +40,7 @@
       "size": "Size",
       "section_width": "Section width",
       "content_width": "Content width",
+      "xx_small": "XX-Small",
       "x_small": "X-Small",
       "small": "Small",
       "medium": "Medium",
@@ -70,6 +82,14 @@
         "solid": "Solid"
       }
     },
+    "media": {
+      "category": "Media",
+      "media_type": "Media type",
+      "media_type_options": {
+        "image": "Image",
+        "video": "Video"
+      }
+    },
     "image": {
       "image": "Image",
       "background_image": "Background image",
@@ -86,13 +106,14 @@
       },
       "maximum_width": "Maximum width",
       "mobile_maximum_width": "Mobile maximum width",
-      "ratio_avoid_cropping_info": "Choose \"Original image ratio\" to avoid image cropping. [Learn more](https:\/\/help.shopify.com\/en\/manual\/online-store\/images\/theme-images#best-practices-for-slideshows-and-full-widtw-images)"
+      "ratio_avoid_cropping_info": "Choose \"Original image ratio\" to avoid image cropping. [Learn more](https://help.shopify.com/en/manual/online-store/images/theme-images#best-practices-for-slideshows-and-full-widtw-images)"
     },
     "section": {
       "header_category": "Section header",
       "separate_section_with_border": "Separate section with border",
       "allow_transparent_header": "Allow transparent header",
-      "allow_transparent_header_info": "This setting only applies when this section is the first one."
+      "allow_transparent_header_info": "This setting only applies when this section is the first one.",
+      "transparent_header_use_primary_colors": "Use header primary colors when transparent"
     },
     "video": {
       "video": "Video",
@@ -104,7 +125,7 @@
       "loop": "Enable video looping",
       "show_controls": "Show video controls",
       "video_size": "Video size",
-      "ratio_avoid_cropping_info": "Choose \"Original video ratio\" to avoid video cropping. [Learn more](https:\/\/help.shopify.com\/en\/manual\/online-store\/images\/theme-images#best-practices-for-slideshows-and-full-widtw-images)"
+      "ratio_avoid_cropping_info": "Choose \"Original video ratio\" to avoid video cropping. [Learn more](https://help.shopify.com/en/manual/online-store/images/theme-images#best-practices-for-slideshows-and-full-widtw-images)"
     },
     "position": {
       "left": "Left",
@@ -133,13 +154,13 @@
       "remove_horizontal_spacing": "Remove horizontal spacing"
     },
     "localization": {
-      "country_region_selector_category": "Country\/region selector",
-      "country_region_selector_category_info": "To add a country\/region, go to your [markets settings](\/admin\/settings\/markets).",
-      "show_country_region_selector": "Show country\/region selector",
+      "country_region_selector_category": "Country/region selector",
+      "country_region_selector_category_info": "To add a country/region, go to your [markets settings](/admin/settings/markets).",
+      "show_country_region_selector": "Show country/region selector",
       "show_country_name": "Show country name",
       "show_country_flag": "Show country flag",
       "language_selector_category": "Language selector",
-      "language_selector_category_info": "To add a language, go to your [language settings](\/admin\/settings\/languages).",
+      "language_selector_category_info": "To add a language, go to your [language settings](/admin/settings/languages).",
       "show_locale_selector": "Show language selector"
     },
     "animation": {
@@ -157,7 +178,7 @@
       },
       "show_sort_by": "Show sort by",
       "show_filters": "Show filters",
-      "show_filters_info": "[Customize filters](\/admin\/menus)",
+      "show_filters_info": "[Customize filters](https://help.shopify.com/manual/online-store/search-and-discovery/filters)",
       "show_results_count": "Show product results count",
       "show_group_name": "Show group name",
       "show_group_name_info": "Group name will be shown inside selected filters.",
@@ -198,7 +219,7 @@
       "show_date": "Show date",
       "show_author": "Show author",
       "show_category": "Show category",
-      "show_category_info": "Add tag to organize blog posts. [Learn more](https:\/\/help.shopify.com\/en\/manual\/online-store\/blogs\/writing-blogs#add-tags-to-a-blog-post).",
+      "show_category_info": "Add tag to organize blog posts. [Learn more](https://help.shopify.com/en/manual/online-store/blogs/writing-blogs#add-tags-to-a-blog-post).",
       "show_read_more": "Show read more"
     },
     "icons": {
@@ -301,13 +322,13 @@
       "button_category": "Button",
       "button_icon_category": "Button with icon",
       "button_icon_category_info": "Applies to circled buttons such as navigation or close buttons.",
-      "modal_category": "Modal\/drawer",
+      "modal_category": "Modal/drawer",
       "product_category": "Product",
       "product_rating_color": "Star rating",
       "on_sale_accent": "On sale accent",
       "sold_out_badge_background": "Sold out badge",
       "custom_badge": "Custom badge",
-      "custom_badge_info": "[Learn more](https:\/\/prestige-theme.helpscoutdocs.com\/article\/437-custom-badges-with-metafields)"
+      "custom_badge_info": "[Learn more](https://support.maestrooo.com/article/719-custom-badges)"
     },
     "typography": {
       "name": "Typography",
@@ -340,7 +361,7 @@
         "lowercase": "Lowercase",
         "uppercase": "Uppercase"
       },
-      "font_info": "Selecting different fonts can affect the speed of your online store. Learn more about [system fonts.](https:\/\/help.shopify.com\/en\/manual\/online-store\/os\/store-speed\/improving-speed#fonts)"
+      "font_info": "Selecting different fonts can affect the speed of your online store. Learn more about [system fonts.](https://help.shopify.com/en/manual/online-store/os/store-speed/improving-speed#fonts)"
     },
     "currency_format": {
       "name": "Currency format",
@@ -352,7 +373,6 @@
       "name": "Animation",
       "minimize_motion_paragraph": "Users who configured their preferences to minimize non-essential motion will automatically experience reduced animations.",
       "show_page_transition": "Show page transition",
-      "show_page_transition_info": "Fade in and out when the page changes.",
       "show_button_transition": "Show button transition",
       "show_image_zoom_on_hover": "Show image zoom on hover",
       "show_image_zoom_on_hover_info": "Applies to different sections such as collection list, mega-menu...",
@@ -364,7 +384,7 @@
       "name": "Color swatch",
       "round_color_swatches": "Round color swatches",
       "configuration": "Configuration (deprecated)",
-      "configuration_info": "Native color swatch should be used instead. [Learn more](https:\/\/help.shopify.com\/en\/manual\/online-store\/themes\/theme-structure\/theme-settings#options-with-swatches). Configuration based color swatches is deprecated and will be removed in the future. If you still need to use the configuration based system, you can [learn more](https:\/\/prestige-theme.helpscoutdocs.com\/article\/417-configuring-color-swatches) about the exact naming convention."
+      "configuration_info": "Native color swatch should be used instead. [Learn more](https://help.shopify.com/en/manual/online-store/themes/theme-structure/theme-settings#options-with-swatches). Configuration based color swatches is deprecated and will be removed in the future. If you still need to use the configuration based system, you can [learn more](https://support.maestrooo.com/article/718-configuring-color-swatches) about the exact naming convention."
     },
     "product_card": {
       "name": "Product card",
@@ -374,9 +394,11 @@
         "natural": "Natural",
         "short": "Short (4:3)",
         "square": "Square (1:1)",
+        "portrait": "Portrait (4:5)",
         "tall": "Tall (2:3)",
         "short_crop": "Short (4:3) - fill card",
         "square_crop": "Square (1:1) - fill card",
+        "portrait_crop": "Portrait (4:5) - fill card",
         "tall_crop": "Tall (2:3) - fill card"
       },
       "show_secondary_image_on_hover": "Show secondary image on hover",
@@ -385,6 +407,12 @@
       "text_font_options": {
         "heading": "Heading",
         "body": "Body text"
+      },
+      "text_casing": "Text casing",
+      "text_casing_options": {
+        "inherit": "Inherit",
+        "uppercase": "Uppercase",
+        "lowercase": "Lowercase"
       },
       "show_vendor": "Show vendor",
       "product_title_max_lines": "Title maximum lines (0 to never truncate)",
@@ -400,7 +428,7 @@
         "swatch": "Swatch"
       },
       "rating_category": "Product rating",
-      "rating_category_info": "To display a rating, add a product rating app. [Learn more](https:\/\/help.shopify.com\/en\/manual\/products\/product-reviews\/installation)",
+      "rating_category_info": "To display a rating, add a product rating app. [Learn more](https://apps.shopify.com/categories/store-design-social-proof-product-reviews)",
       "show_product_rating": "Show product rating",
       "show_product_rating_if_empty": "Show if no reviews",
       "show_product_rating_as": "Show product rating as...",
@@ -435,11 +463,11 @@
       },
       "empty_cart_link": "Empty cart link",
       "free_shipping_bar_category": "Free shipping message",
-      "free_shipping_bar_category_info": "Show a shipping message advancement on cart page and cart drawer. Configure your [shipping rates](\/admin\/settings\/shipping) to match the amount.",
+      "free_shipping_bar_category_info": "Show a shipping message advancement on cart page and cart drawer. Configure your [shipping rates](/admin/settings/shipping) to match the amount.",
       "show_shipping_bar": "Show shipping message",
       "free_shipping_bar_minimum_amount": "Free shipping minimum amount",
       "free_shipping_bar_minimum_amount_placeholder": "E.g.: 50",
-      "free_shipping_bar_minimum_amount_info": "Indicate the value in your store main currency, without currency code. To have different amount per market, use the [Translate & Adapt app](https:\/\/apps.shopify.com\/translate-and-adapt)."
+      "free_shipping_bar_minimum_amount_info": "Indicate the value in your store main currency, without currency code. To have different amount per market, use the [Translate & Adapt app](https://apps.shopify.com/translate-and-adapt)."
     },
     "social_media": {
       "name": "Social media",
@@ -449,6 +477,56 @@
       "name": "Favicon",
       "image": "Image",
       "image_info": "180 x 180px .png recommended"
+    }
+  },
+  "blocks": {
+    "liquid": {
+      "name": "Liquid"
+    },
+    "button": {
+      "name": "Button"
+    },
+    "button_group": {
+      "name": "Button group"
+    },
+    "heading": {
+      "name": "Heading",
+      "html_tag": "HTML tag",
+      "html_tag_info": "Maintain proper heading hierarchy (e.g., avoid h3 before h1). When unsure, use a paragraph tag."
+    },
+    "icon": {
+      "name": "Icon",
+      "position": "Position",
+      "color": "Color",
+      "color_info": "Ignored for custom icon."
+    },
+    "accordion": {
+      "name": "Accordion",
+      "liquid_info": "Replaces inline content if specified.",
+      "page": "Page",
+      "page_info": "Replaces inline content if specified."
+    },
+    "page": {
+      "name": "Page",
+      "page": "Page"
+    },
+    "rich_text": {
+      "name": "Rich text"
+    },
+    "image": {
+      "name": "Image",
+      "desktop_image_size_recommendation": "3200 x 1200px .jpg recommended",
+      "mobile_image_size_recommendation": "1200 x 1600px .jpg recommended"
+    },
+    "badge": {
+      "name": "Badge",
+      "alignment": "Badge alignment",
+      "text_color": "Text color",
+      "background": "Background"
+    },
+    "video": {
+      "name": "Video",
+      "color": "Button color"
     }
   },
   "sections": {
@@ -475,7 +553,7 @@
       }
     },
     "before_after": {
-      "name": "Before\/after image",
+      "name": "Before/after image",
       "cursor_category": "Cursor",
       "cursor_direction": "Direction",
       "cursor_direction_options": {
@@ -497,7 +575,7 @@
       },
       "presets": {
         "before_after": {
-          "name": "Before\/after image"
+          "name": "Before/after image"
         }
       }
     },
@@ -534,6 +612,7 @@
       "page_info": "Cart drawer won't appear to your customers if you have set the cart type to Page in the global theme settings.",
       "free_shipping_bar_info": "Free shipping bar can be configured in global cart settings.",
       "show_cart_note": "Show cart note",
+      "allow_discount_application": "Allow discount application",
       "show_shipping_text": "Show shipping text",
       "show_view_cart_button": "Show view cart button",
       "show_checkout_button": "Show checkout button",
@@ -562,6 +641,7 @@
       "show_text_outside": "Show text outside",
       "space_items": "Space items",
       "stack_collections": "Stack collections",
+      "stack_collections_mobile": "Stack collections (mobile)",
       "collections_per_row_mobile": "Collections per row (mobile)",
       "collections_per_row_desktop": "Collections per row (desktop)",
       "blocks": {
@@ -570,7 +650,6 @@
           "collection": "Collection",
           "image_size_recommendation": "1500 x 1500px .jpg recommended",
           "expand_to_fill_row": "Expand collection to fill row",
-          "expand_to_fill_row_info": "Ignored when collections do not stack.",
           "button_link_info": "Default to collection URL"
         }
       },
@@ -604,7 +683,7 @@
     },
     "countdown_timer": {
       "name": "Countdown timer",
-      "timezone_information": "Expiration date is calculated from the [store primary timezone](\/admin\/settings\/general).",
+      "timezone_information": "Expiration date is calculated from the [store primary timezone](/admin/settings/general).",
       "image_recommendation": "3000 x 800px .jpg recommended",
       "mobile_image_recommendation": "1200 x 1600px .jpg recommended",
       "flip_background": "Flip background",
@@ -641,6 +720,9 @@
         }
       }
     },
+    "custom_section": {
+      "name": "Custom section"
+    },
     "faq": {
       "name": "FAQ",
       "show_categories": "Show sidebar categories",
@@ -662,6 +744,8 @@
     },
     "featured_collections": {
       "name": "Featured collections",
+      "hide_collection_title": "Hide collection title",
+      "hide_collection_title_info": "Ignored if more than one collection is featured.",
       "blocks": {
         "collection": {
           "name": "Collection",
@@ -688,8 +772,9 @@
     "footer": {
       "name": "Footer",
       "show_social_media": "Show social media",
-      "show_social_media_info": "Configure your social links in your [brand settings](\/admin\/settings\/branding) or your theme social media settings.",
+      "show_social_media_info": "Configure your social links in your [brand settings](/admin/settings/branding) or your theme social media settings.",
       "show_payment_icons": "Show payment icons",
+      "show_powered_by_shopify": "Show \"Powered by Shopify\"",
       "blocks": {
         "image": {
           "name": "Image",
@@ -698,7 +783,7 @@
         "text": {
           "name": "Text",
           "show_follow_on_shop": "Show Follow on Shop",
-          "show_follow_on_shop_info": "To allow customers to follow your store on the Shop app from your storefront, Shop Pay must be enabled. [Learn more](https:\/\/help.shopify.com\/manual\/online-store\/themes\/customizing-themes\/follow-on-shop)"
+          "show_follow_on_shop_info": "To allow customers to follow your store on the Shop app from your storefront, Shop Pay must be enabled. [Learn more](https://help.shopify.com/manual/online-store/themes/customizing-themes/follow-on-shop)"
         },
         "links": {
           "name": "Links",
@@ -710,7 +795,7 @@
         },
         "newsletter": {
           "name": "Newsletter",
-          "newsletter_info": "Customers who subscribe will have their email address added to the \"accepts marketing\" [customer list](\/admin\/customers?query=&accepts_marketing=1)."
+          "newsletter_info": "Customers who subscribe will have their email address added to the \"accepts marketing\" [customer list](/admin/customers?query=&accepts_marketing=1)."
         }
       }
     },
@@ -731,6 +816,11 @@
         "hover": "Hover",
         "click": "Click"
       },
+      "menu_text_font": "Text font",
+      "menu_text_font_options": {
+        "heading": "Heading",
+        "body": "Body text"
+      },
       "enable_search": "Enable search",
       "sidebar_navigation_category": "Sidebar navigation",
       "sidebar_text_font": "Text font",
@@ -739,6 +829,8 @@
         "body": "Body text"
       },
       "sidebar_show_dividers": "Show sidebar menu dividers",
+      "sidebar_open_second_level_menus": "Open second-level menus by default",
+      "customer_account_menu": "Customer account menu",
       "desktop_category": "Desktop",
       "layout": "Layout",
       "layout_options": {
@@ -750,14 +842,14 @@
       },
       "show_icons": "Show icons",
       "transparent_header_category": "Transparent header",
-      "transparent_header_info": "To show a transparent header, add a compatible section (such as slideshow) as the first section. [Learn more](https:\/\/prestige-theme.helpscoutdocs.com\/article\/501-transparent-header)",
+      "transparent_header_info": "To show a transparent header, add a compatible section (such as slideshow) as the first section. [Learn more](https://support.maestrooo.com/article/715-transparent-header)",
       "transparent_header_logo_image": "Logo image",
       "transparent_header_logo_size_recommendation": "Use the same dimensions as main logo.",
       "blocks": {
         "mega_menu": {
           "name": "Mega menu",
           "menu_item": "Menu item",
-          "menu_item_info": "Enter menu item to apply a mega menu dropdown. [Learn more](https:\/\/prestige-theme.helpscoutdocs.com\/article\/412-mega-menu).",
+          "menu_item_info": "Enter menu item to apply a mega menu dropdown. [Learn more](https://support.maestrooo.com/article/709-mega-menu).",
           "images_position": "Images position",
           "image_1": "Image 1",
           "image_2": "Image 2",
@@ -878,6 +970,7 @@
     },
     "logo_list": {
       "name": "Logo list",
+      "stack_on_mobile": "Stack on mobile",
       "items_per_row_desktop": "Items per row (desktop)",
       "logo_background": "Logo background",
       "logo_border": "Logo border",
@@ -897,7 +990,7 @@
     },
     "main_article": {
       "name": "Blog post",
-      "comments_category_info": "Configure your blog to allow comments. [Learn more](https:\/\/help.shopify.com\/en\/manual\/online-store\/blogs\/managing-comments#allow-or-disable-comments-on-a-blog)",
+      "comments_category_info": "Configure your blog to allow comments. [Learn more](https://help.shopify.com/en/manual/online-store/blogs/managing-comments#allow-or-disable-comments-on-a-blog)",
       "show_share_buttons": "Show share buttons",
       "show_image": "Show image",
       "image_height": "Image height",
@@ -906,7 +999,7 @@
       "show_sticky_bar": "Show sticky toolbar"
     },
     "prev_next_blog_posts": {
-      "name": "Prev\/next blog posts"
+      "name": "Prev/next blog posts"
     },
     "main_blog": {
       "name": "Blog",
@@ -923,10 +1016,11 @@
     "main_cart": {
       "name": "Cart",
       "show_cart_note": "Show cart note",
+      "allow_discount_application": "Allow discount application",
       "show_order_weight": "Show order weight",
-      "show_shipping_text": "Show shipping\/taxes text",
+      "show_shipping_text": "Show shipping/taxes text",
       "show_accelerated_buttons": "Show accelerated buttons",
-      "show_accelerated_buttons_info": "Configure accelerated payment buttons in your [payment settings](https:\/\/www.shopify.com\/admin\/settings\/payments).",
+      "show_accelerated_buttons_info": "Configure accelerated payment buttons in your [payment settings](https://www.shopify.com/admin/settings/payments).",
       "show_shipping_estimator": "Show shipping estimator"
     },
     "main_collection": {
@@ -934,16 +1028,18 @@
       "quick_links_menu": "Quick links menu",
       "quick_links_menu_info": "This menu won't show dropdown items.",
       "blocks": {
-        "image": {
-          "name": "Image",
-          "image_info": "900 x 1200px .jpg recommended",
-          "position_in_grid": "Position in grid",
-          "position_in_grid_info": "Hidden if not enough products.",
-          "enlarge_card": "Enlarge card",
-          "content_category": "Content"
-        },
-        "video": {
-          "name": "Video"
+        "push_promo": {
+          "name": "Promo push",
+          "bordered": "Show border",
+          "position": "Position in grid",
+          "position_info": "Hidden if not enough products.",
+          "sizes": {
+            "1": "1 column",
+            "2": "2 columns"
+          },
+          "image_size_recommendation": "1600 x 2000px .jpg recommended",
+          "mobile_image_size_recommendation": "1600 x 2000px .jpg recommended. Default to desktop image.",
+          "mobile_video_info": "Default to desktop video."
         }
       }
     },
@@ -1028,13 +1124,13 @@
       "blocks": {
         "content": {
           "name": "Content",
-          "instructions": "Write a message to your customers by configuring your [password preferences](\/admin\/online_store\/preferences).",
+          "instructions": "Write a message to your customers by configuring your [password preferences](/admin/online_store/preferences).",
           "show_newsletter_form": "Show newsletter form",
-          "show_newsletter_form_info": "Customers who subscribe will have their email address added to the \"accepts marketing\" [customer list](\/admin\/customers?query=&accepts_marketing=1)."
+          "show_newsletter_form_info": "Customers who subscribe will have their email address added to the \"accepts marketing\" [customer list](/admin/customers?query=&accepts_marketing=1)."
         },
         "social_media": {
           "name": "Social media",
-          "instructions": "Configure your social links in your [brand settings](\/admin\/settings\/branding) or your theme social media settings."
+          "instructions": "Configure your social links in your [brand settings](/admin/settings/branding) or your theme social media settings."
         }
       }
     },
@@ -1046,7 +1142,7 @@
       "center_basic_info": "Center basic info on mobile",
       "center_basic_info_info": "Includes title, vendor, price and rating.",
       "media_category": "Media",
-      "media_category_info": "Learn more about [media types](https:\/\/help.shopify.com\/en\/manual\/products\/product-media).",
+      "media_category_info": "Learn more about [media types](https://help.shopify.com/en/manual/products/product-media).",
       "desktop_media_layout": "Desktop media layout",
       "desktop_media_layout_options": {
         "grid": "Grid (1 per row)",
@@ -1082,7 +1178,7 @@
         },
         "badges": {
           "name": "Badges",
-          "instructions": "Use metafields to add custom badges. [Learn more](https:\/\/prestige-theme.helpscoutdocs.com\/article\/437-custom-badges-with-metafields)"
+          "instructions": "Use metafields to add custom badges. [Learn more](https://support.maestrooo.com/article/719-custom-badges)"
         },
         "price": {
           "name": "Price",
@@ -1090,11 +1186,11 @@
         },
         "payment_terms": {
           "name": "Payment installments",
-          "instructions": "To display payment installments, your store needs to support Shop Pay Installments. [Learn more](https:\/\/help.shopify.com\/en\/manual\/payments\/shop-pay-installments)"
+          "instructions": "To display payment installments, your store needs to support Shop Pay Installments. [Learn more](https://help.shopify.com/en/manual/payments/shop-pay-installments)"
         },
         "rating": {
           "name": "Rating",
-          "instructions": "To display a rating, add a product rating app. [Learn more](https:\/\/help.shopify.com\/en\/manual\/products\/product-reviews\/installation)",
+          "instructions": "To display a rating, add a product rating app. [Learn more](https://apps.shopify.com/categories/store-design-social-proof-product-reviews)",
           "show_if_no_reviews": "Show if no reviews",
           "show_product_rating_as": "Show product rating as...",
           "show_product_rating_as_options": {
@@ -1117,23 +1213,25 @@
           "selector_style_options": {
             "block": "Block",
             "dropdown": "Dropdown",
-            "variant_image": "Variant image"
+            "variant_image": "Variant image",
+            "underline": "Underline"
           },
           "swatch_selector_style": "Swatch selector style",
-          "swatch_selector_style_info": "Enable [swatches](https:\/\/help.shopify.com\/en\/manual\/online-store\/themes\/theme-structure\/theme-settings#options-with-swatches) on product options.",
+          "swatch_selector_style_info": "Enable [swatches](https://help.shopify.com/en/manual/online-store/themes/theme-structure/theme-settings#options-with-swatches) on product options.",
           "swatch_selector_style_options": {
             "swatch": "Swatch",
+            "swatch_underline": "Swatch (underline)",
             "block_swatch": "Block with color",
-            "none": "None"
+            "none": "Inherit from selector style"
           },
           "variant_image_options": "Show variant image for options",
-          "variant_image_options_info": "List of comma separated option names where option values show the attached variant image. [Learn more](https:\/\/prestige-theme.helpscoutdocs.com\/article\/476-variant-images-for-color-option)",
+          "variant_image_options_info": "List of comma separated option names where option values show the attached variant image. [Learn more](https://support.maestrooo.com/article/767-variant-image-for-color-options)",
           "size_chart_page": "Size chart page",
           "size_chart_page_info": "Feature a page for size option"
         },
         "product_variations": {
           "name": "Product variations",
-          "instructions": "Use metafields to easily setup product variations. [Learn more](https:\/\/prestige-theme.helpscoutdocs.com\/article\/426-product-variations-linked-products)",
+          "instructions": "Use metafields to easily setup product variations. [Learn more](https://support.maestrooo.com/article/722-product-variations-linked-products)",
           "option_name": "Option name",
           "option_name_placeholder": "Color",
           "option_value_metafield": "Option value metafield",
@@ -1154,21 +1252,22 @@
           "required": "Required",
           "required_info": "If required, the customer must write a text (for text property) or tick the box (for checkbox property) to add to the cart.",
           "text_type_category": "Text",
-          "text_type_category_info": "Only applicable for line item property of type Text.",
           "text_type_allow_long_text": "Allow long text",
           "text_type_max_length": "Maximum number of characters",
           "checkbox_type_category": "Checkbox",
-          "checkbox_type_category_info": "Only applicable for line item property of type Checkbox.",
           "checkbox_value": "Value",
           "checkbox_value_info": "Appears on the order when checked.",
           "dropdown_type_category": "Dropdown",
-          "dropdown_type_category_info": "Only applicable for line item property of type Dropdown.",
           "dropdown_values": "Values",
           "dropdown_values_info": "Separate each values by a comma."
         },
         "quantity_selector": {
           "name": "Quantity selector",
-          "instructions": "The selector is automatically hidden if all variants are sold out. When at least one variant is available, the selector is always visible to prevent the page from moving when switching variants."
+          "instructions": "The selector is automatically hidden if all variants are sold out. When at least one variant is available, the selector is always visible to prevent the page from moving when switching variants. To show a volume pricing table, add the dedicatd Volume pricing block."
+        },
+        "volume_pricing": {
+          "name": "Volume pricing table",
+          "instructions": "Volume pricing is only available to Shopify Plus merchants. [Learn more](https://help.shopify.com/en/manual/b2b/catalogs/quantity-pricing#volume-pricing)"
         },
         "inventory": {
           "name": "Inventory",
@@ -1182,9 +1281,9 @@
         "buy_buttons": {
           "name": "Buy buttons",
           "show_payment_button": "Show dynamic checkout button",
-          "show_payment_button_info": "Each customer will see their preferred payment method from those available on your store, such as PayPal or Apple Pay. [Learn more](https:\/\/help.shopify.com\/manual\/using-themes\/change-the-layout\/dynamic-checkout)",
+          "show_payment_button_info": "Each customer will see their preferred payment method from those available on your store, such as PayPal or Apple Pay. [Learn more](https://help.shopify.com/manual/using-themes/change-the-layout/dynamic-checkout)",
           "show_gift_card_recipient": "Show recipient information form for gift cards",
-          "show_gift_card_recipient_info": "Allow buyers to send gift cards to a recipient along with a personal message. [Learn more](https:\/\/help.shopify.com\/manual\/online-store\/themes\/customizing-themes\/add-gift-card-recipient-fields)",
+          "show_gift_card_recipient_info": "Allow buyers to send gift cards to a recipient along with a personal message. [Learn more](https://help.shopify.com/manual/online-store/themes/customizing-themes/add-gift-card-recipient-fields)",
           "add_to_cart_background": "Add to cart background",
           "add_to_cart_text_color": "Add to cart color",
           "payment_button_background": "Buy now button background",
@@ -1192,22 +1291,15 @@
         },
         "pickup_availability": {
           "name": "Pickup availability",
-          "instructions": "Allow your customers to see availability in retail stores by [setting up local pickup](https:\/\/help.shopify.com\/en\/manual\/sell-in-person\/shopify-pos\/order-management\/local-pickup-for-online-orders)."
+          "instructions": "Allow your customers to see availability in retail stores by [setting up local pickup](https://help.shopify.com/en/manual/sell-in-person/shopify-pos/order-management/local-pickup-for-online-orders)."
         },
         "complementary_products": {
           "name": "Complementary products",
-          "instructions": "To select complementary products, use the Search & Discovery app. [Learn more](https:\/\/help.shopify.com\/en\/manual\/online-store\/search-and-discovery\/product-recommendations#complementary-products)",
+          "instructions": "To select complementary products, use the Search & Discovery app. [Learn more](https://help.shopify.com/en/manual/online-store/search-and-discovery/product-recommendations#complementary-products)",
           "products_count": "Products count",
           "show_below_gallery": "Show below gallery on desktop",
           "stack_products": "Stack products",
           "show_quick_buy": "Show quick buy"
-        },
-        "reviews": {
-          "name": "Reviews",
-          "instructions": "Show reviews below the product gallery, inside a collapsible. To show your reviews at a different position, use the dedicated block of your app instead.",
-          "show_star_icon": "Show star icon",
-          "liquid": "Custom Liquid",
-          "liquid_info": "Integrate natively with the free [Shopify Reviews app](https:\/\/apps.shopify.com\/product-reviews). To show reviews coming from a different review app, contact the support of your app."
         },
         "offers": {
           "name": "Offers",
@@ -1280,7 +1372,8 @@
           "column_width": "Column width",
           "column_width_info": "On desktop, the sum must be equal to 100% to fill a row.",
           "row_count": "Row count",
-          "row_count_info": "Control the row size in the section general settings."
+          "row_count_info": "Control the row size in the section general settings.",
+          "add_padding": "Add padding (desktop only)"
         },
         "video": {
           "name": "Video"
@@ -1323,7 +1416,6 @@
         "after_text": "After text"
       },
       "media_category": "Media",
-      "media_category_info": "Alignment offset only applies when alignment is set to top or bottom.",
       "media_layout": "Layout",
       "media_layout_options": {
         "overlap": "Overlap",
@@ -1352,7 +1444,7 @@
     },
     "newsletter": {
       "name": "Newsletter",
-      "instructions": "Customers who subscribe will have their email address added to the \"accepts marketing\" [customer list](\/admin\/customers?query=&accepts_marketing=1).",
+      "instructions": "Customers who subscribe will have their email address added to the \"accepts marketing\" [customer list](/admin/customers?query=&accepts_marketing=1).",
       "image_size_recommendation": "2000 x 1000px .jpg recommended",
       "mobile_image_size_recommendation": "1100 x 1500px .jpg recommended. Default to desktop image.",
       "presets": {
@@ -1363,12 +1455,13 @@
     },
     "newsletter_popup": {
       "name": "Newsletter popup",
-      "instructions": "Customers who subscribe will have their email address added to the \"accepts marketing\" [customer list](\/admin\/customers?query=&accepts_marketing=1).",
+      "instructions": "Customers who subscribe will have their email address added to the \"accepts marketing\" [customer list](/admin/customers?query=&accepts_marketing=1).",
       "enable": "Enable",
       "delay": "Delay until the popup appears",
       "show_only_on_home_page": "Show only on home page",
       "hide_for_account_holders": "Hide for account holders",
-      "show_only_once": "Show once to visitors"
+      "show_only_once": "Show once to visitors",
+      "show_newsletter_form": "Show newsletter form"
     },
     "pickup_availability": {
       "name": "Store pickup availability"
@@ -1378,7 +1471,19 @@
     },
     "privacy_banner": {
       "name": "Privacy banner",
-      "show_privacy_banner_info": "Privacy banner will only be visible if it fulfills the conditions of the [Shopify Customer Privacy API](https:\/\/shopify.dev\/docs\/themes\/consent-tracking-api)"
+      "show_privacy_banner_info": "Using the theme privacy banner is deprecated. To ensure compliancy with existing and upcoming local regulations, merchants are encouraged to disable the theme banner and migrate to the [Shopify privacy banner](https://help.shopify.com/en/manual/privacy-and-security/privacy/customer-privacy-settings/privacy-settings#add-a-cookie-banner)."
+    },
+    "quick_order_list": {
+      "name": "Quick order list",
+      "description": "Let your customers (such as B2B customers) add multiple variants to the cart at once. [Learn more](https://help.shopify.com/en/manual/orders/create-orders#add-products-to-an-order)",
+      "show_only_to_b2b_customers": "Show only to B2B customers",
+      "hide_on_mobile": "Hide on mobile",
+      "table_list_category": "Table list",
+      "show_image": "Show image",
+      "show_sku": "Show SKU",
+      "additional_products": "Additional products",
+      "additional_products_info": "On product pages, the main page product will show first.",
+      "collapse_additional_products": "Collapse additional products"
     },
     "recently_viewed_products": {
       "name": "Recently viewed products",
@@ -1390,7 +1495,7 @@
     },
     "related_products": {
       "name": "Related products",
-      "info": "Dynamic recommendations change and improve with time. Create manual product recommendations using the Shopify Search & Discovery app. [Learn more](https:\/\/help.shopify.com\/en\/manual\/online-store\/search-and-discovery\/product-recommendations).",
+      "info": "Dynamic recommendations change and improve with time. Create manual product recommendations using the Shopify Search & Discovery app. [Learn more](https://help.shopify.com/en/manual/online-store/search-and-discovery/product-recommendations).",
       "recommendations_count": "Dynamic recommendations count",
       "presets": {
         "related_products": {
@@ -1537,11 +1642,14 @@
       "name": "Tabs",
       "blocks": {
         "tab": {
-          "name": "Tab",
+          "name": "Rich-text content",
           "page": "Page",
           "page_info": "Replaces inline content if specified.",
           "open_on_mobile": "Open on mobile by default",
           "open_on_mobile_info": "On mobile, each tab is displayed in an accordion for easier content discovery."
+        },
+        "liquid": {
+          "name": "Liquid code"
         }
       },
       "presets": {
@@ -1605,7 +1713,7 @@
       "name": "Video",
       "info": "For best visual results and avoid platform branding, use a MP4 file.",
       "poster_image": "Poster image",
-      "poster_image_info": "3200 x 1600px .jpg recommended. Poster is not visible when autoplay is enabled.",
+      "poster_image_info": "3200 x 1600px .jpg recommended.",
       "blocks": {
         "play_button": {
           "name": "Play button",

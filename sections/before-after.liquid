@@ -18,11 +18,16 @@
           {%- render 'banner', content: error_message, status: 'error', text_alignment: 'center' -%}
         {%- endif -%}
 
-        <before-after class="before-after before-after--{{ section.settings.cursor_direction }}" {% if section.settings.cursor_direction == 'vertical' %}vertical{% endif %}>
+        <before-after
+          class="before-after before-after--{{ section.settings.cursor_direction }}"
+          {% if section.settings.cursor_direction == 'vertical' %}
+            vertical
+          {% endif %}
+        >
           {%- comment -%}
-          ----------------------------------------------------------------------------------------------------------------
-          BEFORE AFTER IMAGES
-          ----------------------------------------------------------------------------------------------------------------
+            ----------------------------------------------------------------------------------------------------------------
+            BEFORE AFTER IMAGES
+            ----------------------------------------------------------------------------------------------------------------
           {%- endcomment -%}
 
           {%- for block in section.blocks -%}
@@ -41,14 +46,18 @@
                 <picture>
                   {%- if block.settings.mobile_image -%}
                     <source
-                        media="(max-width: 699px)"
-                        srcset="{{ block.settings.mobile_image | image_url: width: 400 }} 400w, {{ block.settings.mobile_image | image_url: width: 600 }} 600w, {{ block.settings.mobile_image | image_url: width: 800 }} 800w, {{ block.settings.mobile_image | image_url: width: 1000 }} 1000w"
-                        width="{{ block.settings.mobile_image.width }}"
-                        height="{{ block.settings.mobile_image.height }}"
+                      media="(max-width: 699px)"
+                      srcset="{{ block.settings.mobile_image | image_url: width: 400 }} 400w, {{ block.settings.mobile_image | image_url: width: 600 }} 600w, {{ block.settings.mobile_image | image_url: width: 800 }} 800w, {{ block.settings.mobile_image | image_url: width: 1000 }} 1000w"
+                      width="{{ block.settings.mobile_image.width }}"
+                      height="{{ block.settings.mobile_image.height }}"
                     >
                   {%- endif -%}
 
-                  {{- block.settings.image | image_url: width: block.settings.image.width | image_tag: sizes: sizes, widths: '300,400,500,600,800,1000,1200,1400,1600,1800,2000,2200,2400', class: image_class, draggable: false -}}
+                  {{-
+                    block.settings.image
+                    | image_url: width: block.settings.image.width
+                    | image_tag: sizes: sizes, widths: '300,400,500,600,800,1000,1200,1400,1600,1800,2000,2200,2400', class: image_class, draggable: false
+                  -}}
                 </picture>
               {%- else -%}
                 {%- capture placeholder_image -%}{% cycle 'lifestyle-1', 'lifestyle-2' %}{%- endcapture -%}
@@ -64,7 +73,13 @@
                   {%- endif -%}
 
                   {%- if block.settings.link_text != blank -%}
-                    {%- render 'button', href: block.settings.link_url, content: block.settings.link_text, style: block.settings.link_style, background: block.settings.button_background, text_color: block.settings.button_text_color -%}
+                    {%- render 'button',
+                      href: block.settings.link_url,
+                      content: block.settings.link_text,
+                      style: block.settings.link_style,
+                      background: block.settings.button_background,
+                      text_color: block.settings.button_text_color
+                    -%}
                   {%- endif -%}
                 </div>
               {%- endif -%}
@@ -72,9 +87,9 @@
           {%- endfor -%}
 
           {%- comment -%}
-          ----------------------------------------------------------------------------------------------------------------
-          BEFORE AFTER CURSOR
-          ----------------------------------------------------------------------------------------------------------------
+            ----------------------------------------------------------------------------------------------------------------
+            BEFORE AFTER CURSOR
+            ----------------------------------------------------------------------------------------------------------------
           {%- endcomment -%}
 
           <div class="before-after__cursor" tabindex="0">
@@ -300,6 +315,7 @@
   "presets": [
     {
       "name": "t:sections.before_after.presets.before_after.name",
+      "category": "t:global.categories.media",
       "blocks": [
         {
           "type": "before"

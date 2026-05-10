@@ -1,6 +1,6 @@
 {%- comment -%}
-This countdown section is the main countdown section that can be added everywhere. For the condensed countdown section
-usable in the header group, please look at the "countdown-condensed.liquid" section instead.
+  This countdown section is the main countdown section that can be added everywhere. For the condensed countdown section
+  usable in the header group, please look at the "countdown-condensed.liquid" section instead.
 {%- endcomment -%}
 
 <style>
@@ -79,14 +79,18 @@ usable in the header group, please look at the "countdown-condensed.liquid" sect
       <picture>
         {%- if section.settings.mobile_image != blank -%}
           <source
-              media="(max-width: 699px)"
-              srcset="{{ section.settings.mobile_image | image_url: width: 400 }} 400w, {{ section.settings.mobile_image | image_url: width: 600 }} 600w, {{ section.settings.mobile_image | image_url: width: 800 }} 800w, {{ section.settings.mobile_image | image_url: width: 1000 }} 1000w"
-              width="{{ section.settings.mobile_image.width }}"
-              height="{{ section.settings.mobile_image.height }}"
+            media="(max-width: 699px)"
+            srcset="{{ section.settings.mobile_image | image_url: width: 400 }} 400w, {{ section.settings.mobile_image | image_url: width: 600 }} 600w, {{ section.settings.mobile_image | image_url: width: 800 }} 800w, {{ section.settings.mobile_image | image_url: width: 1000 }} 1000w"
+            width="{{ section.settings.mobile_image.width }}"
+            height="{{ section.settings.mobile_image.height }}"
           >
         {%- endif -%}
 
-        {{- section.settings.image | image_url: width: section.settings.image.width | image_tag: widths: '400,500,600,800,1000,1200,1400,1600,1800,2000,2200,2400,2600,2800,3000' -}}
+        {{-
+          section.settings.image
+          | image_url: width: section.settings.image.width
+          | image_tag: widths: '400,500,600,800,1000,1200,1400,1600,1800,2000,2200,2400,2600,2800,3000'
+        -}}
       </picture>
 
       {{- section_content -}}
@@ -280,7 +284,8 @@ usable in the header group, please look at the "countdown-condensed.liquid" sect
   ],
   "presets": [
     {
-      "name": "t:sections.countdown_timer.presets.countdown_timer.name"
+      "name": "t:sections.countdown_timer.presets.countdown_timer.name",
+      "category": "t:global.categories.call_to_action"
     }
   ]
 }

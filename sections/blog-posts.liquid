@@ -1,7 +1,7 @@
 {%- comment -%}
-------------------------------------------------------------------------------------------------------------------------
-LIQUID
-------------------------------------------------------------------------------------------------------------------------
+  ------------------------------------------------------------------------------------------------------------------------
+  LIQUID
+  ------------------------------------------------------------------------------------------------------------------------
 {%- endcomment -%}
 {%- assign color_scheme_hash = section.settings.color_scheme.settings.background_gradient | default: section.settings.color_scheme.settings.background | md5 -%}
 
@@ -10,11 +10,25 @@ LIQUID
     <div class="section-stack">
       {%- render 'section-header', subheading: section.settings.subheading, heading: section.settings.title, content: section.settings.content, text_alignment: 'center' -%}
 
-      <blog-posts class="blog-post-list justify-center {% unless section.settings.stack_on_mobile %}blog-post-list--carousel scroll-area snap-x bleed md:unbleed{% endunless %}" {% if settings.stagger_blog_posts_apparition %}reveal-on-scroll="true"{% endif %}>
+      <blog-posts
+        class="blog-post-list justify-center {% unless section.settings.stack_on_mobile %}blog-post-list--carousel scroll-area snap-x bleed md:unbleed{% endunless %}"
+        {% if settings.stagger_blog_posts_apparition %}
+          reveal-on-scroll="true"
+        {% endif %}
+      >
         {%- capture sizes -%}(max-width: 699px) 95vw, (max-width: 1149px) calc(100vw / 2), calc((80rem - (5rem * ({{ section.settings.blog.articles_count | default: 3 | at_most: 3 }} - 1) / 3){%- endcapture -%}
 
         {%- for article in section.settings.blog.articles limit: section.settings.posts_count -%}
-          {%- render 'blog-post-card', article: article, blog: section.settings.blog, show_category: section.settings.show_category, show_date: section.settings.show_date, show_excerpt: section.settings.show_excerpt, show_read_more: section.settings.show_read_more, sizes: sizes, position: forloop.index -%}
+          {%- render 'blog-post-card',
+            article: article,
+            blog: section.settings.blog,
+            show_category: section.settings.show_category,
+            show_date: section.settings.show_date,
+            show_excerpt: section.settings.show_excerpt,
+            show_read_more: section.settings.show_read_more,
+            sizes: sizes,
+            position: forloop.index
+          -%}
         {%- else -%}
           {%- for i in (1..3) -%}
             {%- render 'blog-post-card', show_category: section.settings.show_category, show_excerpt: section.settings.show_excerpt -%}
@@ -133,6 +147,7 @@ LIQUID
   "presets": [
     {
       "name": "t:sections.blog_posts.presets.blog_posts.name",
+      "category": "t:global.categories.content",
       "settings": {
         "blog": "news"
       }
