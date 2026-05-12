@@ -105,6 +105,8 @@
     margin-top: {{ block.settings.margin_top }}rem;
     margin-bottom: {{ block.settings.margin_bottom }}rem;
     justify-content: {{ block.settings.justify_content }};
+    background: rgba(250, 249, 247, 1);
+    padding: 4px 0;
   }
 
   .panori-dt__row {
@@ -156,5 +158,11 @@
   @keyframes panori-dt-pulse {
     0%   { transform: scale(1); }
     100% { transform: scale(0.8); }
+  }
+
+  @media screen and (min-width: 1000px) {
+    .panori-dt{
+      padding-left: 5px;
+    }
   }
 </style>

@@ -299,6 +299,7 @@
           "type": "buy_buttons",
           "settings": {
             "show_payment_button": false,
+            "render_qty_selector": true,
             "show_gift_card_recipient": true,
             "atc_button_background": "#1c2b39",
             "atc_button_text_color": "#ffffff",
@@ -358,7 +359,7 @@
             "payment_types": "paypal, klarna, apple_pay, master, visa, american_express",
             "payment_inline_text": "in 30 Tagen bezahlen mit [payment_paypal] oder [payment_klarna]",
             "icon_size": 20,
-            "font_size": 14,
+            "font_size": 11,
             "padding": 0,
             "border_radius": 0,
             "inline_align": "center",
