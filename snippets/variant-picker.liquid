@@ -30,6 +30,11 @@
 -%}
 
 {%- unless product.has_only_default_variant -%}
+  {% assign valid_size_guides_strings = 'höhe,breite' | split: ',' %}
+  {% assign size_guide_rendered = false %}
+
+  {% comment %} <div id='ss-size-guide'></div> {% endcomment %}
+
   <variant-picker
     class="variant-picker v-stack gap-4"
     section-id="{{ section.id }}"
@@ -76,7 +81,22 @@
           <div class="h-stack gap-1">
             <legend>{{ option.name }}:</legend>
 
-            {%- if resolved_option_selector_style == 'swatch' or resolved_option_selector_style == 'swatch_underline' or resolved_option_selector_style == 'variant_image' -%}
+            {% assign option_name_downcased = option.name | downcase %}
+
+            {% for string in valid_size_guides_strings %}
+              {% if option_downcase contains string %}
+                {% if size_guide_rendered == false %}
+                  <div id="ss-size-guide"></div>
+                {% endif %}
+                {% assign size_guide_rendered = true %}
+                {% break %}
+              {% endif %}
+            {% endfor %}
+
+            {%- if resolved_option_selector_style == 'swatch'
+              or resolved_option_selector_style == 'swatch_underline'
+              or resolved_option_selector_style == 'variant_image'
+            -%}
               <span>{{ option.selected_value }}</span>
             {%- endif -%}
           </div>
@@ -109,7 +129,11 @@
               {%- render 'icon' with 'dropdown-chevron' -%}
             </button>
 
-            <x-popover id="{{ popover_id }}" class="popover popover--bottom-start color-scheme color-scheme--dialog" close-on-listbox-change>
+            <x-popover
+              id="{{ popover_id }}"
+              class="popover popover--bottom-start color-scheme color-scheme--dialog"
+              close-on-listbox-change
+            >
               <p class="h5" slot="header">{{ option.name }}</p>
 
               <div class="popover__value-list">
@@ -146,12 +170,18 @@
                           >
                         {%- endif -%}
 
-                        <a href="{{ option_value.variant.url | default: option_value.product_url }}" class="h-stack justify-between gap-2">
+                        <a
+                          href="{{ option_value.variant.url | default: option_value.product_url }}"
+                          class="h-stack justify-between gap-2"
+                        >
                           {{- option_markup -}}
                         </a>
                       </div>
                     {%- else -%}
-                      <label class="popover__value-option h-stack justify-between gap-2" for="{{ param_name }}-{{ option_value.id }}">
+                      <label
+                        class="popover__value-option h-stack justify-between gap-2"
+                        for="{{ param_name }}-{{ option_value.id }}"
+                      >
                         <input
                           class="sr-only"
                           form="{{ form_id }}"

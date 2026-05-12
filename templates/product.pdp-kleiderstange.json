@@ -53,12 +53,14 @@
         "liquid_LcxePN": {
           "type": "liquid",
           "name": "Sale Badge | Liquid",
+          "disabled": true,
           "settings": {
             "liquid": "{% assign saving = product.selected_or_first_available_variant.compare_at_price | minus: product.selected_or_first_available_variant.price | times: 100 | divided_by: product.selected_or_first_available_variant.compare_at_price %}\n      \t{% assign percentage_saving = saving | at_least: percentage %}\n\n{% if product.selected_or_first_available_variant.compare_at_price != blank %}\n{% if percentage_saving > 0 %}\n<div class=\"lb-percentage-saving-badge\">\nDu sparst - {{ percentage_saving }}%\n</div>\n{% endif %} \n{% endif %} \n\n\n<style>\n.lb-percentage-saving-badge {\nbackground: #881a3d;\ncolor: white; \ndisplay: inline-block;\npadding: 3px 12px;\nborder-radius: 5px;\nfont-weight: bold;\nfont-size: 14px;\nposition: relative;\nz-index: 5;\nmargin-bottom: -12px;\n}\n</style>"
           }
         },
         "loox_reviews_loox_rating_jhTY3M": {
           "type": "shopify://apps/loox-reviews/blocks/loox-rating/5c3b337f-fd14-4df5-b1d6-80ec13e6e28e",
+          "disabled": true,
           "settings": {
             "contentSize": 16,
             "pattern": "([count] Bewertungen)",
@@ -190,9 +192,14 @@
         "liquid_GkWWy8": {
           "type": "liquid",
           "name": "USPs | Liquid",
+          "disabled": true,
           "settings": {
             "liquid": "<div class=\"lb-pdp-shop-benefits\">\n\n  {% if product.metafields.custom.benefit_aufbauzeit != blank %}\n  <div>\n    <img src={{ product.metafields.custom.benefit_aufbauzeit_icon }}/>\n    <span><strong>{{ product.metafields.custom.benefit_aufbauzeit }}</strong></span>\n  </div>\n  {% endif %}\n\n {% if product.metafields.custom.benefit_modular != blank %}\n  <div>\n    <img src={{ product.metafields.custom.benefit_modular_icon }}/>\n    <span><strong>{{ product.metafields.custom.benefit_modular }}</strong></span>\n  </div>\n  {% endif %}\n\n {% if product.metafields.custom.benefit_belastbarkeit != blank %}\n  <div>\n    <img src={{ product.metafields.custom.benefit_belastbarkeit_icon }}/>\n    <span><strong>{{ product.metafields.custom.benefit_belastbarkeit }}</strong></span>\n  </div>\n  {% endif %}\n\n {% if product.metafields.custom.benefit_boden_bohren != blank %}\n  <div>\n    <img src={{ product.metafields.custom.benefit_boden_bohren_icon }}/>\n    <span><strong>{{ product.metafields.custom.benefit_boden_bohren }}</strong></span>\n  </div>\n  {% endif %}\n\n{% if product.metafields.custom.benefit_beschichtung != blank %}\n  <div>\n    <img src={{ product.metafields.custom.benefit_beschichtung_icon }}/>\n    <span><strong>{{ product.metafields.custom.benefit_beschichtung }}</strong></span>\n  </div>\n  {% endif %}\n\n{% if product.metafields.custom.benefit_hoehenverstellbar != blank %}\n  <div>\n    <img src={{ product.metafields.custom.benefit_hoehenverstellbar_icon }}/>\n    <span><strong>{{ product.metafields.custom.benefit_hoehenverstellbar }}</strong></span>\n  </div>\n  {% endif %}\n\n{% if product.metafields.custom.benefit_custom != blank %}\n  <div>\n    <img src={{ product.metafields.custom.benefit_custom_icon }}/>\n    <span><strong>{{ product.metafields.custom.benefit_custom }}</strong></span>\n  </div>\n  {% endif %}\n\n</div>\n\n<style>\n.lb-pdp-shop-benefits {\n  margin: 0!important;\n  border: 1px solid #BEBEBE;\n  color: #000;\n  background: #FAF9F7;\n  padding: 9px 18px;\n  font-size: 14px;\n  line-height: 13px;\n}\n.lb-pdp-shop-benefits div {\n  display: flex;\n  align-items: center;\n  margin-bottom: 5px;\n}\n.lb-pdp-shop-benefits img {\n  width: 23px;\n  margin-right: 9px;\n}\n</style>"
           }
+        },
+        "panori_usps_PzVFz8": {
+          "type": "panori-usps",
+          "settings": {}
         },
         "floow_usp_marquee_j8nNej": {
           "type": "floow-usp-marquee",
@@ -243,19 +250,14 @@
             "size_chart_page": ""
           }
         },
-        "liquid_T8d9Xe": {
-          "type": "liquid",
-          "name": "Size Guide | Liquid",
-          "settings": {
-            "liquid": "<div id='ss-size-guide'></div>"
-          }
-        },
         "quantity_selector_aKdbPW": {
           "type": "quantity_selector",
+          "disabled": true,
           "settings": {}
         },
         "new_inventory_HhAJkK": {
           "type": "new-inventory",
+          "disabled": true,
           "settings": {
             "inventory_available_text": "Auf Lager | in 1-3 Werktagen bei dir!",
             "inventory_low_stock_text": "Nur noch wenige vorhanden",
@@ -272,6 +274,25 @@
             "new_inventory_auf_lager_color": "#74d2b4",
             "new_inventory_wenig_auf_lager_color": "#ffa500",
             "new_inventory_nicht_auf_lager_color": "#ff4500"
+          }
+        },
+        "panori_delivery_times_yxxpiq": {
+          "type": "panori-delivery-times",
+          "settings": {
+            "inventory_available_text": "Auf Lager",
+            "inventory_low_stock_text": "wenige auf Lager",
+            "delivery_text": "Lieferung in 1-3 Werktagen",
+            "out_of_stock_text": "Lieferung ab dem:",
+            "time_offset": "2",
+            "delivery_time": 14,
+            "inventory_low_stock_threshold": 35,
+            "font_size": 14,
+            "justify_content": "flex-start",
+            "margin_top": 0,
+            "margin_bottom": 0,
+            "color_in_stock": "#50a13c",
+            "color_low_stock": "#ff7926",
+            "truck_icon": "shopify://shop_images/FREE_DELIVERY_002_128X128_1d66fb87-0e68-417b-b63f-d8880ceff54d_100x_png.png"
           }
         },
         "buy_buttons_DP8EAK": {
@@ -303,12 +324,14 @@
         "liquid_Rmhacc": {
           "type": "liquid",
           "name": "Transaktionale Benefits | Liquid",
+          "disabled": true,
           "settings": {
             "liquid": "<div class=\"lb-atc-benefits\">\n<div style=\"margin-right: 2%;\">\n<img src=\"https://cdn.shopify.com/s/files/1/0151/9917/4742/files/FREE_RETURNS_002_128X128_6515a840-6762-4468-b865-96ef03c298a7.png?v=1700735908\">\n<b>100 Tage Rückgaberecht</b>\n</div>\n<div>\n<img src=\"{{ product.metafields.custom.benefit_box_2_image | img_url: '100x' }}\">\n<b>{{ product.metafields.custom.benefit_box_2 }}</b>\n</div>\n\n<div style=\"margin-right: 2%; margin-top: 2%;\">\n<img src=\"https://cdn.shopify.com/s/files/1/0151/9917/4742/files/Deutschland_Icon_1.png?v=1746633003\">\n<b>Versand aus Aachen</b>\n</div>\n<div style=\"margin-top: 2%;\">\n<img src=\"https://cdn.shopify.com/s/files/1/0151/9917/4742/files/Kratzfeste_Beschichtung.png?v=1747076753\">\n<b>Material hält Jahrzehnte</b>\n</div>\n</div>\n<style>\n.lb-atc-benefits {\nmargin: -17px 0px 10px 0px!important; /* Abstand Oben Rechts Unten Links */\noverflow: hidden !important;\n}\n.lb-atc-benefits div {\nbackground: #FAF9F7 !important; /* Hintergrundfarbe */\ncolor: #000000; /* Schriftfarbe */\nborder-radius: 6px !important; /* Abrundung */\nwidth: 49% !important;\nfloat: left !important;\npadding: 9px 9px !important;\nfont-size: 12px !important;\nline-height: 14px !important;\ntext-align: left !important;\ndisplay: flex !important;\nalign-items: center !important;\njustify-content: center !important;\n}\n.lb-atc-benefits div img {\nwidth: 28px !important;\nfloat: left !important;\nmargin-right: 9px !important;\n}\n.lb-atc-benefits div p {\nmargin: 0px !important;\n}\n</style>"
           }
         },
         "floow_benefits_bar_X3aeRb": {
           "type": "floow-benefits-bar",
+          "disabled": true,
           "settings": {
             "margin_top": 0,
             "margin_bottom": 0
@@ -317,8 +340,31 @@
         "liquid_MjPNzT": {
           "type": "liquid",
           "name": "Payment Icons | Liquid",
+          "disabled": true,
           "settings": {
             "liquid": "<div id='ss-payment-icons'></div>"
+          }
+        },
+        "panori_shop_usps_Yzmg6A": {
+          "type": "panori-shop-usps",
+          "settings": {
+            "usp_image_1": "shopify://shop_images/humbleicons_arrow-go-back.svg",
+            "usp_text_1": "100 Tage Rückgaberecht",
+            "usp_image_2": "shopify://shop_images/FREE_DELIVERY_002_128X128_100x_png_c2b6395d-db3d-4ae3-8836-059d21f17d68.png",
+            "usp_text_2": "Kostenloser Versand ab 69€",
+            "usp_image_3": "shopify://shop_images/mynaui_telephone.png",
+            "usp_text_3": "Persönliche Beratung",
+            "payment_headline": "Zahlungsmethoden",
+            "payment_types": "paypal, klarna, apple_pay, master, visa, american_express",
+            "payment_inline_text": "in 30 Tagen bezahlen mit [payment_paypal] oder [payment_klarna]",
+            "icon_size": 20,
+            "font_size": 14,
+            "padding": 0,
+            "border_radius": 0,
+            "inline_align": "center",
+            "background_color": "#f5f5f5",
+            "margin_top": 0,
+            "margin_bottom": 0
           }
         },
         "accordion_AekGHU": {
@@ -461,21 +507,23 @@
         "ke_pdp_benefit_gYPUQt",
         "ke_pdp_benefit_8zBciL",
         "liquid_GkWWy8",
+        "panori_usps_PzVFz8",
         "floow_usp_marquee_j8nNej",
         "liquid_N6qLB9",
         "liquid_KLCFPH",
         "liquid_HVcgdC",
         "liquid_9d7QHm",
         "variant_picker_Azy39D",
-        "liquid_T8d9Xe",
         "quantity_selector_aKdbPW",
         "new_inventory_HhAJkK",
+        "panori_delivery_times_yxxpiq",
         "buy_buttons_DP8EAK",
         "liquid_Dp4w4y",
         "liquid_qJtdFR",
         "liquid_Rmhacc",
         "floow_benefits_bar_X3aeRb",
         "liquid_MjPNzT",
+        "panori_shop_usps_Yzmg6A",
         "accordion_AekGHU",
         "accordion_6azXpY",
         "accordion_C6TVwd",
@@ -791,108 +839,6 @@
         "content": ""
       }
     },
-    "image_with_text_RiP6gF": {
-      "type": "image-with-text",
-      "blocks": {
-        "heading_6GAb4E": {
-          "type": "heading",
-          "settings": {
-            "text": "{{ product.metafields.custom.a_content_emotional_1.value.titel.value }}",
-            "heading_tag": "h2"
-          }
-        },
-        "richtext_9pKrWH": {
-          "type": "richtext",
-          "settings": {
-            "content": "{{ product.metafields.custom.a_content_emotional_1.value.beschreibung | metafield_tag }}"
-          }
-        }
-      },
-      "block_order": [
-        "heading_6GAb4E",
-        "richtext_9pKrWH"
-      ],
-      "disabled": true,
-      "name": "A/B | A+ Content 1 | Image with text",
-      "settings": {
-        "color_scheme": "",
-        "separate_section_with_border": false,
-        "image": "{{ product.metafields.custom.a_content_emotional_1.value.bild_desktop.value }}",
-        "mobile_image": "{{ product.metafields.custom.a_content_emotional_1.value.bild_mobile.value }}",
-        "reveal_on_scroll": true,
-        "image_position": "start",
-        "content_width": "md",
-        "remove_vertical_spacing": true
-      }
-    },
-    "image_with_text_jiYdCc": {
-      "type": "image-with-text",
-      "blocks": {
-        "heading_kEyQXc": {
-          "type": "heading",
-          "settings": {
-            "text": "{{ product.metafields.custom.a_content_emotional_2.value.titel.value }}",
-            "heading_tag": "h2"
-          }
-        },
-        "richtext_yywVEb": {
-          "type": "richtext",
-          "settings": {
-            "content": "{{ product.metafields.custom.a_content_emotional_2.value.beschreibung | metafield_tag }}"
-          }
-        }
-      },
-      "block_order": [
-        "heading_kEyQXc",
-        "richtext_yywVEb"
-      ],
-      "disabled": true,
-      "name": "A/B | A+ Content 2 | Image with text",
-      "settings": {
-        "color_scheme": "",
-        "separate_section_with_border": false,
-        "image": "{{ product.metafields.custom.a_content_emotional_2.value.bild_desktop.value }}",
-        "mobile_image": "{{ product.metafields.custom.a_content_emotional_2.value.bild_mobile.value }}",
-        "reveal_on_scroll": true,
-        "image_position": "end",
-        "content_width": "md",
-        "remove_vertical_spacing": true
-      }
-    },
-    "image_with_text_NzgEDb": {
-      "type": "image-with-text",
-      "blocks": {
-        "heading_zUjmmd": {
-          "type": "heading",
-          "settings": {
-            "text": "{{ product.metafields.custom.a_content_emotional_3.value.titel.value }}",
-            "heading_tag": "h2"
-          }
-        },
-        "richtext_3fWp4H": {
-          "type": "richtext",
-          "settings": {
-            "content": "{{ product.metafields.custom.a_content_emotional_3.value.beschreibung | metafield_tag }}"
-          }
-        }
-      },
-      "block_order": [
-        "heading_zUjmmd",
-        "richtext_3fWp4H"
-      ],
-      "disabled": true,
-      "name": "A/B | A+ Content 3 | Image with text",
-      "settings": {
-        "color_scheme": "",
-        "separate_section_with_border": false,
-        "image": "{{ product.metafields.custom.a_content_emotional_3.value.bild_desktop.value }}",
-        "mobile_image": "{{ product.metafields.custom.a_content_emotional_3.value.bild_mobile.value }}",
-        "reveal_on_scroll": true,
-        "image_position": "start",
-        "content_width": "md",
-        "remove_vertical_spacing": true
-      }
-    },
     "image_with_text_fCXkp4": {
       "type": "image-with-text",
       "blocks": {
@@ -990,115 +936,6 @@
         "image_position": "start",
         "content_width": "md",
         "remove_vertical_spacing": true
-      }
-    },
-    "multi_column_AjFAtK": {
-      "type": "multi-column",
-      "blocks": {
-        "image_with_text_n6zcgP": {
-          "type": "image_with_text",
-          "settings": {
-            "title": "<strong>Ein System, kein Einzelstück</strong>",
-            "heading_tag": "h4",
-            "content": "<p>Alles, was du kombinierst, gehört zu einem durchdachten System. Die einzelnen Teile sind aufeinander abgestimmt und greifen sauber ineinander. So kannst du jederzeit erweitern, umbauen oder anpassen – mit dem sicheren Gefühl, dass alles zusammenpasst und funktioniert.</p>",
-            "link_url": "",
-            "link_text": ""
-          }
-        },
-        "image_with_text_QRB7DY": {
-          "type": "image_with_text",
-          "settings": {
-            "title": "<strong>Gemacht für den Alltag</strong>",
-            "heading_tag": "h4",
-            "content": "<p>Die kratzfeste Beschichtung schützt das Material dort, wo es im Alltag wirklich zählt. Jacken, Kleiderbügel und häufiges Umhängen hinterlassen keine Spuren. So bleibt die Oberfläche lange schön – auch wenn die Kleiderstange täglich genutzt wird.</p>",
-            "link_url": "",
-            "link_text": ""
-          }
-        },
-        "image_with_text_6ULzD7": {
-          "type": "image_with_text",
-          "settings": {
-            "title": "<strong>Stabil, egal wie du sie nutzt</strong>",
-            "heading_tag": "h4",
-            "content": "<p>Auch bei modularer Zusammenstellung bleibt die Konstruktion stabil. Die verwendeten Materialien sind bewusst massiv gewählt und für Belastung gemacht. Selbst voll behängt fühlt sich alles sicher und ruhig an.</p>",
-            "link_url": "",
-            "link_text": ""
-          }
-        }
-      },
-      "block_order": [
-        "image_with_text_n6zcgP",
-        "image_with_text_QRB7DY",
-        "image_with_text_6ULzD7"
-      ],
-      "disabled": true,
-      "name": "A/B | Multi-column",
-      "settings": {
-        "color_scheme": "",
-        "separate_section_with_border": false,
-        "columns_per_row": 3,
-        "stack_on_mobile": false,
-        "overlap_image": false,
-        "content_alignment": "center",
-        "text_alignment": "center",
-        "spacing": "md",
-        "subheading": "",
-        "title": "<strong>Langfristig gedacht</strong>",
-        "content": ""
-      }
-    },
-    "multi_column_3RQJec": {
-      "type": "multi-column",
-      "blocks": {
-        "image_with_text_Az7AKk": {
-          "type": "image_with_text",
-          "repeater": "{{ product.metafields.custom.pe_product_benefit_1.value }}",
-          "settings": {
-            "image": "{{ block.repeater.pe_image_product_benefit_1.value }}",
-            "title": "<strong>{{ block.repeater.pe_title_product_benefit_1.value }}</strong>",
-            "heading_tag": "h3",
-            "content": "{{ block.repeater.pe_text_product_benefit_1 | metafield_tag }}",
-            "link_url": "",
-            "link_text": ""
-          }
-        },
-        "video_with_text_rt9krY": {
-          "type": "video_with_text",
-          "source": "{{ product.metafields.custom.pe_product_benefit_video.value }}",
-          "settings": {
-            "video": "{{ product.metafields.custom.pe_product_benefit_video.value.product_benefit_video.value }}",
-            "autoplay": true,
-            "loop": false,
-            "play_button_background": "#ffffff",
-            "title": "{{ product.metafields.custom.pe_product_benefit_video.value.product_benefit_video_header.value }}",
-            "heading_tag": "h3",
-            "content": "{{ product.metafields.custom.pe_product_benefit_video.value.product_benefit_video_text | metafield_tag }}",
-            "link_url": "",
-            "link_text": ""
-          }
-        }
-      },
-      "block_order": [
-        "image_with_text_Az7AKk",
-        "video_with_text_rt9krY"
-      ],
-      "disabled": true,
-      "custom_css": [
-        ".h3 {font-size: 18px;}",
-        "@media only screen and (max-width: 600px) {.multi-column {padding: 22px; }}"
-      ],
-      "settings": {
-        "color_scheme": "",
-        "separate_section_with_border": false,
-        "columns_per_row": 4,
-        "stack_on_mobile": true,
-        "overlap_image": false,
-        "content_alignment": "center",
-        "text_alignment": "center",
-        "spacing": "md",
-        "subheading": "",
-        "title": "",
-        "content": ""
       }
     },
     "multi_column_ftWTHF": {
@@ -1420,184 +1257,6 @@
         "lazy": true
       }
     },
-    "ss_comparison_table_4_MHRXXm": {
-      "type": "ss-comparison-table-4",
-      "blocks": {
-        "item_7rHaRc": {
-          "type": "item",
-          "settings": {
-            "row_heading": "Offenes Raumgefühl",
-            "first_column": "Ja",
-            "second_column": "Nein",
-            "third_column": "",
-            "four_column": ""
-          }
-        },
-        "item_FexNph": {
-          "type": "item",
-          "settings": {
-            "row_heading": "Flexibel anpassbar",
-            "first_column": "Ja",
-            "second_column": "Nein",
-            "third_column": "",
-            "four_column": ""
-          }
-        },
-        "item_fLExzb": {
-          "type": "item",
-          "settings": {
-            "row_heading": "Kleidung sichtbar & griffbereit",
-            "first_column": "Ja",
-            "second_column": "Nein",
-            "third_column": "",
-            "four_column": ""
-          }
-        },
-        "item_cXb9H4": {
-          "type": "item",
-          "settings": {
-            "row_heading": "Modular erweiterbar",
-            "first_column": "Ja",
-            "second_column": "Nein",
-            "third_column": "",
-            "four_column": ""
-          }
-        },
-        "item_URpdyC": {
-          "type": "item",
-          "settings": {
-            "row_heading": "Reduziertes zeitloses Design",
-            "first_column": "Ja",
-            "second_column": "Nein",
-            "third_column": "",
-            "four_column": ""
-          }
-        }
-      },
-      "block_order": [
-        "item_7rHaRc",
-        "item_FexNph",
-        "item_fLExzb",
-        "item_cXb9H4",
-        "item_URpdyC"
-      ],
-      "disabled": true,
-      "name": "A/B | SS - Comparison Table #4",
-      "settings": {
-        "heading": "<h2><strong>2 Konzepte - Eine Entscheidung</strong></h2>",
-        "heading_custom": true,
-        "heading_font": "nunito_n4",
-        "heading_size": 30,
-        "heading_size_mobile": 20,
-        "heading_height": 70,
-        "heading_align": "center",
-        "heading_align_mobile": "center",
-        "table_width": 80,
-        "table_columns": 2,
-        "table_align": "center",
-        "table_mt": 44,
-        "table_column_active": "1",
-        "table_column_active_radius": 10,
-        "table_column_active_border_thickness": 2,
-        "table_heading_image_size": 66,
-        "table_heading_image_size_mobile": 40,
-        "first_heading": "Kleiderstange",
-        "second_heading": "Schrank",
-        "third_heading": "",
-        "four_heading": "",
-        "table_heading_custom": true,
-        "table_heading_font": "nunito_n4",
-        "table_heading_size": 14,
-        "table_heading_size_mobile": 13,
-        "table_heading_height": 120,
-        "table_heading_align": "center",
-        "table_heading_padding_horizontal": 12,
-        "table_heading_padding_horizontal_mobile": 4,
-        "table_heading_padding_vertical": 10,
-        "table_heading_padding_vertical_mobile": 10,
-        "table_row_padding_horizontal": 6,
-        "table_row_padding_horizontal_mobile": 0,
-        "table_row_padding_vertical": 16,
-        "table_row_padding_vertical_mobile": 10,
-        "table_row_border_thickness": 1,
-        "table_row_heading_image_size": 66,
-        "table_row_heading_image_size_mobile": 40,
-        "table_row_heading_width_mobile": 66,
-        "table_row_heading_custom": true,
-        "table_row_heading_font": "open_sans_n4",
-        "table_row_heading_size": 16,
-        "table_row_heading_size_mobile": 15,
-        "table_row_heading_height": 130,
-        "table_row_heading_align": "left",
-        "table_row_text_custom": true,
-        "table_row_text_font": "open_sans_n4",
-        "table_row_text_size": 14,
-        "table_row_text_size_mobile": 13,
-        "table_row_text_height": 100,
-        "table_row_text_align": "center",
-        "table_row_image_size": 52,
-        "table_row_image_size_mobile": 40,
-        "buttons_mt": 44,
-        "buttons_gap": 16,
-        "button": "",
-        "button_url": "",
-        "button_custom": false,
-        "button_font": "josefin_sans_n4",
-        "button_size": 22,
-        "button_size_mobile": 18,
-        "button_height": 100,
-        "button_padding_vertical": 20,
-        "button_padding_horizontal": 40,
-        "button_radius": 6,
-        "button_border_thickness": 2,
-        "second_button": "",
-        "second_button_url": "",
-        "second_button_custom": false,
-        "second_button_font": "josefin_sans_n4",
-        "second_button_size": 22,
-        "second_button_size_mobile": 18,
-        "second_button_height": 100,
-        "second_button_padding_vertical": 20,
-        "second_button_padding_horizontal": 40,
-        "second_button_radius": 6,
-        "second_button_border_thickness": 2,
-        "table_heading_color": "#000000",
-        "table_heading_active_color": "#ffffff",
-        "table_heading_bg_active_color": "#17404d",
-        "table_column_active_bg_color": "#a6cec6",
-        "table_column_active_border_color": "#17404d",
-        "table_row_border_color": "#898888",
-        "table_row_heading_color": "#000000",
-        "table_row_text_color": "#000000",
-        "table_row_active_text_color": "#000000",
-        "button_color": "#a8252e",
-        "button_hover_color": "#ffffff",
-        "button_bg_color": "",
-        "button_bg_hover_color": "#a8252e",
-        "button_border_color": "#a8252e",
-        "button_border_hover_color": "#a8252e",
-        "second_button_color": "#ffffff",
-        "second_button_hover_color": "#ffffff",
-        "second_button_bg_color": "#a8252e",
-        "second_button_bg_hover_color": "#791119",
-        "second_button_border_color": "#a8252e",
-        "second_button_border_hover_color": "#791119",
-        "heading_color": "#000000",
-        "background_color": "#ffffff",
-        "background_gradient": "",
-        "border_color": "#000000",
-        "margin_top": 0,
-        "margin_bottom": 0,
-        "padding_top": 72,
-        "padding_bottom": 72,
-        "padding_horizontal": 5,
-        "padding_horizontal_mobile": 1.5,
-        "full_width": false,
-        "content_width": 120,
-        "border_thickness": 0,
-        "lazy": true
-      }
-    },
     "faq_CRfiGw": {
       "type": "faq",
       "blocks": {
@@ -1689,19 +1348,13 @@
     "link_icons_RKPRDJ",
     "masonry_pp_4fqLgV",
     "related_products_wcWrd6",
-    "image_with_text_RiP6gF",
-    "image_with_text_jiYdCc",
-    "image_with_text_NzgEDb",
     "image_with_text_fCXkp4",
     "image_with_text_bmVB8d",
     "image_with_text_qWLTJ8",
-    "multi_column_AjFAtK",
-    "multi_column_3RQJec",
     "multi_column_ftWTHF",
     "before_after_VcrNUH",
     "17495737465edb20b2",
     "ss_comparison_table_4_PFxYXp",
-    "ss_comparison_table_4_MHRXXm",
     "faq_CRfiGw",
     "1749574891bc47db52"
   ]

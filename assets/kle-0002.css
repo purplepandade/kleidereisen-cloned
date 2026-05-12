@@ -1,0 +1,96 @@
+/*Panori: BuyBox Imps*/
+.product {
+  --product-gap: 16px;
+}
+
+.product-info .product-title {
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 120%;
+  letter-spacing: 0px;
+  vertical-align: middle;
+  text-transform: capitalize;
+}
+
+.product-info sale-price {
+  font-weight: 700;
+  font-style: Bold;
+  font-size: 18px;
+  line-height: 27px;
+  vertical-align: middle;
+  text-transform: uppercase;
+  color: black;
+}
+
+.panori-rating {
+  line-height: 2;
+}
+
+.product-info__block-item[data-block-id="image_RTLftG"] {
+  margin-block-end: 12px !important;
+}
+
+.product-info__block-item[data-block-id="text_miDVrJ"] {
+  margin-block-end: 0px !important;
+  margin-block-start: 0px !important;
+}
+.product-info__block-item[data-block-id="text_gPDcUK"] {
+  margin-block-start: 0px !important;
+}
+
+.panori-usps-container {
+  padding: 12px;
+  display: grid;
+  grid-template-columns: 1fr;
+  row-gap: 8px;
+  background: rgba(250, 249, 247, 1);
+}
+
+.panori-usp-value {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: start;
+}
+
+.panori-usp-icon {
+  width: 20px;
+  height: auto;
+}
+
+.panori-usp-text {
+  font-weight: bold;
+  font-size: 14px;
+  line-height: 13px;
+}
+
+label.block-swatch {
+  padding: 6px 8px;
+  column-gap: 8px;
+}
+
+.size-toggle-template--28965952389384__ss_size_guide_4N9eWT span {
+  font-size: 12px;
+}
+
+.size-toggle-template--28965952389384__ss_size_guide_4N9eWT {
+  flex-direction: row-reverse;
+}
+
+.buy-buttons:has(.quantity-selector) {
+  grid-template-columns: 120px 1fr;
+  max-height: 50px;
+  column-gap: 8px;
+}
+
+.buy-buttons:has(.quantity-selector) .button.w-full {
+  padding: 0 !important;
+  height: unset !important;
+}
+
+
+@media screen and (min-width: 1000px){
+  .product{
+    gap: 80px;
+  }
+}

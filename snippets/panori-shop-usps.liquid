@@ -1,0 +1,193 @@
+{%- comment -%}
+  Snippet: panori-shop-usps
+  Usage: {% render 'panori-shop-usps', block: block %}
+
+  Block schema settings (add to your section JSON):
+    usp_image_1..3         image_picker
+    usp_text_1..3          inline_richtext
+    payment_headline       text
+    payment_types          text  (comma-separated, e.g. "paypal, klarna, apple_pay, mastercard, visa, american_express")
+    payment_inline_text    text  (use [payment_paypal], [payment_klarna] etc. as inline icon placeholders)
+    icon_size              range (px, default 28)
+    payment_icon_height    range (px, default 40)
+    font_size              range (px, default 14)
+    padding                range (rem, default 1)
+    border_radius          range (px, default 8)
+    background_color       color
+    margin_top             range (rem)
+    margin_bottom          range (rem)
+    inline_align           select (flex-start, center, flex-end)
+{%- endcomment -%}
+
+<div class="panori-shop-usps" {{ block.shopify_attributes }}>
+  <div class="panori-shop-usps__grid">
+
+    {%- comment -%} USP rows {%- endcomment -%}
+    <div class="panori-shop-usps__usps">
+      {%- for i in (1..3) -%}
+        {%- assign img_key = 'usp_image_' | append: i -%}
+        {%- assign txt_key = 'usp_text_' | append: i -%}
+        {%- assign usp_img = block.settings[img_key] -%}
+        {%- assign usp_txt = block.settings[txt_key] -%}
+        {%- if usp_img != blank or usp_txt != blank -%}
+          <div class="panori-shop-usps__row">
+            {%- if usp_img != blank -%}
+              <div class="panori-shop-usps__icon-wrap">
+                {{ usp_img | image_url: width: 64 | image_tag: class: 'panori-shop-usps__icon', loading: 'lazy' }}
+              </div>
+            {%- endif -%}
+            {%- if usp_txt != blank -%}
+              <span class="panori-shop-usps__usp-text">{{ usp_txt }}</span>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    {%- comment -%} Payment methods {%- endcomment -%}
+    {%- if block.settings.payment_headline != blank or block.settings.payment_types != blank -%}
+      <div class="panori-shop-usps__payment">
+        {%- if block.settings.payment_headline != blank -%}
+          <p class="panori-shop-usps__payment-headline">{{ block.settings.payment_headline }}</p>
+        {%- endif -%}
+        {%- if block.settings.payment_types != blank -%}
+          <div class="panori-shop-usps__payment-icons">
+            {%- assign payment_types_arr = block.settings.payment_types | split: ',' -%}
+            {%- for payment_type in payment_types_arr -%}
+              {%- assign pt = payment_type | strip -%}
+              {%- if pt != blank -%}
+                <div class="panori-shop-usps__payment-badge">
+                  {{ pt | payment_type_svg_tag: class: 'panori-shop-usps__payment-svg' }}
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+  </div>
+
+  {%- comment -%} Inline payment text — replace [payment_xxx] with the matching SVG icon {%- endcomment -%}
+  {%- if block.settings.payment_inline_text != blank -%}
+    <div class="panori-shop-usps__inline">
+      {%- assign inline_parts = block.settings.payment_inline_text | split: '[' -%}
+      {%- for part in inline_parts -%}
+        {%- if forloop.first -%}
+          {%- if part != blank -%}<span>{{ part }}</span>{%- endif -%}
+        {%- else -%}
+          {%- assign segment = part | split: ']' -%}
+          {%- assign token = segment[0] | replace: 'payment_', '' | strip -%}
+          {%- assign remainder = segment[1] -%}
+          {{ token | payment_type_svg_tag: class: 'panori-shop-usps__inline-svg' }}
+          {%- if remainder != blank -%}<span>{{ remainder }}</span>{%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</div>
+
+<style>
+  .panori-shop-usps {
+    margin-top: {{ block.settings.margin_top }}rem;
+    margin-bottom: {{ block.settings.margin_bottom }}rem;
+    border-radius: {{ block.settings.border_radius }}px;
+    padding: {{ block.settings.padding }}rem;
+  }
+
+  .panori-shop-usps__usps, .panori-shop-usps__payment, .panori-shop-usps__inline{
+    background-color: {{ block.settings.background_color }};
+  }
+
+  .panori-shop-usps__grid {
+    display: grid;
+    grid-template-columns: 56fr 44fr;
+    gap: 8px;
+    align-items: start;
+  }
+
+  .panori-shop-usps__usps {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px 8px;
+    height: 100%;
+    justify-content: center;
+  }
+
+  .panori-shop-usps__row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .panori-shop-usps__icon-wrap {
+    flex-shrink: 0;
+    width: {{ block.settings.icon_size }}px;
+    height: {{ block.settings.icon_size }}px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .panori-shop-usps__icon {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .panori-shop-usps__usp-text {
+    font-size: {{ block.settings.font_size }}px;
+    line-height: 1.2;
+    font-weight: 600;
+  }
+
+  .panori-shop-usps__payment {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 12px 8px;
+    height: 100%;
+  }
+
+  .panori-shop-usps__payment-headline {
+    font-size: {{ block.settings.font_size }}px;
+    font-weight: 600;
+    margin: 0;
+    text-align: center;
+  }
+
+  .panori-shop-usps__payment-icons {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    gap: 0.4rem;
+    justify-content: center;
+  }
+
+  .panori-shop-usps__payment-badge svg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0px 0px 3.64px 0px rgba(0, 0, 0, 0.07);
+  }
+
+
+
+  .panori-shop-usps__inline {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 8px;
+    padding: 4px;
+    font-weight: 600;
+    font-size: {{ block.settings.font_size }}px;
+    justify-content: {{ block.settings.inline_align }};
+  }
+
+  .panori-shop-usps__inline-svg {
+    width: 30px;
+    display: inline-block;
+    vertical-align: middle;
+  }
+</style>

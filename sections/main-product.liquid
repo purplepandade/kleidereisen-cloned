@@ -60,7 +60,10 @@
   }
 </style>
 
-{%- assign color_scheme_hash = section.settings.color_scheme.settings.background_gradient | default: section.settings.color_scheme.settings.background | md5 -%}
+{%- assign color_scheme_hash = section.settings.color_scheme.settings.background_gradient
+  | default: section.settings.color_scheme.settings.background
+  | md5
+-%}
 {%- capture product_form_id -%}product-form-main-{{ product.id }}-{{ section.id }}{%- endcapture -%}
 
 <div
@@ -70,7 +73,11 @@
   {% endif %}
 >
   <div class="container {% unless section.settings.container_size == 'full' %}container--{{ section.settings.container_size }}{% endunless %}">
-    <product-rerender id="product-info-{{ product.id }}-{{ section.id }}" observe-form="{{ product_form_id }}" allow-partial-rerender>
+    <product-rerender
+      id="product-info-{{ product.id }}-{{ section.id }}"
+      observe-form="{{ product_form_id }}"
+      allow-partial-rerender
+    >
       <div class="product">
         {%- if product.media.size > 0 -%}
           {%- render 'product-gallery',
@@ -106,7 +113,13 @@
                   {%- if product.description != blank -%}
                     {%- if block.settings.collapse_content -%}
                       {%- assign accordion_title = 'product.general.description' | t -%}
-                      {%- render 'accordion', title: accordion_title, content: product.description, prose_content: true, size: 'lg', block: block -%}
+                      {%- render 'accordion',
+                        title: accordion_title,
+                        content: product.description,
+                        prose_content: true,
+                        size: 'lg',
+                        block: block
+                      -%}
                     {%- else -%}
                       <div class="product-content-below-gallery__description prose">
                         {{- product.description -}}
@@ -125,7 +138,7 @@
                   -%}
 
                 {%- when 'accordion_contact' -%}
-                {% capture accordion_content %}
+                  {% capture accordion_content %}
                   {% form 'contact' %}
                     {%- if form.posted_successfully? -%}
                       {%- assign content = 'contact.form.success_message' | t -%}
@@ -163,12 +176,12 @@
                     </div>
                   {% endform %}
                   {% endcapture %}
-                {%- liquid
-                  assign accordion_title = block.settings.title | default: block.settings.page.title
-                  if accordion_title != blank and accordion_content != blank
-                    render 'accordion', title: accordion_title, content: accordion_content, size: 'lg', icon: block.settings.icon, custom_icon: block.settings.custom_icon, block: block
-                  endif
-                -%}
+                  {%- liquid
+                    assign accordion_title = block.settings.title | default: block.settings.page.title
+                    if accordion_title != blank and accordion_content != blank
+                      render 'accordion', title: accordion_title, content: accordion_content, size: 'lg', icon: block.settings.icon, custom_icon: block.settings.custom_icon, block: block
+                    endif
+                  -%}
 
                 {%- when 'complementary_products' -%}
                   {%- render 'complementary-products', product: product, block: block -%}
@@ -187,15 +200,25 @@
       <div class="product-sticky-bar__info sm-max:hidden">
         <div class="h-stack gap-6">
           {%- if product.media.size > 0 -%}
-            {%- assign default_media = product.selected_or_first_available_variant.featured_media | default: product.featured_media -%}
-            {{- default_media | image_url: width: default_media.width | image_tag: loading: 'lazy', sizes: '60px', widths: '60,120,180' -}}
+            {%- assign default_media = product.selected_or_first_available_variant.featured_media
+              | default: product.featured_media
+            -%}
+            {{-
+              default_media
+              | image_url: width: default_media.width
+              | image_tag: loading: 'lazy', sizes: '60px', widths: '60,120,180'
+            -}}
           {%- endif -%}
 
           <div class="v-stack">
             <span class="h6">{{ product.title }}</span>
 
             {%- if product.selected_or_first_available_variant != null -%}
-              {%- render 'price-list', variant: product.selected_or_first_available_variant, hide_unit_price: true, context: 'card' -%}
+              {%- render 'price-list',
+                variant: product.selected_or_first_available_variant,
+                hide_unit_price: true,
+                context: 'card'
+              -%}
             {%- endif -%}
           </div>
         </div>
@@ -223,7 +246,13 @@
           endif
         -%}
 
-        {%- render 'button', content: button_content, style: button_style, type: 'submit', form: product_form_id, disabled: button_disabled -%}
+        {%- render 'button',
+          content: button_content,
+          style: button_style,
+          type: 'submit',
+          form: product_form_id,
+          disabled: button_disabled
+        -%}
       </buy-buttons>
     </product-sticky-bar>
   </product-rerender>
@@ -429,7 +458,7 @@
     {
       "type": "@app"
     },
-     {
+    {
       "type": "floow-usp-marquee",
       "name": "Floow USP Marquee",
       "settings": [
@@ -456,7 +485,7 @@
       ]
     },
 
-        {
+    {
       "type": "floow-product-benefits",
       "name": "Floow Product Benefits",
       "settings": [
@@ -483,158 +512,165 @@
       ]
     },
     {
-  "type": "ke-pdp-benefit",
-  "name": "Kleidereisen PDP Benefit",
-  "settings": [
-    {
-      "type": "inline_richtext",
-      "id": "text",
-      "label": "Text",
-      "default": "Dein Benefit Text"
+      "type": "panori-usps",
+      "name": "UPSs | Panori",
+      "settings": [
+        { "type": "paragraph", "content": "Use the panori.usps product metafield to enter your metaobjects" }
+      ]
     },
     {
-      "type": "image_picker",
-      "id": "icon",
-      "label": "Icon"
+      "type": "ke-pdp-benefit",
+      "name": "Kleidereisen PDP Benefit",
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "Dein Benefit Text"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "range",
+          "id": "padding_left_desktop",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "unit": "px",
+          "label": "Padding left desktop",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "padding_right_desktop",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "unit": "px",
+          "label": "Padding right desktop",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "padding_left_mobile",
+          "min": 0,
+          "max": 40,
+          "step": 1,
+          "unit": "px",
+          "label": "Padding left mobile",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "padding_right_mobile",
+          "min": 0,
+          "max": 40,
+          "step": 1,
+          "unit": "px",
+          "label": "Padding right mobile",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "icon_size_desktop",
+          "min": 12,
+          "max": 48,
+          "step": 1,
+          "unit": "px",
+          "label": "Icon size desktop",
+          "default": 18
+        },
+        {
+          "type": "range",
+          "id": "icon_size_mobile",
+          "min": 12,
+          "max": 40,
+          "step": 1,
+          "unit": "px",
+          "label": "Icon size mobile",
+          "default": 16
+        },
+        {
+          "type": "range",
+          "id": "gap_desktop",
+          "min": 0,
+          "max": 24,
+          "step": 1,
+          "unit": "px",
+          "label": "Gap desktop",
+          "default": 8
+        },
+        {
+          "type": "range",
+          "id": "gap_mobile",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "label": "Gap mobile",
+          "default": 8
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text color",
+          "default": "#111111"
+        },
+        {
+          "type": "range",
+          "id": "font_size_desktop",
+          "min": 10,
+          "max": 30,
+          "step": 1,
+          "unit": "px",
+          "label": "Font size desktop",
+          "default": 14
+        },
+        {
+          "type": "range",
+          "id": "font_size_mobile",
+          "min": 10,
+          "max": 24,
+          "step": 1,
+          "unit": "px",
+          "label": "Font size mobile",
+          "default": 13
+        },
+        {
+          "type": "range",
+          "id": "margin_top",
+          "min": -20,
+          "max": 40,
+          "step": 1,
+          "unit": "px",
+          "label": "Margin top",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "spacing_adjustment",
+          "min": -30,
+          "max": 30,
+          "step": 1,
+          "unit": "px",
+          "label": "Spacing adjustment",
+          "default": -10
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom",
+          "min": -20,
+          "max": 40,
+          "step": 1,
+          "unit": "px",
+          "label": "Margin bottom",
+          "default": 0
+        }
+      ]
     },
-    {
-      "type": "range",
-      "id": "padding_left_desktop",
-      "min": 0,
-      "max": 60,
-      "step": 1,
-      "unit": "px",
-      "label": "Padding left desktop",
-      "default": 0
-    },
-    {
-      "type": "range",
-      "id": "padding_right_desktop",
-      "min": 0,
-      "max": 60,
-      "step": 1,
-      "unit": "px",
-      "label": "Padding right desktop",
-      "default": 0
-    },
-    {
-      "type": "range",
-      "id": "padding_left_mobile",
-      "min": 0,
-      "max": 40,
-      "step": 1,
-      "unit": "px",
-      "label": "Padding left mobile",
-      "default": 0
-    },
-    {
-      "type": "range",
-      "id": "padding_right_mobile",
-      "min": 0,
-      "max": 40,
-      "step": 1,
-      "unit": "px",
-      "label": "Padding right mobile",
-      "default": 0
-    },
-    {
-      "type": "range",
-      "id": "icon_size_desktop",
-      "min": 12,
-      "max": 48,
-      "step": 1,
-      "unit": "px",
-      "label": "Icon size desktop",
-      "default": 18
-    },
-    {
-      "type": "range",
-      "id": "icon_size_mobile",
-      "min": 12,
-      "max": 40,
-      "step": 1,
-      "unit": "px",
-      "label": "Icon size mobile",
-      "default": 16
-    },
-    {
-      "type": "range",
-      "id": "gap_desktop",
-      "min": 0,
-      "max": 24,
-      "step": 1,
-      "unit": "px",
-      "label": "Gap desktop",
-      "default": 8
-    },
-    {
-      "type": "range",
-      "id": "gap_mobile",
-      "min": 0,
-      "max": 20,
-      "step": 1,
-      "unit": "px",
-      "label": "Gap mobile",
-      "default": 8
-    },
-    {
-      "type": "color",
-      "id": "text_color",
-      "label": "Text color",
-      "default": "#111111"
-    },
-    {
-      "type": "range",
-      "id": "font_size_desktop",
-      "min": 10,
-      "max": 30,
-      "step": 1,
-      "unit": "px",
-      "label": "Font size desktop",
-      "default": 14
-    },
-    {
-      "type": "range",
-      "id": "font_size_mobile",
-      "min": 10,
-      "max": 24,
-      "step": 1,
-      "unit": "px",
-      "label": "Font size mobile",
-      "default": 13
-    },
-    {
-      "type": "range",
-      "id": "margin_top",
-      "min": -20,
-      "max": 40,
-      "step": 1,
-      "unit": "px",
-      "label": "Margin top",
-      "default": 0
-    },
-    {
-      "type": "range",
-      "id": "spacing_adjustment",
-      "min": -30,
-      "max": 30,
-      "step": 1,
-      "unit": "px",
-      "label": "Spacing adjustment",
-      "default": -10
-    },
-    {
-      "type": "range",
-      "id": "margin_bottom",
-      "min": -20,
-      "max": 40,
-      "step": 1,
-      "unit": "px",
-      "label": "Margin bottom",
-      "default": 0
-    }
-  ]
-},
     {
       "type": "floow-image-badge",
       "name": "Floow Image Badge",
@@ -722,7 +758,7 @@
         }
       ]
     },
-        {
+    {
       "type": "floow-benefits-bar",
       "name": "Floow Benefits Bar",
       "settings": [
@@ -991,6 +1027,306 @@
           "id": "new_inventory_nicht_auf_lager_color",
           "label": "Nicht auf Lager",
           "default": "#FF4500"
+        }
+      ]
+    },
+    {
+      "type": "panori-delivery-times",
+      "name": "Panori Lieferzeiten",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "header",
+          "content": "Texte"
+        },
+        {
+          "type": "text",
+          "id": "inventory_available_text",
+          "label": "Auf Lager",
+          "default": "Auf Lager"
+        },
+        {
+          "type": "text",
+          "id": "inventory_low_stock_text",
+          "label": "Wenig auf Lager",
+          "default": "Nur noch wenige vorhanden"
+        },
+        {
+          "type": "text",
+          "id": "delivery_text",
+          "label": "Liefertext",
+          "default": "Lieferung in 1-3 Werktagen"
+        },
+        {
+          "type": "text",
+          "id": "out_of_stock_text",
+          "label": "Nicht auf Lager Text",
+          "default": "Aktuell nicht auf Lager. Lieferbar ab:"
+        },
+        {
+          "type": "header",
+          "content": "Lieferdatum (Out of Stock)"
+        },
+        {
+          "type": "select",
+          "id": "time_offset",
+          "label": "Zeitzone",
+          "options": [
+            { "value": "1", "label": "Winterzeit (UTC+1)" },
+            { "value": "2", "label": "Sommerzeit (UTC+2)" }
+          ],
+          "default": "1"
+        },
+        {
+          "type": "range",
+          "id": "delivery_time",
+          "label": "Liefertage (Out of Stock)",
+          "min": 1,
+          "max": 60,
+          "step": 1,
+          "unit": "day",
+          "default": 14
+        },
+        {
+          "type": "header",
+          "content": "Schwellenwert"
+        },
+        {
+          "type": "range",
+          "id": "inventory_low_stock_threshold",
+          "label": "Wenig auf Lager ab",
+          "info": "Bestimmt, ab welcher Menge der orange Zustand angezeigt wird",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 35
+        },
+        {
+          "type": "header",
+          "content": "Layout"
+        },
+        {
+          "type": "range",
+          "id": "font_size",
+          "label": "Schriftgröße",
+          "min": 10,
+          "max": 20,
+          "step": 0.5,
+          "default": 14,
+          "unit": "px"
+        },
+        {
+          "type": "select",
+          "id": "justify_content",
+          "label": "Positionierung",
+          "options": [
+            { "value": "flex-start", "label": "Links" },
+            { "value": "center", "label": "Mitte" },
+            { "value": "flex-end", "label": "Rechts" }
+          ],
+          "default": "flex-start"
+        },
+        {
+          "type": "range",
+          "id": "margin_top",
+          "label": "Abstand oben",
+          "min": -5,
+          "max": 10,
+          "unit": "rem",
+          "step": 0.5,
+          "default": 1
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom",
+          "label": "Abstand unten",
+          "min": -5,
+          "max": 10,
+          "unit": "rem",
+          "step": 0.5,
+          "default": 1
+        },
+        {
+          "type": "header",
+          "content": "Farben"
+        },
+        {
+          "type": "color",
+          "id": "color_in_stock",
+          "label": "Auf Lager",
+          "default": "#74D2B4"
+        },
+        {
+          "type": "color",
+          "id": "color_low_stock",
+          "label": "Wenig auf Lager",
+          "default": "#FFA500"
+        },
+        {
+          "type": "image_picker",
+          "id": "truck_icon",
+          "label": "Versand Icon"
+        }
+      ]
+    },
+    {
+      "type": "panori-shop-usps",
+      "name": "Panori Shop USPs",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "header",
+          "content": "USP 1"
+        },
+        {
+          "type": "image_picker",
+          "id": "usp_image_1",
+          "label": "Icon 1"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "usp_text_1",
+          "label": "Text 1",
+          "default": "100 Tage Rückgaberecht"
+        },
+        {
+          "type": "header",
+          "content": "USP 2"
+        },
+        {
+          "type": "image_picker",
+          "id": "usp_image_2",
+          "label": "Icon 2"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "usp_text_2",
+          "label": "Text 2",
+          "default": "Kostenloser Versand ab 69€"
+        },
+        {
+          "type": "header",
+          "content": "USP 3"
+        },
+        {
+          "type": "image_picker",
+          "id": "usp_image_3",
+          "label": "Icon 3"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "usp_text_3",
+          "label": "Text 3",
+          "default": "Persönliche Beratung"
+        },
+        {
+          "type": "header",
+          "content": "Zahlungsmethoden"
+        },
+        {
+          "type": "text",
+          "id": "payment_headline",
+          "label": "Überschrift",
+          "default": "Zahlungsmethoden"
+        },
+        {
+          "type": "text",
+          "id": "payment_types",
+          "label": "Zahlungsarten (kommagetrennt)",
+          "info": "z.B. paypal, klarna, apple_pay, mastercard, visa, american_express",
+          "default": "paypal, klarna, apple_pay, mastercard, visa, american_express"
+        },
+        {
+          "type": "header",
+          "content": "Inline Zahlungstext"
+        },
+        {
+          "type": "text",
+          "id": "payment_inline_text",
+          "label": "Text mit Zahlungs-Icons",
+          "info": "Verwende [payment_paypal], [payment_klarna] etc. als Platzhalter für Icons",
+          "default": "in 30 Tagen bezahlen mit [payment_paypal] oder [payment_klarna]"
+        },
+        {
+          "type": "header",
+          "content": "Layout"
+        },
+        {
+          "type": "range",
+          "id": "icon_size",
+          "label": "USP Icon Größe",
+          "min": 16,
+          "max": 64,
+          "step": 2,
+          "unit": "px",
+          "default": 28
+        },
+        {
+          "type": "range",
+          "id": "font_size",
+          "label": "Schriftgröße",
+          "min": 10,
+          "max": 20,
+          "step": 0.5,
+          "unit": "px",
+          "default": 14
+        },
+        {
+          "type": "range",
+          "id": "padding",
+          "label": "Innenabstand",
+          "min": 0,
+          "max": 4,
+          "step": 0.5,
+          "unit": "rem",
+          "default": 1
+        },
+        {
+          "type": "range",
+          "id": "border_radius",
+          "label": "Eckenradius",
+          "min": 0,
+          "max": 24,
+          "step": 1,
+          "unit": "px",
+          "default": 8
+        },
+        {
+          "type": "select",
+          "id": "inline_align",
+          "label": "Inline-Text Ausrichtung",
+          "options": [
+            { "value": "flex-start", "label": "Links" },
+            { "value": "center", "label": "Mitte" },
+            { "value": "flex-end", "label": "Rechts" }
+          ],
+          "default": "flex-start"
+        },
+        {
+          "type": "color",
+          "id": "background_color",
+          "label": "Hintergrundfarbe",
+          "default": "#f5f5f5"
+        },
+        {
+          "type": "range",
+          "id": "margin_top",
+          "label": "Abstand oben",
+          "min": -5,
+          "max": 10,
+          "unit": "rem",
+          "step": 0.5,
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom",
+          "label": "Abstand unten",
+          "min": -5,
+          "max": 10,
+          "unit": "rem",
+          "step": 0.5,
+          "default": 0
         }
       ]
     },
@@ -1415,6 +1751,12 @@
           "id": "show_payment_button",
           "label": "t:sections.main_product.blocks.buy_buttons.show_payment_button",
           "info": "t:sections.main_product.blocks.buy_buttons.show_payment_button_info",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "render_qty_selector",
+          "label": "Render Quantity Selector",
           "default": true
         },
         {

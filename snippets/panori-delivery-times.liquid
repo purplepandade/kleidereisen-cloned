@@ -1,0 +1,160 @@
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+
+{%- comment -%}Calculate delivery date for out-of-stock state{%- endcomment -%}
+{%- assign pdt_ts = 'now' | date: '%s' -%}
+{%- assign pdt_tz_seconds = block.settings.time_offset | times: 3600 -%}
+{%- assign pdt_seconds_to_add = block.settings.delivery_time | times: 86400 -%}
+{%- assign pdt_delivery_ts = pdt_ts | plus: pdt_tz_seconds | plus: pdt_seconds_to_add -%}
+{%- assign pdt_weekday = pdt_delivery_ts | date: '%A' -%}
+{%- if pdt_weekday == 'Sunday' -%}
+  {%- assign pdt_delivery_ts = pdt_delivery_ts | plus: 86400 -%}
+{%- endif -%}
+{%- assign pdt_date = pdt_delivery_ts | date: '%A, %d. %B' -%}
+
+{%- capture pdt_days_en %}Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday{% endcapture -%}
+{%- capture pdt_days_de %}Sonntag,Montag,Dienstag,Mittwoch,Donnerstag,Freitag,Samstag{% endcapture -%}
+{%- capture pdt_months_en %}January,February,March,April,May,June,July,August,September,October,November,December{% endcapture -%}
+{%- capture pdt_months_de %}Januar,Februar,März,April,Mai,Juni,Juli,August,September,Oktober,November,Dezember{% endcapture -%}
+{%- assign pdt_days_en_arr = pdt_days_en | split: ',' -%}
+{%- assign pdt_days_de_arr = pdt_days_de | split: ',' -%}
+{%- assign pdt_months_en_arr = pdt_months_en | split: ',' -%}
+{%- assign pdt_months_de_arr = pdt_months_de | split: ',' -%}
+{%- for i in (0..6) -%}
+  {%- assign pdt_date = pdt_date | replace: pdt_days_en_arr[i], pdt_days_de_arr[i] -%}
+{%- endfor -%}
+{%- for i in (0..11) -%}
+  {%- assign pdt_date = pdt_date | replace: pdt_months_en_arr[i], pdt_months_de_arr[i] -%}
+{%- endfor -%}
+
+
+{%  capture truck_icon  %} 
+
+{% if block.settings.truck_icon != blank %}
+  {{ block.settings. truck_icon |  image_url: width: 50 |  image_tag: class: "panori-dt-icon"  }}
+{% endif %}
+
+{% endcapture %}
+
+<div class="panori-dt" id="panori-dt-reload">
+  <div id="panori-dt-content">
+    {%- if current_variant.inventory_quantity > block.settings.inventory_low_stock_threshold -%}
+      <div class="panori-dt__row">
+        <div class="panori-dt__status">
+          <span class="panori-dt__dot panori-dt__dot--green"></span>
+          <span class="panori-dt__text">{{ block.settings.inventory_available_text }}</span>
+        </div>
+        <div class="panori-dt__delivery">
+          {{ truck_icon }}
+          <span class="panori-dt__text">{{ block.settings.delivery_text }}</span>
+        </div>
+      </div>
+
+    {%- elsif current_variant.inventory_quantity > 0 -%}
+      <div class="panori-dt__row">
+        <div class="panori-dt__status">
+          <span class="panori-dt__dot panori-dt__dot--orange"></span>
+          <span class="panori-dt__text">{{ block.settings.inventory_low_stock_text }}</span>
+        </div>
+        <div class="panori-dt__delivery">
+          {{ truck_icon }}
+          <span class="panori-dt__text">{{ block.settings.delivery_text }}</span>
+        </div>
+      </div>
+
+    {%- else -%}
+      <div class="panori-dt__row">
+        <span class="panori-dt__text">
+          {{- block.settings.out_of_stock_text }}
+          <strong>{{ pdt_date }}</strong></span
+        >
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('input[type="radio"]').forEach(function (radio) {
+      radio.addEventListener('change', function () {
+        setTimeout(function () {
+          fetch(window.location.href)
+            .then(function (response) {
+              return response.text();
+            })
+            .then(function (html) {
+              var doc = new DOMParser().parseFromString(html, 'text/html');
+              var newContent = doc.querySelector('#panori-dt-reload');
+              var container = document.querySelector('#panori-dt-reload');
+              if (container && newContent) {
+                container.innerHTML = newContent.innerHTML;
+              }
+            })
+            .catch(function (err) {
+              console.error('Fehler beim Aktualisieren des Inventars:', err);
+            });
+        }, 10);
+      });
+    });
+  });
+</script>
+
+<style>
+  .panori-dt {
+    display: flex;
+    align-items: center;
+    margin-top: {{ block.settings.margin_top }}rem;
+    margin-bottom: {{ block.settings.margin_bottom }}rem;
+    justify-content: {{ block.settings.justify_content }};
+  }
+
+  .panori-dt__row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .panori-dt__status,
+  .panori-dt__delivery {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .panori-dt__text {
+    font-size: {{ block.settings.font_size }}px;
+    line-height: 1;
+  }
+
+  .panori-dt__icon {
+    width: {{ block.settings.font_size | plus: 4 }}px;
+    height: {{ block.settings.font_size | plus: 4 }}px;
+    flex-shrink: 0;
+  }
+
+  .panori-dt__dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .panori-dt__dot--green {
+    background: {{ block.settings.color_in_stock }};
+
+  }
+
+  .panori-dt__dot--orange {
+    background: {{ block.settings.color_low_stock }};
+  }
+
+  .panori-dt-icon{
+    width: 24px;
+  }
+
+  @keyframes panori-dt-pulse {
+    0%   { transform: scale(1); }
+    100% { transform: scale(0.8); }
+  }
+</style>

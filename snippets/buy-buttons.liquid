@@ -86,12 +86,26 @@
           </gift-card-recipient>
         {%- endif -%}
 
-        <buy-buttons class="buy-buttons {% if show_payment_button %}buy-buttons--has-dynamic{% endif %}" form="{{ form_id }}">
-          {%- if product.selected_or_first_available_variant.available == false or show_payment_button and atc_button_background == blank and atc_button_text_color == blank -%}
+        <buy-buttons
+          class="buy-buttons {% if show_payment_button %}buy-buttons--has-dynamic{% endif %}"
+          form="{{ form_id }}"
+        >
+          {%- if product.selected_or_first_available_variant.available == false
+            or show_payment_button
+            and atc_button_background == blank
+            and atc_button_text_color == blank
+          -%}
             {%- assign atc_button_style = 'outline' -%}
           {%- else -%}
             {%- assign atc_button_style = 'solid' -%}
           {%- endif -%}
+
+          {% if block.settings.render_qty_selector %}
+            {%- liquid
+              assign variant = product.selected_or_first_available_variant
+              render 'quantity-selector', variant: variant, form: product_form_id
+            -%}
+          {% endif %}
 
           {%- render 'button',
             content: button_content,
@@ -129,6 +143,12 @@
 {%- else -%}
   <buy-buttons class="buy-buttons" template="{{ product.template_suffix | escape }}" form="{{ form_id }}">
     {%- assign button_content = 'product.general.add_to_cart_button' | t -%}
+
+    {%- liquid
+      assign variant = product.selected_or_first_available_variant
+      render 'quantity-selector', variant: variant, form: product_form_id
+    -%}
+
     {%- render 'button',
       content: button_content,
       type: 'submit',

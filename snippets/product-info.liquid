@@ -134,6 +134,9 @@
               <h1 class="product-title {{ block.settings.heading_tag }}">
                 {{- product_title -}}
               </h1>
+
+              <div class="loox-rating panori-rating" data-id="{{ product.id }}" data-content-size="12" data-pattern="([count] Bewertungen)" data-rating="{{ product.metafields.loox.avg_rating }}" data-raters="{{ product.metafields.loox.num_reviews }}"></div>
+
             {%- else -%}
               <h2 class="product-title {{ block.settings.heading_tag }}">
                 <a href="{{ product.url }}">{{ product_title }}</a>
@@ -225,6 +228,24 @@
                   variant_image_options: block.settings.variant_image_options,
                   size_chart_page: block.settings.size_chart_page -%}
             {%- endif -%}
+
+          {% when "panori-usps" %}
+            {% if product.metafields.panori.usps != blank %}
+              <div class="panori-usps-container">
+              {% for usp in product.metafields.panori.usps.value %}
+                <div class="panori-usp-value">
+                    {% if usp.icon != blank %}
+                      {{ usp.icon |  image_url: width: 100 | image_tag: class: "panori-usp-icon"  }}
+                    {% endif %}
+
+                    {% if usp.usp_text != blank %}
+                      <div class="panori-usp-text">{{ usp.usp_text }}</div>
+                    {% endif %}
+                </div>
+              {% endfor %}
+              </div>
+            {% endif %}
+
 
           {%- when 'product_variations' -%}
             {%- liquid
@@ -489,6 +510,7 @@
           {%- when 'buy_buttons' -%}
             {%- render 'buy-buttons',
                 product: product,
+                block: block,
                 form_id: product_form_id,
                 show_payment_button: block.settings.show_payment_button,
                 show_gift_card_recipient: block.settings.show_gift_card_recipient,
@@ -574,7 +596,13 @@
             -%}
 
           {% when 'new-inventory' %}
-            {%render 'new-inventory', product: product, block: block %}  
+            {%render 'new-inventory', product: product, block: block %}
+
+          {%- when 'panori-delivery-times' -%}
+            {%- render 'panori-delivery-times', product: product, block: block -%}
+
+          {%- when 'panori-shop-usps' -%}
+            {%- render 'panori-shop-usps', block: block -%}
 
           {%- when 'accordion_contact' -%}
               {% capture accordion_content %}
