@@ -92,16 +92,11 @@ label.block-swatch {
   font-size: 11px;
 }
 
-.product-info__block-item[data-block-type="buy-buttons"]{
-  margin-block-start: 16px!important;
-  margin-block-end: 16px!important;
+.product-info__block-item {
+  --product-info-gap: 16px !important;
 }
 
-.product-info__block-item[data-block-type="variant-picker"]{
-  margin-block-start: 0!important;
-}
-
-#shopify-section-template--28965952389384__main variant-picker.gap-4{
+#shopify-section-template--28965952389384__main variant-picker.gap-4 {
   gap: 8px;
 }
 
@@ -111,11 +106,10 @@ label.block-swatch {
   }
 
   .price-list.price-list--product + .text-sm {
-    font-size: 13px;
+    font-size: 12px;
   }
 
-  .product-info__block-item[data-block-type="buy-buttons"]{
-  margin-block-start: 20px!important;
-  margin-block-end: 20px!important;
+  .product-info__block-item {
+  --product-info-gap: 20px !important;
 }
 }

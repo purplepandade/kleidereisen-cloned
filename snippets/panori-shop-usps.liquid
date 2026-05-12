@@ -190,4 +190,13 @@
     display: inline-block;
     vertical-align: middle;
   }
+
+
+  @media screen and (min-width: 1000px) {
+    .panori-shop-usps__usp-text,
+    .panori-shop-usps__payment-headline,
+    .panori-shop-usps__inline{
+      font-size: calc({{ block.settings.font_size }} + 1);
+    }
+  }
 </style>
