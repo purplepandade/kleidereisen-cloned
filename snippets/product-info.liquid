@@ -135,7 +135,7 @@
                 {{- product_title -}}
               </h1>
 
-              <div class="loox-rating panori-rating" data-id="{{ product.id }}" data-content-size="12" data-pattern="([count] Bewertungen)" data-rating="{{ product.metafields.loox.avg_rating }}" data-raters="{{ product.metafields.loox.num_reviews }}"></div>
+              <a href="#looxReviews" class="loox-rating panori-rating" data-id="{{ product.id }}" data-content-size="12" data-pattern="([count] Bewertungen)" data-rating="{{ product.metafields.loox.avg_rating }}" data-raters="{{ product.metafields.loox.num_reviews }}"></a>
 
             {%- else -%}
               <h2 class="product-title {{ block.settings.heading_tag }}">

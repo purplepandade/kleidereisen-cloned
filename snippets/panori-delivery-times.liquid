@@ -26,8 +26,7 @@
   {%- assign pdt_date = pdt_date | replace: pdt_months_en_arr[i], pdt_months_de_arr[i] -%}
 {%- endfor -%}
 
-
-{%  capture truck_icon  %} 
+{% capture truck_icon %} 
 
 {% if block.settings.truck_icon != blank %}
   {{ block.settings. truck_icon |  image_url: width: 50 |  image_tag: class: "panori-dt-icon"  }}
@@ -106,7 +105,14 @@
     margin-bottom: {{ block.settings.margin_bottom }}rem;
     justify-content: {{ block.settings.justify_content }};
     background: rgba(250, 249, 247, 1);
-    padding: 4px 16px;
+    padding: 4px 0;
+  }
+
+  @media screen and (min-width: 1000px){
+      .panori-dt {
+        padding: 4px 16px;
+
+      }
   }
 
   .panori-dt__row {
