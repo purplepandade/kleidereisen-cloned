@@ -98,11 +98,22 @@ label.block-swatch {
 
 .product-info__block-item:is(
   [data-block-type="vendor"],
-  [data-block-type="title"],
   [data-block-type="sku"],
   [data-block-type="price"]
 ) {
   --product-info-gap: 16px !important;
+}
+
+.product-info__block-item:is([data-block-type="title"]) {
+  --product-info-gap: 8px !important;
+}
+
+.product-info__block-item:is([data-block-type="title"]) +.product-info__block-item:is([data-block-type="price"]) {
+  margin-block-start: 0px!important;
+}
+
+.product-info__block-item:is([data-block-type="title"]) +.product-info__block-item:is([data-block-type="panori-usps"]) {
+  margin-block-start: 0px!important;
 }
 
 #shopify-section-template--28965952389384__main variant-picker.gap-4 {
@@ -124,7 +135,6 @@ label.block-swatch {
 
   .product-info__block-item:is(
     [data-block-type="vendor"],
-    [data-block-type="title"],
     [data-block-type="sku"],
     [data-block-type="price"]
   ) {
