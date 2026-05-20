@@ -26,13 +26,58 @@
   {%- assign pdt_date = pdt_date | replace: pdt_months_en_arr[i], pdt_months_de_arr[i] -%}
 {%- endfor -%}
 
-{% capture truck_icon %} 
+{% capture truck_icon %}
 
 {% if block.settings.truck_icon != blank %}
   {{ block.settings. truck_icon |  image_url: width: 50 |  image_tag: class: "panori-dt-icon"  }}
 {% endif %}
 
 {% endcapture %}
+
+<template id="panori-dt-tpl-available">
+  <div class="panori-dt__row">
+    <div class="panori-dt__status">
+      <span class="panori-dt__dot panori-dt__dot--green"></span>
+      <span class="panori-dt__text">{{ block.settings.inventory_available_text }}</span>
+    </div>
+    <div class="panori-dt__delivery">
+      {{ truck_icon }}
+      <span class="panori-dt__text">{{ block.settings.delivery_text }}</span>
+    </div>
+  </div>
+</template>
+
+<template id="panori-dt-tpl-low_stock">
+  <div class="panori-dt__row">
+    <div class="panori-dt__status">
+      <span class="panori-dt__dot panori-dt__dot--orange"></span>
+      <span class="panori-dt__text">{{ block.settings.inventory_low_stock_text }}</span>
+    </div>
+    <div class="panori-dt__delivery">
+      {{ truck_icon }}
+      <span class="panori-dt__text">{{ block.settings.delivery_text }}</span>
+    </div>
+  </div>
+</template>
+
+<template id="panori-dt-tpl-out_of_stock">
+  <div class="panori-dt__row">
+    <span class="panori-dt__text">
+      {{- block.settings.out_of_stock_text }}
+      {% comment %} <strong>{{ pdt_date }}</strong>{% endcomment %}
+    </span>
+  </div>
+</template>
+
+<script type="application/json" id="panori-dt-data">
+  {
+    "variants": {
+      {%- for variant in product.variants -%}
+        "{{ variant.id }}": {%- if variant.inventory_quantity > block.settings.inventory_low_stock_threshold -%}"available"{%- elsif variant.inventory_quantity > 0 -%}"low_stock"{%- else -%}"out_of_stock"{%- endif -%}{%- unless forloop.last -%},{%- endunless -%}
+      {%- endfor -%}
+    }
+  }
+</script>
 
 <div class="panori-dt" id="panori-dt-reload">
   <div id="panori-dt-content">
@@ -64,7 +109,8 @@
       <div class="panori-dt__row">
         <span class="panori-dt__text">
           {{- block.settings.out_of_stock_text }}
-          <strong>{{ pdt_date }}</strong></span
+          {% comment %} <strong>{{ pdt_date }}</strong> {% endcomment %}
+          </span
         >
       </div>
     {%- endif -%}
@@ -72,28 +118,17 @@
 </div>
 
 <script>
-  document.addEventListener('DOMContentLoaded', function () {
-    document.querySelectorAll('input[type="radio"]').forEach(function (radio) {
-      radio.addEventListener('change', function () {
-        setTimeout(function () {
-          fetch(window.location.href)
-            .then(function (response) {
-              return response.text();
-            })
-            .then(function (html) {
-              var doc = new DOMParser().parseFromString(html, 'text/html');
-              var newContent = doc.querySelector('#panori-dt-reload');
-              var container = document.querySelector('#panori-dt-reload');
-              if (container && newContent) {
-                container.innerHTML = newContent.innerHTML;
-              }
-            })
-            .catch(function (err) {
-              console.error('Fehler beim Aktualisieren des Inventars:', err);
-            });
-        }, 10);
-      });
-    });
+  document.addEventListener('variant:change', function (e) {
+    var variantId = e.detail.variant && e.detail.variant.id;
+    if (!variantId) return;
+    var data = JSON.parse(document.getElementById('panori-dt-data').textContent);
+    var state = data.variants[String(variantId)];
+    if (!state) return;
+    var tpl = document.getElementById('panori-dt-tpl-' + state);
+    var content = document.getElementById('panori-dt-content');
+    if (tpl && content) {
+      content.innerHTML = tpl.innerHTML;
+    }
   });
 </script>
 
@@ -133,6 +168,7 @@
   .panori-dt__text {
     font-size: {{ block.settings.font_size }}px;
     line-height: 1;
+    font-weight: bold;
   }
 
   .panori-dt__icon {

@@ -331,7 +331,7 @@ document.documentElement.addEventListener("gallery:custom:change", (e) => {
     if(galleryNav){
         let thumbs = galleryNav.querySelectorAll(`button:not([hidden])`);
         if(thumbs[remoteSlideIndex]){
-          thumbs.remoteSlideIndex.click();
+          thumbs[remoteSlideIndex].click();
         }
     }
 
