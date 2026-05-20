@@ -282,7 +282,7 @@
             "inventory_available_text": "Auf Lager",
             "inventory_low_stock_text": "wenige auf Lager",
             "delivery_text": "Lieferung in 1-3 Werktagen",
-            "out_of_stock_text": "Lieferung ab dem:",
+            "out_of_stock_text": "{{ product.metafields.custom.lieferdatum.value }}",
             "time_offset": "2",
             "delivery_time": 14,
             "inventory_low_stock_threshold": 35,
