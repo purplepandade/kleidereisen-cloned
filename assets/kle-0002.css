@@ -141,3 +141,11 @@ label.block-swatch {
     --product-info-gap: 20px !important;
   }
 }
+
+
+.variant-picker__option-info .h-stack.gap-1{
+  width: 100%;
+}
+.panori-size-guide{
+  margin-left: auto;
+}
