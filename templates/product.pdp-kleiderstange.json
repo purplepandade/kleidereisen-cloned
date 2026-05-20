@@ -357,7 +357,7 @@
             "usp_text_3": "Persönliche Beratung",
             "payment_headline": "Zahlungsmethoden",
             "payment_types": "paypal, klarna, apple_pay, master, visa, american_express",
-            "payment_inline_text": "in 30 Tagen bezahlen mit [payment_paypal] oder [payment_klarna]",
+            "payment_inline_text": "Einfach in 30 Tagen bezahlen mit [payment_paypal] oder [payment_klarna]",
             "icon_size": 20,
             "font_size": 11,
             "padding": 0,
@@ -474,7 +474,7 @@
         "image_RTLftG": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/Team_3.webp",
+            "image": "shopify://shop_images/Team_PDP_Banner_-_Kopie_3.webp",
             "alignment": "center",
             "width_mode": "full_width",
             "max_width": 300,
