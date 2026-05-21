@@ -12,11 +12,6 @@
     "main": {
       "type": "main-product",
       "blocks": {
-        "badges_fVRXfU": {
-          "type": "badges",
-          "disabled": true,
-          "settings": {}
-        },
         "floow_image_badge_zQdHEW": {
           "type": "floow-image-badge",
           "settings": {
@@ -49,6 +44,10 @@
           "settings": {
             "show_taxes_notice": true
           }
+        },
+        "badges_fVRXfU": {
+          "type": "badges",
+          "settings": {}
         },
         "liquid_LcxePN": {
           "type": "liquid",
@@ -495,11 +494,11 @@
         }
       },
       "block_order": [
-        "badges_fVRXfU",
         "floow_image_badge_zQdHEW",
         "title",
         "text_8dRVfr",
         "price",
+        "badges_fVRXfU",
         "liquid_LcxePN",
         "loox_reviews_loox_rating_jhTY3M",
         "ke_pdp_benefit_dKVbP3",
