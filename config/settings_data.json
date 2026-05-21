@@ -39,7 +39,7 @@
     "show_product_rating": false,
     "show_quick_buy": false,
     "show_sold_out_badge": true,
-    "show_discount": true,
+    "show_discount": false,
     "discount_mode": "percentage",
     "cart_show_free_shipping_bar": true,
     "cart_free_shipping_threshold": "69",
