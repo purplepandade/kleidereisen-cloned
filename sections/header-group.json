@@ -139,7 +139,7 @@
             "mode": "cart_value",
             "gifts_at_checkout": false,
             "auto_add_gifts": true,
-            "shipping_fee": 499,
+            "shipping_fee": 590,
             "free_shipping_value": 6900,
             "shipping_text": "Versandkosten in country",
             "shipping_free_text": "Kostenlos",
