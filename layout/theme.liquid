@@ -91,10 +91,19 @@
     <script type="module" src="{{ 'custom.js' | asset_url }}"></script>
 
     {%- comment -%}ungenutzte Collections auf noindex setzen{%- endcomment -%}
-    {% if collection.handle == 'mobile-navigation-menu' 
-       or collection.handle == 'all' %}
+    {% if collection.handle == 'all' 
+  or collection.handle == 'mobile-navigation-menu'
+  or collection.handle == 'sale-schuhregale'
+  or collection.handle == 'produktgenerator' %}
        <meta name="robots" content="noindex, nofollow">
     {% endif %}
+{%- comment -%}ungenutzte Pages auf noindex setzen{%- endcomment -%}
+    {% if page.handle == 'rebranding-feedback-rot' 
+  or page.handle == 'rebranding-feedback-gelb'
+  or page.handle == 'landingpage-1-navigation'
+  or page.handle == 'affiliate-signup' %}
+  <meta name="robots" content="noindex, follow">
+{% endif %}
     
     {{ content_for_header }}
 
