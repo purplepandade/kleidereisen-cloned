@@ -152,3 +152,19 @@ label.block-swatch {
   padding: 5px 8px;
   background: #faf9f7;
 }
+
+.footer-block-links_prLzD4 ul li:last-of-type {
+  margin-top: 6px;
+}
+
+.footer-block-links_prLzD4 ul li:last-of-type a {
+  padding: 10px 17px;
+  background-color: #1C2B39;
+  font-size: 16px;
+  letter-spacing: 0%;
+  text-align: center;
+  vertical-align: middle;
+  color: white;
+  font-weight: bold;
+  font-family: 'Nunito', 'Arial Black', 'Arial Bold', Gadget, sans-serif;
+}
