@@ -107,6 +107,7 @@
       "variant": "Variante",
       "view_in_space": "In deinem Bereich ansehen",
       "taxes_included": "inkl. MwSt. exkl. Versand",
+      "taxes_included_panori_html": "inkl. MwSt. <span class='panori-shipping' id='panori-shipping-price'>exkl. Versand</span>",
       "taxes_excluded": "zzgl. MwSt.",
       "shipping_policy_html": " ",
       "size_chart": "Größentabelle",
