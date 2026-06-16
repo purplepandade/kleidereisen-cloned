@@ -610,8 +610,7 @@
           "type": "tab",
           "settings": {
             "tab_title": "Versandkosten",
-            "tab_text": "<p>DE: Kostenfrei ab 69€ (ansonsten 5,90€) </p><p>Schweiz: 24,99€ (exkl. Zölle und Einfuhrabgaben) </p><p>EU: 19,99€ </p><p>Versand mit DHL   </p><p><a href=\"/pages/versandbedingungen\" title=\"Versandbedingungen\">Mehr Informationen zum Versand</a></p>",
-            "size_chart_page": ""
+            "tab_text": "<p><strong>DE:</strong> Kostenfrei ab 69€ (ansonsten 5,90€) </p><p>&#x200B;</p><p><strong>Schweiz:</strong> 24,99€ (exkl. Zölle und Einfuhrabgaben) </p><p><strong>EU:</strong> 19,99€ </p><p>&#x200B;</p><p>Versand mit <strong>DHL</strong>   </p><p>&#x200B;</p><p><a href=\"/pages/versandbedingungen\" title=\"Versandbedingungen\">Mehr Informationen zum Versand</a></p>"
           }
         }
       },
