@@ -610,7 +610,7 @@
           "type": "tab",
           "settings": {
             "tab_title": "Versandkosten",
-            "tab_text": "<p><strong>DE:</strong> Kostenfrei ab 69€ (ansonsten 5,90€) </p><p>&#x200B;</p><p><strong>Schweiz:</strong> 24,99€ (exkl. Zölle und Einfuhrabgaben) </p><p><strong>EU:</strong> 19,99€ </p><p>&#x200B;</p><p>Versand mit <strong>DHL</strong>   </p><p>&#x200B;</p><p><a href=\"/pages/versandbedingungen\" title=\"Versandbedingungen\">Mehr Informationen zum Versand</a></p>"
+            "tab_text": "<p><strong>DE:</strong> Kostenfrei ab 69€ (ansonsten 5,90€)</p><p>&#x200B;</p><p><strong>Schweiz:</strong> 24,99€ (exkl. Zölle und Einfuhrabgaben)</p><p><strong>EU:</strong> 19,99€</p><p>&#x200B;</p><p>Versand mit <strong>DHL</strong> </p><p>&#x200B;</p><p><a href=\"/pages/versandbedingungen\" title=\"Versandbedingungen\">Mehr Informationen zum Versand</a></p>"
           }
         }
       },
@@ -623,7 +623,7 @@
         "modal_width_mobile": 95,
         "modal_padding_vertical": 48,
         "modal_padding_vertical_mobile": 48,
-        "modal_padding_horizontal": 80,
+        "modal_padding_horizontal": 28,
         "modal_padding_horizontal_mobile": 24,
         "modal_radius": 0,
         "modal_border_thickness": 0,
