@@ -39,12 +39,6 @@
             "text": "<p>{{ product.metafields.custom.produkttitel_untertitel.value }}</p>"
           }
         },
-        "price": {
-          "type": "price",
-          "settings": {
-            "show_taxes_notice": true
-          }
-        },
         "badges_fVRXfU": {
           "type": "badges",
           "settings": {}
@@ -275,6 +269,12 @@
             "new_inventory_nicht_auf_lager_color": "#ff4500"
           }
         },
+        "price": {
+          "type": "price",
+          "settings": {
+            "show_taxes_notice": true
+          }
+        },
         "panori_delivery_times_yxxpiq": {
           "type": "panori-delivery-times",
           "settings": {
@@ -497,7 +497,6 @@
         "floow_image_badge_zQdHEW",
         "title",
         "text_8dRVfr",
-        "price",
         "badges_fVRXfU",
         "liquid_LcxePN",
         "loox_reviews_loox_rating_jhTY3M",
@@ -516,6 +515,7 @@
         "variant_picker_Azy39D",
         "quantity_selector_aKdbPW",
         "new_inventory_HhAJkK",
+        "price",
         "panori_delivery_times_yxxpiq",
         "buy_buttons_DP8EAK",
         "liquid_Dp4w4y",
