@@ -615,9 +615,11 @@
       const modal = document.querySelector('.size-modal-{{ section.id }}');
       const close = document.querySelector('.size-modal-close-{{ section.id }}');
       if (toggle) {
-        toggle.addEventListener('click', () => {
-          document.body.style.overflow = 'hidden';
-          modal.classList.add('active');
+        document.documentElement.addEventListener('click', (e) => {
+          if (e.target.closest('#panori-shipping-price')) {
+            document.body.style.overflow = 'hidden';
+            modal.classList.add('active');
+          }
         });
       }
 
