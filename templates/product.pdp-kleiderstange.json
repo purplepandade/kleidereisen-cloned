@@ -46,9 +46,8 @@
         "liquid_LcxePN": {
           "type": "liquid",
           "name": "Sale Badge | Liquid",
-          "disabled": true,
           "settings": {
-            "liquid": "{% assign saving = product.selected_or_first_available_variant.compare_at_price | minus: product.selected_or_first_available_variant.price | times: 100 | divided_by: product.selected_or_first_available_variant.compare_at_price %}\n      \t{% assign percentage_saving = saving | at_least: percentage %}\n\n{% if product.selected_or_first_available_variant.compare_at_price != blank %}\n{% if percentage_saving > 0 %}\n<div class=\"lb-percentage-saving-badge\">\nDu sparst - {{ percentage_saving }}%\n</div>\n{% endif %} \n{% endif %} \n\n\n<style>\n.lb-percentage-saving-badge {\nbackground: #881a3d;\ncolor: white; \ndisplay: inline-block;\npadding: 3px 12px;\nborder-radius: 5px;\nfont-weight: bold;\nfont-size: 14px;\nposition: relative;\nz-index: 5;\nmargin-bottom: -12px;\n}\n</style>"
+            "liquid": "{% assign saving = product.selected_or_first_available_variant.compare_at_price | minus: product.selected_or_first_available_variant.price | times: 100 | divided_by: product.selected_or_first_available_variant.compare_at_price %}\n      \t{% assign percentage_saving = saving | at_least: percentage %}\n\n{% if product.selected_or_first_available_variant.compare_at_price != blank %}\n{% if percentage_saving > 0 %}\n<div class=\"lb-percentage-saving-badge\">\nDu sparst - {{ percentage_saving }}%\n</div>\n{% endif %} \n{% endif %} \n\n\n<style>\n.lb-percentage-saving-badge {\nbackground: #eb504a;\ncolor: #ffffff; \ndisplay: inline-block;\npadding: 3px 12px;\nborder-radius: 5px;\nfont-weight: bold;\nfont-size: 14px;\nposition: relative;\nz-index: 5;\nmargin-bottom: -12px;\n}\n</style>"
           }
         },
         "loox_reviews_loox_rating_jhTY3M": {
@@ -558,7 +557,7 @@
         "mobile_controls": "thumbnails",
         "enable_media_autoplay": false,
         "enable_video_looping": false,
-        "enable_image_zoom": true,
+        "enable_image_zoom": false,
         "max_image_zoom_level": 3
       }
     },
@@ -601,85 +600,6 @@
         "iconradius": 0,
         "iconpadding": 0,
         "backgroundcolor": "#ffffff"
-      }
-    },
-    "shipping_popup_gMNBEL": {
-      "type": "shipping-popup",
-      "blocks": {
-        "tab_AAbp89": {
-          "type": "tab",
-          "settings": {
-            "tab_title": "Versandkosten",
-            "tab_text": "<p><strong>DE:</strong> Kostenfrei ab 69€ (ansonsten 5,90€)</p><p>&#x200B;</p><p><strong>Schweiz:</strong> 24,99€ (exkl. Zölle und Einfuhrabgaben)</p><p><strong>EU:</strong> 19,99€</p><p>&#x200B;</p><p>Versand mit <strong>DHL</strong> </p><p>&#x200B;</p><p><a href=\"/pages/versandbedingungen\" title=\"Versandbedingungen\">Mehr Informationen zum Versand</a></p>"
-          }
-        }
-      },
-      "block_order": [
-        "tab_AAbp89"
-      ],
-      "name": "Panori - Shipping Guide",
-      "settings": {
-        "modal_width": 70,
-        "modal_width_mobile": 95,
-        "modal_padding_vertical": 48,
-        "modal_padding_vertical_mobile": 48,
-        "modal_padding_horizontal": 28,
-        "modal_padding_horizontal_mobile": 24,
-        "modal_radius": 0,
-        "modal_border_thickness": 0,
-        "modal_overlay": 0.3,
-        "close_icon_size": 20,
-        "close_icon_size_mobile": 20,
-        "toggles_border_thickness": 1,
-        "title_padding_vertical": 12,
-        "title_padding_vertical_mobile": 12,
-        "title_padding_horizontal": 20,
-        "title_padding_horizontal_mobile": 20,
-        "title_border_thickness": 1,
-        "title_custom": false,
-        "title_font": "josefin_sans_n4",
-        "title_size": 16,
-        "title_size_mobile": 14,
-        "title_height": 130,
-        "tab_gap": 20,
-        "tab_gap_mobile": 20,
-        "tab_mt": 20,
-        "tab_mt_mobile": 20,
-        "text_custom": false,
-        "text_font": "josefin_sans_n4",
-        "text_size": 16,
-        "text_size_mobile": 13,
-        "text_height": 140,
-        "text_align": "left",
-        "text_align_mobile": "left",
-        "modal_overlay_color": "#000000",
-        "modal_bg_color": "#ffffff",
-        "modal_border_color": "#000000",
-        "close_icon_color": "#000000",
-        "toggles_border_color": "#e5e5e5",
-        "title_color": "#000000",
-        "title_hover_color": "#000000",
-        "title_active_color": "#000000",
-        "title_bg_color": "#f6f8fa",
-        "title_bg_hover_color": "#f6f8fa",
-        "title_bg_active_color": "#ffffff",
-        "title_border_color": "#e5e5e5",
-        "title_border_hover_color": "#e5e5e5",
-        "title_border_active_color": "#e5e5e5",
-        "text_color": "#000000",
-        "toggle_color": "#000000",
-        "toggle_hover_color": "#555555",
-        "background_color": "",
-        "background_gradient": "",
-        "border_color": "#000000",
-        "margin_top": 0,
-        "margin_bottom": 0,
-        "padding_top": 0,
-        "padding_bottom": 0,
-        "padding_horizontal": 0,
-        "padding_horizontal_mobile": 0,
-        "border_thickness": 0,
-        "lazy": true
       }
     },
     "ss_size_guide_4N9eWT": {
@@ -1423,7 +1343,6 @@
   "order": [
     "main",
     "lb_pdp_benefits_86amne",
-    "shipping_popup_gMNBEL",
     "ss_size_guide_4N9eWT",
     "ss_payment_icons_YQUc3P",
     "link_icons_RKPRDJ",

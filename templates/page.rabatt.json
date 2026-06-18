@@ -11,6 +11,7 @@
   "sections": {
     "main": {
       "type": "main-page",
+      "disabled": true,
       "name": "Non Sale | Page",
       "settings": {
         "color_scheme": "",
@@ -50,7 +51,6 @@
         "richtext_HzcnYf",
         "button_JUfWbP"
       ],
-      "disabled": true,
       "name": "Sale | Rich text",
       "settings": {
         "color_scheme": "",
@@ -66,7 +66,6 @@
         "klaviyo_email_marketing_sms_form_embed_block_4MeLaz": {
           "type": "shopify://apps/klaviyo-email-marketing-sms/blocks/form-embed-block/2632fe16-c075-4321-a88b-50b567f42507",
           "name": "Sale | Klaviyo Embedded Form",
-          "disabled": true,
           "settings": {
             "formId": "{{ metaobjects.klaviyo_embed_forms[\"rabattpage-sale-embed\"].code.value }}"
           }
@@ -74,6 +73,7 @@
         "klaviyo_email_marketing_sms_form_embed_block_VBmnEq": {
           "type": "shopify://apps/klaviyo-email-marketing-sms/blocks/form-embed-block/2632fe16-c075-4321-a88b-50b567f42507",
           "name": "Non Sale | Klaviyo Embedded Form",
+          "disabled": true,
           "settings": {
             "formId": "{{ metaobjects.klaviyo_embed_forms[\"rabattpage-non-sale-embed\"].code.value }}"
           }
