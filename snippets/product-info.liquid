@@ -163,7 +163,7 @@
                 {%- if block.settings.show_taxes_notice -%}
                   <p class="text-sm text-subdued">
                     {%- if cart.taxes_included -%}
-                      {{ 'product.general.taxes_included' | t }}
+                      {{ 'product.general.taxes_included_panori_html' | t }}
                     {%- else -%}
                       {{ 'product.general.taxes_excluded' | t }}
                     {%- endif -%}
