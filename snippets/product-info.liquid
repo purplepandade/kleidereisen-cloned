@@ -158,7 +158,7 @@
           {%- when 'price' -%}
             {%- if product.selected_or_first_available_variant != nil -%}
               
-              <div class="h-stack gap-3 custom-price-{{ block.id }}">
+              <div class="h-stack gap-6 custom-price-{{ block.id }}">
               <div class="v-stack">
                 {%- render 'price-list', product: product, variant: product.selected_or_first_available_variant, context: 'product' -%}
 
