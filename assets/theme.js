@@ -41,10 +41,10 @@ copyToClipboard_fn = async function() {
   }
   await navigator.clipboard.writeText(this.getAttribute("data-text") ?? "");
   if (this.hasAttribute("data-success-message")) {
-    const originalMessage = this.buttonElement.textContent;
+    const originalMessage = this.buttonElement.innerHTML;
     this.buttonElement.textContent = this.getAttribute("data-success-message");
     setTimeout(() => {
-      this.buttonElement.textContent = originalMessage;
+      this.buttonElement.innerHTML = originalMessage;
     }, 1500);
   }
 };

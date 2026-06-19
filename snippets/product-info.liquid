@@ -157,6 +157,8 @@
 
           {%- when 'price' -%}
             {%- if product.selected_or_first_available_variant != nil -%}
+              
+              <div class="h-stack gap-3 custom-price-{{ block.id }}">
               <div class="v-stack">
                 {%- render 'price-list', product: product, variant: product.selected_or_first_available_variant, context: 'product' -%}
 
@@ -173,7 +175,123 @@
                     {%- endif -%}
                   </p>
                 {%- endif -%}
+
+                {%- liquid
+                  assign badge_label = ''
+                  assign variant_for_badge = product.selected_or_first_available_variant
+                  assign badge_success_text = block.settings.badge_success_text | default: "Kopiert!"
+                  if block.settings.show_badge
+                    if block.settings.badge_type == 'text'
+                      assign badge_label = block.settings.badge_text
+                    else
+                      if variant_for_badge.compare_at_price != blank and variant_for_badge.compare_at_price > variant_for_badge.price
+                        assign saving = variant_for_badge.compare_at_price | minus: variant_for_badge.price | times: 100 | divided_by: variant_for_badge.compare_at_price
+                        assign percentage_saving = saving | at_least: 0
+
+                        if percentage_saving > 0
+                          assign badge_label = 'Du sparst - ' | append: percentage_saving | append: '%'
+                        endif
+                      endif
+                    endif
+                  endif
+                -%}
+
+                {%- if badge_label != blank -%}
+                  {%- liquid
+                    assign show_copy_trigger = false
+                    if block.settings.badge_type == 'text'
+                      if block.settings.discount_code != blank or block.settings.copy_icon != blank
+                        assign show_copy_trigger = true
+                      endif
+                    endif
+
+                    capture badge_full_text
+                      echo badge_label
+                      if show_copy_trigger and block.settings.discount_code != blank
+                        echo ' '
+                        echo block.settings.discount_code
+                      endif
+                    endcapture
+                    assign badge_full_text = badge_full_text | strip_newlines | strip
+
+                    assign badge_copy_value = block.settings.copy_value | default: badge_full_text
+                    assign badge_color = block.settings.badge_color | default: '#ffffff'
+                    assign badge_bg_color = block.settings.badge_bg_color | default: '#881a3d'
+                    assign code_color = block.settings.code_color | default: badge_bg_color
+                    assign code_bg_color = block.settings.code_bg_color | default: '#ffffff'
+                  -%}
+                  <style>
+                    .custom-price-{{ block.id }} sale-price{
+                      color: {{  block.settings.price_color }}
+                    }
+
+
+                    .price-badge-{{ block.id }} {
+                      display: inline-flex;
+                      align-items: center;
+                      gap: 6px;
+                      background: {{ badge_bg_color }};
+                      color: {{ badge_color }};
+                      padding: 3px 12px;
+                      border-radius: 5px;
+                      font-weight: bold;
+                      font-size: 14px;
+                      position: relative;
+                      z-index: 5;
+                    }
+
+                    .price-badge-{{ block.id }} .price-badge__copy-trigger {
+                      display: inline-flex;
+                      align-items: center;
+                      gap: 4px;
+                      background: none;
+                      border: none;
+                      padding: 0;
+                      margin: 0;
+                      font: inherit;
+                      color: inherit;
+                      cursor: pointer;
+                    }
+
+                    .price-badge-{{ block.id }} .price-badge__code {
+                      background: {{ code_bg_color }};
+                      color: {{ code_color }};
+                      padding: 1px 6px;
+                      border-radius: 4px;
+                      font-size: 12px;
+                      font-weight: bold;
+                      white-space: nowrap;
+                    }
+
+                    .price-badge-{{ block.id }} .price-badge__icon {
+                      width: 16px;
+                      height: 16px;
+                      object-fit: contain;
+                    }
+                  </style>
+                {%- endif -%}
               </div>
+
+                <div class="price-badge price-badge-{{ block.id }}">
+                    <span class="price-badge__label">{{ badge_label }}</span>
+
+                    {%- if show_copy_trigger -%}
+                      <copy-button class="price-badge__copy" data-success-message="{{ badge_success_text }}" data-text="{{ badge_copy_value | escape }}">
+                        <button type="button" class="price-badge__copy-trigger" aria-label="Code kopieren">
+                          {%- if block.settings.discount_code != blank -%}
+                            <span class="price-badge__code h-stack gap-2">{{ block.settings.discount_code }}
+
+                          {%- if block.settings.copy_icon != blank -%}
+                            {{ block.settings.copy_icon | image_url: width: 32 | image_tag: widths: '32,64', class: 'price-badge__icon', alt: '' }}
+                          {%- endif -%}
+
+                            </span>
+                          {%- endif -%}
+                        </button>
+                      </copy-button>
+                    {%- endif -%}
+                  </div>
+                </div>
             {%- endif -%}
 
           {%- when 'payment_terms' -%}
