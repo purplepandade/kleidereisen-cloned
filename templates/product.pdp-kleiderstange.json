@@ -272,7 +272,18 @@
         "price": {
           "type": "price",
           "settings": {
-            "show_taxes_notice": true
+            "show_taxes_notice": true,
+            "show_badge": true,
+            "badge_type": "saving",
+            "badge_text": "Jetzt sparen mit Code:",
+            "discount_code": "10OFF",
+            "copy_icon": "shopify://shop_images/humbleicons_arrow-go-back.svg",
+            "copy_value": "10OFF",
+            "badge_color": "#FFFFFF",
+            "badge_bg_color": "#EB504A",
+            "price_color": "#EB504A",
+            "code_color": "#000000",
+            "code_bg_color": "#FFFFFF"
           }
         },
         "panori_delivery_times_yxxpiq": {
