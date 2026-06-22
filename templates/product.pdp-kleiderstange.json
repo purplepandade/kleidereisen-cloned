@@ -906,82 +906,10 @@
           "settings": {
             "image": "{{ block.repeater.bild.value }}"
           }
-        },
-        "image_A8Pxbg": {
-          "type": "image",
-          "settings": {
-            "image": "{{ product.metafields.custom.inspiration_section_pdp_neu.value.bild_2.value }}",
-            "url": ""
-          }
-        },
-        "image_GqPzzM": {
-          "type": "image",
-          "settings": {
-            "image": "{{ product.metafields.custom.inspiration_section_pdp_neu.value.bild_3.value }}",
-            "url": ""
-          }
-        },
-        "image_ayU977": {
-          "type": "image",
-          "settings": {
-            "image": "{{ product.metafields.custom.inspiration_section_pdp_neu.value.bild_4.value }}",
-            "url": ""
-          }
-        },
-        "image_UPjJgW": {
-          "type": "image",
-          "settings": {
-            "image": "{{ product.metafields.custom.inspiration_section_pdp_neu.value.bild_5.value }}",
-            "url": ""
-          }
-        },
-        "image_XGqNem": {
-          "type": "image",
-          "settings": {
-            "image": "{{ product.metafields.custom.inspiration_section_pdp_neu.value.bild_6.value }}",
-            "url": ""
-          }
-        },
-        "image_epMeDz": {
-          "type": "image",
-          "settings": {
-            "image": "{{ product.metafields.custom.inspiration_section_pdp_neu.value.bild_7.value }}",
-            "url": ""
-          }
-        },
-        "image_ckqz4n": {
-          "type": "image",
-          "settings": {
-            "image": "{{ product.metafields.custom.inspiration_section_pdp_neu.value.bild_8.value }}",
-            "url": ""
-          }
-        },
-        "image_4dN9if": {
-          "type": "image",
-          "settings": {
-            "image": "{{ product.metafields.custom.inspiration_section_pdp_neu.value.bild_9.value }}",
-            "url": ""
-          }
-        },
-        "image_q6TynU": {
-          "type": "image",
-          "settings": {
-            "image": "{{ product.metafields.custom.inspiration_section_pdp_neu.value.bild_10.value }}",
-            "url": ""
-          }
         }
       },
       "block_order": [
-        "image_gByKQA",
-        "image_A8Pxbg",
-        "image_GqPzzM",
-        "image_ayU977",
-        "image_UPjJgW",
-        "image_XGqNem",
-        "image_epMeDz",
-        "image_ckqz4n",
-        "image_4dN9if",
-        "image_q6TynU"
+        "image_gByKQA"
       ],
       "disabled": true,
       "name": "SS - Scrolling images",
