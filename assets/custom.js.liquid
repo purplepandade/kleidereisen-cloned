@@ -335,14 +335,8 @@ document.documentElement.addEventListener("gallery:custom:change", (e) => {
         }
     }
 
-  // if(remoteSlide && !remoteSlide.hasAttribute("hidden") && gallery){
-
-  //   let findIndex = gallery.cells.findIndex((cell) => cell === remoteSlide);
-  //   gallery.select(findIndex, {instant: true})
-
-
-  // }else{
-  //   firstButton?.click();
-  // }
+    document.documentElement.dispatchEvent(
+      new CustomEvent("gallery:filter:applied", { detail: { variant: variant, targetEl: gallery } })
+    );
 
 });

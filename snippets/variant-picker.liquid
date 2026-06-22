@@ -52,6 +52,13 @@
       {{- product.selected_or_first_available_variant | json -}}
     </script>
 
+    {% assign joined_tags = product.tags |  join: ''  %}
+    {% if joined_tags contains "massebild_" %}
+    <script data-product-tags type="application/json">
+      {{- product.tags | json -}}
+    </script>
+    {% endif %}
+
     {%- for option in product.options_with_values -%}
       {% liquid
         assign option_downcase = option.name | downcase
