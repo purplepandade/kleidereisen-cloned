@@ -902,9 +902,9 @@
       "blocks": {
         "image_gByKQA": {
           "type": "image",
+          "repeater": "{{ product.metafields.custom.inspiration_section_pdp_2_0.value }}",
           "settings": {
-            "image": "{{ product.metafields.custom.inspiration_section_pdp_neu.value.bild_1.value }}",
-            "url": ""
+            "image": "{{ block.repeater.bild.value }}"
           }
         },
         "image_A8Pxbg": {
