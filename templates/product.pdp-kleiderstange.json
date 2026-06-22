@@ -914,7 +914,7 @@
       "disabled": true,
       "name": "SS - Scrolling images",
       "settings": {
-        "heading": "<p>{{ product.metafields.custom.inspiration_section_pdp_neu.value.titel.value }}</p>",
+        "heading": "<p>So sieht es in echten Räumen aus:</p>",
         "heading_custom": true,
         "heading_font": "instrument_sans_n5",
         "heading_size": 24,
