@@ -927,7 +927,7 @@
         "slider_mt": 32,
         "slider_direction": "left",
         "pause_hover": true,
-        "image_width_desktop": 210,
+        "image_width_desktop": 230,
         "image_width_mobile": 120,
         "image_height_desktop": 400,
         "image_height_mobile": 200,
