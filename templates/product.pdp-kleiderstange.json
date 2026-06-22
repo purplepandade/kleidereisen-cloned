@@ -903,60 +903,70 @@
         "image_gByKQA": {
           "type": "image",
           "settings": {
+            "image": "{{ product.metafields.custom.inspiration_section_pdp_neu.value.bild_1.value }}",
             "url": ""
           }
         },
         "image_A8Pxbg": {
           "type": "image",
           "settings": {
+            "image": "{{ product.metafields.custom.inspiration_section_pdp_neu.value.bild_2.value }}",
             "url": ""
           }
         },
         "image_GqPzzM": {
           "type": "image",
           "settings": {
+            "image": "{{ product.metafields.custom.inspiration_section_pdp_neu.value.bild_3.value }}",
             "url": ""
           }
         },
         "image_ayU977": {
           "type": "image",
           "settings": {
+            "image": "{{ product.metafields.custom.inspiration_section_pdp_neu.value.bild_4.value }}",
             "url": ""
           }
         },
         "image_UPjJgW": {
           "type": "image",
           "settings": {
+            "image": "{{ product.metafields.custom.inspiration_section_pdp_neu.value.bild_5.value }}",
             "url": ""
           }
         },
         "image_XGqNem": {
           "type": "image",
           "settings": {
+            "image": "{{ product.metafields.custom.inspiration_section_pdp_neu.value.bild_6.value }}",
             "url": ""
           }
         },
         "image_epMeDz": {
           "type": "image",
           "settings": {
+            "image": "{{ product.metafields.custom.inspiration_section_pdp_neu.value.bild_7.value }}",
             "url": ""
           }
         },
         "image_ckqz4n": {
           "type": "image",
           "settings": {
+            "image": "{{ product.metafields.custom.inspiration_section_pdp_neu.value.bild_8.value }}",
             "url": ""
           }
         },
         "image_4dN9if": {
           "type": "image",
           "settings": {
+            "image": "{{ product.metafields.custom.inspiration_section_pdp_neu.value.bild_9.value }}",
             "url": ""
           }
         },
         "image_q6TynU": {
           "type": "image",
           "settings": {
+            "image": "{{ product.metafields.custom.inspiration_section_pdp_neu.value.bild_10.value }}",
             "url": ""
           }
         }
@@ -976,9 +986,9 @@
       "disabled": true,
       "name": "SS - Scrolling images",
       "settings": {
-        "heading": "",
-        "heading_custom": false,
-        "heading_font": "josefin_sans_n4",
+        "heading": "<p>{{ product.metafields.custom.inspiration_section_pdp_neu.value.titel.value }}</p>",
+        "heading_custom": true,
+        "heading_font": "instrument_sans_n6",
         "heading_size": 40,
         "heading_height": 130,
         "heading_align": "center",
