@@ -904,7 +904,8 @@
           "type": "image",
           "repeater": "{{ product.metafields.custom.inspiration_section_pdp_2_0.value }}",
           "settings": {
-            "image": "{{ block.repeater.bild.value }}"
+            "image": "{{ block.repeater.bild.value }}",
+            "url": ""
           }
         }
       },
@@ -914,7 +915,7 @@
       "disabled": true,
       "name": "SS - Scrolling images",
       "settings": {
-        "heading": "<p>So sieht es in echten Räumen aus:</p>",
+        "heading": "<p>{{ product.metafields.custom.inspiration_section_pdp_2_0_uberschrift.value }}</p>",
         "heading_custom": true,
         "heading_font": "instrument_sans_n5",
         "heading_size": 24,
