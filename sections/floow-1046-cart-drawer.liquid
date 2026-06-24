@@ -14,6 +14,8 @@
     assign checkout_deals = section.blocks | where: 'type', 'checkout_deals'
     assign positive_message = section.blocks | where: 'type', 'positive_message'
 
+    assign total_savings = 0
+
     for block in bar
       assign bs = block.settings
       if bs.mode == 'cart_value'
@@ -312,11 +314,11 @@
                     item-id="{{ item.variant_id }}"
                   >
                     <div class="item-info-{{ si }}">
-                      <div class="image-container-{{ si }}">
+                      <a href="{{ item.url }}" class="image-container-{{ si }}">
                         <img class="image-{{ si }}" src="{{ item.image | image_url: width: 200 }}">
-                      </div>
+                      </a>
                       <div class="info-{{ si }}">
-                        <div class="title-{{ si }}">{{ item.product.title }}</div>
+                        <a href="{{ item.url }}" class="title-{{ si }}">{{ item.product.title }}</a>
                         {% unless item.variant.title == 'Default Title' %}
                           <div class="variant-title-{{ si }}">{{ item.variant.title }}</div>
                         {% endunless %}
@@ -349,7 +351,22 @@
                                 | append: cart.currency.symbol
                               -}}
                             </span>
+                            {% else %}
+                            {% assign variant_compare_price = item.variant.compare_at_price | times: item.quantity %}
+                            {% if variant_compare_price > item.final_line_price  %}
+                              {% assign line_savings = variant_compare_price | minus: item.final_line_price %}
+                              {% assign total_savings = total_savings | plus: line_savings %}
+                              <span class="crossed-price-{{ si }}">
+                                {{-
+                                  variant_compare_price
+                                  | money_without_currency
+                                  | append: ' '
+                                  | append: cart.currency.symbol
+                                -}}
+                              </span>
+                            {% endif %}
                           {% endif %}
+
                           {% if item.product.title == bs.first_present.title
                             and bs.first_gift_compare_at_price != blank
                           %}
@@ -920,6 +937,17 @@
                     </div>
                   </div>
                 {% endif %}
+
+
+                {% if total_savings > 0 %}
+                <div class="total-price-{{ si }} panori-total-savings">
+                  <span>{{ ss.total_savings_text }}</span
+                  ><span>
+                    {{- total_savings | money_without_currency | append: ' ' | append: cart.currency.symbol -}}
+                  </span>
+                </div>
+                {% endif %}
+
               </div>
 
               <!-- Shipping Fee -->
@@ -2776,6 +2804,10 @@ productCards.forEach((productCard) => {
         background: {{ bs.background_progress_bar }};
       }
 
+      .panori-total-savings{
+        color: {{ bs.rewards_reached_color }};
+      }
+
       .progress-{{ si }} {
         height: 100%;
         background: {{ bs.rewards_reached_color }};
@@ -3199,6 +3231,12 @@ productCards.forEach((productCard) => {
       "id": "subtotal_text",
       "label": "Subtotal",
       "default": "Zwischensumme"
+    },
+    {
+      "type": "text",
+      "id": "total_savings_text",
+      "label": "You Save",
+      "default": "Du sparst"
     },
     {
       "type": "text",
