@@ -52,8 +52,8 @@
       {{- product.selected_or_first_available_variant | json -}}
     </script>
 
-    {% assign joined_tags = product.tags |  join: ''  %}
-    {% if joined_tags contains "massebild_" %}
+    {% assign joined_tags = product.tags |  join: '' | downcase  %}
+    {% if joined_tags contains "massebild_" or joined_tags contains "farbbild_" %}
     <script data-product-tags type="application/json">
       {{- product.tags | json -}}
     </script>
