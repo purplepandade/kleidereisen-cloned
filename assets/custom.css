@@ -105,3 +105,23 @@ div.center-pulse {
   }
 }
 
+/* css for the configurator
+button.MuiButtonBase-root.MuiButton-root.MuiButton-outlined.MuiButton-outlinedPrimary.MuiButton-sizeMedium.MuiButton-outlinedSizeMedium.MuiButton-colorPrimary.Mui-disabled.MuiButton-root.MuiButton-outlined.MuiButton-outlinedPrimary.MuiButton-sizeMedium.MuiButton-outlinedSizeMedium.MuiButton-colorPrimary.k3-btn.k3-nav-btn.k3-secondary-btn.k3-btn-back.css-o9gac5
+ {
+    background: grey;
+    color:;
+}
+    button.MuiButtonBase-root.MuiButton-root.MuiButton-contained.MuiButton-containedPrimary.MuiButton-sizeMedium.MuiButton-containedSizeMedium.MuiButton-colorPrimary.MuiButton-root.MuiButton-contained.MuiButton-containedPrimary.MuiButton-sizeMedium.MuiButton-containedSizeMedium.MuiButton-colorPrimary.nextBtn.k3-btn.k3-nav-btn.k3-btn-next.css-8cgkjd{
+    background:;
+    color:;
+}
+    .k3-mobile-mode .k3-layout-paginated-right .k3-aligned-box.k3-compact-footer-actions .k3-aligned-box-content {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 30%;
+    min-width: 0;
+    overflow: hidden;
+    justify-content: space-between;
+}
+    */
