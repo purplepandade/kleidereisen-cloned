@@ -48,7 +48,7 @@
           "name": "Sale Badge | Liquid",
           "disabled": true,
           "settings": {
-            "liquid": "{% assign saving = product.selected_or_first_available_variant.compare_at_price | minus: product.selected_or_first_available_variant.price | times: 100 | divided_by: product.selected_or_first_available_variant.compare_at_price %}\n      \t{% assign percentage_saving = saving | at_least: percentage %}\n\n{% if product.selected_or_first_available_variant.compare_at_price != blank %}\n{% if percentage_saving > 0 %}\n<div class=\"lb-percentage-saving-badge\">\nDu sparst - {{ percentage_saving }}%\n</div>\n{% endif %} \n{% endif %} \n\n\n<style>\n.lb-percentage-saving-badge {\nbackground: #881a3d;\ncolor: white; \ndisplay: inline-block;\npadding: 3px 12px;\nborder-radius: 5px;\nfont-weight: bold;\nfont-size: 14px;\nposition: relative;\nz-index: 5;\nmargin-bottom: -12px;\n}\n</style>"
+            "liquid": "{% assign saving = product.selected_or_first_available_variant.compare_at_price | minus: product.selected_or_first_available_variant.price | times: 100 | divided_by: product.selected_or_first_available_variant.compare_at_price %}\n      \t{% assign percentage_saving = saving | at_least: percentage %}\n\n{% if product.selected_or_first_available_variant.compare_at_price != blank %}\n{% if percentage_saving > 0 %}\n<div class=\"lb-percentage-saving-badge\">\nDu sparst - {{ percentage_saving }}%\n</div>\n{% endif %} \n{% endif %} \n\n\n<style>\n.lb-percentage-saving-badge {\nbackground: #eb504a;\ncolor: #ffffff; \ndisplay: inline-block;\npadding: 3px 12px;\nborder-radius: 5px;\nfont-weight: bold;\nfont-size: 14px;\nposition: relative;\nz-index: 5;\nmargin-bottom: -12px;\n}\n</style>"
           }
         },
         "loox_reviews_loox_rating_jhTY3M": {
@@ -277,13 +277,14 @@
             "badge_type": "saving",
             "badge_text": "Jetzt sparen mit Code:",
             "discount_code": "10OFF",
+            "badge_success_text": "Kopiert!",
             "copy_icon": "shopify://shop_images/humbleicons_arrow-go-back.svg",
             "copy_value": "10OFF",
-            "badge_color": "#FFFFFF",
-            "badge_bg_color": "#EB504A",
-            "price_color": "#EB504A",
+            "badge_color": "#ffffff",
+            "badge_bg_color": "#eb504a",
+            "price_color": "#eb504a",
             "code_color": "#000000",
-            "code_bg_color": "#FFFFFF"
+            "code_bg_color": "#ffffff"
           }
         },
         "panori_delivery_times_yxxpiq": {
@@ -569,7 +570,7 @@
         "mobile_controls": "thumbnails",
         "enable_media_autoplay": false,
         "enable_video_looping": false,
-        "enable_image_zoom": true,
+        "enable_image_zoom": false,
         "max_image_zoom_level": 3
       }
     },
@@ -896,8 +897,82 @@
         "remove_horizontal_spacing": false
       }
     },
+    "ss_scrolling_images_NhUGRa": {
+      "type": "ss-scrolling-images",
+      "blocks": {
+        "image_gByKQA": {
+          "type": "image",
+          "repeater": "{{ product.metafields.custom.inspiration_section_pdp_2_0.value }}",
+          "settings": {
+            "image": "{{ block.repeater.bild.value }}",
+            "url": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_gByKQA"
+      ],
+      "name": "SS - Scrolling images",
+      "settings": {
+        "heading": "<p>{{ product.metafields.custom.inspiration_section_pdp_2_0_uberschrift.value }}</p>",
+        "heading_custom": true,
+        "heading_font": "instrument_sans_n5",
+        "heading_size": 24,
+        "heading_height": 130,
+        "heading_align": "center",
+        "slider_speed": 40,
+        "slider_advanced": false,
+        "slider_gap": 10,
+        "slider_gap_mobile": 10,
+        "slider_mt": 32,
+        "slider_direction": "left",
+        "pause_hover": true,
+        "image_width_desktop": 230,
+        "image_width_mobile": 120,
+        "image_height_desktop": 400,
+        "image_height_mobile": 200,
+        "image_radius": 0,
+        "use_content": false,
+        "content_liquid_glass": false,
+        "content_liquid_hover": true,
+        "content_position": "center",
+        "content_max_width": 340,
+        "content_max_width_mobile": 340,
+        "content_advanced": false,
+        "content_padding_vertical": 30,
+        "content_padding_horizontal": 30,
+        "content_distance": 60,
+        "content_radius": 10,
+        "content_border_thickness": 0,
+        "use_shadow": true,
+        "text": "",
+        "text_custom": false,
+        "text_font": "josefin_sans_n4",
+        "text_size": 24,
+        "text_height": 150,
+        "heading_color": "#000000",
+        "content_bg": "#ffffff",
+        "content_border_color": "#000000",
+        "text_color": "#000000",
+        "background_style": "solid",
+        "background_color": "#ffffff",
+        "background_gradient": "linear-gradient(180deg, #FFFFFF 0%, #F2F2F2 100%)",
+        "border_color": "#000000",
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "padding_horizontal": 5,
+        "padding_horizontal_mobile": 1.5,
+        "width": "full",
+        "content_width": 1200,
+        "border_thickness": 0,
+        "lazy": true
+      }
+    },
     "masonry_pp_4fqLgV": {
       "type": "masonry-pp",
+      "disabled": true,
       "name": "Masonry - PurplePanda Ecom",
       "settings": {
         "color_scheme": "",
@@ -1438,6 +1513,7 @@
     "ss_size_guide_4N9eWT",
     "ss_payment_icons_YQUc3P",
     "link_icons_RKPRDJ",
+    "ss_scrolling_images_NhUGRa",
     "masonry_pp_4fqLgV",
     "related_products_wcWrd6",
     "image_with_text_fCXkp4",

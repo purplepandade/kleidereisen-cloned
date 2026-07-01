@@ -15,11 +15,11 @@
       "type": "countdown-condensed",
       "disabled": true,
       "settings": {
-        "color_scheme": "scheme-1",
-        "content": "Ostersale -<strong> bis zu 30% Rabatt</strong>",
+        "color_scheme": "scheme-ae0d2d02-6e06-406a-a086-c25bce1187ee",
+        "content": "Summer-Sale |<strong> bis zu 25% Rabatt</strong>",
         "link_text": "Zum Sale",
         "link_url": "shopify://collections/kleiderstange",
-        "expiration_date": "2026-04-12 23:59",
+        "expiration_date": "2026-06-28 23:59",
         "expiration_behavior": "hide",
         "desktop_justification": "center"
       }
@@ -56,7 +56,7 @@
         "message_EiqQit": {
           "type": "message",
           "settings": {
-            "text": "Deutsches Startup aus München"
+            "text": "Deutsches Startup"
           }
         }
       },
