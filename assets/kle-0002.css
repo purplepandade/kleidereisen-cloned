@@ -168,3 +168,13 @@ label.block-swatch {
   font-weight: bold;
   font-family: 'Nunito', 'Arial Black', 'Arial Bold', Gadget, sans-serif;
 }
+
+#floow-mobile-menu-drawer .mm-bestseller-section {
+  order: 3;
+}
+
+@media (min-width: 400px) {
+  #floow-mobile-menu-drawer .floow-carousel {
+    grid-auto-columns: 70%;
+  }
+}
