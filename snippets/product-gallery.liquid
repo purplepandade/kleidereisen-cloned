@@ -136,10 +136,12 @@
   {% endif %}
 >
   {%- if enable_image_zoom -%}
-    <button class="product-gallery__zoom-button circle-button circle-button--sm md:hidden" is="open-lightbox-button">
-      <span class="sr-only">{{ 'product.gallery.zoom' | t }}</span>
-      {%- render 'icon' with 'zoom' -%}
-    </button>
+    <open-lightbox-button>
+      <button type="button" class="product-gallery__zoom-button circle-button circle-button--sm md:hidden">
+        <span class="sr-only">{{ 'product.gallery.zoom' | t }}</span>
+        {%- render 'icon' with 'zoom' -%}
+      </button>
+    </open-lightbox-button>
   {%- endif -%}
 
   <div class="product-gallery__image-list">
