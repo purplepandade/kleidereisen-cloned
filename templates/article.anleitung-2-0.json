@@ -11,6 +11,7 @@
   "sections": {
     "main": {
       "type": "main-article",
+      "disabled": true,
       "settings": {
         "color_scheme": "",
         "show_image": false,
@@ -23,6 +24,69 @@
         "show_share_buttons": false,
         "show_sticky_bar": true,
         "toolbar_color_scheme": ""
+      }
+    },
+    "rich_text_RGWgYp": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_xjrjTH": {
+          "type": "heading",
+          "settings": {
+            "text": "Heading",
+            "heading_tag": "h1"
+          }
+        },
+        "richtext_4ewcpn": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store.</p>"
+          }
+        },
+        "button_Lb3FVV": {
+          "type": "button",
+          "settings": {
+            "style": "solid",
+            "text": "Button text",
+            "url": "",
+            "background": "",
+            "text_color": ""
+          }
+        },
+        "button_KzYRnT": {
+          "type": "button",
+          "settings": {
+            "style": "solid",
+            "text": "Button text",
+            "url": "",
+            "background": "",
+            "text_color": ""
+          }
+        },
+        "button_GRaDfr": {
+          "type": "button",
+          "settings": {
+            "style": "solid",
+            "text": "Button text",
+            "url": "",
+            "background": "",
+            "text_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "heading_xjrjTH",
+        "richtext_4ewcpn",
+        "button_Lb3FVV",
+        "button_KzYRnT",
+        "button_GRaDfr"
+      ],
+      "name": "t:sections.rich_text.presets.rich_text.name",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "content_width": "sm",
+        "text_position": "start",
+        "remove_vertical_spacing": false
       }
     },
     "featured_product_z6XgQA": {
@@ -183,6 +247,7 @@
   },
   "order": [
     "main",
+    "rich_text_RGWgYp",
     "featured_product_z6XgQA",
     "prev-next-blog-posts",
     "recently_viewed_products_LignFn"
