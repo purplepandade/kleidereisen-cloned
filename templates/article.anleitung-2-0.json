@@ -32,22 +32,22 @@
         "heading_xjrjTH": {
           "type": "heading",
           "settings": {
-            "text": "Heading",
+            "text": "{{ article.metafields.custom.anleitung.value.uberschrift.value }}",
             "heading_tag": "h1"
           }
         },
         "richtext_4ewcpn": {
           "type": "richtext",
           "settings": {
-            "content": "<p>Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store.</p>"
+            "content": "{{ article.metafields.custom.anleitung.value.rich_text | metafield_tag }}"
           }
         },
         "button_Lb3FVV": {
           "type": "button",
           "settings": {
             "style": "solid",
-            "text": "Button text",
-            "url": "",
+            "text": "{{ article.metafields.custom.anleitung.value.button_1_text.value }}",
+            "url": "{{ article.metafields.custom.anleitung.value.button_1_url.value }}",
             "background": "",
             "text_color": ""
           }
@@ -56,8 +56,8 @@
           "type": "button",
           "settings": {
             "style": "solid",
-            "text": "Button text",
-            "url": "",
+            "text": "{{ article.metafields.custom.anleitung.value.button_2_text.value }}",
+            "url": "{{ article.metafields.custom.anleitung.value.button_2_link.value }}",
             "background": "",
             "text_color": ""
           }
@@ -66,8 +66,8 @@
           "type": "button",
           "settings": {
             "style": "solid",
-            "text": "Button text",
-            "url": "",
+            "text": "{{ article.metafields.custom.anleitung.value.button_3_text.value }}",
+            "url": "{{ article.metafields.custom.anleitung.value.button_3_link.value }}",
             "background": "",
             "text_color": ""
           }
@@ -196,7 +196,7 @@
       "name": "t:sections.featured_product.presets.featured_product.name",
       "settings": {
         "color_scheme": "",
-        "product": "{{ article.metafields.custom.blog_manuals_products.value }}",
+        "product": "{{ article.metafields.custom.anleitung.value.produkt.value }}",
         "separate_section_with_border": false,
         "container_size": "lg",
         "product_info_size": 45,
